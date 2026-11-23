@@ -1,0 +1,68 @@
+# Dock2MD -- Colab environment for MD on the OpenMM backend (plus the
+# docking/ranking/analysis layers). This is the OpenMM counterpart to
+# environment-colab-full.yml (which is the GROMACS backend): both give
+# you `dock2md md run`, but on different engines.
+#
+# Why a separate, lighter file than -full.yml: OpenMM does NOT need
+# GROMACS (it does need AmberTools and acpype for GAFF2 ligands, F-33), and it brings its own GPU support
+# (OpenMM's bundled CUDA/OpenCL platforms) -- so it entirely avoids the
+# slow, fragile conda-forge GROMACS+CUDA solve that dominates
+# -full.yml's ~10-15 min install. Expect a noticeably faster setup.
+#
+# Force-field scope on this backend (see openmm_backend.py / DD-088):
+#   * apo (protein-only): real, via OpenMM's bundled amber14-all.xml.
+#   * complex GAFF2 / OpenFF: real, via openmmforcefields'
+#     SystemGenerator (protein ff + the ligand's own, from Dock2MD's
+#     RDKit mol).
+#   * CGenFF: NOT supported on OpenMM (its native .str/.mol2 isn't
+#     SystemGenerator-consumable) -- use CHARMM (a CHARMM-GUI project
+#     directory) here, or the md-gromacs env for CGenFF.
+#
+# Install (condacolab already installed -- see colab/dock2md.ipynb §1-§2):
+#   mamba env update -n base -f Dock2MD/colab/environment-colab-md-openmm.yml
+#
+# 'base' on purpose: this file is applied with `mamba env update -n base
+# -f <this>` on Colab. A non-'base' name here can win over `-n base` in
+# some conda/mamba versions and silently build a SEPARATE env, leaving
+# the notebook's own (base) env without openmm/rdkit/etc. Keep as base.
+name: base
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python>=3.10        # NOT pinned to 3.12: condacolab base pins its own python (e.g. 3.10); a hard 3.12 makes `mamba env update -n base` unsolvable
+  - rdkit>=2023.09          # floor, NOT exact: Colab base pins python=3.12 + older icu/krb5; rdkit 2025.09.5 needs icu>=78 & krb5>=1.21.3 -> unsolvable there. Let mamba pick a base-compatible build.
+  - plip=3.0.0                     # = the conda pin in the package's environment*.yml (DD-245: plip is conda-only, no pip extra lists it)
+  - openbabel>=3.1          # floor too: openbabel -> libxml2 -> icu, same base-compat reason as rdkit
+  - pyyaml>=6.0
+  # GAFF2 ligand parameterisation runs acpype/antechamber before OpenMM sees the ligand, on this
+  # backend too (F-33). Same pins as the package's environment-md-openmm.yml.
+  - acpype=2023.10.27
+  - ambertools=24.8
+  # OpenMM's CUDA build must match what a CUDA 13 driver can run (F-34): without this cap the solve
+  # can pick a build whose PTX the driver rejects (CUDA_ERROR_UNSUPPORTED_PTX_VERSION).
+  - cuda-version>=12.0,<13
+  # OpenMM MD stack -- openmm brings its own CUDA/OpenCL GPU platforms
+  # (no separate cudatoolkit pin needed). openmmforcefields wires the
+  # protein force field to the ligand's OpenFF-built parameters for the
+  # complex GAFF2/OpenFF path; openff-toolkit builds those parameters.
+  - openmm>=8.1
+  - openmmforcefields>=0.12.0
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - pytorch>=2.8                   # ADMET-AI needs torch>=2.8: from conda, so pip does not add its own torch + ~3 GB of CUDA wheels (MD tiers: over the 2.5.1 openff would pull)
+  - bottleneck>=1.5       # pandas warns at import (UserWarning on every §6) when an older bottleneck is on the path; 1.6.0 resolves cleanly for Python 3.13 (Colab test 2026-10-28)
+  - pip
+  # pip specs use lower-bound floors, not exact ==, on purpose: applied with
+  # `mamba env update -n base` onto Colab's existing base, exact pins resolve
+  # against a moving target. scipy==1.18.0 in particular declares
+  # Requires-Python >=3.12 and fails outright on any base not already 3.12
+  # (a real, reproduced Colab failure). Floors keep "at least this version";
+  # meeko stays pinned (LigandPreparer depends on its current API).
+  - pip:
+      - meeko==0.7.1
+      - scipy>=1.11
+      - gemmi>=0.6.5
+      - openpyxl>=3.1
+      - spyrmsd>=0.9.0,<0.10          # = pyproject [docking]; validate-docking refuses without it (DD-214)
+      - MDAnalysis==2.10.0            # = pyproject [md-*] pin; DSSP analysis needs >=2.8

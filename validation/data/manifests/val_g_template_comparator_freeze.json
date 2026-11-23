@@ -1,0 +1,31 @@
+{
+  "study": "Validation G template-aware comparator",
+  "freeze_document": "docs/validation/VAL_G_TEMPLATE_COMPARATOR_FREEZE.md",
+  "base_commit": "a7d7d3b",
+  "arms": ["arm2", "arm4", "arm5"],
+  "primary_contrasts": [["arm2", "arm4"], ["arm2", "arm5"]],
+  "alpha_primary_per_contrast": 0.025,
+  "alpha_secondary": 0.05,
+  "open_babel_pin": "3.2.1",
+  "cohort_manifest": "validation/data/manifests/val_g_stage3.yaml",
+  "source_runs": "D:/Research_works/Dock2MD/validation_g/stage3_rerun_208/runs",
+  "expected_evaluable": 108,
+  "files_sha256": {
+    "validation/val_g_template_comparator.py": "d7fc42204ac764bb98f77c8a806a08ebce866e243da020e2938df08b2d30f9cc",
+    "validation/stage3_dispatchers.py": "ec780efb0740941a44c9f0c7f77f62355b802dd6f91389da365cc4530c898589",
+    "validation/stage3_execution_harness.py": "7dfd2f5725abfca7f2151053540ea1ffada2784b00675d65c36d5bf6a3135cae",
+    "validation/data/manifests/val_g_stage3.yaml": "87740c5f5c9c8dc3a94f17fc63a30161f4b0160540796c5666d894db800fd830"
+  },
+  "differences_from_ev_bench_230_pins": {
+    "validation/stage3_dispatchers.py": "#212 (2dbc0ea): per-arm wall-clock timing only",
+    "validation/stage3_execution_harness.py": "#212 (2dbc0ea): execution_time_s default None instead of 0.0",
+    "src/": "#213 (d915262): encoding arguments in cli/md.py, openmm_backend.py, rdock_runner.py; none on Validation G's path"
+  },
+  "stopping": "invalidation only; no result-based stopping; no interim look",
+  "off_cohort_qualification": {
+    "systems": ["10BT_A1C4R", "10QV_SWF"],
+    "all_arms_valid": true,
+    "arm4_max_coord_delta": 0.0,
+    "open_babel": "3.2.1"
+  }
+}

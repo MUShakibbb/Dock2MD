@@ -1,0 +1,90 @@
+# =====================================================================
+# VAL-013 -- Human 20alpha-hydroxysteroid dehydrogenase + progesterone
+# (STR) with NADP(H) cofactor (NAP) bound, THREE-REPLICA SET
+#
+# Why this run exists. The archived single run is the corpus's slowest
+# member (6.584 ns/day, 3h38:43 wall) and its most structurally loaded:
+# a 23-atom ligand sharing the site with a 48-atom catalytically
+# required cofactor. Its archive note records a known limitation --
+# the pipeline strips NAP silently, invisibly to O3 -- and archives the
+# run on protocol grounds alone. This set adds the one thing a single
+# run cannot supply: a measure of how much of that run's behaviour is
+# reproducible and how much is one draw from the velocity distribution.
+#
+# What it is NOT. This is NOT an extension of the archived single run.
+# That run drew its own velocity seed (no `protocol.seed` was set), so
+# it cannot be replica 1 of anything. This is an independent
+# three-replica study with a declared seed, and the archived run stays
+# what it is -- the Protocol v1 evidence member. The same reasoning is
+# spelled out in VAL-002_3HTB_JZ4/md_v1_replicas.yaml.
+#
+# Why the seed deliberately differs from VAL-002/VAL-015's 20260807.
+# Those two share a seed BECAUSE they are a matched differential pair:
+# same molecule, two refinements, so replica k of each arm sharing a
+# velocity seed is what makes the arms comparable. VAL-013 has no such
+# partner -- it is a different protein, a different ligand, a different
+# atom count. Reusing 20260807 here would create the appearance of a
+# pairing that does not exist and that no analysis should act on. A
+# distinct seed says plainly that this set stands alone.
+#
+# Why the workspace is not `run_output_v1`. `archive_protocol_v1.py`
+# globs `*/run_output_v1` exactly and hard-refuses any such directory
+# the manifest does not list -- as it just did for VAL-006, which is
+# how VAL-006's omission was caught. A replica set is not a Protocol v1
+# archive member: it varies replica count, which the frozen protocol
+# fixes at 1. So it deliberately writes somewhere the gate does not
+# scan, and the archive's nine members are untouched.
+#
+# Cost warning. At the archived 6.584 ns/day this is roughly 11 hours
+# of production for the three replicas, the most expensive single entry
+# in any batch so far. VAL-013 is the corpus's slowest system by a wide
+# margin.
+#
+# Every other key is byte-identical to md_v1.yaml. See that file for
+# the full explanation of the cofactor problem and the override.
+# =====================================================================
+
+complex: complex_generic.pdb        # 1MRQ protein + STR (ligand) + NAP (NADP(H)
+                                     # cofactor), waters and BME removed (corpus
+                                     # asset). The cofactor is deliberately KEPT.
+
+ligand:
+  identifier: STR                   # progesterone
+  resname: A:STR:501                # DD-109 chain-qualified override -- NOT optional.
+                                     # NAP (48 atoms) is larger than STR (23 atoms),
+                                     # so any size heuristic selects the cofactor.
+                                     # Held identical to md_v1.yaml: if this differed,
+                                     # the replicas would not be replicating the
+                                     # archived run's system at all.
+  reference: STR_ideal.sdf          # wwPDB CCD ideal SDF. C21H30O2, neutral, 23 heavy
+                                     # atoms, six ring-fusion stereocentres, no
+                                     # stereogenic double bonds (chosen to avoid
+                                     # VAL-012's DD-152 defect).
+
+force_field:
+  family: GAFF2                     # frozen v1 force field
+
+protocol:
+  temperature_k: 300.0              # frozen v1 temperature
+  production_length_ns: 1.0         # frozen v1 production length
+  seed: 20260809                    # integer only. Declared rather than drawn so
+                                     # replica k uses 20260809+k-1 and the whole set
+                                     # is reproducible from this file alone, not just
+                                     # from run_manifest.json. Deliberately NOT
+                                     # 20260807 -- see the header note.
+
+output:
+  workspace: run_output_v1_replicas  # deliberately NOT `run_output_v1` -- see the
+                                     # header note on the archive gate
+
+execution:
+  replicas: 3                       # JCIM's reporting minimum. Three 1 ns productions
+                                     # from one prepared system, differing only in
+                                     # initial velocities.
+  resume: true                      # NOTE (DD-158): resume is STAGE-granular. If a
+                                     # production is interrupted mid-stage, its
+                                     # checkpoint is discarded and that replica
+                                     # restarts from step 0. Completed replicas are
+                                     # correctly skipped. At ~3.6 h per replica here,
+                                     # an interruption is expensive -- prefer letting
+                                     # the queue run to completion.

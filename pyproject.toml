@@ -1,0 +1,401 @@
+[build-system]
+# DD-069: bumped from >=68 to >=77 -- real, empirically confirmed
+# requirement for `project.license` as a bare SPDX string (`license =
+# "MIT"` below), the modern, non-deprecated form (the older `{text =
+# "MIT"}` table form built successfully but with a real
+# `SetuptoolsDeprecationWarning`, confirmed via an actual `python -m
+# build` run against this exact file).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dock2md"
+version = "0.5.0"
+description = "A modular, auditable workflow for structure-based computer-aided drug design: compound acquisition and docking, chemistry-preserving complex reconstruction, interaction analysis and ranking, and molecular dynamics."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Md Misbah Uddin Shakib" },
+]
+# DD-069: real license field, read from the repository's own actual
+# LICENSE file (MIT, confirmed by reading it -- never assumed). The
+# bare SPDX-string form (needs setuptools>=77, bumped above) is used,
+# not the older `{text = "MIT"}` table form -- that table form DOES
+# build successfully, but a real `python -m build` run against this
+# exact file surfaced a real `SetuptoolsDeprecationWarning` for it;
+# the bare string form produces a clean build with none. Deliberately
+# NOT also adding a `License :: OSI Approved :: MIT License`
+# classifier alongside it -- redundant with, and deprecated alongside,
+# a real `license` field under current packaging guidance.
+license = "MIT"
+# F-P2: both go into the wheel's dist-info and the sdist. THIRD_PARTY_LICENSES.md
+# is the user-facing statement DD-354 names (PLIP and Open Babel are GPL-2.0-only
+# and are not distributed with Dock2MD); a wheel that carried only LICENSE
+# omitted it.
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+# "Development Status :: 4 - Beta": real capability, pre-v1.0.0 tag --
+# not yet the "5 - Production/Stable" an actual release tag would justify.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Operating System :: POSIX :: Linux",
+]
+
+# ----------------------------------------------------------------------
+# DD-159: only genuinely universal dependencies are unconditional here.
+# rdkit is used across all three install profiles (docking, md-gromacs,
+# md-openmm); pyyaml backs the workflow YAML every command reads.
+# Everything profile-specific (plip, meeko, openpyxl, MDAnalysis) moved
+# to `optional-dependencies` below, where DD-159's membership table
+# governs which extra(s) each belongs to -- except plip, which DD-245
+# later moved out of pip metadata entirely (conda-only, see the DD-159
+# profiles block below). This is a packaging-only
+# change: every one of those imports was already function-local in
+# source (never at module top level), so this does not change when a
+# feature is *usable* -- only when its dependency is *installed*.
+# ----------------------------------------------------------------------
+dependencies = [
+    "rdkit",
+    "numpy",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+# Validation-corpus tooling. `validation/corpus.yaml` entries are
+# checked against `validation/schema/system.schema.json`, and every
+# validation run's output is checked against
+# `validation/schema/report.schema.json` -- see
+# `docs/VALIDATION_FRAMEWORK.md`. Declared explicitly rather than left
+# to whatever happens to be in a contributor's environment: a schema
+# that only validates on one machine validates nothing. PyYAML is
+# already an install-time dependency (workflow YAML), so only the
+# JSON-Schema validator is added here.
+#
+# posebusters/spyrmsd: `docs/VALIDATION_FRAMEWORK.md` Part VII marks
+# PoseBusters **Adopt** ("do not reimplement its checks -- citing it is
+# stronger evidence than a home-grown equivalent") and its Phase 0
+# roadmap says to adopt both rather than reimplement them. PoseBusters
+# backs the E3 external-reference row (Part V) and the
+# `COORD.GEOMETRY_DISTORTION` oracle; spyrmsd backs challenge axis A6,
+# symmetric ligands / topological automorphisms.
+#
+# WHY spyrmsd is in BOTH `validation` AND `docking` (DD-159's
+# governing rule #1: a dependency belongs to every profile whose
+# execution path ACTUALLY requires it). The passage below originally
+# argued the opposite -- that no `src/dock2md/` execution path
+# imported spyrmsd and that listing it under `docking` ahead of a fix
+# would be a stale declaration -- which was true when written and
+# superseded when DD-214 landed: `redocking_validation.py`'s RMSD is now
+# symmetry-corrected through `src/dock2md/symmetry_rmsd.py`, a real
+# execution-path import, so spyrmsd moved into `docking` under exactly
+# the rule this comment promised. It stays in `validation` because the
+# validation-oracle path (challenge axis A6) imports it too.
+#
+# The `openbabel` hazard documented below does NOT recur here, and that
+# was verified empirically rather than assumed. `pip install --dry-run
+# posebusters spyrmsd` in this project's own `dock2md` conda env
+# reports conda-forge's rdkit 2025.9.5, pandas 3.0.3, numpy 2.4.6 and
+# scipy 1.18.0 as "Requirement already satisfied" and would install
+# only `posebusters`, `spyrmsd` and `rustworkx` -- no upgrade to any
+# conda-forge package. The distinction that makes this safe is exactly
+# the one the openbabel note turns on: those four register real
+# pip-visible distribution metadata, so pip recognizes them, whereas
+# conda-forge `openbabel` registers none and therefore can only ever be
+# shadowed. CAVEAT, same class as the admet-ai note further down:
+# `posebusters` declares `rdkit>=2024.9`, so a conda environment
+# carrying an rdkit OLDER than that would have the floor satisfied from
+# PyPI instead. `rustworkx` is spyrmsd's own declared dependency
+# (confirmed in its PyPI metadata), so unlike meeko's undeclared
+# scipy/gemmi it is not re-declared here.
+#
+# PIN SHAPES DIFFER, on this file's own test -- does the codebase rely
+# on version-specific behavior? posebusters: YES, exact-pinned. The E3
+# row's claim is "pose passes ALL PoseBusters geometry checks", so the
+# SET OF CHECKS IS THE RESULT; a release that adds or removes one
+# silently changes what a recorded pass means, and two runs either side
+# of it are not comparable. spyrmsd: NO, range-pinned. `symmrmsd`
+# returns a mathematically defined quantity, not a curated composition
+# -- the same black-box reasoning applied to admet-ai below.
+validation = [
+    "jsonschema>=4.18",
+    "posebusters==0.6.5",
+    "spyrmsd>=0.9.0,<0.10",
+]
+
+# ----------------------------------------------------------------------
+# DD-159 profiles. Membership follows traced execution paths (see the
+# DD-159 entry and its 2026-08-11 amendment in docs/DESIGN_DECISIONS.md),
+# not the feature label "docking" vs "MD" -- notably, `MDAnalysis` is
+# required by BOTH MD profiles (md_run_orchestrator.py calls the
+# identical AnalysisEngine for engine=gromacs and engine=openmm).
+# Duplication across extras below is intentional, not an oversight --
+# DD-159 §"Governing rules" #1: a dependency belongs to every profile
+# whose execution path actually requires it.
+#
+# PLIP + Open Babel are the one exception, by DD-245: they are required
+# by ALL THREE profiles (docking needs PLIP directly for reference-
+# interaction-retention ranking in run_engine.py, not only for MD-
+# trajectory analysis) but are deliberately NOT declared in any pip
+# extra. They are conda-only, pinned exactly (plip=3.0.0,
+# openbabel=3.1.1) in every environment*.yml. The extras below contain
+# pure-pip packages only, so `pip install -e ".[<profile>]"` on top of
+# one of those conda environments never touches PLIP or Open Babel.
+#
+# Why not declare `plip==3.0.0` here (it was, until DD-245), measured
+# 2026-09-26 in disposable conda-forge environments:
+#  - plip's own metadata requires `openbabel`, and conda-forge's
+#    `openbabel` registers NO pip-visible distribution metadata, so any
+#    extra listing plip made pip install PyPI's openbabel-3.2.1 wheel
+#    over conda's 3.1.1 -- Python bindings AND the `obabel` binary --
+#    even with conda's plip 3.0.0 already satisfying the pin
+#    (colab/FINDINGS.md F-4). No version pin on plip can prevent this.
+#  - PyPI has no wheel for plip 3.0.0, only an sdist whose build step
+#    compiles Open Babel 3.1.1.1 from source; that build failed, so the
+#    exact pin could not be installed by pip on top of conda-forge's
+#    current plip 3.0.1 (F-3), nor in a pure-pip environment.
+# openbabel itself was never declared, for the metadata reason above.
+# A pure-pip (no conda) user installs PLIP and Open Babel themselves --
+# see docs/INSTALL.md. `dock2md doctor` reports PLIP/Open Babel as
+# MISSING and flags a PyPI openbabel shadowing a conda one.
+# ----------------------------------------------------------------------
+
+# docking: complete docking/preparation/ranking workflow. meeko and
+# openpyxl, unlike openbabel, are installed via pip (see environment.yml)
+# rather than conda, so they carry normal pip-visible distribution
+# metadata with no conda-vs-PyPI shadowing risk -- safe to declare here,
+# pinned to the exact versions this codebase has been tested against
+# (LigandPreparer/DockingRunner, DD-039-047).
+docking = [
+    "meeko==0.7.1",
+    "openpyxl==3.1.5",
+    "spyrmsd>=0.9.0,<0.10",
+]
+
+# md-gromacs: GROMACS (external binary, not installed here) plus the
+# shared MDAnalysis/PLIP trajectory-analysis stack (PLIP from conda,
+# DD-245). GAFF2/CGenFF/OpenFF
+# force-field tooling is selected separately (`cgenff` extra below /
+# conda environment), per DD-159's "as selected" rule -- not forced
+# just because a GROMACS profile is installed.
+#
+# DD-068: MDAnalysis's own trajectory-analysis API (Universe/rms/align)
+# backs every structural analyzer in structural_analysis.py.
+# Exact-pinned (not a range) for the same reason plip is (in the conda
+# environment files): real, tested
+# reliance on version-specific behavior -- confirmed directly that
+# 2.10.0's `TPRParser` cannot read this project's own real GROMACS
+# 2026.3 `.tpr` files (tpx version 138), which is why every `Universe`
+# this project builds uses `.gro`, never `.tpr`, and why
+# `guess_TopologyAttrs` (the non-deprecated 2.x element-guessing entry
+# point trajectory_interactions.py depends on) must keep working
+# exactly as tested.
+#
+# matplotlib backs `md batch`'s multiple_ligands combined_results
+# comparison plots (comparison_plots.py) -- only the stable
+# Figure/Axes/savefig surface, no version-specific reliance, so a floor
+# rather than an exact pin (unlike MDAnalysis above).
+# `matplotlib.colormaps[...]` requires >=3.6.
+#
+# scipy backs trajectory clustering, traced to
+# `clustering_analysis.py:102-103` via `analysis_engine.py`'s
+# `_OPT_IN_CAPABILITIES`. Per DD-159 rules (membership follows traced
+# execution paths), it belongs to both MD profiles (`md-gromacs` and
+# `md-openmm`) because both run the shared AnalysisEngine. Floor
+# `scipy>=1.12` rather than an exact pin reflects reliance on stable
+# clustering/distance APIs without version-specific quirks.
+md-gromacs = [
+    "MDAnalysis==2.10.0",
+    "matplotlib>=3.6",
+    "scipy>=1.12",
+]
+
+# md-openmm: OpenMM simulation plus the SAME engine-agnostic
+# MDAnalysis/PLIP analysis stack md-gromacs uses (PLIP from conda,
+# DD-245) -- md_run_orchestrator.py
+# calls the identical AnalysisEngine for both engines (DD-159), and
+# ACPYPE/AmberTools GAFF2 parameterization is also NOT GROMACS-exclusive
+# (DD-159's 2026-08-11 amendment) even though it has no separate pip
+# extra here (see environment.yml, same conda-only reasoning as
+# openbabel above). OpenMM's own Python packages (openmm,
+# openmmforcefields, parmed, openff-toolkit, openff-interchange) are
+# likewise conda-only and are not declared as pip extras here.
+md-openmm = [
+    "MDAnalysis==2.10.0",
+    "matplotlib>=3.6",
+    "scipy>=1.12",
+]
+
+# ----------------------------------------------------------------------
+# DD-056B: `admet_prediction` (currently BBB only -- DD-056A settled the
+# architecture, DD-056B implements it) depends on the third-party
+# `admet-ai` package (MIT code, CC-BY-4.0 weights bundled inside its own
+# ~14 MB wheel -- verified directly against the PyPI wheel's METADATA/
+# LICENSE.txt during DD-056B, not assumed).
+#
+# PATCH-RANGE, not exact-pinned -- unlike plip 3.0.0 (conda, DD-245)/
+# `meeko==0.7.1`/`openpyxl==3.1.5` (whose exact APIs this codebase has real,
+# tested reliance on), Dock2MD only calls `admet-ai` as a black-box
+# inference engine (batched SMILES in, a probability column out) --
+# it never reproduces admet-ai's own published benchmarks, so it does
+# not need byte-for-byte reproducibility of a specific release the way
+# those three do. Confirmed empirically, not assumed: `pip index
+# versions admet-ai` shows 2.0.1 is a real bugfix release over 2.0.0
+# (not the first v2 release), and diffing both wheels directly shows
+# `admet_model.py`/`constants.py` -- the only files this integration
+# actually depends on -- are BYTE-IDENTICAL between them; the only
+# change was packaging metadata (a dropped unused `tdc` extra, an
+# added license-file field). `<2.1` caps at the next minor, since nothing
+# rules out a genuine breaking change there.
+#
+# Python-version note: `admet-ai` requires Python >=3.11 (its own
+# METADATA `Requires-Python`), which is a STRICT SUBSET of -- i.e. less
+# restrictive than -- this project's own `requires-python = ">=3.12"`
+# at the top of this file. Adding this extra does not reduce Dock2MD's
+# supported Python versions at all.
+#
+# `admet-ai` declares its own further pins (`chemprop>=2.2.2`,
+# `torch>=2.8.0`, `rdkit>=2025.9.5`, `lightning`, etc.) -- deliberately
+# NOT re-declared here; pip resolves them from `admet-ai`'s own
+# metadata.
+#
+# History: DD-056B found that installing this extra without `--no-deps`
+# in the conda-forge environment also made pip fetch PyPI
+# `openbabel-3.2.1` over conda's 3.1.1 -- via plip's metadata, when
+# plip was still declared in pip metadata. DD-245 removed plip from pip
+# metadata, and a 2026-09-26 dry-run in a conda-forge env confirmed no
+# extra (this one included) pulls openbabel or plip any more. The
+# remaining risk is `admet-ai`'s own `rdkit>=2025.9.5` floor: if a
+# user's conda-forge `rdkit` predates 2025.9.5, pip would upgrade
+# `rdkit` via a PyPI wheel. docs/INSTALL.md's ADMET section keeps the
+# fully standalone `pip install "admet-ai>=2.0.1,<2.1"
+# "chemprop>=2.2.2,<2.3"` (DD-258) for users of the verified `--no-deps`
+# path.
+# ----------------------------------------------------------------------
+# DD-258 (Colab F-9): chemprop is pinned below 2.3. chemprop 2.3.x imports
+# `cuik_molmaker`, which links the PyPI rdkit wheel's hash-named libraries
+# (e.g. libRDKitAbbreviations-9ed28c4f.so.1) and pins rdkit==2026.03.6, so
+# admet-ai cannot import on top of conda-forge rdkit. Verified neutral:
+# admet-ai 2.0.1 gives bit-identical predictions under chemprop 2.2.4 and
+# 2.3.1 (6 molecules x 104 endpoints, max |diff| = 0.0; DD-258 addendum).
+admet = ["admet-ai>=2.0.1,<2.1", "chemprop>=2.2.2,<2.3"]
+
+# ----------------------------------------------------------------------
+# DD-064D: `CGenFFBackend` (the third `ParameterizationBackend`
+# ecosystem, alongside GAFF2/AmberTools via ACPYPE and the research-
+# frozen OpenFF ecosystem) invokes the real, actively-maintained
+# `Lemkul-Lab/cgenff_charmm2gmx` converter as a subprocess -- Dock2MD
+# does not vendor or reimplement it (Implementation Replacement
+# Principle). That script's own `pyproject.toml` declares
+# `networkx>=3.4.2`/`numpy>=2.2.6`; the same floors are declared here,
+# sourced directly from the upstream tool's own requirements, not
+# guessed. Optional because CGenFF is one of three ecosystems, not a
+# universal default (DD-064B/DD-064C) -- a Dock2MD install using only
+# ACPYPE never needs these. `numpy` is very likely already present
+# transitively via `rdkit`; declared explicitly anyway for clarity.
+# ----------------------------------------------------------------------
+cgenff = ["networkx>=3.4.2", "numpy>=2.2.6"]
+
+# ----------------------------------------------------------------------
+# `validate-docking --figure` (DD-097 follow-up) renders the crystal-
+# vs-top-pose overlay PNG via PyMOL. `pymol-open-source` is a real,
+# separately-packaged PyPI wheel (not the same distribution as the
+# commercial Schrodinger PyMOL) that registers normal pip-visible
+# metadata -- no conda-vs-PyPI shadowing risk of the kind documented
+# above for openbabel. Optional because it is a large (~30 MB)
+# compiled dependency needed only by the one PNG-rendering feature;
+# every other validate-docking output (SDF/PDB/RMSD reports) works
+# with no PyMOL installed at all.
+# ----------------------------------------------------------------------
+figure = ["pymol-open-source"]
+
+# ----------------------------------------------------------------------
+# The `dock2md` console script and `python -m dock2md` (via
+# src/dock2md/__main__.py) both resolve to the exact same function --
+# see cli.py's `main()` docstring -- so the two invocation forms can
+# never drift apart in logging setup or interrupt/exception handling.
+# ----------------------------------------------------------------------
+[project.scripts]
+dock2md = "dock2md.cli:main"
+
+# ----------------------------------------------------------------------
+# DD-064D: a real, confirmed problem, found by actually running the
+# full suite, not by inspection -- pytest's default rootdir-based
+# discovery has no scope restriction, so it recursively collects
+# `test_*.py` from ANYWHERE under the repo root, including inside
+# untracked third-party clones this project leaves at the repo root by
+# convention (`cgenff_charmm2gmx/`, and potentially others in the
+# future e.g. for a later force-field port). A real full-suite run
+# picked up and ran `cgenff_charmm2gmx/tests/test_cgenff_charmm2gmx.py`
+# -- that tool's OWN test, asserting something about ITS OWN behavior,
+# unrelated to Dock2MD -- and one of its assertions failed, which
+# looked indistinguishable from a real Dock2MD regression in the run
+# summary until traced. Scoping collection to `tests/` (Dock2MD's own
+# suite) fixes this at the source, rather than requiring every future
+# session to manually distinguish "our failure" from "a cloned tool's
+# own failure" by reading tracebacks.
+# ----------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# `tests/` has no __init__.py packages, so pytest's default "prepend"
+# import mode identifies a test module by its BASENAME alone -- two files
+# with the same name in different dirs then collide with an "import file
+# mismatch" collection error (exit 2). This happened once a second
+# `test_openmm_backend.py` was added (tests/unit/ AND tests/integration/).
+# `importlib` mode imports each test file under a unique, path-derived
+# module name, so same-basename files in different directories coexist --
+# pytest's own recommended fix, and future-proof against the next such pair.
+addopts = ["--import-mode=importlib"]
+# DD-086: "slow" marks real-binary-gated integration tests whose real
+# wall time (real chemistry/simulation subprocesses -- ACPYPE, OpenFF
+# AM1-BCC, GROMACS grompp/mdrun) is unavoidable and grows with every
+# new engine/force-field ecosystem. CI's fast job runs `-m "not slow"`
+# on every push; the full suite (including "slow") runs on a schedule/
+# manual trigger instead -- see .github/workflows/tests.yml and
+# tests-full.yml. Registered here so pytest never warns about an
+# "unknown marker" when a test is decorated with it.
+markers = [
+    "slow: real-binary-gated tests with significant real wall time (excluded from the fast, every-push CI job)",
+    "network: real ChEMBL/network-access tests (DD-161) -- always skipped unless --run-network is passed; never part of the default suite even when 'not slow' is the only filter applied",
+    "requires_gromacs: needs a real `gmx` binary; applied automatically from the real_gmx_bin fixture (tests/conftest.py) so the nightly can COUNT these skips (#119)",
+    "workstation_md: a full real em/nvt/npt/production MD protocol through the CLI (~20-25 min each at 8 threads); runs locally, deselected in the 2-CPU nightly by time budget (#119)",
+    "requires_docking: needs a real docking-engine binary (vina/smina/gnina/AutoDock4/rDock); applied automatically from the real_*_bin fixtures (#119)",
+]
+
+# ----------------------------------------------------------------------
+# src-layout package discovery: only `src/` is searched, so `tests/`
+# (which lives at the repository root, not under `src/`) is never a
+# candidate and nothing needs to explicitly exclude it. Auto-discovery
+# (`packages.find`) is safe here specifically because `src/` contains
+# nothing but the one `dock2md` package.
+# ----------------------------------------------------------------------
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+# ----------------------------------------------------------------------
+# `dock2md init` (DD-052A) ships its workflow templates and project
+# README as real package resources under src/dock2md/templates/, read
+# at runtime via importlib.resources -- never hardcoded into Python
+# source. `templates/` has no `__init__.py` (it is data, not a
+# sub-package); package-data below is what makes setuptools include it
+# in a built wheel/sdist regardless. An editable install
+# (`pip install -e .`) already resolves importlib.resources directly
+# against this source tree, so this entry mainly matters for a real
+# (non-editable) build.
+#
+# DD-073: the four real per-stage MDP templates (mdp_generator.py) are
+# shipped the identical way, under src/dock2md/resources/mdp/ -- also
+# no __init__.py (data, not a sub-package), also read exclusively via
+# importlib.resources, also needing an explicit package-data entry for
+# the same reason.
+# ----------------------------------------------------------------------
+[tool.setuptools.package-data]
+dock2md = ["templates/*.yaml", "templates/*.csv", "templates/README.md", "resources/mdp/*.mdp.j2"]

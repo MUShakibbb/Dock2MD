@@ -1,0 +1,371 @@
+benchmark: Validation G (dock2md validate-docking) Stage 1 Pilot Manifest
+version: 2.0-pilot-revised
+generated_date: '2026-09-06'
+sample_size: 19
+cohort_architecture:
+  stratified_challenge_count: 18
+  dedicated_case_study_count: 1
+  strata_count: 6
+  per_stratum_quota: 3
+stratum_quotas:
+  S1_baseline: 3
+  S2_symmetry: 3
+  S3_stereochemistry: 3
+  S4_charged: 3
+  S5_flexible: 3
+  S6_metal_proximal: 3
+strata_achieved:
+  S1_baseline: 3
+  S2_symmetry: 3
+  S3_stereochemistry: 3
+  S4_charged: 3
+  S5_flexible: 3
+  S6_metal_proximal: 3
+strata_definitions:
+  S1_baseline: 'Standard rigid/moderate baseline: neutral, non-macrocyclic, non-metal,
+    low automorphism count (<= 4)'
+  S2_symmetry: 'Symmetry-stressed: topological automorphism count >= 2 (ring flips,
+    equivalent groups)'
+  S3_stereochemistry: 'Stereochemically complex: >= 2 defined stereocenters, testing
+    chiral volume preservation'
+  S4_charged: 'Formally charged: net formal charge |q| >= 1, testing ionization and
+    formal charge preservation'
+  S5_flexible: 'Highly flexible: rotatable bond count >= 8-10, testing redocking sampling
+    limits'
+  S6_metal_proximal: 'Metal-proximal: coordinating/structural metal within <= 3.0
+    A of crystallographic ligand'
+entries:
+- pdb_id: 1GM8
+  ccd_id: SOX
+  dataset: astex
+  stratum: S1_baseline
+  properties:
+    heavy_atoms: 24
+    formal_charge: 0
+    stereocentre_count: 4
+    automorphism_count: 4
+    rotatable_bonds: 7
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Astex diverse set baseline sulfonamide
+  ligand_selector: SOX
+- pdb_id: 1GPK
+  ccd_id: HUP
+  dataset: astex
+  stratum: S1_baseline
+  properties:
+    heavy_atoms: 18
+    formal_charge: 0
+    stereocentre_count: 2
+    automorphism_count: 1
+    rotatable_bonds: 3
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Huperzine A in AChE, rigid tricyclic baseline
+  ligand_selector: HUP
+- pdb_id: 1HNN
+  ccd_id: SKF
+  dataset: astex
+  stratum: S1_baseline
+  properties:
+    heavy_atoms: 14
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    rotatable_bonds: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: SKF-89976A, rigid amino acid uptake inhibitor
+  ligand_selector: A:SKF:3001
+- pdb_id: 1OYT
+  ccd_id: FSN
+  dataset: corpus
+  stratum: S2_symmetry
+  properties:
+    heavy_atoms: 30
+    formal_charge: 1
+    stereocentre_count: 4
+    automorphism_count: 4
+    rotatable_bonds: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Corpus VAL-011, symmetric guanidino-benzoic core, automorphism = 4
+  ligand_selector: FSN
+- pdb_id: 1RA2
+  ccd_id: FOL
+  dataset: corpus
+  stratum: S2_symmetry
+  properties:
+    heavy_atoms: 32
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    rotatable_bonds: 10
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Corpus VAL-004, DHFR + folate, terminal carboxylate C2 symmetry, automorphism
+    = 2
+  ligand_selector: FOL
+- pdb_id: 1HXW
+  ccd_id: RIT
+  dataset: corpus
+  stratum: S2_symmetry
+  properties:
+    heavy_atoms: 50
+    formal_charge: 0
+    stereocentre_count: 4
+    automorphism_count: 16
+    rotatable_bonds: 23
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Corpus VAL-006, Ritonavir in HIV-1 protease, C2-like pseudo-symmetric core,
+    automorphism = 16
+  ligand_selector: RIT
+- pdb_id: 1FKB
+  ccd_id: RAP
+  dataset: corpus
+  stratum: S3_stereochemistry
+  properties:
+    heavy_atoms: 65
+    formal_charge: 0
+    stereocentre_count: 15
+    automorphism_count: 1
+    rotatable_bonds: 19
+    max_ring_size: 29
+    has_metal: false
+    metal_element: null
+  notes: Corpus VAL-012, Rapamycin in FKBP12, 15 chiral centers, 29-membered macrocycle
+  ligand_selector: RAP
+- pdb_id: 1MRQ
+  ccd_id: STR
+  dataset: corpus
+  stratum: S3_stereochemistry
+  properties:
+    heavy_atoms: 23
+    formal_charge: 0
+    stereocentre_count: 6
+    automorphism_count: 1
+    rotatable_bonds: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Corpus VAL-013, Staurosporine in kinase domain, 6 chiral centers on glycosidic
+    ring
+  ligand_selector: STR
+- pdb_id: 1HWI
+  ccd_id: '115'
+  dataset: astex
+  stratum: S3_stereochemistry
+  properties:
+    heavy_atoms: 30
+    formal_charge: 0
+    stereocentre_count: 2
+    automorphism_count: 4
+    rotatable_bonds: 12
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Astex chiral inhibitor, 2 stereocenters
+  ligand_selector: A:115:2
+- pdb_id: 1N2J
+  ccd_id: PAF
+  dataset: posebusters
+  stratum: S4_charged
+  properties:
+    heavy_atoms: 10
+    formal_charge: -1
+    stereocentre_count: 1
+    automorphism_count: 2
+    rotatable_bonds: 7
+    max_ring_size: 0
+    has_metal: false
+    metal_element: null
+  notes: Phosphonic acid derivative, net formal charge -1
+  ligand_selector: A:PAF:1001
+- pdb_id: 7M6K
+  ccd_id: YRJ
+  dataset: posebusters
+  stratum: S4_charged
+  properties:
+    heavy_atoms: 33
+    formal_charge: 1
+    stereocentre_count: 4
+    automorphism_count: 4
+    rotatable_bonds: 12
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Quaternary ammonium inhibitor, net formal charge +1
+  ligand_selector: A:YRJ:701
+- pdb_id: 7NF3
+  ccd_id: 4LU
+  dataset: posebusters
+  stratum: S4_charged
+  properties:
+    heavy_atoms: 36
+    formal_charge: 1
+    stereocentre_count: 3
+    automorphism_count: 4
+    rotatable_bonds: 16
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MN
+  notes: Quaternary ammonium cation, net formal charge +1, proximal to MN ion
+  ligand_selector: 4LU
+- pdb_id: 1HVY
+  ccd_id: D16
+  dataset: astex
+  stratum: S5_flexible
+  properties:
+    heavy_atoms: 32
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 1
+    rotatable_bonds: 11
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Astex flexible peptidomimetic, 11 rotatable bonds
+  ligand_selector: A:D16:414
+- pdb_id: 1S19
+  ccd_id: MC9
+  dataset: astex
+  stratum: S5_flexible
+  properties:
+    heavy_atoms: 30
+    formal_charge: 0
+    stereocentre_count: 7
+    automorphism_count: 2
+    rotatable_bonds: 10
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  notes: Astex flexible ligand MC9, 10 rotatable bonds, 7 chiral centers
+  ligand_selector: MC9
+- pdb_id: 6YJA
+  ccd_id: 2BA
+  dataset: posebusters
+  stratum: S5_flexible
+  properties:
+    heavy_atoms: 44
+    formal_charge: 0
+    stereocentre_count: 10
+    automorphism_count: 2
+    rotatable_bonds: 8
+    max_ring_size: 12
+    has_metal: false
+    metal_element: null
+  notes: PoseBusters 12-membered macrocycle, 44 heavy atoms, sampling challenge
+  ligand_selector: A:2BA:201
+- pdb_id: 1JD0
+  ccd_id: AZM
+  dataset: astex
+  stratum: S6_metal_proximal
+  properties:
+    heavy_atoms: 13
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    rotatable_bonds: 4
+    max_ring_size: 5
+    has_metal: true
+    metal_element: ZN
+  notes: Acetazolamide in carbonic anhydrase II, coordinating active site ZN ion (2.0
+    A)
+  ligand_selector: A:AZM:1400
+- pdb_id: 1GKC
+  ccd_id: NFH
+  dataset: astex
+  stratum: S6_metal_proximal
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    stereocentre_count: 2
+    automorphism_count: 12
+    rotatable_bonds: 11
+    max_ring_size: 0
+    has_metal: true
+    metal_element: ZN
+  notes: GAR transformylase with ZN ion proximal to folate analog inhibitor
+  ligand_selector: A:NFH:1448
+- pdb_id: 8CI0
+  ccd_id: 8EL
+  dataset: posebusters
+  stratum: S6_metal_proximal
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    rotatable_bonds: 14
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  notes: PoseBusters metal-proximal complex, MG ion within 2.0 A of oxygen ligand
+  ligand_selector: 8EL
+case_study:
+  pdb_id: 4EKK
+  ccd_id: ANP
+  target_name: Human AKT1 kinase with ANP and 2 Mn2+ ions
+  dataset: rcsb
+  ligand_selector: A:ANP:501
+  properties:
+    heavy_atoms: 31
+    formal_charge: 0
+    stereocentre_count: 6
+    automorphism_count: 2
+    rotatable_bonds: 15
+    active_torsions_meeko: 30
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MN
+  scientific_rationale: Dedicated real-world paired case study evaluating whether
+    supplying authoritative CCD chemistry (Path A) eliminates chemical perception
+    artifacts and improves redocking preparation fidelity relative to coordinate-only
+    geometry inference (Path B).
+  paired_pathways:
+    path_a_authoritative:
+      mode: Mode 2 (Template-anchored reconciliation)
+      description: Reconciles co-crystal coordinates directly onto wwPDB CCD ANP_ideal.sdf
+        template
+      cli_args: --complex 4EKK.pdb --reference-ligand ANP_ideal.sdf --ligand-resname
+        A:ANP:501
+    path_b_perceived:
+      mode: Mode 1 (Coordinate-derived Open Babel perception baseline)
+      description: Perceives bond orders and formal charges from co-crystal coordinates
+        without reference template
+      cli_args: --complex 4EKK.pdb --ligand-resname A:ANP:501
+  endpoints:
+    endpoint_a_chemical_fidelity:
+      description: Chemical and reference preparation fidelity
+      metrics:
+      - chemical_graph_identity
+      - bond_orders
+      - formal_charge
+      - aromaticity
+      - stereochemistry_chiral_volume
+      - atom_mapping
+    endpoint_b_docking_consequences:
+      description: Downstream docking consequences
+      metrics:
+      - symmetry_corrected_rmsd
+      - raw_index_paired_rmsd
+      - pose_ranking
+      - final_verdict
+      - pose_divergence
+  controlled_variables:
+    receptor_source: Auto-extracted from 4EKK.pdb chain A retaining active-site MN:502
+      and MN:503 ions
+    docking_box: Reference autobox computed identically from crystallographic A:ANP:501
+      centroid and extents
+    docking_engine: vina
+    search_exhaustiveness: 8
+    random_seed: 20260906
+    num_modes: 9
+    cpu: 8

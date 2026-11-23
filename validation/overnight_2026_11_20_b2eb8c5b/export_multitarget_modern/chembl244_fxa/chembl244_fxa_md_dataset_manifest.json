@@ -1,0 +1,120 @@
+{
+  "dock2md_version": "0.5.0",
+  "decision": "DD-362",
+  "inputs": {
+    "interactions": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/output/interactions.csv",
+      "sha256": "fee798b889f4dde2b88a6a777d317e15a87fe1198250444ada1ef2d3fd8feffc"
+    },
+    "summary": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/output/interactions.summary.csv",
+      "sha256": "0ebd34150754a240dadd88ab4820b596e17e8a50fccac87afcdb6a2165057885"
+    },
+    "interaction_coordinates": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/output/interactions.coordinates.csv",
+      "sha256": "884708f4c1a0ec3a58956edbbe95c68047bf81acfade84fd89919a1883759ee1"
+    },
+    "actives": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/chembl/CHEMBL244_chembl_metadata.csv",
+      "sha256": "41051f96c436a185d01aed9102507d96d0949533acbaa012315c0e786c6f3ca8"
+    },
+    "inactives": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/chembl/CHEMBL244_chembl_inactives_metadata.csv",
+      "sha256": "9a266a4df8697c5f3b6d0aaf16d4bce97d27e4cce4a397cbadddcb993e5d01f2"
+    }
+  },
+  "rows": {
+    "compound_poses": 200,
+    "distinct_identifiers": 200,
+    "extra_poses_of_an_identifier": 0,
+    "in_feature_matrix": 179,
+    "status": {
+      "failed": 21,
+      "ok": 179
+    },
+    "smiles_source": {
+      "activity_file": 200,
+      "ligand_sdf": 0,
+      "none": 0
+    }
+  },
+  "features": {
+    "mode": "observed",
+    "count": 57,
+    "observed_outside_schema": []
+  },
+  "labels": {
+    "requested": true,
+    "id_column": "molecule_chembl_id",
+    "molecules_in_activity_files": 1595,
+    "identifiers_matched": 200,
+    "identifiers_unmatched": 0,
+    "activity_molecules_not_in_dataset": 1395,
+    "activity_class": {
+      "active": 100,
+      "inactive": 100
+    },
+    "cutoffs": {
+      "source": "CHEMBL244_chembl_provenance.json",
+      "active": "<= 1000 nM",
+      "active_pchembl_minimum": 8.0,
+      "inactive": ">= 10000 nM"
+    }
+  },
+  "pharmacophore_points": {
+    "written": 1588,
+    "interactions_without_a_point_or_role": 0
+  },
+  "md_occupancy": {
+    "decision": "DD-384",
+    "runs_file": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/md_runs.csv",
+      "sha256": "3174e6264419534adc69b469bc9c688a50699dd3ecf217f1a870cb2039d3047e"
+    },
+    "simulated_compound_poses": 1,
+    "runs": [
+      {
+        "identifier": "CHEMBL379397",
+        "pose": 1,
+        "replica": 1,
+        "workspace": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/md/CHEMBL379397_ws",
+        "frames_analysed": 101,
+        "time_start_ps": 0.0,
+        "time_end_ps": 1000.0,
+        "identity_check": "matches",
+        "recorded_identifiers": [
+          "CHEMBL379397"
+        ],
+        "docked_vs_first_frame_jaccard": 0.3333,
+        "engine": {
+          "dock2md_version": "0.5.0",
+          "force_field_family": "GAFF2",
+          "gromacs_version": "2026.3",
+          "receptor_force_field": "amber14sb"
+        },
+        "sha256": {
+          "interaction_occupancy.csv": "fae9406d0fc750b8308451bba090371a164d92b1340e699f2cd3376c2fc16521",
+          "retention.csv": "fff927a59152003dc171cbe797c931e621b3cc43daf436d4c8a036172c977956",
+          "reference_frame_pdb": "7dc9f504bc4cf7ff14cc5c591be6eaec8d519df3af3c4bcb3b154b6f02814d75"
+        }
+      }
+    ],
+    "md_features_outside_schema": [
+      "B:GLU97:salt_bridge"
+    ],
+    "trajectory_length_ns": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "trajectories_per_pose": {
+      "min": 1,
+      "max": 1
+    },
+    "guidance": {
+      "min_trajectory_ns": 10.0,
+      "min_trajectories_per_pose": 3,
+      "below_guidance": true
+    },
+    "selection": null
+  }
+}

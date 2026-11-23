@@ -1,0 +1,168 @@
+{
+  "dock2md_version": "0.5.0",
+  "decision": "DD-362",
+  "inputs": {
+    "interactions": {
+      "path": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/docking_ter/interactions.csv",
+      "sha256": "d3ce7ceaf13ac0c93d92a6a3d56df3d9ba60326b66e851b314afd60c300ec89d"
+    },
+    "summary": {
+      "path": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/docking_ter/interactions.summary.csv",
+      "sha256": "af0193b28007bd4991322ac7ad6ed0f99743fa834e6910aeb572a385f2807979"
+    },
+    "interaction_coordinates": {
+      "path": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/docking_ter/interactions.coordinates.csv",
+      "sha256": "6e5aa6a5857d894a58ae834a73c79416adc44957759b666b809262d152d5aa25"
+    }
+  },
+  "rows": {
+    "compound_poses": 3,
+    "distinct_identifiers": 3,
+    "extra_poses_of_an_identifier": 0,
+    "in_feature_matrix": 3,
+    "status": {
+      "ok": 3
+    },
+    "smiles_source": {
+      "activity_file": 0,
+      "ligand_sdf": 3,
+      "none": 0
+    }
+  },
+  "features": {
+    "mode": "observed",
+    "count": 17,
+    "observed_outside_schema": []
+  },
+  "labels": {
+    "requested": false,
+    "id_column": null,
+    "molecules_in_activity_files": 0,
+    "identifiers_matched": 0,
+    "identifiers_unmatched": null,
+    "activity_molecules_not_in_dataset": null,
+    "activity_class": {
+      "unlabelled": 3
+    },
+    "cutoffs": null
+  },
+  "pharmacophore_points": {
+    "written": 36,
+    "interactions_without_a_point_or_role": 0
+  },
+  "md_occupancy": {
+    "decision": "DD-384",
+    "runs_file": {
+      "path": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/runs.csv",
+      "sha256": "f2f654f82a9e168cd74b2d6c1d8bed3f18aaa7a98964028b1562e7f1ef2abded"
+    },
+    "simulated_compound_poses": 3,
+    "runs": [
+      {
+        "identifier": "CHEMBL502",
+        "pose": 1,
+        "replica": 1,
+        "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL502_pose1",
+        "frames_analysed": 101,
+        "time_start_ps": 0.0,
+        "time_end_ps": 1000.0,
+        "identity_check": "matches",
+        "recorded_identifiers": [
+          "CHEMBL502"
+        ],
+        "docked_vs_first_frame_jaccard": 0.4,
+        "engine": {
+          "dock2md_version": "0.3.0",
+          "force_field_family": "GAFF2",
+          "gromacs_version": "2026.3-conda_forge",
+          "receptor_force_field": "amber14sb"
+        },
+        "sha256": {
+          "interaction_occupancy.csv": "b0b16554e4a5ba18268ed05c52c7b43c051a89693e176c8c87108aa1fade5a13",
+          "retention.csv": "b35cd22c9e59874c3e415d6bd8546e61ed23721e96b28dde97777f64c756d67a",
+          "reference_frame_pdb": "6f5ff165c0ceb9f568caa57dd4f54b7c3bd5fa9fe7c84daeaa8f88cfc7451931"
+        }
+      },
+      {
+        "identifier": "CHEMBL4210316",
+        "pose": 1,
+        "replica": 1,
+        "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL4210316_pose1",
+        "frames_analysed": 101,
+        "time_start_ps": 0.0,
+        "time_end_ps": 1000.0,
+        "identity_check": "matches",
+        "recorded_identifiers": [
+          "CHEMBL4210316"
+        ],
+        "docked_vs_first_frame_jaccard": 0.4,
+        "engine": {
+          "dock2md_version": "0.3.0",
+          "force_field_family": "GAFF2",
+          "gromacs_version": "2026.3-conda_forge",
+          "receptor_force_field": "amber14sb"
+        },
+        "sha256": {
+          "interaction_occupancy.csv": "ce024fc88ff677644584a1b647ca1bc95d969a290f6234a006981885c2ef9515",
+          "retention.csv": "21039cecdac9931b9b7f195660549559b16f8d131d08ba37985973879efe653c",
+          "reference_frame_pdb": "4ab75fe1de69e6fab53e557d3aebf69aa1d39d3296cc8cf1b70c6ed93fe840a4"
+        }
+      },
+      {
+        "identifier": "CHEMBL1179697",
+        "pose": 1,
+        "replica": 1,
+        "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL1179697_pose1",
+        "frames_analysed": 101,
+        "time_start_ps": 0.0,
+        "time_end_ps": 1000.0,
+        "identity_check": "matches",
+        "recorded_identifiers": [
+          "CHEMBL1179697"
+        ],
+        "docked_vs_first_frame_jaccard": 0.5,
+        "engine": {
+          "dock2md_version": "0.3.0",
+          "force_field_family": "GAFF2",
+          "gromacs_version": "2026.3-conda_forge",
+          "receptor_force_field": "amber14sb"
+        },
+        "sha256": {
+          "interaction_occupancy.csv": "6078a709766c3a310a2c8ef5c97471e2f1c60db7b4a215fafa597b179f03e672",
+          "retention.csv": "84b037ebd52714db473b82b8889838d9999f116ee70662a745ffbdd262a5d738",
+          "reference_frame_pdb": "c18906585d173a4383c6d0f1a036c5835cbb465216e05e618cc6561c99fbc958"
+        }
+      }
+    ],
+    "md_features_outside_schema": [
+      "A:ARG296:hydrogen_bond",
+      "A:ARG296:hydrophobic",
+      "A:ASP74:hydrophobic",
+      "A:ASP74:salt_bridge",
+      "A:GLU202:hydrophobic",
+      "A:GLY126:hydrogen_bond",
+      "A:LEU289:hydrophobic",
+      "A:PHE295:hydrophobic",
+      "A:PHE297:hydrophobic",
+      "A:PHE297:pi_stacking",
+      "A:THR83:hydrophobic",
+      "A:TYR124:hydrophobic",
+      "A:TYR337:hydrogen_bond",
+      "A:VAL294:hydrophobic"
+    ],
+    "trajectory_length_ns": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "trajectories_per_pose": {
+      "min": 1,
+      "max": 1
+    },
+    "guidance": {
+      "min_trajectory_ns": 10.0,
+      "min_trajectories_per_pose": 3,
+      "below_guidance": true
+    },
+    "selection": null
+  }
+}

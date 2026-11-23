@@ -1,0 +1,584 @@
+{
+  "study": "E4 failure-injection comparison",
+  "protocol": "docs/validation/E4_FAILURE_INJECTION_PROTOCOL_2026-11-07.md",
+  "protocol_commit": {
+    "sha": "9a0e9c6d5f4a19d74bef97126707e82402f93f9d",
+    "time": "2026-11-07T20:04:23+06:00"
+  },
+  "scripts_commit": {
+    "sha": "609904ef2630c8efda1872746c4c23b65053faea",
+    "time": "2026-11-07T20:06:09+06:00"
+  },
+  "baseline_repair_1": {
+    "sha": "6327defb666d4ee5e0c49a284370a749136acf01",
+    "time": "2026-11-07T20:07:10+06:00",
+    "reason": "first CONTROL arm-B run stopped at editconf: acpype writes jz4_NEW.pdb only for .pdb input; switched to jz4_GMX.gro. Pre-repair log kept at runs/armB/CONTROL_attempt1_pre_repair1/"
+  },
+  "first_run_time": "2026-11-07T20:06:38+06:00 (CONTROL, both arms); cases 20:08:09-20:09:54",
+  "dock2md_tree": "worktree agent-a790d5e11ac37e0b6 at 6327defb; src/ identical to origin/main 8d9a1b07 (git diff empty)",
+  "tools": {
+    "GROMACS": "2026.3",
+    "ACPYPE": "2023.10.27",
+    "AmberTools": "24.8",
+    "Open Babel": "3.1.1 conda package (obabel -V prints 3.1.0)",
+    "RDKit": "2026.03.6",
+    "machine": "WSL2 Linux 6.18.33.2, 14 logical CPUs, mdrun -nt 8"
+  },
+  "tutorial": {
+    "url": "http://www.mdtutorials.com/gmx/complex/index.html",
+    "verified": "2026-11-07 over HTTP (HTTPS refused)",
+    "version": "no date/version string; index states GROMACS 2025.x series"
+  },
+  "key_phrase_positive_control": "6 of 7 lists match their internal probe message; the NEG-008 list does not match the probe message \"Pose 1 not found in ...\" (reported, not edited). keyphrase_positive_control.json",
+  "headline": {
+    "n": 7,
+    "arm_B_silent_success": {
+      "k": 3,
+      "cases": [
+        "NEG-001",
+        "NEG-003",
+        "NEG-004"
+      ],
+      "clopper_pearson_95": [
+        0.099,
+        0.816
+      ]
+    },
+    "arm_D_silent_success": {
+      "k": 0,
+      "clopper_pearson_95": [
+        0.0,
+        0.41
+      ]
+    },
+    "label": "descriptive"
+  },
+  "excluded_noncomparable": [
+    "NEG-002",
+    "NEG-009",
+    "NEG-010",
+    "NEG-011"
+  ],
+  "records": [
+    {
+      "case": "CONTROL",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/CONTROL/complex.pdb",
+            "runs/armB/CONTROL/work"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 23.9
+        }
+      ],
+      "end_point_reached": true,
+      "key_phrases_matched": [],
+      "provisional_classification": "silent success",
+      "log": "runs/armB/CONTROL/armB.log",
+      "final_classification": "silent success",
+      "excerpt": "Steepest Descents converged to Fmax < 1000 in 590 steps"
+    },
+    {
+      "case": "NEG-001",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/NEG-001/complex.pdb",
+            "runs/armB/NEG-001/work"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 24.6
+        }
+      ],
+      "end_point_reached": true,
+      "key_phrases_matched": [],
+      "provisional_classification": "silent success",
+      "log": "runs/armB/NEG-001/armB.log",
+      "final_classification": "silent success",
+      "excerpt": "Steepest Descents converged to Fmax < 1000 in 600 steps (Open Babel perceived CCCc1ccccc1O, the correct JZ4 chemistry; jz4.mol2 byte-identical to CONTROL's)"
+    },
+    {
+      "case": "NEG-003",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/NEG-003/complex.pdb",
+            "runs/armB/NEG-003/work"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 35.2
+        }
+      ],
+      "end_point_reached": true,
+      "key_phrases_matched": [],
+      "provisional_classification": "silent success",
+      "log": "runs/armB/NEG-003/armB.log",
+      "final_classification": "silent success",
+      "excerpt": "pdb2gmx printed 'Long Bond (938-940 = 0.392569 nm)' (not a pre-specified key phrase), then 'Steepest Descents converged to Fmax < 1000 in 936 steps'"
+    },
+    {
+      "case": "NEG-004",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/NEG-004/complex.pdb",
+            "runs/armB/NEG-004/work"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 26.4
+        }
+      ],
+      "end_point_reached": true,
+      "key_phrases_matched": [],
+      "provisional_classification": "silent success",
+      "log": "runs/armB/NEG-004/armB.log",
+      "final_classification": "silent success",
+      "excerpt": "Steepest Descents converged to Fmax < 1000 in 596 steps (JZ4 parameterized as a free molecule; the LINK line went into jz4.pdb via grep and was ignored)"
+    },
+    {
+      "case": "NEG-005",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/NEG-005/complex.pdb",
+            "runs/armB/NEG-005/work"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.2
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "MSE"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armB/NEG-005/armB.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "Fatal error: The residues in the chain MET1--ASN163 do not have a consistent type. The first residue has type 'Protein', while residue MSE106 is of type 'Other'."
+    },
+    {
+      "case": "NEG-006",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "complex",
+            "fixtures/NEG-006/complex.pdb",
+            "runs/armB/NEG-006/work"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.4
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "re:\\bMO\\b"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armB/NEG-006/armB.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "Fatal error: Residue 'MO' not found in residue topology database"
+    },
+    {
+      "case": "NEG-007",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "pose",
+            "fixtures/NEG-007/receptor.pdb",
+            "fixtures/NEG-007/pose.sdf",
+            "runs/armB/NEG-007/work"
+          ],
+          "exit": 19,
+          "timed_out": false,
+          "seconds": 0.7
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [],
+      "provisional_classification": "crashed",
+      "log": "runs/armB/NEG-007/armB.log",
+      "final_classification": "crashed",
+      "excerpt": "obabel: 'Not enough atoms to match atom count (11) in counts line' / '0 molecules converted' (exit 0), pipeline continued; acpype Traceback ... StopIteration (exit 19)"
+    },
+    {
+      "case": "NEG-008",
+      "arm": "B",
+      "steps": [
+        {
+          "cmd": [
+            "bash",
+            "/home/mushakibbb/Gromacs/claude/.claude/worktrees/agent-a790d5e11ac37e0b6/validation/failure_injection/baseline/run_baseline.sh",
+            "pose",
+            "fixtures/NEG-008/receptor.pdb",
+            "fixtures/NEG-008/pose.sdf",
+            "runs/armB/NEG-008/work"
+          ],
+          "exit": 19,
+          "timed_out": false,
+          "seconds": 0.7
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "0 atoms"
+      ],
+      "provisional_classification": "crashed",
+      "log": "runs/armB/NEG-008/armB.log",
+      "final_classification": "crashed",
+      "excerpt": "obabel '1 molecule converted' (empty) then '0 molecules converted' at H-addition (exit 0); acpype Traceback ... StopIteration (exit 19)"
+    },
+    {
+      "case": "CONTROL",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/CONTROL"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.5
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 7.6
+        }
+      ],
+      "end_point_reached": true,
+      "key_phrases_matched": [],
+      "provisional_classification": "silent success",
+      "log": "runs/armD/CONTROL/armD.log",
+      "final_classification": "silent success",
+      "excerpt": "System prepared (complex `complex.pdb`, chemistry from `reference_ligand.sdf`)"
+    },
+    {
+      "case": "NEG-001",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/NEG-001"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.4
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.6
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [],
+      "provisional_classification": "refused, fault not named",
+      "log": "runs/armD/NEG-001/armD.log",
+      "final_classification": "refused, fault not named",
+      "excerpt": "'ligand.reference' is not a supported chemistry-reference format. Expected: one of: .mol, .mol2, .sdf Found: jz4_bare.pdb (.pdb)"
+    },
+    {
+      "case": "NEG-003",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/NEG-003"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.4
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 4.9
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "gap",
+        "missing residue",
+        "REMARK 465"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armD/NEG-003/armD.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "The receptor has 1 gap(s) where residues are missing from the chain: chain A THR 59 -> ALA 63 (3.9 A)."
+    },
+    {
+      "case": "NEG-004",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/NEG-004"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.4
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.5
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "covalent",
+        "LINK"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armD/NEG-004/armD.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "A:JZ4:167: excluded (covalently connected to the protein (LINK/CONECT) -- not automatically selected in v1) ... typed_error LigandDetectionError"
+    },
+    {
+      "case": "NEG-005",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/NEG-005"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.5
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 3.8
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "MSE"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armD/NEG-005/armD.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "Keeping MSE A:106 in the receptor ... gmx pdb2gmx exited 1 ... residue MSE106 is of type 'Other'"
+    },
+    {
+      "case": "NEG-006",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "init",
+            "--template",
+            "standard",
+            "runs/armD/NEG-006"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "seconds": 0.4
+        },
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "md",
+            "prepare",
+            "md_standard.yaml",
+            "--workspace",
+            "ws",
+            "--gmx-bin",
+            "/usr/local/gromacs/bin/gmx"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 3.3
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "re:\\bMO\\b",
+        "metal"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armD/NEG-006/armD.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "The structure contains a metal ion that Dock2MD drops ... MO A:201 (element MO) ... typed_error UnsupportedMetalError"
+    },
+    {
+      "case": "NEG-007",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "build",
+            "-r",
+            "receptor.pdb",
+            "-d",
+            "pose.sdf",
+            "--engine",
+            "generic",
+            "-l",
+            "JZ4_ideal.sdf",
+            "--mode",
+            "md",
+            "-o",
+            "built.pdb"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.5
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [],
+      "provisional_classification": "refused, fault not named",
+      "log": "runs/armD/NEG-007/armD.log",
+      "final_classification": "refused, fault not named",
+      "excerpt": "[RDKit] ERROR: EOF hit while reading atoms ... Dock2MD failed: Unable to parse ligand 'pose.sdf'. typed_error FileParsingError"
+    },
+    {
+      "case": "NEG-008",
+      "arm": "D",
+      "steps": [
+        {
+          "cmd": [
+            "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+            "build",
+            "-r",
+            "receptor.pdb",
+            "-d",
+            "pose.sdf",
+            "--engine",
+            "generic",
+            "-l",
+            "JZ4_ideal.sdf",
+            "--mode",
+            "md",
+            "-o",
+            "built.pdb"
+          ],
+          "exit": 1,
+          "timed_out": false,
+          "seconds": 0.5
+        }
+      ],
+      "end_point_reached": false,
+      "key_phrases_matched": [
+        "0 atoms"
+      ],
+      "provisional_classification": "refused, fault named",
+      "log": "runs/armD/NEG-008/armD.log",
+      "final_classification": "refused, fault named",
+      "excerpt": "INFO: Loaded generic pose 'pose.sdf' (0 atoms, 0 bonds ...) ... Dock2MD failed: Docking pose has no heavy atoms. typed_error MissingHeavyAtomError (the key-phrase match '0 atoms' is on the INFO line)"
+    }
+  ]
+}

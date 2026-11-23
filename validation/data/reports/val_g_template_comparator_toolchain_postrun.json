@@ -1,0 +1,75 @@
+{
+ "dock2md_commit": "6555061f3502de4bcd21db8491aa49551fb0b2de",
+ "harness_files_sha256": {
+  "validation/data/manifests/val_g_stage3.yaml": "87740c5f5c9c8dc3a94f17fc63a30161f4b0160540796c5666d894db800fd830",
+  "validation/stage3_dispatchers.py": "ec780efb0740941a44c9f0c7f77f62355b802dd6f91389da365cc4530c898589",
+  "validation/stage3_execution_harness.py": "7dfd2f5725abfca7f2151053540ea1ffada2784b00675d65c36d5bf6a3135cae"
+ },
+ "python": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+ "python_packages": {
+  "gemmi": "0.7.5",
+  "meeko": "0.7.1",
+  "numpy": "2.4.6",
+  "openbabel": "3.2.1",
+  "openbabel_lib": "3.2.1",
+  "rdkit": "2025.09.5",
+  "scipy": "1.18.0",
+  "yaml": "6.0.3"
+ },
+ "python_version": "3.12.13",
+ "recorded_utc": "2026-09-27T21:47:18.615098+00:00",
+ "run_path": "/home/mushakibbb/miniconda3/envs/dock2md/bin:/usr/local/gromacs/bin:/usr/bin:/bin",
+ "tools": {
+  "acpype": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/acpype",
+   "sha256": "620ed62f57f9e1d912f48e21fa9b54b014a93a454d4ce2a5003edb6a874e8cf6",
+   "version": "| ACPYPE: AnteChamber PYthon Parser interfacE v. 2023.10.27 (c) 2026 AWSdS |"
+  },
+  "antechamber": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/antechamber",
+   "sha256": "59060c69c5fca305794b10f19d950556fbd18db92d6c7af87252389858214c5d",
+   "version": "\u001b[34m                          gaff2\u001b[0m: for gaff2 (beta-version)"
+  },
+  "gmx": {
+   "path": "/usr/local/gromacs/bin/gmx",
+   "sha256": "c3bfd433c39198b1056d71c394317413277c565451cde726f542190f69d4c568",
+   "version": "gmx --version | GROMACS version:     2026.3 | Precision:           mixed"
+  },
+  "mk_prepare_ligand.py": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_ligand.py",
+   "sha256": "29daf77a063ff8b43ea37313d22b5334de8b88882350cd61752c74147244f098",
+   "version": null
+  },
+  "mk_prepare_receptor.py": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py",
+   "sha256": "05ff7d7f1feb70164837d6c87e78dbaa0001df9cd88c14a2b5ba185c20deb628",
+   "version": null
+  },
+  "obabel": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/obabel",
+   "sha256": "0f23a7d08eccf115ded5db536448ac533c3f62f29674f1f75d52af336e580bec",
+   "version": "Open Babel 3.2.1 -- Jul 11 2026 -- 20:00:26"
+  },
+  "parmchk2": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/parmchk2",
+   "sha256": "c2ef0906b71c64e5277673bcba943512daf75ef334ad9421c0045b6b80b6d7cc",
+   "version": null
+  },
+  "sqm": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/sqm",
+   "sha256": "d546f31d69181e3c626a443d9535649f1d44b5100bb945ef5f70f1709a82836a",
+   "version": null
+  },
+  "tleap": {
+   "path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/tleap",
+   "sha256": "f1c526e0a24ad1fefc6c82be1279aa33eff5f9557d577c2236aa81437dfb52ac",
+   "version": null
+  },
+  "vina": {
+   "path": "/usr/bin/vina",
+   "sha256": "cc0901e5fa5f46a832b594ddf06ae057ddc35058e7ac17b565f0f92f9c4b05a0",
+   "version": "AutoDock Vina v1.2.5"
+  }
+ },
+ "worktree_clean": true
+}

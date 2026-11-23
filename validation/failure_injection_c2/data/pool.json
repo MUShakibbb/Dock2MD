@@ -1,0 +1,972 @@
+{
+ "eligible": [
+  "1G9V_RQ3",
+  "1IG3_VIB",
+  "1JD0_AZM",
+  "1K3U_IAD",
+  "1KZK_JE2",
+  "1L7F_BCZ",
+  "1LPZ_CMB",
+  "1M2Z_DEX",
+  "1N2V_BDI",
+  "1OPK_P16",
+  "1OQ5_CEL",
+  "1OWE_675",
+  "1P2Y_NCT",
+  "1R55_097",
+  "1R58_AO5",
+  "1S19_MC9",
+  "1S3V_TQD",
+  "1SG0_STL",
+  "1T40_ID5",
+  "1TOW_CRZ",
+  "1TT1_KAI",
+  "1TZ8_DES",
+  "1UML_FR4",
+  "1V4S_MRK",
+  "1VCJ_IBA",
+  "1X8X_TYR",
+  "1XOZ_CIA",
+  "1YGC_905",
+  "1YVF_PH7"
+ ],
+ "all": {
+  "1G9V_RQ3": {
+   "why": [],
+   "site_gap": [
+    [
+     "B",
+     259,
+     " "
+    ],
+    [
+     "B",
+     260,
+     " "
+    ],
+    [
+     "B",
+     261,
+     " "
+    ]
+   ]
+  },
+  "1GKC_NFH": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1GM8_SOX": {
+   "why": [
+    "E2 no CYS SG or no MET SD",
+    "E4 6074 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1GPK_HUP": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1HNN_SKF": {
+   "why": [
+    "E1 nonstandard residue in ATOM records"
+   ],
+   "site_gap": null
+  },
+  "1HP0_AD3": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1HQ2_PH2": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1HVY_D16": {
+   "why": [
+    "E1 nonstandard residue in ATOM records",
+    "E4 9396 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1HWI_115": {
+   "why": [
+    "E3 1 chain break(s)",
+    "E4 11398 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1HWW_SWA": {
+   "why": [
+    "E4 8181 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1IA1_TQ3": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1IG3_VIB": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     124,
+     " "
+    ],
+    [
+     "A",
+     125,
+     " "
+    ],
+    [
+     "A",
+     126,
+     " "
+    ]
+   ]
+  },
+  "1J3J_CP6": {
+   "why": [
+    "E1 nonstandard residue in ATOM records",
+    "E3 2 chain break(s)",
+    "E4 9098 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1JD0_AZM": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     109,
+     " "
+    ],
+    [
+     "A",
+     110,
+     " "
+    ],
+    [
+     "A",
+     111,
+     " "
+    ]
+   ]
+  },
+  "1JJE_BYS": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1JLA_TNK": {
+   "why": [
+    "E1 nonstandard residue in ATOM records",
+    "E3 4 chain break(s)",
+    "E4 7821 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1K3U_IAD": {
+   "why": [],
+   "site_gap": [
+    [
+     "B",
+     159,
+     " "
+    ],
+    [
+     "B",
+     160,
+     " "
+    ],
+    [
+     "B",
+     161,
+     " "
+    ]
+   ]
+  },
+  "1KE5_LS1": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1KZK_JE2": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     40,
+     " "
+    ],
+    [
+     "A",
+     41,
+     " "
+    ],
+    [
+     "A",
+     42,
+     " "
+    ]
+   ]
+  },
+  "1L2S_STC": {
+   "why": [
+    "E2 no CYS SG or no MET SD",
+    "E3 1 chain break(s)",
+    "E4 5498 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1L7F_BCZ": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     236,
+     " "
+    ],
+    [
+     "A",
+     237,
+     " "
+    ],
+    [
+     "A",
+     238,
+     " "
+    ]
+   ]
+  },
+  "1LPZ_CMB": {
+   "why": [],
+   "site_gap": [
+    [
+     "B",
+     108,
+     " "
+    ],
+    [
+     "B",
+     109,
+     " "
+    ],
+    [
+     "B",
+     110,
+     " "
+    ]
+   ]
+  },
+  "1LRH_NLA": {
+   "why": [
+    "E4 5076 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1M2Z_DEX": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     625,
+     " "
+    ],
+    [
+     "A",
+     626,
+     " "
+    ],
+    [
+     "A",
+     627,
+     " "
+    ]
+   ]
+  },
+  "1MEH_MOA": {
+   "why": [
+    "E1 nonstandard residue in ATOM records",
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1MMV_3AR": {
+   "why": [
+    "E3 2 chain break(s)",
+    "E4 6647 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1MZC_BNE": {
+   "why": [
+    "E4 5877 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1N1M_A3M": {
+   "why": [
+    "E4 11912 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1N2J_PAF": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1N2V_BDI": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     160,
+     " "
+    ],
+    [
+     "A",
+     161,
+     " "
+    ],
+    [
+     "A",
+     162,
+     " "
+    ]
+   ]
+  },
+  "1N46_PFA": {
+   "why": [
+    "E3 3 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1NAV_IH5": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1OF1_SCT": {
+   "why": [
+    "E3 6 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1OF6_DTY": {
+   "why": [
+    "E3 14 chain break(s)",
+    "E4 20826 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1OPK_P16": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     262,
+     " "
+    ],
+    [
+     "A",
+     263,
+     " "
+    ],
+    [
+     "A",
+     264,
+     " "
+    ]
+   ]
+  },
+  "1OQ5_CEL": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     108,
+     " "
+    ],
+    [
+     "A",
+     109,
+     " "
+    ],
+    [
+     "A",
+     110,
+     " "
+    ]
+   ]
+  },
+  "1OWE_675": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     111,
+     " "
+    ],
+    [
+     "A",
+     112,
+     " "
+    ],
+    [
+     "A",
+     113,
+     " "
+    ]
+   ]
+  },
+  "1OYT_FSN": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1P2Y_NCT": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     172,
+     " "
+    ],
+    [
+     "A",
+     173,
+     " "
+    ],
+    [
+     "A",
+     174,
+     " "
+    ]
+   ]
+  },
+  "1P62_GEO": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1PMN_984": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1Q1G_MTI": {
+   "why": [
+    "E4 11166 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1Q41_IXM": {
+   "why": [
+    "E3 3 chain break(s)",
+    "E4 5428 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1Q4G_BFL": {
+   "why": [
+    "E4 8984 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1R1H_BIR": {
+   "why": [
+    "E4 5595 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1R55_097": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     289,
+     " "
+    ],
+    [
+     "A",
+     290,
+     " "
+    ],
+    [
+     "A",
+     291,
+     " "
+    ]
+   ]
+  },
+  "1R58_AO5": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     257,
+     " "
+    ],
+    [
+     "A",
+     258,
+     " "
+    ],
+    [
+     "A",
+     259,
+     " "
+    ]
+   ]
+  },
+  "1R9O_FLP": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1S19_MC9": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     280,
+     " "
+    ],
+    [
+     "A",
+     281,
+     " "
+    ],
+    [
+     "A",
+     282,
+     " "
+    ]
+   ]
+  },
+  "1S3V_TQD": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     75,
+     " "
+    ],
+    [
+     "A",
+     76,
+     " "
+    ],
+    [
+     "A",
+     77,
+     " "
+    ]
+   ]
+  },
+  "1SG0_STL": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     93,
+     " "
+    ],
+    [
+     "A",
+     94,
+     " "
+    ],
+    [
+     "A",
+     95,
+     " "
+    ]
+   ]
+  },
+  "1SJ0_E4D": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1SQ5_PAU": {
+   "why": [
+    "E2 no CYS SG or no MET SD",
+    "E3 13 chain break(s)",
+    "E4 9650 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1SQN_NDR": {
+   "why": [
+    "E3 3 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1T40_ID5": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     126,
+     " "
+    ],
+    [
+     "A",
+     127,
+     " "
+    ],
+    [
+     "A",
+     128,
+     " "
+    ]
+   ]
+  },
+  "1T46_STI": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1T9B_1CS": {
+   "why": [
+    "E3 2 chain break(s)",
+    "E4 8929 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1TOW_CRZ": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     61,
+     " "
+    ],
+    [
+     "A",
+     62,
+     " "
+    ],
+    [
+     "A",
+     63,
+     " "
+    ]
+   ]
+  },
+  "1TT1_KAI": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     103,
+     " "
+    ],
+    [
+     "A",
+     104,
+     " "
+    ],
+    [
+     "A",
+     105,
+     " "
+    ]
+   ]
+  },
+  "1TZ8_DES": {
+   "why": [],
+   "site_gap": [
+    [
+     "C",
+     56,
+     " "
+    ],
+    [
+     "C",
+     57,
+     " "
+    ],
+    [
+     "C",
+     58,
+     " "
+    ]
+   ]
+  },
+  "1U1C_BAU": {
+   "why": [
+    "E3 1 chain break(s)",
+    "E4 11211 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1U4D_DBQ": {
+   "why": [
+    "E3 5 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1UML_FR4": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     143,
+     " "
+    ],
+    [
+     "A",
+     144,
+     " "
+    ],
+    [
+     "A",
+     145,
+     " "
+    ]
+   ]
+  },
+  "1UNL_RRC": {
+   "why": [
+    "E4 7096 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1UOU_CMU": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1V0P_PVB": {
+   "why": [
+    "E3 4 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1V48_HA1": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1V4S_MRK": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     193,
+     " "
+    ],
+    [
+     "A",
+     194,
+     " "
+    ],
+    [
+     "A",
+     195,
+     " "
+    ]
+   ]
+  },
+  "1VCJ_IBA": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     233,
+     " "
+    ],
+    [
+     "A",
+     234,
+     " "
+    ],
+    [
+     "A",
+     235,
+     " "
+    ]
+   ]
+  },
+  "1W1P_GIO": {
+   "why": [
+    "E4 7815 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1W2G_THM": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1X8X_TYR": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     131,
+     " "
+    ],
+    [
+     "A",
+     132,
+     " "
+    ],
+    [
+     "A",
+     133,
+     " "
+    ]
+   ]
+  },
+  "1XM6_5RM": {
+   "why": [
+    "E1 nonstandard residue in ATOM records",
+    "E3 2 chain break(s)",
+    "E4 5467 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1XOQ_ROF": {
+   "why": [
+    "E3 1 chain break(s)",
+    "E4 5253 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1XOZ_CIA": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     664,
+     " "
+    ],
+    [
+     "A",
+     665,
+     " "
+    ],
+    [
+     "A",
+     666,
+     " "
+    ]
+   ]
+  },
+  "1Y6B_AAX": {
+   "why": [
+    "E3 4 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1YGC_905": {
+   "why": [],
+   "site_gap": [
+    [
+     "H",
+     114,
+     " "
+    ],
+    [
+     "H",
+     115,
+     " "
+    ],
+    [
+     "H",
+     116,
+     " "
+    ]
+   ]
+  },
+  "1YQY_915": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  },
+  "1YV3_BIT": {
+   "why": [
+    "E3 4 chain break(s)",
+    "E4 5461 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "1YVF_PH7": {
+   "why": [],
+   "site_gap": [
+    [
+     "A",
+     225,
+     " "
+    ],
+    [
+     "A",
+     226,
+     " "
+    ],
+    [
+     "A",
+     227,
+     " "
+    ]
+   ]
+  },
+  "1YWR_LI9": {
+   "why": [
+    "E3 2 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "1Z95_198": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "2BM2_PM2": {
+   "why": [
+    "E4 7648 protein heavy atoms"
+   ],
+   "site_gap": null
+  },
+  "2BR1_PFP": {
+   "why": [
+    "E3 1 chain break(s)"
+   ],
+   "site_gap": null
+  },
+  "2BSM_BSM": {
+   "why": [
+    "E2 no CYS SG or no MET SD"
+   ],
+   "site_gap": null
+  }
+ }
+}

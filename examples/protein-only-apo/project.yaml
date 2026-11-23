@@ -1,0 +1,42 @@
+# Dock2MD MD workflow example -- T4 lysozyme L99A/M102Q (PDB 3HTB),
+# protein-only (apo, DD-070). GAFF2/amber14sb receptor force field.
+#
+# Run with:
+#   dock2md md run examples/protein-only-apo/project.yaml
+#
+# See README.md for what apo mode is, why this example reuses the same
+# receptor as examples/protein-ligand-basic/, and why GAFF2 here is not
+# a scope limitation of apo mode itself (CHARMM36/CGenFF works
+# identically -- see README.md).
+
+system:
+  mode: apo
+  identifier: 3HTB_apo
+
+receptor: receptor.pdb
+
+force_field:
+  family: GAFF2
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false

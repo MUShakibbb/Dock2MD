@@ -1,0 +1,75 @@
+# OpenMM cross-backend comparison variant, built from Dock2MD's
+# md_advanced.yaml template. Same real CHARMM-GUI job as the already-
+# validated GROMACS run (md_charmm_gui.yaml) -- this variant runs it
+# through OpenMM's native CHARMM-GUI path (DD-090) instead. OpenMM
+# never invokes pdb2gmx at all, so DD-119/DD-123 (a pdb2gmx-specific
+# terminus-selection defect) do not apply here; this run tests
+# OpenMM's own CHARMM/CGenFF preparation path independently.
+# `force_field.ff_dir` is intentionally omitted -- OpenMM's CHARMM
+# path uses openmmforcefields' own bundled charmm36.xml, never a local
+# GROMACS force-field port. No `analysis:` section: since DD-124,
+# AnalysisEngine runs for engine: openmm too, using its default
+# capability set (DEFAULT_OPENMM_CAPABILITIES) when none is specified.
+#
+# Rationale for production_length_ns: 0.1 (a further-shortened
+# CHARMM/CPU-specific exception to the general "half the GROMACS
+# reference" backend-compatibility policy): the GROMACS 1.0 ns run
+# remains the sole scientific reference for this system's biology.
+# This OpenMM run validates backend correctness only -- does the
+# CHARMM-GUI native prep path (DD-090) place the ligand correctly
+# (DD-125) and does the trajectory-analysis pipeline (DD-124) run --
+# not sampling depth. Measured directly on this machine (no GPU,
+# `Platform.getNumPlatforms()` offers only Reference/CPU): CHARMM36's
+# CMAP correction runs ~3x slower per atom-step on OpenMM's CPU
+# platform than the GAFF2/AMBER systems (VAL-004/006) at the same
+# atom-count scale, on top of OpenMM/CPU already being far slower than
+# GROMACS in general -- 0.5 ns would have taken ~15 real wall-hours,
+# an unacceptable cost for a correctness check with no GPU available.
+# 0.1 ns is enough to confirm the ligand starts and stays in the real
+# binding site and that contacts form -- exactly the DD-125 regression
+# this run exists to re-validate, not a new biological measurement.
+# em/nvt/npt lengths are left unchanged from the general policy --
+# DD-090's own implementation notes found shorter equilibration
+# protocols intermittently NaN out; only production length (a pure
+# sampling-depth choice, not a stability requirement) was shortened
+# further.
+
+engine: openmm
+
+system:
+  identifier: JZ4
+
+force_field:
+  family: CHARMM
+
+charmm_gui:
+  directory: ../../3HTB_charmm-gui/charmm-gui-8539542692
+
+solvation:
+  box:
+    type: cubic
+    distance_nm: 1.2
+  ions:
+    concentration_m: 0.0
+    positive: NA
+    negative: CL
+
+protocol:
+  em_nsteps: 50000
+  timestep_fs: 2.0
+  constraints: h-bonds
+  temperature_k: 300.0
+  tcoupl: v-rescale
+  pressure_bar: 1.0
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  nvt_length_ps: 100.0
+  npt_length_ps: 100.0
+  production_length_ns: 0.1
+  trajectory_interval_ps: 10.0
+
+output:
+  workspace: run_output_openmm
+
+execution:
+  resume: false

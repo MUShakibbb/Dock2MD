@@ -1,0 +1,41 @@
+[1/6] Loading docked ligand pose...
+INFO: Detected ligand residue: JZ4 (chain A, residue 167)
+[21:50:56] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (GAFF2)...
+[2/6] Ligand parameterization (GAFF2)... done (4.8s)
+[3/6] System preparation (topology merge, solvation, neutralization)...
+[3/6] System preparation (topology merge, solvation, neutralization)... done (1.1s)
+[4/6] Molecular dynamics (em/nvt/npt/production)...
+[4/6] Molecular dynamics (em/nvt/npt/production)... done (14247.0s)
+[5/6] Trajectory analysis...
+WARNING: netCDF4 is not available. Writing AMBER ncdf files will be slow.
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'altLocs' Using default value of ' '
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'icodes' Using default value of ' '
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'chainIDs' Using default value of ''
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'occupancies' Using default value of '1.0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'tempfactors' Using default value of '0.0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'record_types' Using default value of 'ATOM'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'formalcharges' Using default value of '0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1336: UserWarning: Found missing chainIDs. Corresponding atoms will use value of 'X'
+  warnings.warn(
+[5/6] Trajectory analysis... done (19.4s)
+[6/6] Writing run manifest...
+[6/6] Writing run manifest... done (0.0s)
+Execution Environment
+----------------------
+Engine: GROMACS
+GPU-capable build: No
+Device preference: auto
+Resolved execution: runtime-selected by GROMACS
+Threads: 8
+MD run complete. Manifest: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v1_dd151_replica_04/run_manifest.json
+Analysis report: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v1_dd151_replica_04/analysis/report.md
+Methods/provenance summary: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v1_dd151_replica_04/PROVENANCE.md

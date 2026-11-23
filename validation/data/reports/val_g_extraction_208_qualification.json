@@ -1,0 +1,144 @@
+{
+ "qualified": true,
+ "n": 120,
+ "unchanged_successes": 88,
+ "changed_successes": [],
+ "newly_failing": [],
+ "recovered": [
+  {
+   "system": "12CV_A1DBX",
+   "before": "Chemical correspondence mapping failed for A1DBX from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "12QH_A1DCQ",
+   "before": "Chemical correspondence mapping failed for A1DCQ from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "12WC_A1DCQ",
+   "before": "Chemical correspondence mapping failed for A1DCQ from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "12ZG_A1DEX",
+   "before": "Chemical correspondence mapping failed for A1DEX from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "12ZL_A1DEY",
+   "before": "Chemical correspondence mapping failed for A1DEY from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "13BW_A1DE9",
+   "before": "Chemical correspondence mapping failed for A1DE9 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "13FA_A1DH2",
+   "before": "Chemical correspondence mapping failed for A1DH2 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "22TN_A1E4Q",
+   "before": "Chemical correspondence mapping failed for A1E4Q from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "24AP_U5P",
+   "before": "Chemical correspondence mapping failed for U5P from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "24BU_DGP",
+   "before": "Chemical correspondence mapping failed for DGP from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "29AH_A1J1T",
+   "before": "Chemical correspondence mapping failed for A1J1T from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "29AK_A1J1V",
+   "before": "Chemical correspondence mapping failed for A1J1V from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "31HP_A1J95",
+   "before": "Chemical correspondence mapping failed for A1J95 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "7GZX_A1AK5",
+   "before": "Chemical correspondence mapping failed for A1AK5 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "7H0V_A1ANL",
+   "before": "Chemical correspondence mapping failed for A1ANL from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "7I8M_A1B0B",
+   "before": "Chemical correspondence mapping failed for A1B0B from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "8D0U_GDP",
+   "before": "Chemical correspondence mapping failed for GDP from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "8GZV_GDP",
+   "before": "Chemical correspondence mapping failed for GDP from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "8K5J_AVJ",
+   "before": "Chemical correspondence mapping failed for AVJ from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "8S14_B49",
+   "before": "Chemical correspondence mapping failed for B49 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9D0S_A1A1R",
+   "before": "Chemical correspondence mapping failed for A1A1R from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9EED_12C",
+   "before": "Chemical correspondence mapping failed for 12C from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9GJQ_A1IMN",
+   "before": "Chemical correspondence mapping failed for A1IMN from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9GU8_YG7",
+   "before": "Chemical correspondence mapping failed for YG7 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9HOG_U5P",
+   "before": "Chemical correspondence mapping failed for U5P from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9I3Y_A1IZ6",
+   "before": "Chemical correspondence mapping failed for A1IZ6 from mmCIF: RDKit failed to sanitize ligand topology."
+  },
+  {
+   "system": "9JAD_5GP",
+   "before": "Chemical correspondence mapping failed for 5GP from mmCIF: RDKit failed to sanitize ligand topology."
+  }
+ ],
+ "still_failing": [
+  {
+   "system": "29TM_A1J4O",
+   "before": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/29TM.cif (A1J4O): chain name too long for the PDB format: AAA",
+   "after": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/29TM.cif (A1J4O): chain name too long for the PDB format: AAA"
+  },
+  {
+   "system": "8BO3_QV3",
+   "before": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/8BO3.cif.gz (QV3): chain name too long for the PDB format: AAA",
+   "after": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/8BO3.cif.gz (QV3): chain name too long for the PDB format: AAA"
+  },
+  {
+   "system": "9HNX_A1IWH",
+   "before": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9HNX.cif.gz (A1IWH): chain name too long for the PDB format: AAA",
+   "after": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9HNX.cif.gz (A1IWH): chain name too long for the PDB format: AAA"
+  },
+  {
+   "system": "9HQZ_FAR",
+   "before": "Chemical correspondence mapping failed for FAR from mmCIF: Transferred coordinates leave 1 declared stereo element(s) geometrically ambiguous (near-planar centre, |v_norm| < 0.10, or a double bond twisted 60-120 degrees): C1=C2.\n\nExpected:\n  unambiguous geometry at every declared stereo element\nFound:\n  1 ambiguous declared stereo element(s)\nSuggestion:\n  Inspect the pose's coordinate quality at these atoms.",
+   "after": "Chemical correspondence mapping failed for FAR from mmCIF: Transferred coordinates leave 1 declared stereo element(s) geometrically ambiguous (near-planar centre, |v_norm| < 0.10, or a double bond twisted 60-120 degrees): C1=C2.\n\nExpected:\n  unambiguous geometry at every declared stereo element\nFound:\n  1 ambiguous declared stereo element(s)\nSuggestion:\n  Inspect the pose's coordinate quality at these atoms."
+  },
+  {
+   "system": "9I29_A1IZC",
+   "before": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9I29.cif.gz (A1IZC): chain name too long for the PDB format: AAA",
+   "after": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9I29.cif.gz (A1IZC): chain name too long for the PDB format: AAA"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+# VAL-011 — Human alpha-thrombin + a non-covalent active-site inhibitor (FSN)
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-011's bytes are; validation/corpus.yaml says
+# what VAL-011 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-011 is the metadata-stress system. Thrombin is numbered by the
+# chymotrypsinogen convention rather than sequentially, so its residue
+# numbering carries insertion codes as a matter of biological
+# convention, not as a deposit quirk — 309 atom records in the trimmed
+# complex alone. Nothing else in the corpus exercises `icode` at all.
+
+asset_schema_version: "1.1.0"
+system: VAL-011
+
+# Deliberately absent. `detect_ligand_residue` resolves this deposit
+# unaided to ('FSN', 'H', 501) despite SIN, a sodium and a calcium
+# also being present, and framework §-note on `ligand_selector` is
+# explicit that ABSENCE is the stronger test: declaring a selector
+# would narrow what the branch asserts to extraction and restoration,
+# skipping detection entirely. VAL-010 is where the override path is
+# exercised; here detection should and does succeed.
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: H
+    resname: FSN
+    resnum: 501
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "22d343aef7a42d7b355c05d0cae878ff579ff5a0d79162f7cd6e5053f18879bd"
+    location:
+      in_repo:
+        path: inputs/1OYT.pdb
+        bytes: 272565
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1OYT"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1OYT.pdb https://files.rcsb.org/download/1OYT.pdb"
+    notes: >
+      The deposit exactly as RCSB distributes it — no filter, no
+      reduction, no cleaning. At 272 KB it sits inside framework §18's
+      500 KB ceiling, so unlike VAL-010 this system's receptor needs no
+      derivation at all and its chain of custody is a single download.
+
+      What it carries, all of it deliberate: three chains (H heavy,
+      L light, I a succinyl-capped peptide), 404 waters, a sodium and a
+      calcium — two DIFFERENT metals in one system, where VAL-005
+      contributes one — succinic acid as a decoy heteroatom, and above
+      all the chymotrypsinogen numbering. The insertion codes are not
+      an artefact to be tolerated: 60B-60I is the thrombin 60-loop, and
+      129A-C, 186A-D, 204A-B and 221A are equally real. Renumbering
+      them sequentially would silently destroy the residue identities
+      every thrombin paper refers to.
+
+      No alternate locations are present. That part of the
+      metadata-stress role stays uncovered and is stated here rather
+      than left for a reader to discover: `META.ALTLOC_UNHANDLED` needs
+      a different system.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "27b39407b774436cfa86a883c73870a1b6c02a49a1c4f117ce4ad2c4f3187d6b"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 188082
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1OYT protein + FSN + Na + Ca, waters removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+        (substr($0,18,3)=="FSN" || substr($0,18,3)==" NA" ||
+        substr($0,18,3)==" CA")) || /^END/' inputs/1OYT.pdb >
+        inputs/complex_generic.pdb
+    notes: >
+      The shape a user brings to `prepare-complex` or
+      `md run --complex`. 309 insertion-coded atom records survive the
+      filter, which is the point — this asset carries the metadata
+      stress into the branch that reconstructs from a pre-made complex,
+      not only into the one that reads the raw deposit.
+
+      The metals are KEPT, and the first version of this asset got that
+      wrong in an instructive way. Filtering to protein-plus-ligand
+      alone — the same filter VAL-002 and VAL-010 use, where it is
+      correct — dropped the sodium and the calcium, and O3 immediately
+      failed the branch: `residue_count: reference=284, observed=282`,
+      `heavy_atom_count: 2287 vs 2285`. Two single-atom residues. The
+      oracle was right and the fixture was wrong, because O3 counts
+      metals deliberately (VAL-005's contribution) and thrombin's
+      sodium is functionally load-bearing — it selects the fast,
+      procoagulant conformer. A "cleaned" thrombin complex without it
+      is a different protein, so building one and calling it the user's
+      input would have manufactured a failure and blamed Dock2MD for it.
+
+      Waters are still dropped, as in every other `complex_generic`.
+      The receptor asset above retains everything, so the two differ in
+      the way a deposit and a user's working copy legitimately differ.
+
+  - id: complex_prepared
+    role: complex
+    format: pdb
+    sha256: "87cc28d66bd5105ce0f3b7be0d2637a65fd3da81b556af116f69b1e89089de3a"
+    location:
+      in_repo:
+        path: inputs/complex_prepared.pdb
+        bytes: 188643
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "complex_generic + externally modelled ARG H75 side chain + TER at the 147A-G gap (DD-154)"
+      retrieved: "2026-10-25"
+      license: public-domain
+      regeneration_command: "python derive_complex_prepared.py   # in this directory; needs pdbfixer and openmm"
+    notes: >
+      The MD input for VAL-011 (DD-154). `complex_generic` cannot run: Dock2MD
+      refuses it, loudly and correctly, for the two holes the deposit carries
+      (REMARK 470: ARG H75 side chain absent; REMARK 465: H 147A-147G not
+      located). Dock2MD does not build atoms (DN-001), so the completion is an
+      external step, recorded here as a labelled input rather than done
+      inside the package, and `complex_generic` and the raw deposit stay
+      byte-identical so the refusal keeps being testable.
+
+      Exactly seven lines are added to `complex_generic.pdb`, nothing else
+      changes (the derivation script asserts it):
+
+        - Six ATOM lines, ARG H75 CG CD NE CZ NH1 NH2. PDBFixer places them
+          from its residue template; because a template placement does not
+          resolve clashes (it put NE 1.77 A from GLU H77 CG), the four chi
+          torsions are then scanned on a 30 degree grid and the least crowded
+          staggered conformer is kept (3.65 A to the nearest other residue).
+          PDBFixer's bond lengths and angles are untouched. Occupancy 1.00,
+          B-factor 0.00; 0.00 marks "modelled, not observed", no deposited
+          atom has it.
+        - One TER record after THR H147. The seven absent residues are NOT
+          modelled. GROMACS sees two fragments of chain H and writes no
+          peptide bond across the 7.0 A gap; the cut leaves THR H147 with a
+          terminal carboxylate and GLY H150 with NH3+ (the TER route DD-316
+          describes, a modelling choice and not a repair).
+
+      Why this is safe for what VAL-011 tests. Measured from the deposit,
+      THR H147 C is 12.7 A and GLY H150 N 15.3 A from the nearest FSN atom,
+      and ARG H75 is 23.7 A away; FSN's own contacts are 3-4 A. The loop
+      is not seen in the crystal (mean B-factor 23.2 over residues 146-151
+      against 15.0 for chain H), so any loop built here would be invented.
+
+      What it does not establish. The claim is that Dock2MD refuses the
+      incomplete deposit and runs Protocol v1 on a prepared copy of it. It
+      is not a claim that Dock2MD completes structures, and 1 ns shows
+      pipeline stability, not binding.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "9114e6a75873d6af8e81d6ba4c1309d19b8f2f703f830c92b12df2dd57da8dfa"
+    location:
+      in_repo:
+        path: reference/FSN_ideal.sdf
+        bytes: 3844
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "FSN"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/FSN_ideal.sdf https://files.rcsb.org/ligands/download/FSN_ideal.sdf"
+    notes: >
+      Authoritative bond orders, formal charges and stereo (framework
+      Part VII). C23H24FN4O2+, 30 heavy atoms of 54 total, and the
+      reason this ligand earns its place independently of the receptor:
+
+        - Net charge +1, carried on an amidinium group. Formal-charge
+          preservation stops being a check that passes because every
+          corpus ligand happens to be neutral.
+        - FOUR assigned stereocentres (R, S, R, S). VAL-010's donepezil
+          gave the corpus its first; this makes O1's stereocentre
+          comparison a real multi-centre test, and an order-independent
+          multiset comparison genuinely necessary rather than merely
+          correct.
+        - A fluorine, contributing halogen coverage ahead of VAL-016.
+
+      Only its GRAPH is authoritative — coordinates are idealized, not
+      the bound pose, so it is never the O2 reference.

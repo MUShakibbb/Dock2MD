@@ -1,0 +1,53 @@
+meta:
+  version: 1
+target:
+  chembl_id: CHEMBL244
+  organism: Homo sapiens
+  target_type: SINGLE PROTEIN
+activity:
+  enabled: true
+  types:
+  - IC50
+  - Ki
+  relation:
+    allowed:
+    - '='
+  threshold:
+    value: 1000
+    unit: nM
+  pchembl:
+    minimum: 8.0
+quality:
+  enabled: true
+  exclude_invalid: true
+  exclude_potential_duplicates: true
+  require_standard_flag: true
+assay:
+  enabled: true
+  types:
+  - B
+  confidence_score_min: 9
+inactivity:
+  enabled: true
+  relation:
+    allowed:
+    - '>'
+    - '>='
+    - '='
+  threshold:
+    value: 10000
+    unit: nM
+  discordant: exclude_from_both
+  output:
+    format:
+    - sdf
+    - csv
+structure:
+  require_structure: true
+  allow_salts: false
+  undefined_stereo: warn
+output:
+  directory: /tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/chembl
+  format:
+  - sdf
+  - csv

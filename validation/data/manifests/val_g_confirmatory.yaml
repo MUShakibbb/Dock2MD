@@ -1,0 +1,1366 @@
+benchmark: Validation G Stage 2 Confirmatory Benchmark
+version: 1.0.0
+generated_date: '2026-09-06'
+total_sample_size: 96
+source_population: wwPDB / RCSB PDB Primary Archive (2023-2025 contemporary deposits)
+independence_guarantee: Zero overlap with Validation F (Pop A & B), Validation G Stage
+  1 pilot, historical VAL corpus, PoseBusters v1.0, and Astex 2006.
+stratum_quotas:
+  S1_baseline: 16
+  S2_symmetry: 16
+  S3_stereochemistry: 16
+  S4_charged: 16
+  S5_flexible: 16
+  S6_metal_proximal: 16
+strata_achieved:
+  S1_baseline: 16
+  S2_symmetry: 16
+  S3_stereochemistry: 16
+  S4_charged: 16
+  S5_flexible: 16
+  S6_metal_proximal: 16
+entries:
+- pdb_id: 10BT
+  ccd_id: A1C4R
+  resolution: 1.99
+  properties:
+    heavy_atoms: 15
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 10KZ
+  ccd_id: A1C6O
+  resolution: 1.78
+  properties:
+    heavy_atoms: 32
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 10LR
+  ccd_id: A1C6Q
+  resolution: 1.583
+  properties:
+    heavy_atoms: 33
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 10MV
+  ccd_id: A1C6X
+  resolution: 1.66
+  properties:
+    heavy_atoms: 32
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 10QV
+  ccd_id: SWF
+  resolution: 1.9
+  properties:
+    heavy_atoms: 23
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 11ZL
+  ccd_id: A1DA9
+  resolution: 1.55
+  properties:
+    heavy_atoms: 35
+    formal_charge: 0
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13CU
+  ccd_id: A1DFC
+  resolution: 1.95
+  properties:
+    heavy_atoms: 19
+    formal_charge: 0
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13CV
+  ccd_id: A1DFD
+  resolution: 1.94
+  properties:
+    heavy_atoms: 20
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13DF
+  ccd_id: A1DFE
+  resolution: 1.84
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13EA
+  ccd_id: A1DFJ
+  resolution: 1.74
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13LW
+  ccd_id: A1DG6
+  resolution: 1.95
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13RK
+  ccd_id: A1CXT
+  resolution: 1.03
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13RU
+  ccd_id: A1CX3
+  resolution: 1.11
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13RV
+  ccd_id: A1CX4
+  resolution: 1.0
+  properties:
+    heavy_atoms: 29
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13TC
+  ccd_id: 2FX
+  resolution: 1.7
+  properties:
+    heavy_atoms: 13
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 13TD
+  ccd_id: 36R
+  resolution: 1.7
+  properties:
+    heavy_atoms: 11
+    formal_charge: 0
+    rotatable_bonds: 1
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S1_baseline
+- pdb_id: 10MW
+  ccd_id: A1C6Z
+  resolution: 1.62
+  properties:
+    heavy_atoms: 37
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 1
+    automorphism_count: 6
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 10OQ
+  ccd_id: A1C66
+  resolution: 1.98
+  properties:
+    heavy_atoms: 35
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 10PI
+  ccd_id: A1C68
+  resolution: 1.54
+  properties:
+    heavy_atoms: 36
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 1
+    automorphism_count: 24
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 10PJ
+  ccd_id: A1C68
+  resolution: 1.59
+  properties:
+    heavy_atoms: 36
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 1
+    automorphism_count: 24
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 11LI
+  ccd_id: A1DE3
+  resolution: 1.53
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 10
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 12AK
+  ccd_id: A1CKY
+  resolution: 1.37
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 24
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 12RH
+  ccd_id: KDH
+  resolution: 1.995
+  properties:
+    heavy_atoms: 33
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 2
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RO
+  ccd_id: A1CXX
+  resolution: 0.95
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RP
+  ccd_id: A1CXY
+  resolution: 0.95
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RT
+  ccd_id: A1CX2
+  resolution: 1.02
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RW
+  ccd_id: A1CX5
+  resolution: 1.08
+  properties:
+    heavy_atoms: 25
+    formal_charge: 0
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RX
+  ccd_id: A1CX6
+  resolution: 1.04
+  properties:
+    heavy_atoms: 33
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13RY
+  ccd_id: A1CX7
+  resolution: 1.01
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 12
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13TL
+  ccd_id: A1C1G
+  resolution: 1.51
+  properties:
+    heavy_atoms: 20
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13TM
+  ccd_id: A1C1H
+  resolution: 1.71
+  properties:
+    heavy_atoms: 18
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 13TQ
+  ccd_id: 5GT
+  resolution: 1.69
+  properties:
+    heavy_atoms: 15
+    formal_charge: 0
+    rotatable_bonds: 0
+    stereocentre_count: 0
+    automorphism_count: 6
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S2_symmetry
+- pdb_id: 10HZ
+  ccd_id: A1C5G
+  resolution: 1.666
+  properties:
+    heavy_atoms: 29
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 2
+    automorphism_count: 12
+    max_ring_size: 11
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10IA
+  ccd_id: A1C5H
+  resolution: 1.739
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 2
+    automorphism_count: 12
+    max_ring_size: 11
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10LX
+  ccd_id: A1C6V
+  resolution: 1.83
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 2
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10NU
+  ccd_id: A1C6Y
+  resolution: 1.5
+  properties:
+    heavy_atoms: 43
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 3
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: true
+    metal_element: CA
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10OH
+  ccd_id: A1C9K
+  resolution: 1.85
+  properties:
+    heavy_atoms: 13
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 4
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10QG
+  ccd_id: DAN
+  resolution: 1.549
+  properties:
+    heavy_atoms: 20
+    formal_charge: 0
+    rotatable_bonds: 10
+    stereocentre_count: 5
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10QH
+  ccd_id: SLB
+  resolution: 1.56
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10QI
+  ccd_id: SIA
+  resolution: 1.81
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10QS
+  ccd_id: A1C7M
+  resolution: 1.733
+  properties:
+    heavy_atoms: 33
+    formal_charge: 0
+    rotatable_bonds: 5
+    stereocentre_count: 2
+    automorphism_count: 6
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 10ZG
+  ccd_id: UDP
+  resolution: 2.0
+  properties:
+    heavy_atoms: 25
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 11GL
+  ccd_id: ZNT
+  resolution: 1.98
+  properties:
+    heavy_atoms: 42
+    formal_charge: 0
+    rotatable_bonds: 7
+    stereocentre_count: 10
+    automorphism_count: 1
+    max_ring_size: 13
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 11GM
+  ccd_id: A1AEP
+  resolution: 1.84
+  properties:
+    heavy_atoms: 42
+    formal_charge: 0
+    rotatable_bonds: 7
+    stereocentre_count: 10
+    automorphism_count: 1
+    max_ring_size: 12
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 11GN
+  ccd_id: 2BA
+  resolution: 1.29
+  properties:
+    heavy_atoms: 44
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 10
+    automorphism_count: 2
+    max_ring_size: 12
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 11GV
+  ccd_id: A1DEQ
+  resolution: 1.59
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 2
+    automorphism_count: 6
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 11QE
+  ccd_id: GDP
+  resolution: 1.23
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 12AF
+  ccd_id: A1DA8
+  resolution: 1.87
+  properties:
+    heavy_atoms: 36
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 4
+    automorphism_count: 24
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S3_stereochemistry
+- pdb_id: 12XX
+  ccd_id: A1DD0
+  resolution: 1.66
+  properties:
+    heavy_atoms: 37
+    formal_charge: -2
+    rotatable_bonds: 7
+    stereocentre_count: 0
+    automorphism_count: 2592
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 24AW
+  ccd_id: DNR
+  resolution: 1.86
+  properties:
+    heavy_atoms: 20
+    formal_charge: 1
+    rotatable_bonds: 8
+    stereocentre_count: 3
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 24UH
+  ccd_id: A1MFS
+  resolution: 1.73
+  properties:
+    heavy_atoms: 23
+    formal_charge: 1
+    rotatable_bonds: 6
+    stereocentre_count: 4
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 29LJ
+  ccd_id: A1IHW
+  resolution: 1.13
+  properties:
+    heavy_atoms: 31
+    formal_charge: -3
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 8
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 29MR
+  ccd_id: A1IQW
+  resolution: 1.42
+  properties:
+    heavy_atoms: 31
+    formal_charge: -5
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 29MY
+  ccd_id: A1J46
+  resolution: 1.747
+  properties:
+    heavy_atoms: 27
+    formal_charge: -3
+    rotatable_bonds: 7
+    stereocentre_count: 2
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 29UM
+  ccd_id: 1CL
+  resolution: 1.9
+  properties:
+    heavy_atoms: 15
+    formal_charge: -14
+    rotatable_bonds: 1
+    stereocentre_count: 3
+    automorphism_count: 12
+    max_ring_size: 4
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 29UN
+  ccd_id: 1CL
+  resolution: 2.0
+  properties:
+    heavy_atoms: 15
+    formal_charge: -14
+    rotatable_bonds: 1
+    stereocentre_count: 3
+    automorphism_count: 12
+    max_ring_size: 4
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 30TA
+  ccd_id: MBO
+  resolution: 1.05
+  properties:
+    heavy_atoms: 10
+    formal_charge: -1
+    rotatable_bonds: 1
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 7FXM
+  ccd_id: KWB
+  resolution: 1.19
+  properties:
+    heavy_atoms: 16
+    formal_charge: -1
+    rotatable_bonds: 3
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 7FZ3
+  ccd_id: WDO
+  resolution: 1.1
+  properties:
+    heavy_atoms: 17
+    formal_charge: 1
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 8
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 8EMU
+  ccd_id: MBO
+  resolution: 1.13
+  properties:
+    heavy_atoms: 10
+    formal_charge: -1
+    rotatable_bonds: 1
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 8I3Z
+  ccd_id: NMN
+  resolution: 1.67
+  properties:
+    heavy_atoms: 22
+    formal_charge: 1
+    rotatable_bonds: 9
+    stereocentre_count: 4
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 9PXH
+  ccd_id: NMN
+  resolution: 1.77
+  properties:
+    heavy_atoms: 22
+    formal_charge: 1
+    rotatable_bonds: 9
+    stereocentre_count: 4
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 9GYS
+  ccd_id: A1IQW
+  resolution: 1.74
+  properties:
+    heavy_atoms: 31
+    formal_charge: -5
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 9FYW
+  ccd_id: A1IHW
+  resolution: 1.4
+  properties:
+    heavy_atoms: 31
+    formal_charge: -3
+    rotatable_bonds: 5
+    stereocentre_count: 0
+    automorphism_count: 8
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S4_charged
+- pdb_id: 10LW
+  ccd_id: RMT
+  resolution: 1.93
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 10OU
+  ccd_id: A1C67
+  resolution: 1.77
+  properties:
+    heavy_atoms: 29
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 10SB
+  ccd_id: A1C8P
+  resolution: 1.828
+  properties:
+    heavy_atoms: 17
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 10ZB
+  ccd_id: KOU
+  resolution: 1.8
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 11YV
+  ccd_id: V5D
+  resolution: 1.86
+  properties:
+    heavy_atoms: 32
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13DZ
+  ccd_id: A1DFI
+  resolution: 1.72
+  properties:
+    heavy_atoms: 40
+    formal_charge: 0
+    rotatable_bonds: 10
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13EB
+  ccd_id: A1DFK
+  resolution: 1.82
+  properties:
+    heavy_atoms: 37
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13GN
+  ccd_id: 1GP
+  resolution: 1.95
+  properties:
+    heavy_atoms: 10
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 0
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RI
+  ccd_id: A1CXR
+  resolution: 1.02
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RJ
+  ccd_id: A1CXS
+  resolution: 1.0
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RL
+  ccd_id: A1CXU
+  resolution: 1.02
+  properties:
+    heavy_atoms: 24
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RM
+  ccd_id: A1CXV
+  resolution: 1.01
+  properties:
+    heavy_atoms: 21
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RN
+  ccd_id: A1CXW
+  resolution: 1.01
+  properties:
+    heavy_atoms: 22
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RQ
+  ccd_id: A1CXZ
+  resolution: 0.99
+  properties:
+    heavy_atoms: 23
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RR
+  ccd_id: A1CX0
+  resolution: 0.99
+  properties:
+    heavy_atoms: 23
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 13RS
+  ccd_id: A1CX1
+  resolution: 0.94
+  properties:
+    heavy_atoms: 24
+    formal_charge: 0
+    rotatable_bonds: 9
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S5_flexible
+- pdb_id: 10AK
+  ccd_id: A1C4L
+  resolution: 1.37
+  properties:
+    heavy_atoms: 29
+    formal_charge: 0
+    rotatable_bonds: 6
+    stereocentre_count: 1
+    automorphism_count: 16
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 10RY
+  ccd_id: A1C8O
+  resolution: 1.902
+  properties:
+    heavy_atoms: 38
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 1
+    automorphism_count: 16
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 10ZJ
+  ccd_id: A1DCC
+  resolution: 1.77
+  properties:
+    heavy_atoms: 39
+    formal_charge: 0
+    rotatable_bonds: 10
+    stereocentre_count: 1
+    automorphism_count: 24
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 11UC
+  ccd_id: A1DAS
+  resolution: 1.962
+  properties:
+    heavy_atoms: 35
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 12KZ
+  ccd_id: GDP
+  resolution: 1.45
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 12LA
+  ccd_id: GDP
+  resolution: 1.1
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 12LB
+  ccd_id: A1DI6
+  resolution: 1.26
+  properties:
+    heavy_atoms: 37
+    formal_charge: 0
+    rotatable_bonds: 8
+    stereocentre_count: 0
+    automorphism_count: 48
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 12LC
+  ccd_id: A1DI7
+  resolution: 1.9
+  properties:
+    heavy_atoms: 44
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 2
+    automorphism_count: 48
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13MU
+  ccd_id: A1AY2
+  resolution: 1.93
+  properties:
+    heavy_atoms: 14
+    formal_charge: 0
+    rotatable_bonds: 4
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13MY
+  ccd_id: A1CUO
+  resolution: 2.0
+  properties:
+    heavy_atoms: 13
+    formal_charge: 0
+    rotatable_bonds: 1
+    stereocentre_count: 0
+    automorphism_count: 12
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13NC
+  ccd_id: A1CUS
+  resolution: 1.94
+  properties:
+    heavy_atoms: 14
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13NI
+  ccd_id: F2L
+  resolution: 1.94
+  properties:
+    heavy_atoms: 12
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13NU
+  ccd_id: A1CU6
+  resolution: 1.97
+  properties:
+    heavy_atoms: 12
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13NZ
+  ccd_id: W77
+  resolution: 1.97
+  properties:
+    heavy_atoms: 17
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13OC
+  ccd_id: SNJ
+  resolution: 1.81
+  properties:
+    heavy_atoms: 18
+    formal_charge: 0
+    rotatable_bonds: 2
+    stereocentre_count: 0
+    automorphism_count: 4
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal
+- pdb_id: 13OE
+  ccd_id: A1CVC
+  resolution: 1.85
+  properties:
+    heavy_atoms: 14
+    formal_charge: 0
+    rotatable_bonds: 3
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)
+  stratum: S6_metal_proximal

@@ -1,0 +1,34 @@
+# DD-159 `docking` profile: the complete docking/preparation/ranking
+# workflow, including reference-interaction-retention ranking (PLIP is
+# required directly by run_engine.py for this, not only for MD-trajectory
+# analysis -- see DD-159). Excludes GROMACS, OpenMM, and MDAnalysis --
+# none of those are on any docking-only code path (confirmed by source
+# trace during DD-159).
+#
+# Versions/rationale for each package are documented once, in
+# environment.yml (the complete superset environment) and pyproject.toml;
+# not repeated here to avoid the two drifting apart.
+#
+# Then install Dock2MD with: pip install -e ".[docking]"
+name: dock2md-docking
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  - pyyaml>=6.0
+  # DD-245: PLIP and Open Babel come from conda ONLY -- no pip extra
+  # declares them, so the pip install above never replaces these.
+  - plip=3.0.0
+  - openbabel=3.1.1
+  - pip
+  - pip:
+      - meeko==0.7.1
+      - scipy==1.18.0
+      - gemmi==0.7.5
+      - openpyxl==3.1.5
+      # F-P4: `validate-docking` refuses without it; the pyproject `docking` extra
+      # has it, this file did not, so the conda profile passed `doctor` yet could
+      # not run one documented command.
+      - spyrmsd>=0.9.0,<0.10

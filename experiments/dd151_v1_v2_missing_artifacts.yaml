@@ -1,0 +1,295 @@
+# DD-151 campaign — inventory of provenance artifacts that are NOT in this
+# repository, and what evidence stands in their place.
+#
+# WHY THIS FILE EXISTS
+# --------------------
+# The companion commit tracks the campaign's provenance artifacts in git for
+# the first time (37 replica configs, 37 per-run logs, 1 status file), under
+# the provenance freeze in CLAUDE.md section 5. Tracking only what is present
+# would have made four runs' missing artifacts *less* visible, not more: the
+# directory would look complete, and the absence would survive only as a
+# `/mnt/data/...` path in the status file that resolves nowhere on this
+# machine.
+#
+# So the absence is recorded here explicitly, as data, next to the status file
+# it qualifies. A reader who trusts `dd151_v1_v2_experiment_status.yaml`'s
+# 39/39 should read this file too.
+#
+# THIS FILE DOES NOT CORRECT ANY HISTORICAL ARTIFACT. The status file's
+# `/mnt/data/...` paths are left exactly as written: they are not stale
+# pointers to be fixed, they are accurate records of where those runs really
+# executed. Under CLAUDE.md section 5 a record is superseded or amended
+# explicitly, never edited in place; this file is the explicit amendment.
+
+schema_version: "1.0.0"
+created: "2026-09-06"
+applies_to: dd151_v1_v2_experiment_status.yaml
+recorded_by: >-
+  Provenance audit performed while tracking the DD-151 artifacts in git.
+  Every statement below was verified against the filesystem and against each
+  run's own run_manifest.json, not inferred from the status file.
+
+# ---------------------------------------------------------------------------
+# Summary
+# ---------------------------------------------------------------------------
+summary:
+  campaign_runs_total: 39
+  runs_with_local_execution_log: 35
+  runs_without_local_execution_log: 4
+  scientific_outputs_lost: 0        # see `evidence_that_remains` below
+  configs_missing_locally: 4
+  logs_missing_locally: 4
+
+  # The honest one-line framing, and the one to cite:
+  statement: >-
+    Four of the 39 runs are attested locally by their outcome line and their
+    full 404 MB run output, but NOT by a retrievable driver log or config
+    file. Thirty-five are attested by all four. This is a statement about
+    EVIDENCE AVAILABILITY, not about run validity — nothing here suggests
+    those four runs are suspect.
+
+# ---------------------------------------------------------------------------
+# The four affected runs
+# ---------------------------------------------------------------------------
+missing_artifacts:
+
+  - run_id: VAL-010_v2_replica_02
+    system: VAL-010_4EY7
+    protocol: v2
+    outcome_recorded: completed
+    completed_at: "2026-08-26T10:19:00+00:00"
+    attempts: 1
+    missing:
+      - experiments/VAL-010_4EY7/dd151_v2_replica_02.yaml            # config
+      - experiments/VAL-010_4EY7/dd151_v2_replica_02.yaml.attempt1.log  # log
+    recorded_log_path: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_02.yaml.attempt1.log
+
+  - run_id: VAL-010_v2_replica_03
+    system: VAL-010_4EY7
+    protocol: v2
+    outcome_recorded: completed
+    completed_at: "2026-08-26T10:50:24+00:00"
+    attempts: 1
+    missing:
+      - experiments/VAL-010_4EY7/dd151_v2_replica_03.yaml
+      - experiments/VAL-010_4EY7/dd151_v2_replica_03.yaml.attempt1.log
+    recorded_log_path: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_03.yaml.attempt1.log
+
+  - run_id: VAL-010_v2_replica_04
+    system: VAL-010_4EY7
+    protocol: v2
+    outcome_recorded: completed
+    completed_at: "2026-08-26T11:22:20+00:00"
+    attempts: 1
+    missing:
+      - experiments/VAL-010_4EY7/dd151_v2_replica_04.yaml
+      - experiments/VAL-010_4EY7/dd151_v2_replica_04.yaml.attempt1.log
+    recorded_log_path: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_04.yaml.attempt1.log
+
+  - run_id: VAL-010_v2_replica_05
+    system: VAL-010_4EY7
+    protocol: v2
+    outcome_recorded: completed
+    completed_at: "2026-08-26T11:53:46+00:00"
+    attempts: 1
+    missing:
+      - experiments/VAL-010_4EY7/dd151_v2_replica_05.yaml
+      - experiments/VAL-010_4EY7/dd151_v2_replica_05.yaml.attempt1.log
+    recorded_log_path: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_05.yaml.attempt1.log
+
+# A fifth `/mnt/data` path appears in the status file and is NOT a run log:
+#   VAL-010_v2_replica_01.vm_run_log: /mnt/data/smoke_test.log
+# It records a smoke test on the VM, not one of the 39 runs. Listed here so a
+# grep for `/mnt/data` in the status file reconciles to 5 hits, not 4.
+
+# ---------------------------------------------------------------------------
+# What evidence DOES remain for those four runs
+# ---------------------------------------------------------------------------
+# This is the part that keeps the finding proportionate. The scientific
+# output of all four runs is intact; what is missing is the execution
+# narrative and the input file.
+evidence_that_remains:
+
+  run_output:
+    status: PRESENT, complete
+    detail: >-
+      Each of the four has a full run output — 344-345 files, 404 MB — reached
+      through experiments/VAL-010_4EY7/run_output_v2_dd151_replica_0N, a
+      symlink into /mnt/d/Research_works/Dock2MD/Claude/. Note that a bare
+      `find` on these reports zero files because it does not follow the
+      symlink; `find -L` is required. That measurement artifact initially
+      suggested the outputs were empty, and they are not.
+    contains:
+      - run_manifest.json            # ~65 KB, DD-135's invocation record
+      - md.ledger.run_provenance.json
+      - md.ledger.csv
+      - analysis/
+      - param/
+      - prep/
+      - CITATION.txt
+
+  invocation_record:
+    status: PRESENT
+    detail: >-
+      Each run_manifest.json carries the exact command line that produced the
+      run, so what was invoked is known even though the config file itself is
+      not here. For replica_02:
+      `dock2md md run dd151_v2_replica_02.yaml --nt 8`
+      (identical shape for 03, 04, 05), with
+      working_directory /mnt/data/dock2md-repo/experiments/VAL-010_4EY7 and
+      platform Linux-6.1.0-52-cloud-amd64.
+
+  outcome_record:
+    status: PRESENT
+    detail: >-
+      dd151_v1_v2_experiment_status.yaml records outcome/attempts/completed_at
+      for all four. `attempts: 1` means no retry was needed, which is the
+      specific question a missing log would otherwise leave open.
+
+  what_is_genuinely_unavailable:
+    - The per-run driver log — the only record of what happened DURING the
+      run, as opposed to what was asked for and what came out.
+    - The config file's own contents. The invocation names the file; the
+      file's parameters are not reproduced in the manifest.
+
+# ---------------------------------------------------------------------------
+# Is recovery possible?
+# ---------------------------------------------------------------------------
+recovery:
+  assessment: LIKELY — and as of 2026-09-06 no longer unverified. The
+    original text of this key read "LIKELY, but unverified — and it depends
+    on a machine this repository cannot see"; the machine has since been
+    checked and both it and the data disk survive. See
+    `blocking_unknown_answered` below.
+
+  where_the_originals_are: >-
+    /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/ on the md-runner VM
+    (a GPU VM, GROMACS 2026.3+CUDA, platform Linux-6.1.0-52-cloud-amd64).
+    /mnt/data does not exist on this machine; /mnt holds c d e f wsl wslg.
+
+  blocking_unknown: >-
+    Whether that VM still exists and is reachable has NOT been checked by this
+    audit. That is the single question recovery turns on, and it is left
+    unanswered rather than guessed.
+
+  # -------------------------------------------------------------------------
+  # ANSWERED 2026-09-06. The key above is preserved verbatim because it was
+  # true when written; this is the answer, not a rewrite of the question.
+  # -------------------------------------------------------------------------
+  blocking_unknown_answered:
+    checked_on: "2026-09-06"
+    method: >-
+      Read-only `gcloud compute instances list`, `disks list`, and
+      `instances describe` / `disks describe` against the project's own
+      resources. Nothing was started, attached, modified or billed.
+    vm:
+      name: md-runner
+      zone: us-central1-b
+      machine_type: g2-standard-8
+      status: TERMINATED
+      note: >-
+        TERMINATED means stopped, NOT deleted. The instance and its 40 GB
+        pd-ssd boot disk both still exist.
+    data_disk:
+      name: md-data
+      size_gb: 200
+      type: pd-ssd
+      status: READY
+      currently_attached_to: md-analysis (us-central1-b, also TERMINATED)
+      last_attach: "2026-09-03T21:44:18-07:00"
+      note: >-
+        This is the disk `/mnt/data` came from; it is NOT attached to
+        md-runner today. `gcloud compute instances describe md-runner` lists
+        exactly one attached disk, its own boot disk. So the four logs, if
+        they survive, are on md-data rather than on md-runner's boot disk.
+    conclusion: >-
+      Recovery is possible. Both the VM and the data disk survive, so the
+      obstacle is operational (start a stopped VM, mount, copy) rather than
+      the feared one (the machine is gone). This does NOT confirm the four
+      log FILES are present on that disk -- that cannot be known without
+      mounting it, and is deliberately not asserted here.
+    not_done_and_why: >-
+      Starting a VM or attaching a disk incurs real cost and changes state on
+      a machine outside this repository. Both are left for the owner to
+      authorize explicitly. This check was read-only by design.
+
+  # -------------------------------------------------------------------------
+  # SUPERSEDED 2026-10-01. Everything above under `recovery` is preserved
+  # verbatim because it was true when written. The machine it describes is
+  # now gone; this key records that and where the files went. Nothing in
+  # `missing_artifacts` or `summary` is changed: the four logs are still not
+  # in this repository.
+  # -------------------------------------------------------------------------
+  vm_decommissioned:
+    recorded_on: "2026-10-01"
+    what_happened: >-
+      On the owner's instruction every Compute Engine resource in the project
+      was deleted on 2026-10-01: md-runner, md-analysis, the GNINA VM, the
+      md-data disk and all snapshots. `/mnt/data/...` now resolves to no
+      machine anywhere. Recovery "by starting the VM" is no longer possible.
+    were_the_files_on_the_disk: >-
+      Yes. md-data was mounted read-only on 2026-10-01 before deletion. The
+      four attempt logs (dd151_v2_replica_0{2,3,4,5}.yaml.attempt1.log) and
+      the four replica configs (dd151_v2_replica_0{2,3,4,5}.yaml, 495 bytes
+      each) were present under
+      /mnt/data/dock2md-repo.stale/experiments/VAL-010_4EY7/, and
+      /mnt/data/smoke_test.log was present at the disk root. This answers the
+      question `conclusion` above deliberately left open.
+    surviving_copies_outside_this_repository:
+      - location: >-
+          workstation, D:\Research_works\Dock2MD\vm_rescue_2026-09-07\rescue\dd151_val010\
+        made: "2026-09-07"
+        holds: >-
+          All VAL-010 attempt logs including v2 replicas 02-05, smoke_test.log,
+          replica YAMLs and the VM's environment.yml. Its README records an md5
+          comparison against the source disk at the time.
+      - location: >-
+          owner's Google Drive, folder Dock2MD_UOX_archive_2026-10-01,
+          D_rest/D4_misc_stale_repo_and_src_snapshots.tar.zst (the logs and
+          configs, inside dock2md-repo.stale/) and A_uox_core.tar.zst
+          (smoke_test.log)
+        made: "2026-10-01"
+        holds: >-
+          The whole dock2md-repo.stale tree as it sat on the VM. Tarball
+          SHA-256 verified on Drive before the disk was deleted; member list in
+          the archive's INDEX/.
+    not_done: >-
+      The files have NOT been added to this repository, and no count in this
+      file has been changed. Doing so remains the `if_recovered` procedure
+      below, to be done as its own committed act with the source stated.
+    see: docs/GCP_VM_DECOMMISSION_AND_REBUILD.md
+
+  important_nuance: >-
+    All five VAL-010 v2 replicas ran on the VM, including replica_01 — the
+    manifests show the same working_directory and platform for all of them.
+    So this is not a remote-versus-local split. replica_01's config and log
+    were copied back to this machine and 02-05's were not: a PARTIAL
+    RETRIEVAL, which means the copy step succeeded at least once and there is
+    no known technical obstacle to completing it.
+
+  if_recovered:
+    - Add the files ALONGSIDE the existing record, never by editing the status
+      file's `/mnt/data/...` paths, which are accurate history.
+    - Commit them with a note stating where they came from and when, per
+      CLAUDE.md section 5's two sanctioned correction routes.
+    - Update this file's `runs_without_local_execution_log` count in the same
+      commit, so the two never disagree.
+
+  do_not:
+    - Do NOT reconstruct the four config files from replica_01's by changing
+      the replica number. It would probably produce the right bytes, and a
+      plausible reconstruction presented as a recovered original is worse than
+      a documented absence.
+
+# ---------------------------------------------------------------------------
+# One unrelated observation, recorded because it was found here
+# ---------------------------------------------------------------------------
+incidental_findings:
+  - id: plip-version-divergence
+    detail: >-
+      Every VAL-010 v2 run_manifest.json records plip 3.0.1, while
+      pyproject.toml pins plip==3.0.0 exactly, on the stated grounds that
+      3.0.0 is "the only version ever exercised against this codebase". The
+      campaign VM therefore ran a PLIP the project does not pin. Recorded, not
+      investigated, and not a claim that any result is affected — but it is
+      checkable and someone weighing the v2 adoption decision should know.

@@ -1,0 +1,42 @@
+benchmark: Validation G Stage 2 Confirmatory Benchmark & Reference-Ligand Rescue Substudy
+anchored_timestamp_utc: '2026-09-15T13:58:55.162771+00:00'
+operator: Md Misbah Uddin Shakib
+git_provenance:
+  main_commit_sha: b36065f2bcd4ba3898118f070a2afa5367aeaf22
+  execution_branch: feat/validation-g-stage2-execution
+manifest_hashes:
+  val_g_confirmatory.yaml:
+    sha256: 5baac08497974e9960a6e0acfe0d8a6b6d76252e47faf76b8556a3fc53a9796d
+    path: validation/data/manifests/val_g_confirmatory.yaml
+    sample_size: 96
+  val_g_rescue.yaml:
+    sha256: 3640dcc2b41b2715d985cd6b5c73584030ff008d79e995231278637478ffc080
+    path: validation/data/manifests/val_g_rescue.yaml
+    sample_size: 8
+software_environment:
+  python: 3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]
+  dock2md: 0.2.0
+  autodock_vina: AutoDock Vina v1.2.5
+  meeko: 0.7.1
+  rdkit: 2025.09.5
+  gemmi: 0.7.5
+  numpy: 2.4.2
+  scipy: 1.18.0
+docking_parameters:
+  engine: vina
+  exhaustiveness: 8
+  num_modes: 9
+  seed: 20260906
+  cpu: 8
+  padding: 10.0
+  spacing: 0.375
+  energy_range: 3.0
+  overwrite: true
+  figure: false
+output_directories:
+  confirmatory_inputs: /mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs
+  confirmatory_runs: /mnt/d/Research_works/Dock2MD/validation_g/confirmatory/runs
+  report_json: validation/data/reports/val_g_confirmatory_report.json
+  report_yaml: validation/data/reports/val_g_confirmatory_report.yaml
+  rescue_report_json: validation/data/reports/val_g_rescue_report.json
+  rescue_report_yaml: validation/data/reports/val_g_rescue_report.yaml

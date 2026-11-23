@@ -1,0 +1,91 @@
+# ==============================================================================
+#   DOCK2MD  ·  CURATED INTERACTION PROFILE
+#   Edit the rows below. Everything under them is reference, not configuration.
+# ==============================================================================
+
+chain , residue , interaction_type , distance , angle , comment
+A     , ASP123  , hydrogen_bond    , <=3.2    ,       , catalytic acid (D...A)
+A     , HIS57   , hydrogen_bond    , 2.7-3.1  , >=140 , catalytic dyad
+B     , TRP286  , pi_stacking      , <=5.5    ,       , aromatic stacking
+_     , PHE100  , hydrophobic      ,          ,       , presence-only (no distance)
+A     , LYS45   , salt_bridge      , <=4.0    ,       , charged anchor
+
+
+# ------------------------------------------------------------------------------
+#   FORMATTING IS FREE
+# ------------------------------------------------------------------------------
+#   Lay this file out however you find readable. The parser reads TEXT, never
+#   layout, so none of the following changes what the profile means:
+#
+#     · column padding / alignment   · blank lines anywhere
+#     · '#' comment lines anywhere   · comments above OR below the rows
+#     · row order                    · upper/lower case in interaction_type
+#
+#   Only three things are load-bearing: the header names, the commas that
+#   separate the fields, and the text inside each field.
+#
+# ------------------------------------------------------------------------------
+#   WHAT THIS FILE IS
+# ------------------------------------------------------------------------------
+#   Reference for ranking.reference_compound.profile_csv in
+#   interaction_similarity. It declares the interactions a candidate SHOULD
+#   form -- authored intent -- unlike reference_compound.pose, which inherits
+#   whatever contacts one real ligand happens to make.
+#
+#   Scoring is COVERAGE: how many of the interactions you declared the
+#   candidate actually forms. Extra interactions are neither rewarded nor
+#   punished. Delete any row you do not want to require.
+#
+# ------------------------------------------------------------------------------
+#   COLUMNS
+# ------------------------------------------------------------------------------
+#   chain             leave blank, or "_", to match any chain
+#   residue           RESNAME+RESNUM, e.g. ASP123
+#                     use A:ASP123 to set the chain inline instead
+#   interaction_type  exactly one of (PLIP's full vocabulary, NOT bond-only):
+#                       hydrogen_bond   hydrophobic   pi_stacking   pi_cation
+#                       salt_bridge     halogen_bond  water_bridge  metal_complex
+#   distance, angle   OPTIONAL. See below. Blank = require presence only.
+#   comment           ignored by the package; for your own notes
+#
+#   Only chain, residue and interaction_type are required. You may DELETE the
+#   distance and angle columns entirely to go back to presence-only matching.
+#
+# ------------------------------------------------------------------------------
+#   distance / angle -- ACCEPTANCE CRITERIA, NOT MEASUREMENTS
+# ------------------------------------------------------------------------------
+#   These say what you will ACCEPT. You are not claiming to have measured
+#   anything, which is why they are allowed here at all.
+#
+#     <=3.2      at or under 3.2        >=140     at or over 140
+#     <3.2       strictly under 3.2     >2.5      strictly over 2.5
+#     2.7-3.1    inside the range       (blank)   presence only
+#
+#   Distances are angstroms, angles degrees. A declared row counts only if the
+#   candidate forms the interaction AND its geometry falls inside your band.
+#
+#   Per-type rules the package enforces at config load, so a criterion that
+#   could never be met fails immediately instead of silently scoring zero:
+#
+#     · hydrogen_bond distance is DONOR...ACCEPTOR, not H...acceptor.
+#     · angle applies ONLY to hydrogen_bond, water_bridge, pi_stacking and
+#       halogen_bond. The other four record no angle and will be refused.
+#     · hydrophobic takes NO distance band: there is no optimal C...C
+#       separation to constrain toward, so requiring one is refused.
+#     · water_bridge distance is the acceptor...water leg only.
+#     · A band beyond PLIP's own detection range for that interaction is
+#       refused -- a band can only ever narrow what PLIP already found.
+#
+#   A band tighter than about 0.5 A over-constrains a single docked pose,
+#   whose coordinate precision is roughly that. Widen it, or use an
+#   MD-averaged or crystal structure, before trusting a very tight band.
+#
+#   interaction_similarity.geometry is a DIFFERENT mechanism -- it grades
+#   against a measured reference -- and stays refused for a curated profile.
+#   The bands here need no toggle and are always in force.
+#
+# ------------------------------------------------------------------------------
+#   GENERATE A STARTER FILE INSTEAD OF HAND-WRITING ONE
+# ------------------------------------------------------------------------------
+#   dock2md profile-template --receptor rec.pdb --pose binder.pdb -o profile.csv
+#   dock2md profile-template --complex cocrystal.pdb -o profile.csv

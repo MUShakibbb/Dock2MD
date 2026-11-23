@@ -1,0 +1,43 @@
+# Dock2MD MD workflow example -- T4 lysozyme L99A/M102Q (PDB 3HTB) +
+# JZ4 (2-propylphenol), GAFF2/ACPYPE force field.
+#
+# Run with:
+#   dock2md md run examples/protein-ligand-basic/amber/project.yaml
+#
+# See ../README.md for what this system is, why it was chosen, and
+# what to expect.
+
+receptor: ../receptor.pdb
+
+ligand:
+  identifier: JZ4
+  docked_complex: ../docked_complex.pdb
+  reference: ../reference_ligand.sdf
+  chemistry_basis: reference_chemistry
+  ligand_source: docked
+
+force_field:
+  family: GAFF2
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false

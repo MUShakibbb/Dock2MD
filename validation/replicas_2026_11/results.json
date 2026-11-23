@@ -1,0 +1,732 @@
+{
+  "study": "replicas_2026_11",
+  "scorer_tree_head": "d0b7d20d91f679623b09425dbdf028ef585b7e49",
+  "manifest_sha256": "c90592670d11c4155cb15304db19255ed7953f42cf3a12e66a6850122d5fac96",
+  "comparator_sha256": "4fe31185754de18e39f2481cdb49d90244a85bc8efef1dc790eda98b8f70d322",
+  "thresholds": {
+    "contact_held_min_occupancy": 0.5,
+    "pose_kept_max_median_nm": 0.4,
+    "no_excursion_max_nm": 1.0,
+    "system_held_min_replicas": 2,
+    "min_counted_replicas_to_assess": 2
+  },
+  "n_expected_runs": 12,
+  "systems": {
+    "VAL-003": {
+      "replicas": [
+        {
+          "system": "VAL-003",
+          "replica": 1,
+          "seed": 61011,
+          "workspace": "VAL-003_1IEP/run_output_v1_rep5ns_replica_01",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "MET318 hydrogen_bond": 0.998
+          },
+          "contacts_held": {
+            "MET318 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.23059456884065233,
+            "mean_nm": 0.2287020629108958,
+            "max_nm": 0.32475594467916574,
+            "final_nm": 0.2711010149063672,
+            "median_nm_all_ca_fit": 0.24699785190186727,
+            "pocket_residues": 61
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1004.2010857843137,
+            "density_settled_kg_m3": 1004.5347655259885,
+            "density_drift_kg_m3": 0.33367974167481407,
+            "density_sd_start_kg_m3": 1.4265033753151357,
+            "temperature_start_k": 299.8875487254902,
+            "temperature_offset_k": 0.11245127450979453,
+            "temperature_sd_start_k": 1.2745180507787555
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-003",
+          "replica": 2,
+          "seed": 61012,
+          "workspace": "VAL-003_1IEP/run_output_v1_rep5ns_replica_02",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "MET318 hydrogen_bond": 1.0
+          },
+          "contacts_held": {
+            "MET318 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.12319207462735973,
+            "mean_nm": 0.1268529263123059,
+            "max_nm": 0.20962268365840267,
+            "final_nm": 0.11999847143591436,
+            "median_nm_all_ca_fit": 0.14370154661834042,
+            "pocket_residues": 61
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1004.9202079411765,
+            "density_settled_kg_m3": 1004.1888037467792,
+            "density_drift_kg_m3": 0.731404194397328,
+            "density_sd_start_kg_m3": 1.4704856836673321,
+            "temperature_start_k": 300.14327105882353,
+            "temperature_offset_k": 0.14327105882352953,
+            "temperature_sd_start_k": 1.0666779084915814
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-003",
+          "replica": 3,
+          "seed": 61013,
+          "workspace": "VAL-003_1IEP/run_output_v1_rep5ns_replica_03",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "MET318 hydrogen_bond": 1.0
+          },
+          "contacts_held": {
+            "MET318 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.15661055923536138,
+            "mean_nm": 0.18013050819781312,
+            "max_nm": 0.2875479291217951,
+            "final_nm": 0.2612467774580509,
+            "median_nm_all_ca_fit": 0.16397011590795482,
+            "pocket_residues": 61
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1004.2234270196079,
+            "density_settled_kg_m3": 1004.3675077752109,
+            "density_drift_kg_m3": 0.1440807556029995,
+            "density_sd_start_kg_m3": 1.7958813913176452,
+            "temperature_start_k": 299.98215319607846,
+            "temperature_offset_k": 0.017846803921543142,
+            "temperature_sd_start_k": 1.2493453593134922
+          },
+          "via_retry": false
+        }
+      ],
+      "summary": {
+        "n_launched": 3,
+        "n_counted": 3,
+        "unclassified_failures": 0,
+        "status_counts": {
+          "scored": 3
+        },
+        "assessable": true,
+        "contacts": {
+          "MET318 hydrogen_bond": {
+            "role": "primary",
+            "source": "literature",
+            "occupancy_per_counted_replica": [
+              0.998,
+              1.0,
+              1.0
+            ],
+            "k_held": 3,
+            "n": 3,
+            "system_holds": true
+          }
+        },
+        "pose_kept": {
+          "k": 3,
+          "n": 3,
+          "median_nm_per_counted_replica": [
+            0.23059456884065233,
+            0.12319207462735973,
+            0.15661055923536138
+          ]
+        },
+        "no_excursion": {
+          "k": 3,
+          "n": 3
+        },
+        "flags": []
+      }
+    },
+    "VAL-004": {
+      "replicas": [
+        {
+          "system": "VAL-004",
+          "replica": 1,
+          "seed": 61021,
+          "workspace": "VAL-004_1RA2/run_output_v1_rep5ns_replica_01",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP27 salt_bridge": 0.9661
+          },
+          "contacts_held": {
+            "ASP27 salt_bridge": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.8648393719516292,
+            "mean_nm": 0.7325559107051675,
+            "max_nm": 1.1039139656269188,
+            "final_nm": 1.055826362805084,
+            "median_nm_all_ca_fit": 0.8630674892365928,
+            "pocket_residues": 46
+          },
+          "pose_kept": false,
+          "no_excursion": false,
+          "production_start": {
+            "density_start_kg_m3": 1009.3928115294118,
+            "density_settled_kg_m3": 1009.6050931337184,
+            "density_drift_kg_m3": 0.21228160430655407,
+            "density_sd_start_kg_m3": 2.120068550534748,
+            "temperature_start_k": 299.8908650196079,
+            "temperature_offset_k": 0.10913498039212755,
+            "temperature_sd_start_k": 1.8184520651364302
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-004",
+          "replica": 2,
+          "seed": 61022,
+          "workspace": "VAL-004_1RA2/run_output_v1_rep5ns_replica_02",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP27 salt_bridge": 1.0
+          },
+          "contacts_held": {
+            "ASP27 salt_bridge": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.3428440544515212,
+            "mean_nm": 0.35203598986267576,
+            "max_nm": 0.5594995233086645,
+            "final_nm": 0.29656468920906354,
+            "median_nm_all_ca_fit": 0.3335038077466063,
+            "pocket_residues": 46
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1009.5368711960784,
+            "density_settled_kg_m3": 1009.7300895784095,
+            "density_drift_kg_m3": 0.19321838233111066,
+            "density_sd_start_kg_m3": 2.244195503154464,
+            "temperature_start_k": 299.5596971372549,
+            "temperature_offset_k": 0.44030286274511354,
+            "temperature_sd_start_k": 1.7295273491597887
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-004",
+          "replica": 3,
+          "seed": 61023,
+          "workspace": "VAL-004_1RA2/run_output_v1_rep5ns_replica_03",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP27 salt_bridge": 1.0
+          },
+          "contacts_held": {
+            "ASP27 salt_bridge": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.24414413046843025,
+            "mean_nm": 0.2748587762796196,
+            "max_nm": 0.7825768807050998,
+            "final_nm": 0.7825768807050998,
+            "median_nm_all_ca_fit": 0.24388362002191366,
+            "pocket_residues": 46
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1009.6640936862746,
+            "density_settled_kg_m3": 1009.7867217969792,
+            "density_drift_kg_m3": 0.1226281107046816,
+            "density_sd_start_kg_m3": 2.3575682854279085,
+            "temperature_start_k": 300.1189276470588,
+            "temperature_offset_k": 0.11892764705879699,
+            "temperature_sd_start_k": 1.6447436576327739
+          },
+          "via_retry": false
+        }
+      ],
+      "summary": {
+        "n_launched": 3,
+        "n_counted": 3,
+        "unclassified_failures": 0,
+        "status_counts": {
+          "scored": 3
+        },
+        "assessable": true,
+        "contacts": {
+          "ASP27 salt_bridge": {
+            "role": "primary",
+            "source": "literature",
+            "occupancy_per_counted_replica": [
+              0.9661,
+              1.0,
+              1.0
+            ],
+            "k_held": 3,
+            "n": 3,
+            "system_holds": true
+          }
+        },
+        "pose_kept": {
+          "k": 2,
+          "n": 3,
+          "median_nm_per_counted_replica": [
+            0.8648393719516292,
+            0.3428440544515212,
+            0.24414413046843025
+          ]
+        },
+        "no_excursion": {
+          "k": 2,
+          "n": 3
+        },
+        "flags": []
+      }
+    },
+    "VAL-006": {
+      "replicas": [
+        {
+          "system": "VAL-006",
+          "replica": 1,
+          "seed": 61031,
+          "workspace": "VAL-006_1HXW/run_output_v1_rep5ns_replica_01",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP25 hydrogen_bond": 0.994,
+            "ASP29 hydrogen_bond": 1.0
+          },
+          "contacts_held": {
+            "ASP25 hydrogen_bond": true,
+            "ASP29 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.20714561061133216,
+            "mean_nm": 0.20743036814548807,
+            "max_nm": 0.27757565679413787,
+            "final_nm": 0.20111526649381925,
+            "median_nm_all_ca_fit": 0.2065545853832524,
+            "pocket_residues": 64
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 998.8757982352942,
+            "density_settled_kg_m3": 999.2919837458908,
+            "density_drift_kg_m3": 0.4161855105966197,
+            "density_sd_start_kg_m3": 1.767323206880308,
+            "temperature_start_k": 299.8003318235294,
+            "temperature_offset_k": 0.19966817647059543,
+            "temperature_sd_start_k": 1.4074788492927481
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-006",
+          "replica": 2,
+          "seed": 61032,
+          "workspace": "VAL-006_1HXW/run_output_v1_rep5ns_replica_02",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP25 hydrogen_bond": 0.3792,
+            "ASP29 hydrogen_bond": 0.9062
+          },
+          "contacts_held": {
+            "ASP25 hydrogen_bond": false,
+            "ASP29 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.21260703128680308,
+            "mean_nm": 0.23990690230311368,
+            "max_nm": 0.3909649462150625,
+            "final_nm": 0.15099319927172977,
+            "median_nm_all_ca_fit": 0.22047323228587018,
+            "pocket_residues": 64
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 998.6579769607843,
+            "density_settled_kg_m3": 999.1637676277211,
+            "density_drift_kg_m3": 0.5057906669368322,
+            "density_sd_start_kg_m3": 1.519928405095048,
+            "temperature_start_k": 300.00631235294117,
+            "temperature_offset_k": 0.0063123529411655,
+            "temperature_sd_start_k": 1.2542104539889414
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-006",
+          "replica": 3,
+          "seed": 61033,
+          "workspace": "VAL-006_1HXW/run_output_v1_rep5ns_replica_03",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "ASP25 hydrogen_bond": 0.986,
+            "ASP29 hydrogen_bond": 0.9741
+          },
+          "contacts_held": {
+            "ASP25 hydrogen_bond": true,
+            "ASP29 hydrogen_bond": true
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.2363664383614365,
+            "mean_nm": 0.23696045770445068,
+            "max_nm": 0.27971003389036625,
+            "final_nm": 0.23107469894228022,
+            "median_nm_all_ca_fit": 0.24470532613298035,
+            "pocket_residues": 64
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 999.5087830784313,
+            "density_settled_kg_m3": 999.1921778014215,
+            "density_drift_kg_m3": 0.3166052770097849,
+            "density_sd_start_kg_m3": 2.4656393168488946,
+            "temperature_start_k": 299.8594629215686,
+            "temperature_offset_k": 0.14053707843140728,
+            "temperature_sd_start_k": 1.3669496521750426
+          },
+          "via_retry": false
+        }
+      ],
+      "summary": {
+        "n_launched": 3,
+        "n_counted": 3,
+        "unclassified_failures": 0,
+        "status_counts": {
+          "scored": 3
+        },
+        "assessable": true,
+        "contacts": {
+          "ASP25 hydrogen_bond": {
+            "role": "primary",
+            "source": "literature",
+            "occupancy_per_counted_replica": [
+              0.994,
+              0.3792,
+              0.986
+            ],
+            "k_held": 2,
+            "n": 3,
+            "system_holds": true
+          },
+          "ASP29 hydrogen_bond": {
+            "role": "primary",
+            "source": "literature",
+            "occupancy_per_counted_replica": [
+              1.0,
+              0.9062,
+              0.9741
+            ],
+            "k_held": 3,
+            "n": 3,
+            "system_holds": true
+          }
+        },
+        "pose_kept": {
+          "k": 3,
+          "n": 3,
+          "median_nm_per_counted_replica": [
+            0.20714561061133216,
+            0.21260703128680308,
+            0.2363664383614365
+          ]
+        },
+        "no_excursion": {
+          "k": 3,
+          "n": 3
+        },
+        "flags": []
+      }
+    },
+    "VAL-010": {
+      "replicas": [
+        {
+          "system": "VAL-010",
+          "replica": 1,
+          "seed": 61041,
+          "workspace": "VAL-010_4EY7/run_output_v1_rep5ns_replica_01",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "PHE295 hydrogen_bond": 0.996,
+            "TYR337 pi_cation": 0.0
+          },
+          "contacts_held": {
+            "PHE295 hydrogen_bond": true,
+            "TYR337 pi_cation": false
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.1509457817048288,
+            "mean_nm": 0.1595218452417848,
+            "max_nm": 0.25702365973648383,
+            "final_nm": 0.14247248472750712,
+            "median_nm_all_ca_fit": 0.1616452198412527,
+            "pocket_residues": 54
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1010.8056557058824,
+            "density_settled_kg_m3": 1010.5125302074633,
+            "density_drift_kg_m3": 0.29312549841904456,
+            "density_sd_start_kg_m3": 1.3322564071489114,
+            "temperature_start_k": 299.8839230784314,
+            "temperature_offset_k": 0.11607692156860594,
+            "temperature_sd_start_k": 0.9549004248898397
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-010",
+          "replica": 2,
+          "seed": 61042,
+          "workspace": "VAL-010_4EY7/run_output_v1_rep5ns_replica_02",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "PHE295 hydrogen_bond": 0.994,
+            "TYR337 pi_cation": 0.0
+          },
+          "contacts_held": {
+            "PHE295 hydrogen_bond": true,
+            "TYR337 pi_cation": false
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.20490872307691688,
+            "mean_nm": 0.20739849875282446,
+            "max_nm": 0.315876174597004,
+            "final_nm": 0.19471988293154277,
+            "median_nm_all_ca_fit": 0.21603056674815857,
+            "pocket_residues": 54
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1010.7070012941176,
+            "density_settled_kg_m3": 1010.4856555695246,
+            "density_drift_kg_m3": 0.22134572459299307,
+            "density_sd_start_kg_m3": 1.2944867559920754,
+            "temperature_start_k": 300.00579176470586,
+            "temperature_offset_k": 0.005791764705861624,
+            "temperature_sd_start_k": 1.0218785824994767
+          },
+          "via_retry": false
+        },
+        {
+          "system": "VAL-010",
+          "replica": 3,
+          "seed": 61043,
+          "workspace": "VAL-010_4EY7/run_output_v1_rep5ns_replica_03",
+          "retry": false,
+          "status": "scored",
+          "flags": [],
+          "run_exit": {
+            "exit_code": 0,
+            "class": "completed"
+          },
+          "frames": 501,
+          "protocol_verdict": "PROTOCOL_V1_VERIFIED",
+          "protocol_reason": null,
+          "occupancy": {
+            "PHE295 hydrogen_bond": 0.996,
+            "TYR337 pi_cation": 0.0
+          },
+          "contacts_held": {
+            "PHE295 hydrogen_bond": true,
+            "TYR337 pi_cation": false
+          },
+          "ligand_rmsd_nm": {
+            "frames": 501,
+            "median_nm": 0.2604757204257027,
+            "mean_nm": 0.26210844214752627,
+            "max_nm": 0.32213158286434973,
+            "final_nm": 0.27463898747970344,
+            "median_nm_all_ca_fit": 0.2814426211428442,
+            "pocket_residues": 54
+          },
+          "pose_kept": true,
+          "no_excursion": true,
+          "production_start": {
+            "density_start_kg_m3": 1010.6058038627451,
+            "density_settled_kg_m3": 1010.5939232696579,
+            "density_drift_kg_m3": 0.011880593087198577,
+            "density_sd_start_kg_m3": 1.6218021338073583,
+            "temperature_start_k": 299.8474478823529,
+            "temperature_offset_k": 0.1525521176470761,
+            "temperature_sd_start_k": 0.9336448420092854
+          },
+          "via_retry": false
+        }
+      ],
+      "summary": {
+        "n_launched": 3,
+        "n_counted": 3,
+        "unclassified_failures": 0,
+        "status_counts": {
+          "scored": 3
+        },
+        "assessable": true,
+        "contacts": {
+          "PHE295 hydrogen_bond": {
+            "role": "primary",
+            "source": "wwpdb_annotation",
+            "occupancy_per_counted_replica": [
+              0.996,
+              0.994,
+              0.996
+            ],
+            "k_held": 3,
+            "n": 3,
+            "system_holds": true
+          },
+          "TYR337 pi_cation": {
+            "role": "secondary",
+            "source": "wwpdb_annotation",
+            "occupancy_per_counted_replica": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "k_held": 0,
+            "n": 3,
+            "system_holds": false
+          }
+        },
+        "pose_kept": {
+          "k": 3,
+          "n": 3,
+          "median_nm_per_counted_replica": [
+            0.1509457817048288,
+            0.20490872307691688,
+            0.2604757204257027
+          ]
+        },
+        "no_excursion": {
+          "k": 3,
+          "n": 3
+        },
+        "flags": []
+      }
+    }
+  }
+}

@@ -1,0 +1,3143 @@
+benchmark: Validation F (DD-213) Population B Reference-Discrepancy Registry
+cohort_version: 1.0-frozen
+generated_date: '2026-09-06'
+temporal_window:
+  start: '2023-01-01T00:00:00Z'
+  end: '2025-12-31T23:59:59Z'
+description: Prospective registry for candidate complexes where Tier 1 (wwPDB CCD
+  ideal) and Tier 2 (deposited crystal coordinates) exhibit stereochemical discrepancy
+  (chiral centre handedness inversion or double-bond E/Z mismatch). Preserved for
+  secondary sensitivity analysis.
+total_registered_discrepancies: 138
+candidate_pool_size: 2485
+discrepancy_prevalence_pct: 5.55
+entries:
+- pdb_id: 7FC7
+  ccd_id: COA
+  uniprot_id: Q4QED0
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7U9D
+  ccd_id: M2R
+  uniprot_id: Q9UKL6
+  resolution: 2.18
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+- pdb_id: 7X4T
+  ccd_id: 2KH
+  uniprot_id: P0DSP3
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7XQL
+  ccd_id: GNP
+  uniprot_id: Q5ZSR1
+  resolution: 2.272
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7XWV
+  ccd_id: COA
+  uniprot_id: Q8RR28
+  resolution: 1.81
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7Y9G
+  ccd_id: POP
+  uniprot_id: A0AA82WP13
+  resolution: 2.18
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - Tet_CCW
+    - Tet_CCW
+    dep_stereocentres:
+    - Tet_CCW
+    - Tet_CW
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7YDO
+  ccd_id: 3PE
+  uniprot_id: Q10167
+  resolution: 1.58
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7YKV
+  ccd_id: IXK
+  uniprot_id: Q58241
+  resolution: 2.04
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7YW3
+  ccd_id: HQG
+  uniprot_id: Q86TN4
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 7ZG5
+  ccd_id: COA
+  uniprot_id: A0A0F6B5X3
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8A45
+  ccd_id: HTL
+  uniprot_id: B7V7R4
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8AK5
+  ccd_id: AR6
+  uniprot_id: Q8N6T7
+  resolution: 2.12
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8APQ
+  ccd_id: OA9
+  uniprot_id: A9WC36
+  resolution: 2.49
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 8AQ3
+  ccd_id: 6OU
+  uniprot_id: P23930
+  resolution: 2.395
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 8AVQ
+  ccd_id: UDX
+  uniprot_id: Q89410
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8B6K
+  ccd_id: DCP
+  uniprot_id: P21951
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8BCR
+  ccd_id: AT9
+  uniprot_id: A9LIE0
+  resolution: 1.9
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8BEO
+  ccd_id: TDK
+  uniprot_id: P0AEP7
+  resolution: 1.96
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8BQH
+  ccd_id: MGD
+  uniprot_id: Q72EJ0
+  resolution: 1.61
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8BR0
+  ccd_id: CH1
+  uniprot_id: A0A9P1NJI6
+  resolution: 2.218
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8BRN
+  ccd_id: R9X
+  uniprot_id: P80366
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8CIW
+  ccd_id: ZKK
+  uniprot_id: A0A1H5ILA2
+  resolution: 1.93
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8D0Q
+  ccd_id: 6CK
+  uniprot_id: Q9Y231
+  resolution: 1.39
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8DHU
+  ccd_id: 91P
+  uniprot_id: Q9VAW5
+  resolution: 2.295
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8DIO
+  ccd_id: 91P
+  uniprot_id: A0A8M9P457
+  resolution: 2.3
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8DMR
+  ccd_id: AR6
+  uniprot_id: Q5ZSJ1
+  resolution: 1.86
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8DMT
+  ccd_id: AR6
+  uniprot_id: Q9W2W5
+  resolution: 2.28
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8ELF
+  ccd_id: XP4
+  uniprot_id: Q6DYE4
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - Tet_CW
+    dep_stereocentres:
+    - R
+    - Tet_CCW
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8FV8
+  ccd_id: GTF
+  uniprot_id: P0A7E5
+  resolution: 2.05
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8G0U
+  ccd_id: YHQ
+  uniprot_id: J9VFT1
+  resolution: 1.9
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8G2L
+  ccd_id: NAJ
+  uniprot_id: P00327
+  resolution: 1.42
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - Tet_CW
+    - Tet_CW
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - Tet_CCW
+    - Tet_CCW
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8GB1
+  ccd_id: YWI
+  uniprot_id: Q9Y3Z3
+  resolution: 2.46
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8GR9
+  ccd_id: COA
+  uniprot_id: P08679
+  resolution: 1.48
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8H2J
+  ccd_id: 4BW
+  uniprot_id: A0A1C8HPQ3
+  resolution: 2.4
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8H53
+  ccd_id: 4AD
+  uniprot_id: O43776
+  resolution: 2.16
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8HAP
+  ccd_id: NA7
+  uniprot_id: Q976X5
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8HRV
+  ccd_id: DUP
+  uniprot_id: O25536
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8I3Y
+  ccd_id: SCA
+  uniprot_id: Q386P1
+  resolution: 2.4
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8IDW
+  ccd_id: AN2
+  uniprot_id: A0A7Z7PMX0
+  resolution: 2.304
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8ILD
+  ccd_id: DGT
+  uniprot_id: P42494
+  resolution: 2.25
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8IQD
+  ccd_id: DCP
+  uniprot_id: A0A0C5B022
+  resolution: 2.39
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8IXV
+  ccd_id: RZO
+  uniprot_id: O00481
+  resolution: 1.72
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    dep_stereocentres:
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+- pdb_id: 8JE4
+  ccd_id: PIS
+  uniprot_id: A0A372DCN7
+  resolution: 2.19
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8JGQ
+  ccd_id: UG3
+  uniprot_id: Q9RYW9
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    - r
+    dep_stereocentres:
+    - '?'
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8JNC
+  ccd_id: E5I
+  uniprot_id: A0A0B4ZV78
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 8JNP
+  ccd_id: EIA
+  uniprot_id: A0AAJ6N6I0
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 8JRD
+  ccd_id: COA
+  uniprot_id: P24826
+  resolution: 1.83
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8KGB
+  ccd_id: GST
+  uniprot_id: C1K5M2
+  resolution: 2.32
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 8OOV
+  ccd_id: PAP
+  uniprot_id: P15531
+  resolution: 1.7
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8ORV
+  ccd_id: VZ6
+  uniprot_id: A0A7H0DNF0
+  resolution: 1.65
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8P0O
+  ccd_id: GDU
+  uniprot_id: A0A0M5J8N3
+  resolution: 1.76
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8P8C
+  ccd_id: X5T
+  uniprot_id: P28907
+  resolution: 1.653
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - r
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - r
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8PIE
+  ccd_id: 7QT
+  uniprot_id: P22392
+  resolution: 1.9
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8Q23
+  ccd_id: MYA
+  uniprot_id: P30419
+  resolution: 1.9
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8Q9W
+  ccd_id: GNP
+  uniprot_id: O43148
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8QC7
+  ccd_id: CDM
+  uniprot_id: P62615
+  resolution: 2.03
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8QH7
+  ccd_id: AP0
+  uniprot_id: O66841
+  resolution: 1.85
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8QPL
+  ccd_id: F42
+  uniprot_id: Q58929
+  resolution: 1.9
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8QZI
+  ccd_id: COA
+  uniprot_id: P96202
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8R2V
+  ccd_id: PTY
+  uniprot_id: M2PH20
+  resolution: 1.78
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8R2Z
+  ccd_id: XR9
+  uniprot_id: W1DN50
+  resolution: 1.1
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - '?'
+    - '?'
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8R30
+  ccd_id: XR3
+  uniprot_id: Q2PUH3
+  resolution: 0.85
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - '?'
+    - '?'
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8R66
+  ccd_id: Y65
+  uniprot_id: I2C645
+  resolution: 2.23
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8R7O
+  ccd_id: YGC
+  uniprot_id: Q7Z6Z7
+  resolution: 1.36
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8RDA
+  ccd_id: A1H1A
+  uniprot_id: TARGET_UNKNOWN_8RDA
+  resolution: 2.29
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8RPA
+  ccd_id: AP5
+  uniprot_id: A0A1D6E5Z5
+  resolution: 2.261
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8RPL
+  ccd_id: 6R9
+  uniprot_id: A0A535FEC2
+  resolution: 2.37
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8RSM
+  ccd_id: AR6
+  uniprot_id: P0DN70
+  resolution: 1.87
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8S1T
+  ccd_id: 4KX
+  uniprot_id: A0A1N6PSP5
+  resolution: 1.45
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8S84
+  ccd_id: XG4
+  uniprot_id: D0VWU9
+  resolution: 2.35
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8SCG
+  ccd_id: DGT
+  uniprot_id: D9N168
+  resolution: 2.0
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8SU8
+  ccd_id: GNP
+  uniprot_id: P61224
+  resolution: 2.01
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8SWQ
+  ccd_id: DIH
+  uniprot_id: Q6CSZ6
+  resolution: 1.979
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8T5Y
+  ccd_id: CMP
+  uniprot_id: A0ACD6BAU9
+  resolution: 1.44
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8TYV
+  ccd_id: I8P
+  uniprot_id: Q9UBH6
+  resolution: 1.85
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8V2K
+  ccd_id: PLI
+  uniprot_id: P28796
+  resolution: 1.81
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres: []
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+- pdb_id: 8V3N
+  ccd_id: A1AAG
+  uniprot_id: Q8NDL9
+  resolution: 2.3
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8V6S
+  ccd_id: YG8
+  uniprot_id: A0A7Y5Z1U6
+  resolution: 1.6
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8V8M
+  ccd_id: COA
+  uniprot_id: A0A8T0PQ54
+  resolution: 1.82
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8V9I
+  ccd_id: A1AAN
+  uniprot_id: Q9RUB5
+  resolution: 1.981
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8VFD
+  ccd_id: A1ACD
+  uniprot_id: P06746
+  resolution: 2.1
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8W6P
+  ccd_id: YA4
+  uniprot_id: P70158
+  resolution: 1.91
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8W9S
+  ccd_id: US6
+  uniprot_id: O52542
+  resolution: 2.09
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 8WDQ
+  ccd_id: IPD
+  uniprot_id: Q9HXI4
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8WO2
+  ccd_id: WN9
+  uniprot_id: P56456
+  resolution: 2.34
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8XJQ
+  ccd_id: PPS
+  uniprot_id: A0A2P4SYK2
+  resolution: 1.78
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8XOC
+  ccd_id: GDU
+  uniprot_id: A0A5D0ENI3
+  resolution: 1.87
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8YE0
+  ccd_id: PIS
+  uniprot_id: A0A551Z2V8
+  resolution: 1.94
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8YP5
+  ccd_id: 1FM
+  uniprot_id: P45985
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+- pdb_id: 8ZA7
+  ccd_id: AR6
+  uniprot_id: Q8YAQ1
+  resolution: 1.65
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8ZKA
+  ccd_id: A1L14
+  uniprot_id: P23234
+  resolution: 1.95
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    dep_stereocentres:
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+- pdb_id: 8ZWR
+  ccd_id: UPF
+  uniprot_id: Q9Y2C3
+  resolution: 1.94
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9AXJ
+  ccd_id: 4LM
+  uniprot_id: Q47ST9
+  resolution: 1.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres: []
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 9B4Q
+  ccd_id: GNP
+  uniprot_id: P62070
+  resolution: 1.46
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9BWL
+  ccd_id: COA
+  uniprot_id: A0A6P2QLT8
+  resolution: 2.1
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9CVA
+  ccd_id: A12
+  uniprot_id: Q9H477
+  resolution: 1.6
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9DBJ
+  ccd_id: A1A3G
+  uniprot_id: TARGET_UNKNOWN_9DBJ
+  resolution: 2.41
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9DDR
+  ccd_id: TTP
+  uniprot_id: Q9UNA4
+  resolution: 2.15
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9DQ7
+  ccd_id: 6V0
+  uniprot_id: O51114
+  resolution: 2.11
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9E4W
+  ccd_id: 4BW
+  uniprot_id: B6V2Y3
+  resolution: 2.08
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9EFN
+  ccd_id: PTY
+  uniprot_id: P33324
+  resolution: 1.75
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9EIB
+  ccd_id: Y65
+  uniprot_id: TARGET_UNKNOWN_9EIB
+  resolution: 1.67
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9EPN
+  ccd_id: AGS
+  uniprot_id: P76339
+  resolution: 1.7
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9FOL
+  ccd_id: COA
+  uniprot_id: Q5P688
+  resolution: 1.8
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9FPP
+  ccd_id: F42
+  uniprot_id: P96809
+  resolution: 2.35
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9G97
+  ccd_id: LOP
+  uniprot_id: P0AAA7
+  resolution: 2.31
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+- pdb_id: 9GJZ
+  ccd_id: AT9
+  uniprot_id: K0BRZ6
+  resolution: 1.74
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9HJG
+  ccd_id: A1IVH
+  uniprot_id: P21589
+  resolution: 2.31
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    dep_stereocentres:
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9HQB
+  ccd_id: 3E9
+  uniprot_id: A0ABX8UAC6
+  resolution: 1.85
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 9HQD
+  ccd_id: 3E9
+  uniprot_id: A7NH01
+  resolution: 1.8
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 9HS1
+  ccd_id: 0O2
+  uniprot_id: P0ADR8
+  resolution: 2.36
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9I2O
+  ccd_id: MGT
+  uniprot_id: Q6DNL8
+  resolution: 1.72
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9I2U
+  ccd_id: SFC
+  uniprot_id: O06543
+  resolution: 2.17
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9IAF
+  ccd_id: RFP
+  uniprot_id: A0A653FGA6
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Unknown:NoValue
+    - Unknown:NoValue
+    - Unknown:NoValue
+    - Unknown:NoValue
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 9IBA
+  ccd_id: RFP
+  uniprot_id: O87490
+  resolution: 1.4
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    - '?'
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Unknown:NoValue
+    - Unknown:NoValue
+    - Unknown:NoValue
+    - Unknown:NoValue
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 9IGQ
+  ccd_id: 6YY
+  uniprot_id: P0DY74
+  resolution: 1.7
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - r
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9IH0
+  ccd_id: A1I43
+  uniprot_id: Q8IW75
+  resolution: 2.26
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9IL7
+  ccd_id: A1L2O
+  uniprot_id: P52682
+  resolution: 2.4
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+- pdb_id: 9IOQ
+  ccd_id: A1AEP
+  uniprot_id: Q6XGD4
+  resolution: 1.999
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9IXR
+  ccd_id: CTJ
+  uniprot_id: Q6QJ55
+  resolution: 2.19
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 9J6E
+  ccd_id: COA
+  uniprot_id: Q7CTU0
+  resolution: 2.15
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9JHZ
+  ccd_id: CAA
+  uniprot_id: C7H5K9
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9KN2
+  ccd_id: RDF
+  uniprot_id: Q7MXL5
+  resolution: 2.04
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9MGS
+  ccd_id: COA
+  uniprot_id: D7R512
+  resolution: 2.1
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9NTN
+  ccd_id: COA
+  uniprot_id: TARGET_UNKNOWN_9NTN
+  resolution: 2.43
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9NWN
+  ccd_id: ZAN
+  uniprot_id: A0A426EXS8
+  resolution: 2.28
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9OMJ
+  ccd_id: GFB
+  uniprot_id: A0A6P1C6J0
+  resolution: 1.6
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 9R08
+  ccd_id: FPS
+  uniprot_id: Q96E22
+  resolution: 2.4
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+- pdb_id: 9RS2
+  ccd_id: A1JI6
+  uniprot_id: A0A561SAF2
+  resolution: 2.3
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - S
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans
+- pdb_id: 7WG0
+  ccd_id: MNH
+  uniprot_id: P14779
+  resolution: 2.2
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres:
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8JZG
+  ccd_id: SAM
+  uniprot_id: Q9K5E4
+  resolution: 2.39
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8RNN
+  ccd_id: PDN
+  uniprot_id: TARGET_UNKNOWN_8RNN
+  resolution: 1.58
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    ccd_stereo_bonds:
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+- pdb_id: 8T5W
+  ccd_id: E4Z
+  uniprot_id: C3W5S0
+  resolution: 1.65
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8VCW
+  ccd_id: SAM
+  uniprot_id: A5ZUL4
+  resolution: 1.35
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    - S
+    - S
+    - S
+    - S
+    dep_stereocentres:
+    - R
+    - R
+    - R
+    - S
+    - S
+    - S
+    ccd_stereo_bonds: []
+    dep_stereo_bonds: []
+- pdb_id: 8XF0
+  ccd_id: CYC
+  uniprot_id: A0AAT8XUK1
+  resolution: 2.5
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres:
+    - R
+    - R
+    dep_stereocentres:
+    - R
+    - R
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+- pdb_id: 9DOS
+  ccd_id: A1A8V
+  uniprot_id: TARGET_UNKNOWN_9DOS
+  resolution: 2.33
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres: []
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    dep_stereo_bonds:
+    - Specified:Bond_Trans
+- pdb_id: 9DRI
+  ccd_id: A1BC7
+  uniprot_id: A0A8H4HX52
+  resolution: 1.85
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres: []
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+- pdb_id: 9DS0
+  ccd_id: A1BDC
+  uniprot_id: Q4WYY5
+  resolution: 2.14
+  conflict_type: STEREOCHEMISTRY_DISCREPANCY
+  details:
+    ccd_stereocentres: []
+    dep_stereocentres: []
+    ccd_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    dep_stereo_bonds:
+    - Specified:Bond_Cis
+    - Specified:Bond_Trans
+    - Specified:Bond_Trans

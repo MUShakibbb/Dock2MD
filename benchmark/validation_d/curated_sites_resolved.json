@@ -1,0 +1,272 @@
+{
+  "cox2": {
+    "target": "cox2",
+    "n_curated": 7,
+    "n_resolved": 6,
+    "residue_keys": [
+      "A:ALA33",
+      "A:HIS356",
+      "A:HIS386",
+      "A:LEU531",
+      "A:PRO389",
+      "A:THR118"
+    ],
+    "unresolved_resnums": [
+      607
+    ]
+  },
+  "hiv1pr": {
+    "target": "hiv1pr",
+    "n_curated": 1,
+    "n_resolved": 1,
+    "residue_keys": [
+      "A:ASP25"
+    ],
+    "unresolved_resnums": []
+  },
+  "itk": {
+    "target": "itk",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:ASP482",
+      "A:ILE369",
+      "A:LYS391"
+    ],
+    "unresolved_resnums": []
+  },
+  "pde5": {
+    "target": "pde5",
+    "n_curated": 6,
+    "n_resolved": 6,
+    "residue_keys": [
+      "A:ASP654",
+      "A:ASP764",
+      "A:GLN817",
+      "A:HIS613",
+      "A:HIS617",
+      "A:HIS653"
+    ],
+    "unresolved_resnums": []
+  },
+  "rock-1": {
+    "target": "rock-1",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:ASP198",
+      "A:ILE82",
+      "A:LYS105"
+    ],
+    "unresolved_resnums": []
+  },
+  "pygl-out": {
+    "target": "pygl-out",
+    "n_curated": 5,
+    "n_resolved": 5,
+    "residue_keys": [
+      "A:ARG310",
+      "A:ARG43",
+      "A:ASP76",
+      "B:ASN44",
+      "B:VAL45"
+    ],
+    "unresolved_resnums": []
+  },
+  "thrombin": {
+    "target": "thrombin",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "H:ASP102",
+      "H:HIS57",
+      "H:SER195"
+    ],
+    "unresolved_resnums": []
+  },
+  "p38-alpha": {
+    "target": "p38-alpha",
+    "n_curated": 5,
+    "n_resolved": 5,
+    "residue_keys": [
+      "A:ASP168",
+      "A:GLU71",
+      "A:LYS53",
+      "A:MET109",
+      "A:VAL30"
+    ],
+    "unresolved_resnums": []
+  },
+  "erbb2": {
+    "target": "erbb2",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:ASP845",
+      "A:LEU726",
+      "A:LYS753"
+    ],
+    "unresolved_resnums": []
+  },
+  "hmgr": {
+    "target": "hmgr",
+    "n_curated": 10,
+    "n_resolved": 7,
+    "residue_keys": [
+      "C:ASP653",
+      "C:ASP767",
+      "C:LYS691",
+      "C:SER626",
+      "C:VAL720",
+      "D:GLU559",
+      "D:SER565"
+    ],
+    "unresolved_resnums": [
+      865,
+      866,
+      870
+    ]
+  },
+  "igf1r": {
+    "target": "igf1r",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:TYR1135",
+      "A:VAL1005",
+      "A:VAL1033"
+    ],
+    "unresolved_resnums": []
+  },
+  "pnp": {
+    "target": "pnp",
+    "n_curated": 10,
+    "n_resolved": 10,
+    "residue_keys": [
+      "A:ALA116",
+      "A:ARG84",
+      "A:ASN243",
+      "A:GLU201",
+      "A:HIS257",
+      "A:HIS64",
+      "A:MET219",
+      "A:SER220",
+      "A:SER33",
+      "A:TYR88"
+    ],
+    "unresolved_resnums": []
+  },
+  "prkcq": {
+    "target": "prkcq",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:ASP504",
+      "A:LEU386",
+      "A:LYS409"
+    ],
+    "unresolved_resnums": []
+  },
+  "parp-1": {
+    "target": "parp-1",
+    "n_curated": 5,
+    "n_resolved": 5,
+    "residue_keys": [
+      "A:ARG217",
+      "A:GLU327",
+      "A:GLY210",
+      "A:HIS201",
+      "A:SER243"
+    ],
+    "unresolved_resnums": []
+  },
+  "mdm2": {
+    "target": "mdm2",
+    "n_curated": 12,
+    "n_resolved": 12,
+    "residue_keys": [
+      "A:ASP46",
+      "A:ASP80",
+      "A:ASP84",
+      "A:CYS77",
+      "A:GLY42",
+      "A:GLY83",
+      "A:LEU38",
+      "A:LEU57",
+      "A:LYS45",
+      "A:LYS51",
+      "A:TYR56",
+      "A:VAL41"
+    ],
+    "unresolved_resnums": []
+  },
+  "bcl2": {
+    "target": "bcl2",
+    "n_curated": 7,
+    "n_resolved": 7,
+    "residue_keys": [
+      "B:ALA108",
+      "B:GLU111",
+      "B:GLY153",
+      "B:HIS143",
+      "B:MET136",
+      "B:PHE112",
+      "B:THR146"
+    ],
+    "unresolved_resnums": []
+  },
+  "er-beta": {
+    "target": "er-beta",
+    "n_curated": 3,
+    "n_resolved": 3,
+    "residue_keys": [
+      "A:ARG346",
+      "A:GLU305",
+      "A:HIS475"
+    ],
+    "unresolved_resnums": []
+  },
+  "gr": {
+    "target": "gr",
+    "n_curated": 5,
+    "n_resolved": 5,
+    "residue_keys": [
+      "A:ARG611",
+      "A:ASN564",
+      "A:GLN570",
+      "A:GLN642",
+      "A:THR739"
+    ],
+    "unresolved_resnums": []
+  },
+  "alr2": {
+    "target": "alr2",
+    "n_curated": 10,
+    "n_resolved": 10,
+    "residue_keys": [
+      "A:ASP43",
+      "A:CYS298",
+      "A:HIS110",
+      "A:LYS77",
+      "A:PHE122",
+      "A:TRP111",
+      "A:TRP20",
+      "A:TRP219",
+      "A:TRP79",
+      "A:TYR48"
+    ],
+    "unresolved_resnums": []
+  },
+  "vegfr1": {
+    "target": "vegfr1",
+    "n_curated": 4,
+    "n_resolved": 4,
+    "residue_keys": [
+      "A:ASP1022",
+      "A:ASP1040",
+      "A:LYS861",
+      "A:PHE1041"
+    ],
+    "unresolved_resnums": []
+  }
+}

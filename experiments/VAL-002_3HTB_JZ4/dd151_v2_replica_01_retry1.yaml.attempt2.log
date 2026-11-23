@@ -1,0 +1,57 @@
+[1/6] Loading docked ligand pose...
+INFO: Detected ligand residue: JZ4 (chain A, residue 167)
+[00:47:19] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (GAFF2)...
+[2/6] Ligand parameterization (GAFF2)... done (4.4s)
+[3/6] System preparation (topology merge, solvation, neutralization)...
+[3/6] System preparation (topology merge, solvation, neutralization)... done (0.8s)
+[4/6] Molecular dynamics (em/nvt/npt/production)...
+[4/6] Molecular dynamics (em/nvt/npt/production)... failed (837.3s)
+ERROR: Dock2MD failed: mdrun exited 1 for stage 'solvent_relax'.
+stdout:
+
+stderr:
+                      :-) GROMACS - gmx mdrun, 2026.3 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v2_dd151_replica_01_retry1/sim
+Command line:
+  gmx mdrun -deffnm /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v2_dd151_replica_01_retry1/sim/solvent_relax -nt 8
+
+Reading file /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/run_output_v2_dd151_replica_01_retry1/sim/solvent_relax.tpr, VERSION 2026.3 (single precision)
+Changing nstlist from 20 to 80, rlist from 1.223 to 1.322
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+Using 1 MPI thread
+Using 8 OpenMP threads 
+
+
+NOTE: The number of threads is not equal to the number of (logical) cpus
+      and the -pin option is set to auto: will not pin threads to cpus.
+      This can lead to significant performance degradation.
+      Consider using -pin on (and -pinoffset in case you run multiple jobs).
+starting mdrun 'Protein in water'
+125000 steps,    250.0 ps.
+
+
+Received the TERM signal, stopping within 80 steps
+
+
+               Core t (s)   Wall t (s)        (%)
+       Time:     6391.213      798.903      800.0
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:        7.700        3.117       22.440            2.451 
+
+GROMACS reminds you: "Wait a Minute, aren't You.... ? (gunshots) Yeah." (Bodycount)
+
+
+Execution Environment
+----------------------
+Engine: GROMACS
+GPU-capable build: No
+Device preference: auto
+Resolved execution: runtime-selected by GROMACS
+Threads: 8

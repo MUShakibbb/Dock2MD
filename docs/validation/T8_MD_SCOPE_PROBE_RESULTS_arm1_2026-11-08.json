@@ -1,0 +1,944 @@
+{
+ "study": "T8 MD-side scope probe (preparation only)",
+ "complete": true,
+ "tree_sha": "3d24fc94de8009dd0193b8bd0b1c605eadcdeec2",
+ "src_dirty": false,
+ "dock2md_file": "/home/mushakibbb/Gromacs/claude/.claude/worktrees/t8-md-scope-probe/src/dock2md/__init__.py",
+ "script_sha256": "512d321d7820035739518f6eb017cbbf65380dac632550f24665f08009c72860",
+ "gmx": "/usr/local/gromacs/bin/gmx",
+ "python": "3.12.13",
+ "results": [
+  {
+   "class": "apo protein",
+   "entry": "1LYZ",
+   "template": "apo",
+   "ligand": null,
+   "inputs": {
+    "receptor.pdb": {
+     "url": "https://files.rcsb.org/download/1LYZ.pdb",
+     "sha256": "28e95e819d4e0fc48acdf44209e37ba06f5c9d5d93d9950d67a760b32964326e",
+     "bytes": 145962
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "apo",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1LYZ"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.7
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_apo.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 3.1
+    }
+   ],
+   "input_composition": {
+    "water": 101,
+    "protein": 129,
+    "nucleic": 0,
+    "other": {},
+    "chains": 1
+   },
+   "template_file_sha256": "daf8b5b1615cf5e2f3208bf42d20acc8aa9d6747d2fa5368daa151735c7b87ff",
+   "end_files": {
+    "receptor.top": true,
+    "system_ions.gro": true,
+    "system_em.tpr": true
+   },
+   "end_point": true,
+   "solute_file": "ws/prep/receptor_processed.gro",
+   "output_composition": {
+    "water": 101,
+    "protein": 129,
+    "nucleic": 0,
+    "other": {}
+   },
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "ran, nothing absent",
+   "scope_phrases_hit": [],
+   "last_lines": [
+    "  coordinates: /mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1LYZ/ws/prep/system_ions.gro",
+    "  force field: GAFF2  (water model: tip3p)",
+    "  net charge:  declared +8.00 e, actual +0.00 e (after neutralization)",
+    "  ions added:  0 NA, 8 CL",
+    "",
+    "This topology/coordinate pair is ready for your own mdrun invocation (or `dock2md md run` for Dock2MD's own em/nvt/npt/production pipeline against this same workspace)."
+   ]
+  },
+  {
+   "class": "heme enzyme",
+   "entry": "1A6M",
+   "template": "standard",
+   "ligand": "HEM",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/1A6M.pdb",
+     "sha256": "e13d8d4c0def951f3b715e1980081d30fa7b8a4bb9cfa127c88d4b2b8bc9f7a7",
+     "bytes": 288684
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/HEM_ideal.sdf",
+     "sha256": "e30f0722b52b64c0972a6af2ab44664753fce574309a7234835800ad6040f7b5",
+     "bytes": 5383
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1A6M"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.7
+    }
+   ],
+   "input_composition": {
+    "water": 186,
+    "protein": 151,
+    "nucleic": 0,
+    "other": {
+     "SO4": 2,
+     "HEM": 1,
+     "OXY": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [],
+   "last_lines": [
+    "  a readable .sdf file holding one molecule",
+    "Found:",
+    "  unreadable, or chemically invalid",
+    "Suggestion:",
+    "  Check the file opens in your own tooling and holds exactly one molecule.",
+    "DOCK2MD_OUTCOME: typed_error LigandDetectionError"
+   ]
+  },
+  {
+   "class": "two ligands, NADP cofactor",
+   "entry": "1RX2",
+   "template": "standard",
+   "ligand": "FOL",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/1RX2.pdb",
+     "sha256": "9958d393f69be7a3eec019cb7caa33291e995feef8b3f670bfee42b0ec40ccd7",
+     "bytes": 162729
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/FOL_ideal.sdf",
+     "sha256": "c73eb52962cf94c57f9487fae96c1d6533a72fdebaceecf023498b600fe5b092",
+     "bytes": 3584
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1RX2"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.8
+    }
+   ],
+   "input_composition": {
+    "water": 153,
+    "protein": 159,
+    "nucleic": 0,
+    "other": {
+     "MN": 1,
+     "FOL": 1,
+     "BME": 1,
+     "NAP": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "NAP"
+   ],
+   "last_lines": [
+    "  32 heavy atoms matching reference",
+    "Found:",
+    "  48 heavy atoms in complex",
+    "Suggestion:",
+    "  Verify the reference ligand is the identical chemical entity as the complex ligand.",
+    "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+   ]
+  },
+  {
+   "class": "phosphorylated residue",
+   "entry": "1ATP",
+   "template": "standard",
+   "ligand": "ATP",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/1ATP.pdb",
+     "sha256": "5ee1528569a18ad723092ec8b1cd7776af23fd3c5028f0e4074546d4a91e36a2",
+     "bytes": 299538
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/ATP_ideal.sdf",
+     "sha256": "49771f22888401cca960f46ba8fede47afa71ead3b9643efe5385d78e94c8d81",
+     "bytes": 3312
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1ATP"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.6
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 67.7
+    }
+   ],
+   "input_composition": {
+    "water": 103,
+    "protein": 354,
+    "nucleic": 0,
+    "other": {
+     "TPO": 1,
+     "SEP": 1,
+     "MN": 2,
+     "ATP": 1
+    },
+    "chains": 2
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [],
+   "last_lines": [
+    "  a metal model able to represent a ligand-coordinated site",
+    "Found:",
+    "  'nonbonded-point-charge' -- a single-atom nonbonded point charge with no bonded terms",
+    "Suggestion:",
+    "  No validated bonded/cationic-dummy/12-6-4 model is available in Dock2MD yet (DD-201 \u00a79). To proceed anyway under the nonbonded model, with the limitation recorded in the run provenance, set 'metal_site.policy: acknowledge' in your MD workflow YAML. Do not interpret coordination results from such a",
+    "DOCK2MD_OUTCOME: typed_error MetalCoordinationError"
+   ]
+  },
+  {
+   "class": "selenomethionine",
+   "entry": "1MWR",
+   "template": "apo",
+   "ligand": null,
+   "inputs": {
+    "receptor.pdb": {
+     "url": "https://files.rcsb.org/download/1MWR.pdb",
+     "sha256": "b571ced5071ee682057ba2ab814d9f01086b703a2d2fc5a665824b26b2118f19",
+     "bytes": 919350
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "apo",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1MWR"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_apo.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.6
+    }
+   ],
+   "input_composition": {
+    "water": 8,
+    "protein": 1223,
+    "nucleic": 0,
+    "other": {
+     "MSE": 30,
+     "CD": 4,
+     "CL": 4
+    },
+    "chains": 2
+   },
+   "template_file_sha256": "daf8b5b1615cf5e2f3208bf42d20acc8aa9d6747d2fa5368daa151735c7b87ff",
+   "end_files": {
+    "receptor.top": false,
+    "system_ions.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [],
+   "last_lines": [
+    "",
+    "$ /home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md md prepare md_apo.yaml --workspace ws --gmx-bin /usr/local/gromacs/bin/gmx",
+    "[1/1] System preparation (receptor box, solvation, neutralization)...",
+    "[1/1] System preparation (receptor box, solvation, neutralization)... failed (0.0s)",
+    "ERROR: Dock2MD failed: The receptor has 7 gap(s) where residues are missing from the chain: chain A LYS 87 -> ARG 94 (5.1 A); chain A ASP 304 -> SER 306 (3.5 A); chain A ILE 503 -> LEU 508 (8.4 A); chain A LYS 604 -> ARG 612 (9.2 A); chain B LYS 87 -> ARG 94 (5.5 A); chain B ASP 304 -> SER 306 (3.1 ",
+    "DOCK2MD_OUTCOME: typed_error PreparationError"
+   ]
+  },
+  {
+   "class": "glycoprotein",
+   "entry": "2BAT",
+   "template": "standard",
+   "ligand": "SIA",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/2BAT.pdb",
+     "sha256": "dd7791f1d2a923923b1dece3ab8696b9a0443e8c1487a6f6ad441564dbb96bf1",
+     "bytes": 345384
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/SIA_ideal.sdf",
+     "sha256": "24c952771a239f5ff652dd4b962efb1f0b7f011fcc1a73c8ac6fdd431ff25773",
+     "bytes": 2798
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/2BAT"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 1.1
+    }
+   ],
+   "input_composition": {
+    "water": 116,
+    "protein": 388,
+    "nucleic": 0,
+    "other": {
+     "NAG": 7,
+     "BMA": 2,
+     "MAN": 4,
+     "NGK": 1,
+     "FUL": 1,
+     "SIA": 1,
+     "CA": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "BMA",
+    "MAN",
+    "NGK",
+    "FUL"
+   ],
+   "last_lines": [
+    "  C:BMA:3 (11 heavy atoms)",
+    "  C:MAN:4 (11 heavy atoms)",
+    "  C:MAN:5 (11 heavy atoms)",
+    "  C:MAN:6 (11 heavy atoms)",
+    "Pass --ligand-resname explicitly (prepare-complex/validate-docking), or the equivalent per-command override (md run's ligand.resname / charmm_gui_ligand_resname).",
+    "DOCK2MD_OUTCOME: typed_error LigandDetectionError"
+   ]
+  },
+  {
+   "class": "nucleic-acid complex",
+   "entry": "1TUP",
+   "template": "apo",
+   "ligand": null,
+   "inputs": {
+    "receptor.pdb": {
+     "url": "https://files.rcsb.org/download/1TUP.pdb",
+     "sha256": "e4fe9eaa33d05b46e627444ab152f1b21ed9e983ba25b5e64ca593ac3878f634",
+     "bytes": 530469
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "apo",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1TUP"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_apo.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.7
+    }
+   ],
+   "input_composition": {
+    "water": 384,
+    "protein": 585,
+    "nucleic": 42,
+    "other": {
+     "ZN": 3
+    },
+    "chains": 5
+   },
+   "template_file_sha256": "daf8b5b1615cf5e2f3208bf42d20acc8aa9d6747d2fa5368daa151735c7b87ff",
+   "end_files": {
+    "receptor.top": true,
+    "system_ions.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "DNA",
+    "DT"
+   ],
+   "last_lines": [
+    "",
+    "For more information and tips for troubleshooting, please check the GROMACS",
+    "website at https://manual.gromacs.org/current/user-guide/run-time-errors.html",
+    "-------------------------------------------------------",
+    "",
+    "DOCK2MD_OUTCOME: typed_error PreparationError"
+   ]
+  },
+  {
+   "class": "membrane protein",
+   "entry": "2RH1",
+   "template": "standard",
+   "ligand": "CAU",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/2RH1.pdb",
+     "sha256": "4e993acc81ac58b2cd1a18f84060c98a9742c308cd69687323a0417308a14144",
+     "bytes": 376488
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/CAU_ideal.sdf",
+     "sha256": "bf6f00c954bc0ee44558e7af96cef45c5ae762e577a7194d7103a4e88f12962d",
+     "bytes": 3108
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/2RH1"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.6
+    }
+   ],
+   "input_composition": {
+    "water": 48,
+    "protein": 442,
+    "nucleic": 0,
+    "other": {
+     "GLC": 2,
+     "SO4": 6,
+     "CAU": 1,
+     "BU1": 2,
+     "ACM": 1,
+     "CLR": 3,
+     "PLM": 1,
+     "12P": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "CLR"
+   ],
+   "last_lines": [
+    "  A:CLR:413 (28 heavy atoms)",
+    "  A:CLR:414 (28 heavy atoms)",
+    "  B:GLC:1 (12 heavy atoms)",
+    "  B:GLC:2 (11 heavy atoms)",
+    "Pass --ligand-resname explicitly (prepare-complex/validate-docking), or the equivalent per-command override (md run's ligand.resname / charmm_gui_ligand_resname).",
+    "DOCK2MD_OUTCOME: typed_error LigandDetectionError"
+   ]
+  },
+  {
+   "class": "covalent inhibitor",
+   "entry": "2J5F",
+   "template": "standard",
+   "ligand": "DJK",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/2J5F.pdb",
+     "sha256": "15ad37c3a732a5f27a1f72e2e531e8fc509f3ddcbf98c7e771eb5547f063ba87",
+     "bytes": 256122
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/DJK_ideal.sdf",
+     "sha256": "75a131ee208fd5ce8edf467b98720f0165708180f344d3a1830b1221c7cc347a",
+     "bytes": 2564
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/2J5F"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.5
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": -1.9
+    }
+   ],
+   "input_composition": {
+    "water": 58,
+    "protein": 309,
+    "nucleic": 0,
+    "other": {
+     "DJK": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "covalent",
+    "LINK",
+    "DJK"
+   ],
+   "last_lines": [
+    "[1/3] Loading docked ligand pose... failed (0.0s)",
+    "ERROR: Dock2MD failed: No automatic ligand candidate found in '/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/2J5F/complex.pdb'. Every HETATM residue considered was excluded:",
+    "  58 water molecule(s) excluded",
+    "  A:DJK:3021: excluded (covalently connected to the protein (LINK/CONECT) -- not automatically selected in v1)",
+    "Pass --ligand-resname explicitly (prepare-complex/validate-docking), or the equivalent per-command override (md run's ligand.resname / charmm_gui_ligand_resname).",
+    "DOCK2MD_OUTCOME: typed_error LigandDetectionError"
+   ]
+  },
+  {
+   "class": "iron-sulfur cluster",
+   "entry": "1FD2",
+   "template": "apo",
+   "ligand": null,
+   "inputs": {
+    "receptor.pdb": {
+     "url": "https://files.rcsb.org/download/1FD2.pdb",
+     "sha256": "2b13094dbf877db114a9b4d8081c19e03be33f435ae08a74ad44990287476aef",
+     "bytes": 116964
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "apo",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/1FD2"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.7
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_apo.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.9
+    }
+   ],
+   "input_composition": {
+    "water": 31,
+    "protein": 106,
+    "nucleic": 0,
+    "other": {
+     "SF4": 1,
+     "F3S": 1
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "daf8b5b1615cf5e2f3208bf42d20acc8aa9d6747d2fa5368daa151735c7b87ff",
+   "end_files": {
+    "receptor.top": true,
+    "system_ions.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "SF4"
+   ],
+   "last_lines": [
+    "",
+    "For more information and tips for troubleshooting, please check the GROMACS",
+    "website at https://manual.gromacs.org/current/user-guide/run-time-errors.html",
+    "-------------------------------------------------------",
+    "",
+    "DOCK2MD_OUTCOME: typed_error PreparationError"
+   ]
+  },
+  {
+   "class": "metal-bound ligand, three copies",
+   "entry": "3HS4",
+   "template": "standard",
+   "ligand": "AZM",
+   "inputs": {
+    "complex.pdb": {
+     "url": "https://files.rcsb.org/download/3HS4.pdb",
+     "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+     "bytes": 436185
+    },
+    "reference_ligand.sdf": {
+     "url": "https://files.rcsb.org/ligands/download/AZM_ideal.sdf",
+     "sha256": "f4d9078947a0431510ec435cbb4442a398a8b021e53f1c95ab1adb4c7911fe26",
+     "bytes": 1370
+    }
+   },
+   "steps": [
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "init",
+      "--template",
+      "standard",
+      "/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/3HS4"
+     ],
+     "exit": 0,
+     "timed_out": false,
+     "seconds": 0.6
+    },
+    {
+     "cmd": [
+      "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+      "-m",
+      "dock2md",
+      "md",
+      "prepare",
+      "md_standard.yaml",
+      "--workspace",
+      "ws",
+      "--gmx-bin",
+      "/usr/local/gromacs/bin/gmx"
+     ],
+     "exit": 1,
+     "timed_out": false,
+     "seconds": 0.6
+    }
+   ],
+   "input_composition": {
+    "water": 404,
+    "protein": 257,
+    "nucleic": 0,
+    "other": {
+     "ZN": 1,
+     "GOL": 1,
+     "AZM": 3
+    },
+    "chains": 1
+   },
+   "template_file_sha256": "907ab9f5b3888cbc84ac9366030fe276f711ffbaecc3e3bad077e9e314d50fd9",
+   "end_files": {
+    "system.top": false,
+    "system.gro": false,
+    "system_em.tpr": false
+   },
+   "end_point": false,
+   "solute_file": null,
+   "output_composition": null,
+   "silently_missing": [],
+   "alterations_recorded": [],
+   "classification_provisional": "typed refusal",
+   "scope_phrases_hit": [
+    "AZM",
+    "multiple"
+   ],
+   "last_lines": [
+    "ERROR: Dock2MD failed: Multiple possible ligand candidates found in '/mnt/d/Research_works/Dock2MD/validation_f/t8_md_scope_probe_2026-11-08/3HS4/complex.pdb' -- automatic selection is ambiguous:",
+    "  A:AZM:701 (13 heavy atoms)",
+    "  A:AZM:702 (13 heavy atoms)",
+    "  A:AZM:703 (13 heavy atoms)",
+    "Pass --ligand-resname explicitly (prepare-complex/validate-docking), or the equivalent per-command override (md run's ligand.resname / charmm_gui_ligand_resname).",
+    "DOCK2MD_OUTCOME: typed_error LigandDetectionError"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+# DD-136 cutoff isolation, arm 12. Seed-matched pair: identical in every
+# respect except protocol.advanced.cutoff_nm (1.2 nm). Arm 12 reproduces the
+# pre-DD-136 cutoff, arm 10 the new GAFF2 value; both use DD-136's solute/
+# solvent tc-grps, so the cutoff is the only variable.
+
+# DD-136 re-validation run. Byte-identical to md_basic.yaml except for
+# `output.workspace`, which is redirected so the already-validated
+# pre-DD-136 outputs are preserved for the before/after comparison
+# rather than overwritten. Same shipped-template-derived protocol,
+# same inputs, same production length -- the ONLY differences in the
+# resulting run come from DD-136 itself (solute/solvent temperature
+# coupling; force-field-specific non-bonded cutoff).
+
+# =====================================================================
+# Dock2MD minimal MD workflow -- VAL-006 (1HXW, HIV-1 protease
+# homodimer + ritonavir), multi-chain protein role.
+#
+# Real crystal pose used deliberately (not the imperfect docked pose,
+# real Vina redocking FAIL, RMSD 3.90 A) -- isolates multi-chain
+# reconstruction/MD stability (this role's actual purpose) from
+# docking-search accuracy, same rationale as VAL-004.
+# =====================================================================
+
+complex: prepared_complex.pdb       # real dock2md prepare-complex output: 1HXW
+                                     # both chains (A/B, obligate homodimer) +
+                                     # real crystal-pose RIT, chemistry restored
+                                     # from RIT_ideal.sdf.
+
+ligand:
+  identifier: RIT                   # ritonavir
+  reference: RIT_ideal.sdf          # RCSB CCD ideal SDF for RIT
+
+force_field:
+  family: GAFF2
+
+protocol:
+  seed: 42
+  advanced:
+    cutoff_nm: 1.2
+  temperature_k: 300.0
+  production_length_ns: 1.0
+
+output:
+  workspace: /mnt/d/Research_works/Dock2MD/Claude/experiments/VAL-006_1HXW/run_output_cutoff12

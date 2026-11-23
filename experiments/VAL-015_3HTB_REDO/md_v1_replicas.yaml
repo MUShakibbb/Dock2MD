@@ -1,0 +1,57 @@
+# =====================================================================
+# VAL-015 -- 3HTB re-refined by PDB-REDO + JZ4, THREE-REPLICA SET
+#
+# The PDB-REDO arm of the replica differential. Its sibling is
+# VAL-002_3HTB_JZ4/md_v1_replicas.yaml, and the two are meaningful only
+# as a pair -- see that file's header for why the pair exists at all.
+#
+# What the pair answers. The archived single runs put GLN102 hydrogen-
+# bond occupancy at 98.0% here (99/101 frames) against 96.0% for
+# VAL-002, and the documentation of that result explicitly declined to
+# call two frames a measurement. Three replicas per arm give a
+# within-arm spread, which is the only thing that can say whether a
+# two-point gap is signal or noise. Either outcome is a real result: if
+# the within-arm spread swallows the between-arm gap, the archived
+# caveat was right and re-refinement leaves occupancy alone; if it does
+# not, there is a coordinate-level effect worth naming.
+#
+# The seed is deliberately the SAME base value as VAL-002's set
+# (20260807), so replica k of each arm starts from the same velocity
+# seed. That does not make the trajectories comparable frame by frame --
+# different starting coordinates diverge regardless -- but it removes
+# seed choice as a source of between-arm difference, which is the whole
+# discipline of this pair.
+#
+# Protocol keys are otherwise byte-identical to md_v1.yaml and to
+# VAL-002's replica config. Only the refinement differs: JZ4's ten heavy
+# atoms sit 0.138 A away on average (0.181 A max), protein records
+# identical at 1364 ATOM / 163 residues.
+# =====================================================================
+
+complex: complex_generic.pdb        # 3HTB re-refined from the original
+                                     # structure factors. sha256 471f3597...
+
+ligand:
+  identifier: JZ4                   # resolves unaided, matching the original
+                                     # deposit's behaviour despite PO4 and BME
+  reference: JZ4_ideal.sdf          # sha256 0ca2e815..., byte-identical to
+                                     # VAL-002's copy -- the chemistry template
+                                     # is shared, only coordinates differ
+
+force_field:
+  family: GAFF2                     # frozen v1 force field
+
+protocol:
+  temperature_k: 300.0              # frozen v1 temperature
+  production_length_ns: 1.0         # frozen v1 production length
+  seed: 20260807                    # same base seed as VAL-002's set, on
+                                     # purpose -- replica k of both arms shares
+                                     # a velocity seed
+
+output:
+  workspace: run_output_v1_replicas  # deliberately NOT `run_output_v1`, so the
+                                     # archive gate neither scans nor refuses it
+
+execution:
+  replicas: 3                       # JCIM's reporting minimum
+  resume: true

@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dock2md/dock2md/validation/schema/system.schema.json",
+  "schema_version": "1.4.0",
+  "title": "Dock2MD validation corpus system",
+  "description": "Metadata contract for one entry in the Dock2MD validation corpus. Human-readable rationale lives in docs/VALIDATION_FRAMEWORK.md §17 and §19; admission criteria live in docs/VALIDATION_STRATEGY.md §3. The `challenges` and `defects_discovered` fields are what make the corpus self-auditing: uncovered challenges and never-productive systems can both be found mechanically.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "added",
+    "status",
+    "support_status",
+    "tier",
+    "provenance",
+    "challenges",
+    "pathways",
+    "selection_rationale",
+    "regression_permanent"
+  ],
+  "additionalProperties": false,
+
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(VAL|NEG|T0)-[0-9]{3}$",
+      "description": "VAL-* real system, NEG-* negative control, T0-* synthetic invariant case."
+    },
+    "name": {
+      "type": "string",
+      "description": "Short human-readable name, e.g. 'Abl kinase + imatinib'."
+    },
+    "added": {
+      "type": "string",
+      "format": "date",
+      "description": "Absolute date the entry was admitted to the corpus."
+    },
+    "status": {
+      "enum": ["candidate", "validated", "deprecated"],
+      "description": "Corpus lifecycle. `deprecated` entries are retained, never deleted; `deprecation_reason` becomes required."
+    },
+    "deprecation_reason": {
+      "type": "string",
+      "description": "Required when status is 'deprecated'. Records why, per VALIDATION_STRATEGY.md §7."
+    },
+    "support_status": {
+      "enum": [
+        "fully_supported",
+        "partially_supported",
+        "experimental",
+        "current_limitation",
+        "future_work"
+      ],
+      "description": "Support ladder from VALIDATION_FRAMEWORK.md §16. Nothing is 'out of scope'; everything is classified."
+    },
+    "tier": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["T0", "T1", "T2", "T3"] },
+      "description": "Which validation tiers exercise this system. T0/T1 entries must not require GROMACS, OpenMM, CGenFF, or any docking binary."
+    },
+
+    "provenance": {
+      "type": "object",
+      "required": ["source", "identifier", "license", "retrieved"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": ["RCSB", "PDB-REDO", "AlphaFoldDB", "PubChem", "ChEBI", "CHARMM-GUI", "generated", "hand-built", "donated"],
+          "description": "Where the primary input came from. `generated` means produced by running Dock2MD and its engines per VALIDATION_STRATEGY.md §4.2."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "PDB ID, PubChem CID, UniProt accession, or internal fixture path."
+        },
+        "resolution_A": {
+          "type": ["number", "null"],
+          "description": "X-ray resolution in angstrom; null for predicted models and generated artifacts."
+        },
+        "ligand_quality_score": {
+          "type": ["number", "null"],
+          "description": "RCSB composite ligand quality ranking score where available. Used to filter Regime II reference reliability (see framework §20)."
+        },
+        "license": {
+          "type": "string",
+          "description": "e.g. 'public-domain', 'CC-BY-4.0', 'academic-use-only-not-redistributed'."
+        },
+        "retrieved": { "type": "string", "format": "date" },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Content hash of the primary input file."
+        },
+        "regeneration_command": {
+          "type": ["string", "null"],
+          "description": "Command that reproduces a generated artifact from its documented external reference. Null only where regeneration is genuinely impractical (e.g. a CHARMM-GUI web export), in which case the artifact itself is the fixture."
+        }
+      }
+    },
+
+    "challenges": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^([ABCD](1[0-2]|[1-9])|ligand\\.[a-z_]+)$"
+      },
+      "description": "Reconstruction challenge tags from VALIDATION_FRAMEWORK.md Appendix A (A1-A11, B1-B6, C1-C10, D1-D12), plus ligand.* difficulty classes from Appendix D. This is the justification for the entry's existence."
+    },
+
+    "pathways": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^W(1[0-9]|2[0-3]|[1-9])$" },
+      "description": "Workflow pathway IDs from VALIDATION_FRAMEWORK.md §12 that this system exercises."
+    },
+
+    "selection_rationale": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Concrete statement of which VALIDATION_STRATEGY.md §3 criterion this satisfies and what unique coverage it adds. 'Diversity' alone is not acceptable."
+    },
+
+    "regression_permanent": {
+      "type": "boolean",
+      "description": "True for any system that has ever discovered a defect. Permanent T1 fixtures regardless of redundancy (framework §19)."
+    },
+
+    "ligand_free": {
+      "type": "boolean",
+      "description": "True for a system with no ligand at all (VAL-014, the apo AlphaFold model). Such a system declares no `canonical_reference`, so every ligand oracle correctly SKIPS rather than passing, and the ligand entry-point branches raise `BranchUnavailable` by design. This must be DECLARED here rather than inferred from the absent reference at test time: inferring it would mean a ligand-bearing system that silently lost its reference would be auto-exempted from the very tests meant to catch that, converting a regression into a skip. `test_ligand_free_declaration_matches_the_manifests` asserts the declaration and the manifests agree in both directions, so neither can drift alone (EV-LIMIT-049)."
+    },
+
+    "defects_discovered": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^DD-[0-9]{3}[A-Z]?$" },
+      "description": "DESIGN_DECISIONS.md entries this system was responsible for surfacing. Empty is normal; a long-lived entry with an empty list is a demotion candidate."
+    },
+
+    "open_defects": {
+      "type": "array",
+      "description": "Failures this system currently produces that are REAL and UNREPAIRED: Dock2MD is wrong, the oracle is right, and no fix has landed yet. Distinct from `expected_failure`, which asserts a refusal is CORRECT -- an open defect asserts the opposite, that the output is silently wrong. Listing one here does not make it acceptable; it records the observed baseline so a NEW regression on the same system is still distinguishable from the known one. Each entry must name the repairing DD, and the obligation of that DD is to remove the entry (framework: a failing control is evidence, never a pinned test).",
+      "items": {
+        "type": "object",
+        "required": ["check", "observed_class", "true_class", "repairing_dd"],
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "type": "string",
+            "description": "The report check name that fails, e.g. 'chemistry_identity:EP-2'."
+          },
+          "observed_class": {
+            "type": "string",
+            "pattern": "^[A-Z]+\\.[A-Z_]+$",
+            "description": "The taxonomy class the oracle actually emits today."
+          },
+          "true_class": {
+            "type": "string",
+            "pattern": "^[A-Z]+\\.[A-Z_]+$",
+            "description": "The class that DESCRIBES the defect. Differs from `observed_class` when the oracle's own classification is imprecise -- recording both keeps a misclassification visible instead of laundering it."
+          },
+          "repairing_dd": {
+            "type": "string",
+            "pattern": "^DD-[0-9]{3}[A-Z]?$",
+            "description": "The DD that owns the fix. Must exist before this entry is written."
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "evidence": {
+      "type": "object",
+      "description": "Completed real MD runs this system has produced, keyed by RUN KIND rather than by date or workspace: `md_protocol_v1` for a single run under the frozen Protocol v1, `md_replicas_v1` for a replica set (which is not Protocol v1 proper, since that protocol fixes execution.replicas at 1). A system with no completed run simply omits this field -- absence means 'not run', never 'ran and produced nothing'. This is the corpus's own record of what has actually been measured; docs/EVIDENCE_LEDGER.md carries the interpretation, and validation/protocol_v1_archive.yaml carries the frozen-archive membership, which is a narrower set than this field (VAL-014's apo run and every replica set are recorded here but excluded there).",
+      "propertyNames": {
+        "pattern": "^md_[a-z0-9_]+$",
+        "description": "Run-kind key. Deliberately a pattern rather than a closed enum of today's two kinds: Protocol v2 (DD-151) is mid-campaign as of 2026-08-16 and will need `md_protocol_v2` here, and pinning the enum is exactly what made this field unschematized in the first place (EV-LIMIT-048)."
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["completed", "completed_date"],
+        "additionalProperties": false,
+        "properties": {
+          "completed": {
+            "type": "boolean",
+            "description": "Whether the run finished. A false value with a note is how an abandoned or failed run stays visible instead of being deleted."
+          },
+          "completed_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "ISO date the run completed."
+          },
+          "replica_count": {
+            "type": "integer",
+            "minimum": 2,
+            "description": "Number of replicas, for `md_replicas_*` kinds only. A single run omits this rather than writing 1."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "The DECLARED base velocity seed, where replica k uses seed+k-1. Present only when the seed was declared rather than drawn: a run with `gen-seed = -1` drew its velocities at runtime and cannot be reconstructed, so it must omit this field rather than record a recovered guess (see VAL-013's note)."
+          },
+          "throughput_ns_per_day": {
+            "description": "Measured throughput. A single number for one run, or one number per replica, in replica order. Never averaged into a single figure -- the per-replica spread is itself evidence (VAL-013's replica_03 ran at 5.124 against 6.539/6.859 purely from machine contention).",
+            "oneOf": [
+              { "type": "number", "exclusiveMinimum": 0 },
+              {
+                "type": "array",
+                "minItems": 2,
+                "items": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            ]
+          },
+          "production_length_ns": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Production-stage length in nanoseconds, excluding equilibration."
+          },
+          "note": {
+            "type": "string",
+            "description": "What the run showed and what it does NOT license. This is where a run's own limits belong -- VAL-013's note is the model: it records that a single 1 ns run does not determine per-contact occupancy, using its own archived run as the counterexample."
+          }
+        }
+      }
+    },
+
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "doi": { "type": "string" },
+          "pmid": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      },
+      "description": "Primary literature for the structure and for any documented interaction claimed as Regime II evidence."
+    },
+
+    "known_interactions": {
+      "type": "array",
+      "description": "Regime II reference contacts: contacts the LIGAND is known to make, which a run either reproduces or does not. Each must cite a source; an uncited interaction is not evidence. A receptor's own metal coordination (e.g. a catalytic Zn's His first shell) is NOT a ligand contact and does not belong here: it holds with no ligand present, so no pose can fail it (DD-272). Record it in `metal_sites`.",
+      "items": {
+        "type": "object",
+        "required": ["residue", "type", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "residue": { "type": "string", "description": "e.g. 'MET318' or 'A:ASP25'." },
+          "type": {
+            "enum": ["hydrogen_bond", "salt_bridge", "hydrophobic", "pi_stacking", "pi_cation", "halogen_bond", "water_bridge", "metal_complex"]
+          },
+          "source": {
+            "enum": ["literature", "crystal_contact", "wwpdb_annotation", "md_v1_own_run"],
+            "description": "Where this contact's claim comes from. The first three are INDEPENDENT of Dock2MD: an external party observed the contact and we are checking whether we reproduce it. `wwpdb_annotation` covers annotations published by a wwPDB partner resource over the DEPOSITED coordinates, and covers COMPUTED interaction annotations (e.g. PDBe's ligand-interaction API) as well as hand-curated ones. The qualifying property is who observed it and over what data -- an external party, over deposited coordinates -- not whether a human wrote it down. Stated explicitly because the framework's §3 prose describes Regime II interaction recovery as literature-documented, which is narrower than this enum and would otherwise leave computed annotations in an undefined gap. An entry using this value MUST name the producing resource in the system's `notes`, so it can never be read as a statement made in the primary paper. `md_v1_own_run` is not -- it records a contact measured by our OWN Protocol v1 run, which is a description of what we produced, never evidence that what we produced is right. Kept as an explicit fourth value rather than laundered into `literature` because the alternative is worse: VAL-010's own note traces a prior 'VAL-010's Phe295/Tyr337 literature contact' claim (cited by DD-151's design) back to a pre-VAL-010 docking fixture, i.e. a self-citation that had already been mistaken for external evidence once. **An `md_v1_own_run` entry must never be promoted to an oracle expectation** -- doing so asserts our output against itself. `known_interactions` currently has no code consumer, so this is a constraint on the first one written, not a description of existing behaviour."
+          },
+          "occupancy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Fraction of frames the contact was present in, as a 0-1 fraction. Meaningful only for a measured source (`md_v1_own_run`); a literature or crystal-contact claim is a presence assertion with no frame count behind it and omits this."
+          },
+          "doi": { "type": "string" }
+        }
+      }
+    },
+
+    "metal_sites": {
+      "type": "array",
+      "description": "DD-272. Receptor-metal coordination facts: which receptor atoms coordinate a metal ion in the deposited structure. These are facts about the RECEPTOR, independent of any ligand, and are deliberately kept out of `known_interactions`. That field is Regime II ligand-contact recovery, and a receptor's own first shell is satisfied with no ligand present, so recording it there makes an expectation no pose can fail. Never compare these against PLIP interaction output: PLIP 3.0.0 reports a metal's coordination from the metal's OWN site, so matching those rows would re-create the same unfalsifiable check. No code reads this field: it is a declared, schema-validated fact, not a check. The checks that bear on the same metal (DD-111's presence, O3's metal count, DD-201's coordination geometry) work from the structure itself and do not consult it. A ligand atom coordinating the metal (e.g. 1CIL's ETS N13) is not listed here.",
+      "items": {
+        "type": "object",
+        "required": ["metal", "coordinating_atoms", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "metal": { "type": "string", "description": "CHAIN:RESNAME:RESNUM of the metal ion, e.g. 'A:ZN:262'." },
+          "coordinating_atoms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["residue", "atom"],
+              "additionalProperties": false,
+              "properties": {
+                "residue": { "type": "string", "description": "CHAIN:RESNAME:RESNUM of a receptor residue, e.g. 'A:HIS:94'." },
+                "atom": { "type": "string", "description": "PDB atom name of the coordinating atom, e.g. 'NE2'." },
+                "distance_A": { "type": "number", "minimum": 0, "description": "Deposited metal-atom distance in angstroms, as the source states it." }
+              }
+            }
+          },
+          "source": {
+            "enum": ["crystal_contact", "literature", "wwpdb_annotation"],
+            "description": "Where the coordination fact comes from. `crystal_contact` means the deposited entry's own LINK records. All three are external to Dock2MD. There is deliberately no own-run value: a measured MD first shell is evidence about our run, not a fact about the receptor."
+          },
+          "doi": { "type": "string" }
+        }
+      }
+    },
+
+    "expected_outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Gold-standard expectations. Changing anything here is a MAJOR corpus version bump and requires a recorded justification (framework §19).",
+      "properties": {
+        "docking": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "System CHARACTERIZATION only. Never a pass/fail on Dock2MD (framework §5).",
+          "properties": {
+            "verdict": { "enum": ["excellent", "good", "acceptable", "poor", "not_attempted"] },
+            "rmsd_A": { "type": ["number", "null"] },
+            "engine": { "type": "string" }
+          }
+        },
+        "reconstruction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "graph_fidelity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max_coord_dev_A": { "type": "number" },
+            "canonical_smiles": { "type": "string" },
+            "net_charge": { "type": "integer" },
+            "heavy_atom_count": { "type": "integer" }
+          }
+        },
+        "topology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gromacs": { "enum": ["success", "unsupported", "expected_failure"] },
+            "openmm": { "enum": ["success", "unsupported", "expected_failure"] }
+          }
+        }
+      }
+    },
+
+    "expected_failure": {
+      "type": "object",
+      "description": "Required for NEG-* entries. A correct failure counts as a PASS; failing for the wrong reason is itself a failure.",
+      "required": ["class", "exit_code"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": "string",
+          "pattern": "^[A-Z]+\\.[A-Z_]+$",
+          "description": "Must exist in validation/failure_taxonomy.yaml."
+        },
+        "message_substring": { "type": "string" },
+        "exit_code": { "type": "integer" },
+        "must_suggest": {
+          "type": "string",
+          "description": "Flag or action the error message must recommend, e.g. '--ligand-resname'."
+        }
+      }
+    },
+
+    "assets": {
+      "type": "string",
+      "pattern": "^systems/[A-Za-z0-9_.-]+$",
+      "description": "Added in schema 1.1.0 (DD-145). Path, relative to validation/, of the directory holding this system's `assets.yaml` — the manifest of its actual files, their SHA-256 hashes, and which entry points consume them. Deliberately a POINTER rather than an inline list: this registry owns what a system MEANS, asset.schema.json owns where its bytes are, and restating either in the other would create two records free to drift. Absent for entries that have no materialized assets yet, which is most of them while the corpus is a draft.",
+      "examples": ["systems/VAL-002_3HTB_JZ4"]
+    },
+
+    "notes": { "type": "string" }
+  },
+
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "deprecated" } } },
+      "then": { "required": ["deprecation_reason"] }
+    },
+    {
+      "if": { "properties": { "id": { "pattern": "^NEG-" } } },
+      "then": { "required": ["expected_failure"] }
+    },
+    {
+      "comment": "A VAL-* entry must justify itself with at least one reconstruction challenge — that is its reason to exist (VALIDATION_STRATEGY.md §3). A NEG-* entry may legitimately have none: its justification is `expected_failure`, and some negative controls (truncated input, zero poses) test parser robustness rather than any reconstruction challenge.",
+      "if": { "properties": { "id": { "pattern": "^VAL-" } } },
+      "then": { "properties": { "challenges": { "minItems": 1 } } }
+    }
+  ]
+}

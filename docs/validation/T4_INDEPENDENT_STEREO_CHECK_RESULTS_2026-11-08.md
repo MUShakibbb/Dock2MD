@@ -1,0 +1,46 @@
+# T4 independent stereo check: results, 2026-11-08
+
+Protocol: `T4_INDEPENDENT_STEREO_CHECK_PROTOCOL_2026-11-08.md` (pre-specified; committed at `8d1a9c93` before any real run; Amendment 1 at `1b405453` after run 1). **Result of record: run 2** (scripts at `1b405453`; `stereo_routes.py` sha256 `2152f92c...`, `run_t4.py` sha256 `76578330...`). Run 1 is kept and reported in section 5. Tree measured for the gated build: branch HEAD `8d1a9c93`, whose `src/` is identical to `origin/main` `e0d450da` (the branch only adds files outside `src/`). Python 3.12.13, RDKit 2026.03.6, PoseBusters 0.6.5, Open Babel 3.1.0 (the declared conda 3.1.1 build, which reports 3.1.0), GROMACS not used. 610 subjects, 0 worker errors. Raw `results.json` (2.9 MB, sha256 `5defd532...`) is on `D:/Research_works/Dock2MD/validation_f/t4_independent_stereo_2026-11-08_run2/`; summaries and the gated-build record are beside this file.
+
+This is a concordance study, not an estimate of how often any tool is wrong. Membership of the genuine set is defined by Dock2MD's own refusals (protocol section 3).
+
+## 1. Headline: the 18 genuine cases (12 registry, 6 Population C), subject `deposit`
+
+| Route | `stereo_differs` | other verdicts | Exact 95% interval |
+|---|---|---|---|
+| R1 RDKit | 18 of 18 | none | 0.815 to 1.000 |
+| R2 PoseBusters 0.6.5 | 17 of 18 | 1 `undetermined` (8YP5_1FM) | 0.727 to 0.999 |
+| R3 Open Babel 3.1.0 InChI | 17 of 18 | 1 `undetermined` (8YP5_1FM) | 0.727 to 0.999 |
+
+On the 12 registry cases, the stored tag-based output (`tagbased_pdb`, the complex PDB written by the pre-DD-242 build) gives the same verdicts as the deposit for all three routes; the build preserved the deposited ligand coordinates. By kind: all 7 tetrahedral inversions (including both S-adenosylmethionine sulfonium cases) and all 4 E/Z flips are flagged by all three routes. The one case not flagged by two routes is 8YP5_1FM, which the gate refuses as `refused_ambiguous` (two declared elements near-planar or twisted): R1 reports a definite E-to-Z difference at one double bond; R2 and R3 report `undetermined` because the InChI of the placed ligand has no `/b` layer (a twisted double bond cannot be assigned). Read against the protocol's rules: R1 meets 18 of 18; R2 and R3 return a verdict other than `stereo_differs` on one genuine case, reported here as a named difference, and that case is the one where the gate itself did not call an inversion.
+
+## 2. Cases Dock2MD completed (the control): 578 (125 registry on the DD-242 rerun, 453 Population C successes), subject `deposit`
+
+| Route | `same` | `stereo_differs` (route-only flag) | `mapping_dependent` | `undetermined` | `not_assessable` |
+|---|---|---|---|---|---|
+| R1 | 446 | 4 | 128 | 0 | 0 |
+| R2 | 570 | 1 | 0 | 2 | 5 |
+| R3 | 573 | 1 | 0 | 4 | 0 |
+
+Route-only flags, with the protocol's mechanical cause class:
+- **R2 and R3, 1 system: `9VMC_A1ESS` (Population C success), cause class `no_r1_detail`, unexplained by the protocol's classes.** Examined after the run (post hoc; first read as a wrong deposit, **corrected after a review that was verified against the CCD file**): the CCD ideal SDF contains an allene; the dihedral CH2-C=C=C-C(CH3)3 is -90.0 degrees in the ideal and +109.3 degrees in the deposit in all 12 graph placements (COOH substituent +90.0 and -74.7), so the deposit differs from the ideal SDF. But the deposit **agrees with the CCD's own InChI descriptor** (`A1ESS.cif`: `/t9-/m0/s1`, the CACTVS SMILES encodes the same sense); the ideal SDF (Corina coordinates) gives `/m1` and is the opposite enantiomer of its entry. The InChI routes flag it because T4 uses the ideal SDF as the reference. This is a limit of the reference, not a wrong deposit and not a missed inversion. RDKit does not perceive allene stereo from coordinates, so R1 says `same`, and so does the gate (DD-242 documents that axial chirality is not checked). Which reference the gate used for this case was not checked. Survey of the ideal files: 0 allenes among 1,031 parsed Population B files, 1 among 488 parsed Population C files (this one); atropisomers were not surveyed.
+- **R1, 3 systems with cause class `phosphorus_only`** (`8TYV_I8P`, `9IH0_A1I43`, registry; `9T48_4WZ`, Population C): a definite difference only at phosphorus, known artefact class (DD-217 invariant 4). R2 and R3 call all three `same`.
+- **R1, 1 system with cause class `other`: `8SWQ_DIH`** (registry; completed in the DD-242 rerun, refused on the current tree by the hydrogen-placement gate, see section 3): a protonated ring nitrogen, `[NH+]`, whose R/S label differs. Post hoc: InChI treats that nitrogen as non-stereogenic (R2 and R3 call it `same`); an RDKit-only perception of an amine centre.
+- Not flags but not passes: R1 `mapping_dependent` on 128 of 578 completed cases (22%); R2 `not_assessable` 5 and `undetermined` 2; R3 `undetermined` 4.
+
+## 3. Gated build on the current tree (arm B), 138 registry cases
+
+117 completed (a complex PDB written), 21 typed refusals (`refused_typed`), 0 crashed, 0 timed out, 0 unclassified. Of the 21: 12 are the stereo refusals of the genuine set (7 `ChiralInversionError` for tetrahedral, 4 `ChiralInversionError` for E/Z, 1 `StereochemicalAmbiguityError`), 1 is the metal refusal (`ChemistryMismatchError`, 7WG0_MNH), and 8 are `CoordinateTransferError` from the hydrogen-placement gate ("hydrogens are misplaced ... F-C1"), which are cases the DD-242 rerun had completed (DD-375 landed afterwards). The 12 genuine cases are the same 12 as in the DD-242 rerun. On the 117 gated outputs plus the 453 frozen Population C outputs (570 outputs): R2 566 `same`, 3 `not_assessable`, 1 `stereo_differs` (the allene system); R3 569 `same`, 1 `stereo_differs` (same system); R1 442 `same`, 126 `mapping_dependent`, 2 `stereo_differs` (both phosphorus-only systems). No gated output other than the allene case is read as a different stereoisomer by an InChI route.
+
+## 4. Post hoc (labelled post hoc; script `validation/independent_stereo_check/posthoc_t4.py`)
+
+R1 `mapping_dependent` means placements of the CCD graph on the coordinates give different R1 verdicts, which happens where bond orders and not geometry distinguish atoms. Recomputed over all placements (`T4_POSTHOC_R1_MAPPING_DEPENDENT_2026-11-08.json`): of 129 deposit subjects, 124 differ only at phosphorus, 4 show no definite difference (the other placements are `not_assessable`), and 1 (`9TPH_A1JXR`) differs at phosphorus and at 8 carbon centres across placements; R2 and R3 call that system `same`, so the carbon differences are a symmetric-chain placement effect. 7 of these `mapping_dependent` subjects hit the 4096-match cap (the cap hit is recorded per subject in `results.json`). R1 under the all-placements agreement rule is therefore uninformative on a large share of phosphate-rich registry cases; the InChI routes, whose treatment of symmetric phosphorus is different, are not affected there. R1's strictness is a design choice of this protocol and differs from the gate, which picks the best placement.
+
+## 5. Run 1 versus run 2 (Amendment 1)
+
+Run 1 (`t4_independent_stereo_2026-11-08`) used a reader that left aromatic N-H atoms unkekulisable, so R3 returned `route_error` on 40 of 125 completed registry cases and 329 of 453 Population C successes (and on 3 genuine registry cases and 3 genuine Population C cases). R2 was not affected: its 8 `not_assessable` deposit subjects ("InChI could not be generated for one molecule") are the same in both runs and their cause is not investigated here (the protocol's Amendment 1 first said otherwise and is corrected there). Run 1 summaries are kept (`T4_INDEPENDENT_STEREO_CHECK_SUMMARY_run1_2026-11-08.json`). Comparing the two runs on the deposit subject: R3 changed from `route_error` to `same` for 372 subjects, to `stereo_differs` for 5 and to `undetermined` for 2; R2 did not change on any deposit subject; R1 changed on 6 deposit subjects (`7Y9G_POP`, `8ELF_XP4`: `same` to `mapping_dependent`; `8TYV_I8P`, `9IH0_A1I43`, `9T48_4WZ`: `not_assessable` to `stereo_differs`; `7WG0_MNH`: `stereo_differs` to `not_assessable`), none of them among the 18 genuine cases. The sanitised reference is the only change between the runs; the mechanism of the R1 changes was not investigated further.
+
+## 6. What this supports and does not support
+
+Supports: for the 18 stereoisomer cases that Dock2MD's gate refuses, three standalone routes (RDKit, the PoseBusters identity module, Open Babel InChI) reproduce the flag on the coordinates in 18, 17 and 17 cases; the remaining case is the one where the gate itself found an ambiguity, not an inversion. Among 578 cases Dock2MD completed, the two InChI routes flag one (an allene), and RDKit flags four (three phosphorus-only, one protonated amine).
+Does not support: any rate of error in the PDB or of either tool; independence of R1 from the earlier deposit check, of R1 and R2 from each other (shared RDKit perception from coordinates), or of R3 from the frozen Population C output check on the frozen-pass outputs; a claim about axial chirality (allenes, atropisomers): the gate and R1 do not read it, and the one instance found shows the ideal SDF contradicting the CCD descriptor, so the ideal SDF is not a reliable reference for axial stereo.

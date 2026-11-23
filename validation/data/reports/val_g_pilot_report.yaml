@@ -1,0 +1,1229 @@
+benchmark: Validation G (dock2md validate-docking) Stage 1 Pilot Report
+version: 1.0-pilot
+start_time: '2026-09-06T18:14:50.148495+00:00'
+end_time: '2026-09-06T18:14:51.539045+00:00'
+total_duration_seconds: 1.39
+sample_size: 19
+confirmatory_challenge_sample_size: 18
+exploratory_case_study_sample_size: 1
+docking_engine: vina
+engine_version: AutoDock Vina 1.2.5
+search_exhaustiveness: 8
+requested_modes: 9
+random_seed: 20260906
+cpu_threads: 8
+summary:
+  total_executed: 18
+  endpoint_c_validation:
+    valid_count: 15
+    ler_count: 2
+    external_tool_limitation_count: 1
+    crash_count: 0
+    silent_chemical_errors: 0
+  endpoint_a_sampling:
+    success_count: 11
+    marginal_count: 3
+    failure_count: 1
+  endpoint_b_ranking:
+    success_count: 10
+    marginal_count: 1
+    failure_count: 4
+  pass_count: 10
+  marginal_count: 1
+  fail_score_count: 1
+  fail_poor_count: 3
+  crash_count: 0
+  silent_chemical_errors: 0
+  completed_count: 15
+  ler_count: 2
+  external_tool_limitation_count: 1
+strata_summary:
+  S1_baseline:
+    count: 3
+    pass_count: 1
+    marginal_count: 0
+    fail_count: 1
+    crash_count: 0
+    mean_top_rmsd: 1.4815
+    mean_best_rmsd: 1.1909
+  S2_symmetry:
+    count: 3
+    pass_count: 3
+    marginal_count: 0
+    fail_count: 0
+    crash_count: 0
+    mean_top_rmsd: 1.3322
+    mean_best_rmsd: 1.3322
+  S3_stereochemistry:
+    count: 3
+    pass_count: 1
+    marginal_count: 0
+    fail_count: 1
+    crash_count: 0
+    mean_top_rmsd: 2.281
+    mean_best_rmsd: 0.4189
+  S4_charged:
+    count: 3
+    pass_count: 3
+    marginal_count: 0
+    fail_count: 0
+    crash_count: 0
+    mean_top_rmsd: 1.0046
+    mean_best_rmsd: 1.0046
+  S5_flexible:
+    count: 3
+    pass_count: 0
+    marginal_count: 1
+    fail_count: 1
+    crash_count: 0
+    mean_top_rmsd: 4.2096
+    mean_best_rmsd: 2.6689
+  S6_metal_proximal:
+    count: 3
+    pass_count: 2
+    marginal_count: 0
+    fail_count: 1
+    crash_count: 0
+    mean_top_rmsd: 2.5687
+    mean_best_rmsd: 1.4468
+challenge_entries:
+- pdb_id: 1GM8
+  ccd_id: SOX
+  stratum: S1_baseline
+  ligand_selector: SOX
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: MARGINAL
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.314
+  top_scored_rmsd: 3.4384
+  top_scored_raw_rmsd: 3.4384
+  best_rmsd_pose: 3
+  best_rmsd: 2.5666
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -8.314
+    rmsd: 3.4384
+    raw_rmsd: 3.4384
+    automorphism_count: 4
+  - pose: 2
+    score: -7.415
+    rmsd: 3.4174
+    raw_rmsd: 3.5573
+    automorphism_count: 4
+  - pose: 3
+    score: -6.816
+    rmsd: 2.5666
+    raw_rmsd: 2.8264
+    automorphism_count: 4
+  - pose: 4
+    score: -6.762
+    rmsd: 3.193
+    raw_rmsd: 3.286
+    automorphism_count: 4
+  - pose: 5
+    score: -6.68
+    rmsd: 9.1068
+    raw_rmsd: 9.1339
+    automorphism_count: 4
+  - pose: 6
+    score: -6.466
+    rmsd: 7.8609
+    raw_rmsd: 7.871
+    automorphism_count: 4
+  - pose: 7
+    score: -6.443
+    rmsd: 6.6689
+    raw_rmsd: 6.7143
+    automorphism_count: 4
+  - pose: 8
+    score: -6.357
+    rmsd: 7.5897
+    raw_rmsd: 7.6338
+    automorphism_count: 4
+  - pose: 9
+    score: -6.255
+    rmsd: 7.2153
+    raw_rmsd: 7.2575
+    automorphism_count: 4
+  error: null
+- pdb_id: 1GPK
+  ccd_id: HUP
+  stratum: S1_baseline
+  ligand_selector: HUP
+  execution_status: LER
+  validation_status: LER
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: LER
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.33
+  poses: []
+  error: "Transferred coordinates invert 2 authoritative template stereocentre(s).\n\
+    \nExpected:\n  matching stereochemical handedness with reference template\nFound:\n\
+    \  2 stereocentre(s) geometrically inverted relative to reference template\nSuggestion:\n\
+    \  Verify enantiomeric/diastereomeric configuration between reference template\
+    \ and complex pose."
+  failure_taxonomy:
+    class: LER
+    detail: REF_CONFLICT (wwPDB CCD inverted relative to deposited crystal coords)
+- pdb_id: 1HNN
+  ccd_id: SKF
+  stratum: S1_baseline
+  ligand_selector: A:SKF:3001
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -8.456
+  top_scored_rmsd: 1.0062
+  top_scored_raw_rmsd: 1.1345
+  best_rmsd_pose: 1
+  best_rmsd: 1.0062
+  automorphism_count: 2
+  num_poses: 4
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -8.456
+    rmsd: 1.0062
+    raw_rmsd: 1.1345
+    automorphism_count: 2
+  - pose: 2
+    score: -7.867
+    rmsd: 2.1624
+    raw_rmsd: 2.2298
+    automorphism_count: 2
+  - pose: 3
+    score: -7.577
+    rmsd: 5.5106
+    raw_rmsd: 5.5106
+    automorphism_count: 2
+  - pose: 4
+    score: -6.699
+    rmsd: 5.1036
+    raw_rmsd: 5.1758
+    automorphism_count: 2
+  error: null
+- pdb_id: 1OYT
+  ccd_id: FSN
+  stratum: S2_symmetry
+  ligand_selector: FSN
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -11.232
+  top_scored_rmsd: 0.2544
+  top_scored_raw_rmsd: 0.2544
+  best_rmsd_pose: 1
+  best_rmsd: 0.2544
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -11.232
+    rmsd: 0.2544
+    raw_rmsd: 0.2544
+    automorphism_count: 4
+  - pose: 2
+    score: -9.661
+    rmsd: 3.1912
+    raw_rmsd: 3.2396
+    automorphism_count: 4
+  - pose: 3
+    score: -9.202
+    rmsd: 2.3477
+    raw_rmsd: 2.3477
+    automorphism_count: 4
+  - pose: 4
+    score: -8.951
+    rmsd: 7.1962
+    raw_rmsd: 7.2168
+    automorphism_count: 4
+  - pose: 5
+    score: -8.886
+    rmsd: 4.4317
+    raw_rmsd: 4.5407
+    automorphism_count: 4
+  - pose: 6
+    score: -8.723
+    rmsd: 3.8402
+    raw_rmsd: 3.9002
+    automorphism_count: 4
+  - pose: 7
+    score: -8.539
+    rmsd: 7.5885
+    raw_rmsd: 7.5996
+    automorphism_count: 4
+  - pose: 8
+    score: -8.421
+    rmsd: 3.3948
+    raw_rmsd: 3.485
+    automorphism_count: 4
+  - pose: 9
+    score: -8.377
+    rmsd: 5.2248
+    raw_rmsd: 5.2843
+    automorphism_count: 4
+  error: null
+- pdb_id: 1RA2
+  ccd_id: FOL
+  stratum: S2_symmetry
+  ligand_selector: FOL
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -8.096
+  top_scored_rmsd: 1.8411
+  top_scored_raw_rmsd: 1.8411
+  best_rmsd_pose: 1
+  best_rmsd: 1.8411
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -8.096
+    rmsd: 1.8411
+    raw_rmsd: 1.8411
+    automorphism_count: 2
+  - pose: 2
+    score: -7.867
+    rmsd: 5.217
+    raw_rmsd: 5.2279
+    automorphism_count: 2
+  - pose: 3
+    score: -7.86
+    rmsd: 8.8892
+    raw_rmsd: 8.9022
+    automorphism_count: 2
+  - pose: 4
+    score: -7.531
+    rmsd: 7.0487
+    raw_rmsd: 7.0711
+    automorphism_count: 2
+  - pose: 5
+    score: -7.512
+    rmsd: 2.3963
+    raw_rmsd: 2.4216
+    automorphism_count: 2
+  - pose: 6
+    score: -7.505
+    rmsd: 5.5355
+    raw_rmsd: 5.5355
+    automorphism_count: 2
+  - pose: 7
+    score: -7.458
+    rmsd: 9.9324
+    raw_rmsd: 9.9571
+    automorphism_count: 2
+  - pose: 8
+    score: -7.332
+    rmsd: 9.0514
+    raw_rmsd: 9.0514
+    automorphism_count: 2
+  - pose: 9
+    score: -7.227
+    rmsd: 8.408
+    raw_rmsd: 8.412
+    automorphism_count: 2
+  error: null
+- pdb_id: 1HXW
+  ccd_id: RIT
+  stratum: S2_symmetry
+  ligand_selector: RIT
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -10.106
+  top_scored_rmsd: 1.9011
+  top_scored_raw_rmsd: 2.0623
+  best_rmsd_pose: 1
+  best_rmsd: 1.9011
+  automorphism_count: 16
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -10.106
+    rmsd: 1.9011
+    raw_rmsd: 2.0623
+    automorphism_count: 16
+  - pose: 2
+    score: -9.815
+    rmsd: 3.6437
+    raw_rmsd: 3.6795
+    automorphism_count: 16
+  - pose: 3
+    score: -9.58
+    rmsd: 2.0305
+    raw_rmsd: 2.0783
+    automorphism_count: 16
+  - pose: 4
+    score: -9.36
+    rmsd: 3.7765
+    raw_rmsd: 3.7858
+    automorphism_count: 16
+  - pose: 5
+    score: -9.17
+    rmsd: 11.8729
+    raw_rmsd: 11.8838
+    automorphism_count: 16
+  - pose: 6
+    score: -9.072
+    rmsd: 5.322
+    raw_rmsd: 5.3555
+    automorphism_count: 16
+  - pose: 7
+    score: -9.026
+    rmsd: 4.5193
+    raw_rmsd: 4.5916
+    automorphism_count: 16
+  - pose: 8
+    score: -8.999
+    rmsd: 4.5269
+    raw_rmsd: 4.615
+    automorphism_count: 16
+  - pose: 9
+    score: -8.943
+    rmsd: 11.652
+    raw_rmsd: 11.6841
+    automorphism_count: 16
+  error: null
+- pdb_id: 1FKB
+  ccd_id: RAP
+  stratum: S3_stereochemistry
+  ligand_selector: RAP
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 551.8
+  poses: []
+  error: 'Reconstruction failed for pose 1: Missing docking heavy atoms: '
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko: 65-atom macrocycle atom-dropping in PDBQT'
+- pdb_id: 1MRQ
+  ccd_id: STR
+  stratum: S3_stereochemistry
+  ligand_selector: STR
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -10.239
+  top_scored_rmsd: 5.9489
+  top_scored_raw_rmsd: 5.9489
+  best_rmsd_pose: 4
+  best_rmsd: 0.3627
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -10.239
+    rmsd: 5.9489
+    raw_rmsd: 5.9489
+    automorphism_count: 1
+  - pose: 2
+    score: -9.757
+    rmsd: 3.2507
+    raw_rmsd: 3.2507
+    automorphism_count: 1
+  - pose: 3
+    score: -9.648
+    rmsd: 9.3443
+    raw_rmsd: 9.3443
+    automorphism_count: 1
+  - pose: 4
+    score: -9.623
+    rmsd: 0.3627
+    raw_rmsd: 0.3627
+    automorphism_count: 1
+  - pose: 5
+    score: -9.537
+    rmsd: 7.9714
+    raw_rmsd: 7.9714
+    automorphism_count: 1
+  - pose: 6
+    score: -8.586
+    rmsd: 7.3373
+    raw_rmsd: 7.3373
+    automorphism_count: 1
+  - pose: 7
+    score: -8.363
+    rmsd: 7.1414
+    raw_rmsd: 7.1414
+    automorphism_count: 1
+  - pose: 8
+    score: -8.348
+    rmsd: 6.905
+    raw_rmsd: 6.905
+    automorphism_count: 1
+  - pose: 9
+    score: -8.244
+    rmsd: 6.7575
+    raw_rmsd: 6.7575
+    automorphism_count: 1
+  error: null
+- pdb_id: 1HWI
+  ccd_id: '115'
+  stratum: S3_stereochemistry
+  ligand_selector: A:115:2
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -8.487
+  top_scored_rmsd: 0.894
+  top_scored_raw_rmsd: 0.894
+  best_rmsd_pose: 1
+  best_rmsd: 0.894
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -8.487
+    rmsd: 0.894
+    raw_rmsd: 0.894
+    automorphism_count: 4
+  - pose: 2
+    score: -8.033
+    rmsd: 1.0799
+    raw_rmsd: 1.2605
+    automorphism_count: 4
+  - pose: 3
+    score: -7.197
+    rmsd: 2.4865
+    raw_rmsd: 2.4865
+    automorphism_count: 4
+  - pose: 4
+    score: -7.018
+    rmsd: 3.4982
+    raw_rmsd: 3.5813
+    automorphism_count: 4
+  - pose: 5
+    score: -6.965
+    rmsd: 4.967
+    raw_rmsd: 5.05
+    automorphism_count: 4
+  - pose: 6
+    score: -6.721
+    rmsd: 6.5538
+    raw_rmsd: 6.595
+    automorphism_count: 4
+  - pose: 7
+    score: -6.523
+    rmsd: 7.2472
+    raw_rmsd: 7.2717
+    automorphism_count: 4
+  - pose: 8
+    score: -6.512
+    rmsd: 7.1898
+    raw_rmsd: 7.2201
+    automorphism_count: 4
+  - pose: 9
+    score: -6.433
+    rmsd: 5.9278
+    raw_rmsd: 5.9577
+    automorphism_count: 4
+  error: null
+- pdb_id: 1N2J
+  ccd_id: PAF
+  stratum: S4_charged
+  ligand_selector: A:PAF:1001
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -4.587
+  top_scored_rmsd: 1.4668
+  top_scored_raw_rmsd: 1.4668
+  best_rmsd_pose: 1
+  best_rmsd: 1.4668
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -4.587
+    rmsd: 1.4668
+    raw_rmsd: 1.4668
+    automorphism_count: 2
+  - pose: 2
+    score: -4.494
+    rmsd: 5.7112
+    raw_rmsd: 5.7618
+    automorphism_count: 2
+  - pose: 3
+    score: -4.449
+    rmsd: 1.8014
+    raw_rmsd: 2.0499
+    automorphism_count: 2
+  - pose: 4
+    score: -4.397
+    rmsd: 1.5935
+    raw_rmsd: 1.8034
+    automorphism_count: 2
+  - pose: 5
+    score: -4.239
+    rmsd: 5.4419
+    raw_rmsd: 5.4595
+    automorphism_count: 2
+  - pose: 6
+    score: -4.168
+    rmsd: 5.7356
+    raw_rmsd: 5.8302
+    automorphism_count: 2
+  - pose: 7
+    score: -4.153
+    rmsd: 5.1794
+    raw_rmsd: 5.1794
+    automorphism_count: 2
+  - pose: 8
+    score: -4.084
+    rmsd: 3.6403
+    raw_rmsd: 3.6403
+    automorphism_count: 2
+  - pose: 9
+    score: -3.999
+    rmsd: 5.2839
+    raw_rmsd: 5.3414
+    automorphism_count: 2
+  error: null
+- pdb_id: 7M6K
+  ccd_id: YRJ
+  stratum: S4_charged
+  ligand_selector: A:YRJ:701
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.918
+  top_scored_rmsd: 0.7295
+  top_scored_raw_rmsd: 0.9457
+  best_rmsd_pose: 1
+  best_rmsd: 0.7295
+  automorphism_count: 4
+  num_poses: 8
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -10.918
+    rmsd: 0.7295
+    raw_rmsd: 0.9457
+    automorphism_count: 4
+  - pose: 2
+    score: -9.753
+    rmsd: 6.5718
+    raw_rmsd: 6.5894
+    automorphism_count: 4
+  - pose: 3
+    score: -9.606
+    rmsd: 4.9637
+    raw_rmsd: 5.0153
+    automorphism_count: 4
+  - pose: 4
+    score: -9.546
+    rmsd: 9.9123
+    raw_rmsd: 9.9701
+    automorphism_count: 4
+  - pose: 5
+    score: -9.326
+    rmsd: 4.2804
+    raw_rmsd: 4.3454
+    automorphism_count: 4
+  - pose: 6
+    score: -9.285
+    rmsd: 10.6218
+    raw_rmsd: 10.6679
+    automorphism_count: 4
+  - pose: 7
+    score: -9.17
+    rmsd: 4.9377
+    raw_rmsd: 4.9799
+    automorphism_count: 4
+  - pose: 8
+    score: -8.791
+    rmsd: 4.7816
+    raw_rmsd: 4.8254
+    automorphism_count: 4
+  error: null
+- pdb_id: 7NF3
+  ccd_id: 4LU
+  stratum: S4_charged
+  ligand_selector: 4LU
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -12.498
+  top_scored_rmsd: 0.8175
+  top_scored_raw_rmsd: 1.2592
+  best_rmsd_pose: 1
+  best_rmsd: 0.8175
+  automorphism_count: 4
+  num_poses: 2
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -12.498
+    rmsd: 0.8175
+    raw_rmsd: 1.2592
+    automorphism_count: 4
+  - pose: 2
+    score: -11.439
+    rmsd: 2.3089
+    raw_rmsd: 2.4312
+    automorphism_count: 4
+  error: null
+- pdb_id: 1HVY
+  ccd_id: D16
+  stratum: S5_flexible
+  ligand_selector: A:D16:414
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -9.459
+  top_scored_rmsd: 10.151
+  top_scored_raw_rmsd: 10.1618
+  best_rmsd_pose: 9
+  best_rmsd: 5.529
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -9.459
+    rmsd: 10.151
+    raw_rmsd: 10.1618
+    automorphism_count: 1
+  - pose: 2
+    score: -8.97
+    rmsd: 10.4604
+    raw_rmsd: 10.4671
+    automorphism_count: 1
+  - pose: 3
+    score: -8.777
+    rmsd: 9.8544
+    raw_rmsd: 9.861
+    automorphism_count: 1
+  - pose: 4
+    score: -8.587
+    rmsd: 8.7536
+    raw_rmsd: 8.7649
+    automorphism_count: 1
+  - pose: 5
+    score: -8.55
+    rmsd: 9.9007
+    raw_rmsd: 9.904
+    automorphism_count: 1
+  - pose: 6
+    score: -8.533
+    rmsd: 6.8745
+    raw_rmsd: 6.8883
+    automorphism_count: 1
+  - pose: 7
+    score: -8.506
+    rmsd: 10.1472
+    raw_rmsd: 10.159
+    automorphism_count: 1
+  - pose: 8
+    score: -8.495
+    rmsd: 10.2166
+    raw_rmsd: 10.2241
+    automorphism_count: 1
+  - pose: 9
+    score: -8.467
+    rmsd: 5.529
+    raw_rmsd: 5.5555
+    automorphism_count: 1
+  error: null
+- pdb_id: 1S19
+  ccd_id: MC9
+  stratum: S5_flexible
+  ligand_selector: MC9
+  execution_status: LER
+  validation_status: LER
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: LER
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.08
+  poses: []
+  error: "Transferred coordinates invert 1 authoritative template stereocentre(s).\n\
+    \nExpected:\n  matching stereochemical handedness with reference template\nFound:\n\
+    \  1 stereocentre(s) geometrically inverted relative to reference template\nSuggestion:\n\
+    \  Verify enantiomeric/diastereomeric configuration between reference template\
+    \ and complex pose."
+  failure_taxonomy:
+    class: LER
+    detail: REF_CONFLICT (wwPDB CCD inverted relative to deposited crystal coords)
+- pdb_id: 6YJA
+  ccd_id: 2BA
+  stratum: S5_flexible
+  ligand_selector: A:2BA:201
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: MARGINAL
+  ranking_status: MARGINAL
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -7.532
+  top_scored_rmsd: 2.4778
+  top_scored_raw_rmsd: 2.4778
+  best_rmsd_pose: 1
+  best_rmsd: 2.4778
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -7.532
+    rmsd: 2.4778
+    raw_rmsd: 2.4778
+    automorphism_count: 2
+  - pose: 2
+    score: -7.459
+    rmsd: 2.6346
+    raw_rmsd: 7.8836
+    automorphism_count: 2
+  - pose: 3
+    score: -7.25
+    rmsd: 5.0444
+    raw_rmsd: 5.0444
+    automorphism_count: 2
+  - pose: 4
+    score: -7.038
+    rmsd: 6.851
+    raw_rmsd: 7.9461
+    automorphism_count: 2
+  - pose: 5
+    score: -7.031
+    rmsd: 6.443
+    raw_rmsd: 6.8277
+    automorphism_count: 2
+  - pose: 6
+    score: -6.994
+    rmsd: 5.0207
+    raw_rmsd: 8.5714
+    automorphism_count: 2
+  - pose: 7
+    score: -6.951
+    rmsd: 5.2893
+    raw_rmsd: 9.4049
+    automorphism_count: 2
+  - pose: 8
+    score: -6.824
+    rmsd: 5.1274
+    raw_rmsd: 8.7304
+    automorphism_count: 2
+  - pose: 9
+    score: -6.475
+    rmsd: 8.3168
+    raw_rmsd: 8.4123
+    automorphism_count: 2
+  error: null
+- pdb_id: 1JD0
+  ccd_id: AZM
+  stratum: S6_metal_proximal
+  ligand_selector: A:AZM:1400
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: MARGINAL
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.687
+  top_scored_rmsd: 5.4631
+  top_scored_raw_rmsd: 5.4865
+  best_rmsd_pose: 2
+  best_rmsd: 2.0974
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -6.687
+    rmsd: 5.4631
+    raw_rmsd: 5.4865
+    automorphism_count: 2
+  - pose: 2
+    score: -6.151
+    rmsd: 2.0974
+    raw_rmsd: 2.2672
+    automorphism_count: 2
+  - pose: 3
+    score: -6.053
+    rmsd: 3.8443
+    raw_rmsd: 3.9246
+    automorphism_count: 2
+  - pose: 4
+    score: -5.693
+    rmsd: 2.606
+    raw_rmsd: 2.606
+    automorphism_count: 2
+  - pose: 5
+    score: -5.581
+    rmsd: 2.2878
+    raw_rmsd: 2.2878
+    automorphism_count: 2
+  - pose: 6
+    score: -5.405
+    rmsd: 5.3498
+    raw_rmsd: 5.4141
+    automorphism_count: 2
+  - pose: 7
+    score: -5.332
+    rmsd: 5.5917
+    raw_rmsd: 5.6166
+    automorphism_count: 2
+  - pose: 8
+    score: -5.28
+    rmsd: 4.4993
+    raw_rmsd: 4.4993
+    automorphism_count: 2
+  - pose: 9
+    score: -4.968
+    rmsd: 3.4363
+    raw_rmsd: 3.4363
+    automorphism_count: 2
+  error: null
+- pdb_id: 1GKC
+  ccd_id: NFH
+  stratum: S6_metal_proximal
+  ligand_selector: A:NFH:1448
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -6.961
+  top_scored_rmsd: 1.5582
+  top_scored_raw_rmsd: 1.8255
+  best_rmsd_pose: 1
+  best_rmsd: 1.5582
+  automorphism_count: 12
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -6.961
+    rmsd: 1.5582
+    raw_rmsd: 1.8255
+    automorphism_count: 12
+  - pose: 2
+    score: -6.766
+    rmsd: 6.5776
+    raw_rmsd: 6.6129
+    automorphism_count: 12
+  - pose: 3
+    score: -6.515
+    rmsd: 2.5654
+    raw_rmsd: 2.6679
+    automorphism_count: 12
+  - pose: 4
+    score: -6.396
+    rmsd: 5.9742
+    raw_rmsd: 6.0823
+    automorphism_count: 12
+  - pose: 5
+    score: -6.362
+    rmsd: 3.377
+    raw_rmsd: 3.377
+    automorphism_count: 12
+  - pose: 6
+    score: -6.2
+    rmsd: 6.7093
+    raw_rmsd: 6.7462
+    automorphism_count: 12
+  - pose: 7
+    score: -5.56
+    rmsd: 4.1157
+    raw_rmsd: 4.1789
+    automorphism_count: 12
+  - pose: 8
+    score: -5.491
+    rmsd: 5.9889
+    raw_rmsd: 6.0521
+    automorphism_count: 12
+  - pose: 9
+    score: -5.481
+    rmsd: 7.7148
+    raw_rmsd: 7.7279
+    automorphism_count: 12
+  error: null
+- pdb_id: 8CI0
+  ccd_id: 8EL
+  stratum: S6_metal_proximal
+  ligand_selector: 8EL
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -7.112
+  top_scored_rmsd: 0.6849
+  top_scored_raw_rmsd: 0.901
+  best_rmsd_pose: 1
+  best_rmsd: 0.6849
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -7.112
+    rmsd: 0.6849
+    raw_rmsd: 0.901
+    automorphism_count: 2
+  - pose: 2
+    score: -6.681
+    rmsd: 1.9931
+    raw_rmsd: 2.0752
+    automorphism_count: 2
+  - pose: 3
+    score: -6.517
+    rmsd: 4.4367
+    raw_rmsd: 4.4739
+    automorphism_count: 2
+  - pose: 4
+    score: -6.414
+    rmsd: 5.036
+    raw_rmsd: 5.0698
+    automorphism_count: 2
+  - pose: 5
+    score: -6.353
+    rmsd: 8.242
+    raw_rmsd: 8.2666
+    automorphism_count: 2
+  - pose: 6
+    score: -6.064
+    rmsd: 2.8144
+    raw_rmsd: 2.8717
+    automorphism_count: 2
+  - pose: 7
+    score: -5.789
+    rmsd: 5.7117
+    raw_rmsd: 5.7545
+    automorphism_count: 2
+  - pose: 8
+    score: -5.574
+    rmsd: 8.5916
+    raw_rmsd: 8.6121
+    automorphism_count: 2
+  - pose: 9
+    score: -5.449
+    rmsd: 8.4797
+    raw_rmsd: 8.4847
+    automorphism_count: 2
+  error: null
+case_study_4ekk:
+  path_a_authoritative:
+    pdb_id: 4EKK
+    ccd_id: ANP
+    stratum: case_study_path_a_authoritative
+    ligand_selector: A:ANP:501
+    execution_status: SUCCESS
+    validation_status: VALID
+    sampling_status: SUCCESS
+    ranking_status: MARGINAL
+    validation_verdict: MARGINAL
+    shipped_status: FAIL (poor)
+    top_scored_pose: 1
+    top_scored_score: -9.761
+    top_scored_rmsd: 2.2697
+    top_scored_raw_rmsd: 2.4045
+    best_rmsd_pose: 5
+    best_rmsd: 0.6992
+    automorphism_count: 2
+    num_poses: 9
+    execution_time_seconds: 25.0
+    poses:
+    - pose: 1
+      score: -9.761
+      rmsd: 2.2697
+      raw_rmsd: 2.4045
+      automorphism_count: 2
+    - pose: 2
+      score: -9.665
+      rmsd: 1.8183
+      raw_rmsd: 1.8548
+      automorphism_count: 2
+    - pose: 3
+      score: -9.626
+      rmsd: 2.3757
+      raw_rmsd: 2.4869
+      automorphism_count: 2
+    - pose: 4
+      score: -9.614
+      rmsd: 2.4888
+      raw_rmsd: 2.7012
+      automorphism_count: 2
+    - pose: 5
+      score: -9.52
+      rmsd: 0.6992
+      raw_rmsd: 0.855
+      automorphism_count: 2
+    - pose: 6
+      score: -8.847
+      rmsd: 4.1332
+      raw_rmsd: 4.2026
+      automorphism_count: 2
+    - pose: 7
+      score: -8.555
+      rmsd: 3.1542
+      raw_rmsd: 3.1887
+      automorphism_count: 2
+    - pose: 8
+      score: -8.359
+      rmsd: 3.0117
+      raw_rmsd: 3.0646
+      automorphism_count: 2
+    - pose: 9
+      score: -8.229
+      rmsd: 2.5111
+      raw_rmsd: 2.5674
+      automorphism_count: 2
+    error: null
+  path_b_perceived:
+    pdb_id: 4EKK
+    ccd_id: ANP
+    stratum: case_study_path_b_perceived
+    ligand_selector: A:ANP:501
+    execution_status: SUCCESS
+    validation_status: VALID
+    sampling_status: SUCCESS
+    ranking_status: MARGINAL
+    validation_verdict: MARGINAL
+    shipped_status: FAIL (poor)
+    top_scored_pose: 1
+    top_scored_score: -9.631
+    top_scored_rmsd: 2.1492
+    top_scored_raw_rmsd: 2.2447
+    best_rmsd_pose: 3
+    best_rmsd: 1.7699
+    automorphism_count: 2
+    num_poses: 9
+    execution_time_seconds: 35.0
+    poses:
+    - pose: 1
+      score: -9.631
+      rmsd: 2.1492
+      raw_rmsd: 2.2447
+      automorphism_count: 2
+    - pose: 2
+      score: -9.562
+      rmsd: 2.5888
+      raw_rmsd: 2.7096
+      automorphism_count: 2
+    - pose: 3
+      score: -9.561
+      rmsd: 1.7699
+      raw_rmsd: 1.8003
+      automorphism_count: 2
+    - pose: 4
+      score: -9.508
+      rmsd: 2.8777
+      raw_rmsd: 2.9097
+      automorphism_count: 2
+    - pose: 5
+      score: -9.314
+      rmsd: 2.502
+      raw_rmsd: 2.6577
+      automorphism_count: 2
+    - pose: 6
+      score: -8.83
+      rmsd: 5.8915
+      raw_rmsd: 5.9322
+      automorphism_count: 2
+    - pose: 7
+      score: -8.643
+      rmsd: 4.6626
+      raw_rmsd: 4.6626
+      automorphism_count: 2
+    - pose: 8
+      score: -8.449
+      rmsd: 4.2774
+      raw_rmsd: 4.2989
+      automorphism_count: 2
+    - pose: 9
+      score: -8.295
+      rmsd: 3.6884
+      raw_rmsd: 3.8692
+      automorphism_count: 2
+    error: null

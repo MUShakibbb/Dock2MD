@@ -1,0 +1,777 @@
+{
+  "cpu_count": 14,
+  "finished": "2026-10-07T18:54:47+0600",
+  "git_commit": "aac1726",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+  "scales": {
+    "full": {
+      "compounds": 401,
+      "dock": {
+        "command": [
+          "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+          "-m",
+          "dock2md",
+          "dock",
+          "--receptor",
+          "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+          "--ligands",
+          "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/library.smi",
+          "--autobox-ligand",
+          "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/thrombin_ref.sdf",
+          "--box-padding",
+          "4",
+          "--engine",
+          "vina",
+          "--workers",
+          "8",
+          "--score-threshold",
+          "1000",
+          "--embedding-seed",
+          "20260820",
+          "-o",
+          "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses",
+          "--overwrite"
+        ],
+        "exit_code": 0,
+        "load_average_before": [
+          1.03564453125,
+          1.091796875,
+          1.294921875
+        ],
+        "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/dock.log",
+        "seconds_per_compound_wall": 40.86056484441395,
+        "sys_s": 280.627629,
+        "user_s": 109736.71627,
+        "wall_s": 16385.086502609993
+      },
+      "docked_compounds": 401,
+      "docked_poses": 3606,
+      "library": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/library.smi",
+      "screen_all_poses": {
+        "plip_s_per_pose": {
+          "max": 0.15624256053686453,
+          "mean": 0.15449219315406354,
+          "median": 0.15449219315406354,
+          "min": 0.15274182577126252,
+          "n": 2,
+          "stdev": 0.002475393291892676
+        },
+        "poses": 3606,
+        "reconstruction_s_per_pose": {
+          "max": 0.09771054418994053,
+          "mean": 0.08952260959693878,
+          "median": 0.08952260959693878,
+          "min": 0.08133467500393704,
+          "n": 2,
+          "stdev": 0.011579488149246897
+        },
+        "runs": [
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses/poses",
+              "--engine",
+              "vina",
+              "--pose",
+              "1-9",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_all_poses_r1",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.14275352499680594,
+              "summary_analysis": 6.5579007310007
+            },
+            "funnel": {
+              "discovered_compound_count": 401,
+              "discovered_pose_count": 3609,
+              "fingerprint_count": 3606,
+              "plip_failure_count": 0,
+              "plip_success_count": 3606,
+              "reconstruction_failure_count": 3,
+              "reconstruction_success_count": 3606
+            },
+            "interactions_stage_s": {
+              "plip": 563.4106732959335,
+              "reconstruction": 293.292838064197
+            },
+            "load_average_before": [
+              1.0732421875,
+              1.283203125,
+              2.5029296875
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_all_poses_r1.log",
+            "sys_s": 14.223613,
+            "user_s": 836.3565050000034,
+            "wall_s": 960.8762651989964
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses/poses",
+              "--engine",
+              "vina",
+              "--pose",
+              "1-9",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_all_poses_r2",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.1227938450028887,
+              "summary_analysis": 6.337407005004934
+            },
+            "funnel": {
+              "discovered_compound_count": 401,
+              "discovered_pose_count": 3609,
+              "fingerprint_count": 3606,
+              "plip_failure_count": 0,
+              "plip_success_count": 3606,
+              "reconstruction_failure_count": 3,
+              "reconstruction_success_count": 3606
+            },
+            "interactions_stage_s": {
+              "plip": 550.7870237311727,
+              "reconstruction": 352.34422234892554
+            },
+            "load_average_before": [
+              1.02685546875,
+              1.09619140625,
+              1.580078125
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_all_poses_r2.log",
+            "sys_s": 17.50485599999996,
+            "user_s": 820.7549270000018,
+            "wall_s": 1008.0414067999955
+          }
+        ],
+        "wall_s": {
+          "max": 1008.0414067999955,
+          "mean": 984.4588359994959,
+          "median": 984.4588359994959,
+          "min": 960.8762651989964,
+          "n": 2,
+          "stdev": 33.350791461690164
+        },
+        "wall_s_per_pose": {
+          "max": 0.27954559256794104,
+          "mean": 0.27300577814739213,
+          "median": 0.27300577814739213,
+          "min": 0.26646596372684317,
+          "n": 2,
+          "stdev": 0.009248694248943446
+        }
+      },
+      "screen_top_pose": {
+        "plip_s_per_pose": {
+          "max": 0.168215076800558,
+          "mean": 0.16724082614898406,
+          "median": 0.1680273916657249,
+          "min": 0.16548000998066928,
+          "n": 3,
+          "stdev": 0.001527796325237229
+        },
+        "poses": 401,
+        "reconstruction_s_per_pose": {
+          "max": 0.08825028408656246,
+          "mean": 0.08770591614509095,
+          "median": 0.08769902662320227,
+          "min": 0.08716843772550814,
+          "n": 3,
+          "stdev": 0.0005409560854316282
+        },
+        "runs": [
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r1",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.014617677996284328,
+              "summary_analysis": 0.09812890998728108
+            },
+            "funnel": {
+              "discovered_compound_count": 401,
+              "discovered_pose_count": 401,
+              "fingerprint_count": 401,
+              "plip_failure_count": 0,
+              "plip_success_count": 401,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 401
+            },
+            "interactions_stage_s": {
+              "plip": 67.45424579702376,
+              "reconstruction": 35.38836391871155
+            },
+            "load_average_before": [
+              1.083984375,
+              1.7314453125,
+              3.15966796875
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r1.log",
+            "sys_s": 2.0019229999999766,
+            "user_s": 99.50805599999148,
+            "wall_s": 116.02639669900236
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r2",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.014036531996680424,
+              "summary_analysis": 0.09967103999224491
+            },
+            "funnel": {
+              "discovered_compound_count": 401,
+              "discovered_pose_count": 401,
+              "fingerprint_count": 401,
+              "plip_failure_count": 0,
+              "plip_success_count": 401,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 401
+            },
+            "interactions_stage_s": {
+              "plip": 67.37898405795568,
+              "reconstruction": 35.16730967590411
+            },
+            "load_average_before": [
+              1.09375,
+              1.52197265625,
+              2.9130859375
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r2.log",
+            "sys_s": 1.6828610000000026,
+            "user_s": 100.20056300000579,
+            "wall_s": 115.28204216599988
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r3",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.013395144997048192,
+              "summary_analysis": 0.10638920600467827
+            },
+            "funnel": {
+              "discovered_compound_count": 401,
+              "discovered_pose_count": 401,
+              "fingerprint_count": 401,
+              "plip_failure_count": 0,
+              "plip_success_count": 401,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 401
+            },
+            "interactions_stage_s": {
+              "plip": 66.35748400224838,
+              "reconstruction": 34.95454352792876
+            },
+            "load_average_before": [
+              1.13671875,
+              1.3828125,
+              2.6953125
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/full/screen_top_pose_r3.log",
+            "sys_s": 1.7467510000000175,
+            "user_s": 98.90493399999104,
+            "wall_s": 113.8599559639988
+          }
+        ],
+        "wall_s": {
+          "max": 116.02639669900236,
+          "mean": 115.05613160966702,
+          "median": 115.28204216599988,
+          "min": 113.8599559639988,
+          "n": 3,
+          "stdev": 1.1007465871705724
+        },
+        "wall_s_per_pose": {
+          "max": 0.2893426351596069,
+          "mean": 0.2869230214704913,
+          "median": 0.2874863894413962,
+          "min": 0.28394003981047083,
+          "n": 3,
+          "stdev": 0.00274500395803135
+        }
+      }
+    },
+    "subset": {
+      "compounds": 100,
+      "dock": {
+        "command": [
+          "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+          "-m",
+          "dock2md",
+          "dock",
+          "--receptor",
+          "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+          "--ligands",
+          "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/library_subset.smi",
+          "--autobox-ligand",
+          "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/thrombin_ref.sdf",
+          "--box-padding",
+          "4",
+          "--engine",
+          "vina",
+          "--workers",
+          "8",
+          "--score-threshold",
+          "1000",
+          "--embedding-seed",
+          "20260820",
+          "-o",
+          "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses",
+          "--overwrite"
+        ],
+        "exit_code": 0,
+        "load_average_before": [
+          0.4775390625,
+          0.92822265625,
+          1.21240234375
+        ],
+        "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/dock.log",
+        "seconds_per_compound_wall": 64.33732863922997,
+        "sys_s": 48.453974,
+        "user_s": 16773.548618,
+        "wall_s": 6433.732863922996
+      },
+      "docked_compounds": 100,
+      "docked_poses": 898,
+      "library": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/library_subset.smi",
+      "screen_all_poses": {
+        "plip_s_per_pose": {
+          "max": 0.1657502100946241,
+          "mean": 0.16488781241242884,
+          "median": 0.16488781241242884,
+          "min": 0.16402541473023358,
+          "n": 2,
+          "stdev": 0.0012196144983196583
+        },
+        "poses": 898,
+        "reconstruction_s_per_pose": {
+          "max": 0.08613622678058569,
+          "mean": 0.08561105141260626,
+          "median": 0.08561105141260626,
+          "min": 0.08508587604462683,
+          "n": 2,
+          "stdev": 0.0007427101280207872
+        },
+        "runs": [
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses/poses",
+              "--engine",
+              "vina",
+              "--pose",
+              "1-9",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_all_poses_r1",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.06933425199531484,
+              "summary_analysis": 0.4434760119911516
+            },
+            "funnel": {
+              "discovered_compound_count": 100,
+              "discovered_pose_count": 900,
+              "fingerprint_count": 898,
+              "plip_failure_count": 0,
+              "plip_success_count": 898,
+              "reconstruction_failure_count": 2,
+              "reconstruction_success_count": 898
+            },
+            "interactions_stage_s": {
+              "plip": 148.84368866497243,
+              "reconstruction": 77.35033164896595
+            },
+            "load_average_before": [
+              1.0634765625,
+              1.076171875,
+              1.44189453125
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_all_poses_r1.log",
+            "sys_s": 3.7629620000000017,
+            "user_s": 222.13393799999903,
+            "wall_s": 254.46084778899967
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses/poses",
+              "--engine",
+              "vina",
+              "--pose",
+              "1-9",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_all_poses_r2",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.06905377098883037,
+              "summary_analysis": 0.46998444900964387
+            },
+            "funnel": {
+              "discovered_compound_count": 100,
+              "discovered_pose_count": 900,
+              "fingerprint_count": 898,
+              "plip_failure_count": 0,
+              "plip_success_count": 898,
+              "reconstruction_failure_count": 2,
+              "reconstruction_success_count": 898
+            },
+            "interactions_stage_s": {
+              "plip": 147.29482242774975,
+              "reconstruction": 76.4071166880749
+            },
+            "load_average_before": [
+              1.17919921875,
+              1.115234375,
+              1.3642578125
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_all_poses_r2.log",
+            "sys_s": 3.849314999999997,
+            "user_s": 219.6774949999999,
+            "wall_s": 251.367590793001
+          }
+        ],
+        "wall_s": {
+          "max": 254.46084778899967,
+          "mean": 252.91421929100034,
+          "median": 252.91421929100034,
+          "min": 251.367590793001,
+          "n": 2,
+          "stdev": 2.1872629978233906
+        },
+        "wall_s_per_pose": {
+          "max": 0.28336397303897515,
+          "mean": 0.2816416695890872,
+          "median": 0.2816416695890872,
+          "min": 0.2799193661391993,
+          "n": 2,
+          "stdev": 0.002435704897353457
+        }
+      },
+      "screen_top_pose": {
+        "plip_s_per_pose": {
+          "max": 0.1719208975401125,
+          "mean": 0.16955495655332928,
+          "median": 0.16841130634973525,
+          "min": 0.16833266577014,
+          "n": 3,
+          "stdev": 0.0020493422481116814
+        },
+        "poses": 100,
+        "reconstruction_s_per_pose": {
+          "max": 0.08819746976994793,
+          "mean": 0.08695969315371864,
+          "median": 0.08666083946052822,
+          "min": 0.08602077023067978,
+          "n": 3,
+          "stdev": 0.0011187003032594159
+        },
+        "runs": [
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r1",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.003088885991019197,
+              "summary_analysis": 0.009999571993830614
+            },
+            "funnel": {
+              "discovered_compound_count": 100,
+              "discovered_pose_count": 100,
+              "fingerprint_count": 100,
+              "plip_failure_count": 0,
+              "plip_success_count": 100,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 100
+            },
+            "interactions_stage_s": {
+              "plip": 17.19208975401125,
+              "reconstruction": 8.819746976994793
+            },
+            "load_average_before": [
+              1.115234375,
+              1.08447265625,
+              1.48388671875
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r1.log",
+            "sys_s": 0.6213659999999948,
+            "user_s": 26.034490999998525,
+            "wall_s": 30.041844099003356
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r2",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.0036223920033080503,
+              "summary_analysis": 0.009970147992135026
+            },
+            "funnel": {
+              "discovered_compound_count": 100,
+              "discovered_pose_count": 100,
+              "fingerprint_count": 100,
+              "plip_failure_count": 0,
+              "plip_success_count": 100,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 100
+            },
+            "interactions_stage_s": {
+              "plip": 16.833266577014,
+              "reconstruction": 8.602077023067977
+            },
+            "load_average_before": [
+              1.06884765625,
+              1.07568359375,
+              1.46630859375
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r2.log",
+            "sys_s": 0.4594820000000013,
+            "user_s": 25.980247999999847,
+            "wall_s": 29.073730760996114
+          },
+          {
+            "command": [
+              "/home/mushakibbb/miniconda3/envs/dock2md/bin/python",
+              "-m",
+              "dock2md",
+              "screen",
+              "--receptor",
+              "/mnt/d/Research_works/Dock2MD/benchmark_data/extracted/DEKOIS2/thrombin/protein/thrombin_protein.pdb",
+              "--docking",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/poses/poses",
+              "--engine",
+              "vina",
+              "--reference-id",
+              "REFLIG",
+              "--reference-pose",
+              "1",
+              "--summary-bundle",
+              "--run-manifest",
+              "--feature-schema-output",
+              "-o",
+              "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r3",
+              "--overwrite"
+            ],
+            "dock2md_git_commit": "5b051f3",
+            "exit_code": 0,
+            "fingerprint_stage_s": {
+              "fingerprint_construction": 0.0031129919952945784,
+              "summary_analysis": 0.01037489999725949
+            },
+            "funnel": {
+              "discovered_compound_count": 100,
+              "discovered_pose_count": 100,
+              "fingerprint_count": 100,
+              "plip_failure_count": 0,
+              "plip_success_count": 100,
+              "reconstruction_failure_count": 0,
+              "reconstruction_success_count": 100
+            },
+            "interactions_stage_s": {
+              "plip": 16.841130634973524,
+              "reconstruction": 8.666083946052822
+            },
+            "load_average_before": [
+              1.10693359375,
+              1.0849609375,
+              1.45751953125
+            ],
+            "log": "/home/mushakibbb/dock2md-throughput-2026-10-07/run1/subset/screen_top_pose_r3.log",
+            "sys_s": 0.493228000000002,
+            "user_s": 25.940213000001677,
+            "wall_s": 29.091793853993295
+          }
+        ],
+        "wall_s": {
+          "max": 30.041844099003356,
+          "mean": 29.402456237997587,
+          "median": 29.091793853993295,
+          "min": 29.073730760996114,
+          "n": 3,
+          "stdev": 0.5537997800950308
+        },
+        "wall_s_per_pose": {
+          "max": 0.30041844099003356,
+          "mean": 0.29402456237997593,
+          "median": 0.290917938539933,
+          "min": 0.29073730760996114,
+          "n": 3,
+          "stdev": 0.005537997800950303
+        }
+      }
+    }
+  },
+  "source_tree": "/home/mushakibbb/Gromacs/claude/.claude/worktrees/ev-throughput-harvest",
+  "started": "2026-10-07T02:19:50+0600",
+  "target": "thrombin",
+  "workers": 8
+}

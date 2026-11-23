@@ -1,0 +1,176 @@
+# VAL-010 — Human acetylcholinesterase + donepezil (E20)
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-010's bytes are; validation/corpus.yaml says
+# what VAL-010 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-010 is the ambiguous-HETATM system. Every other corpus entry has
+# a ligand its own detector can find unaided; this one does not, and
+# that is the point. `detect_ligand_residue` refuses on it, listing
+# three candidates, which is the correct behaviour and the reason the
+# system is admitted: it is the only entry that exercises the
+# `--ligand-resname` override path (DD-105, DD-109, DD-115) on real
+# deposited coordinates rather than a constructed fixture.
+
+asset_schema_version: "1.1.0"
+system: VAL-010
+
+# The disambiguation a real user would have to type. Chain-qualified
+# rather than bare `E20`, even though bare `E20` resolves on this
+# input: the deposit's full asymmetric unit carries E20 twice (A:604
+# and B:605), so a bare resname is only unambiguous because the
+# receptor asset below keeps one monomer. Recording the qualified form
+# keeps the manifest honest about the structure rather than about the
+# convenience of the fixture, and matches DD-109's requirement that the
+# generic override be CHAIN:RESNAME:RESNUM.
+ligand_selector: "A:E20:604"
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: E20
+    resnum: 604
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "889df83396687f548cb71505fb88fd86d4fcec55ca7dce85c7bfcbc7b81c4272"
+    location:
+      in_repo:
+        path: inputs/4EY7_ACD.pdb
+        bytes: 370413
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "4EY7"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        curl -o 4EY7.pdb https://files.rcsb.org/download/4EY7.pdb &&
+        awk '/^CRYST1/ || /^END/ || ((/^ATOM  /||/^HETATM/||/^TER/) &&
+        index("ACD", substr($0,22,1))>0)' 4EY7.pdb > inputs/4EY7_ACD.pdb
+    notes: >
+      One biological unit of the deposited homodimer: chain A, plus
+      chains C and D, which carry chain A's own N-linked glycan trees.
+      Waters, both ethylene-glycol cryoprotectant molecules and every
+      glycan residue are deliberately KEPT — they are precisely what
+      makes this system worth having.
+
+      The reduction from the full deposit is a size decision, not a
+      cleaning one. 4EY7 as distributed is 794 KB and exceeds framework
+      §18's 500 KB in-repo ceiling; the recorded one-line filter above
+      is byte-for-byte reproducible from the RCSB deposit, which is
+      what VALIDATION_STRATEGY.md §4.2 asks of a derived fixture. What
+      is dropped is the second protomer and its copy of the ligand, not
+      any inconvenient heteroatom. DN-001's concern is unrecorded
+      preparation history; this history is one command long.
+
+      The HETATM landscape that results: E20 at A:604 (28 heavy atoms),
+      four NAG residues across chains C and D (14 each), two FUC (10
+      each), and two EDO (4 each). Automatic detection refuses on it and
+      names three candidates — A:E20:604, C:FUC:3 and D:FUC:3. That the
+      NAG residues do NOT appear among them, while the fucoses do, is a
+      real asymmetry in the exclusion list (DD-109's territory) that
+      this system is now positioned to keep under observation.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "34b90c960ba9d3c5637158b79b1a782bf29a45810e6bd4ed532ee019ebbc6357"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 340200
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "4EY7 chain A protein + E20, heteroatoms removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+        substr($0,18,3)=="E20") || /^END/' inputs/4EY7_ACD.pdb >
+        inputs/complex_generic.pdb
+    notes: >
+      The shape a user actually brings to `prepare-complex` or
+      `md run --complex`: protein plus the ligand as HETATM, with
+      waters, glycans and cryoprotectant already removed. Derived from
+      the receptor asset above by the recorded filter, so the chain of
+      custody back to the deposit is two reproducible commands.
+
+      Note what this asset does NOT test, so it is not mistaken for
+      broader coverage than it has: with the glycans and EDO stripped,
+      E20 is the only HETATM left and detection on THIS file is
+      unambiguous. The ambiguity lives in `receptor_cocrystal`. EP-4
+      exercises reconstruction from a clean complex; EP-2 is where the
+      messy landscape is actually met.
+
+  - id: complex_ter_split
+    role: complex
+    format: pdb
+    sha256: "04c2470393cbed6914d44d3b61133caa6c6a56004a244d962c9850accc752041"
+    location:
+      in_repo:
+        path: inputs/complex_ter_split.pdb
+        bytes: 340362
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "complex_generic + a TER after A:258 and after A:494 (DD-311 route, DD-316 variant A)"
+      retrieved: "2026-10-28"
+      license: public-domain
+      regeneration_command: "python derive_complex_ter_split.py   # in this directory; needs the dock2md environment"
+    notes: >
+      The MD input for VAL-010 when a run must pass the DD-311 gate.
+      `complex_generic` cannot run on GROMACS since DD-311: its receptor has
+      two REMARK 465 gaps (PRO 258 to ASN 265, 7.11 A; ASP 494 to PRO 498,
+      4.05 A) that `pdb2gmx` bridged with real peptide bonds in every
+      archived run. Dock2MD does not build atoms (DN-001), so the cut is an
+      external step recorded here as a labelled input; `complex_generic` and
+      the raw deposit stay byte-identical so the refusal keeps being testable.
+
+      Exactly two lines are added to `complex_generic.pdb`, nothing else
+      changes (the derivation script asserts it): a `TER` after the last
+      atom of A:258 and one after A:494. No residue is modelled. GROMACS sees
+      three fragments and writes no bond across either gap; the new ends are
+      charged (the TER route DD-316 describes, a modelling choice and not a
+      repair). The file is byte-identical to `A_ter_split.pdb` of the
+      2026-10-03 gap-route check, whose `md prepare` was measured to succeed.
+
+      What it does NOT do: it does not make an archived VAL-010 run
+      comparable to a run on this input. The archived runs bridged the gaps;
+      a run on this file cuts them. Both gaps lie 2.3 to 3.1 nm from
+      donepezil, so ligand-contact observables are expected to change little,
+      but that is a statement about distance, not a measurement, and global
+      protein observables from either input are not to be cited (corpus.yaml,
+      VAL-010 notes).
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "1104ecc7d8ba8f51bd44e837121cb9f4f96b7fe11a0c7d9a3afb8fc7b430ea8c"
+    location:
+      in_repo:
+        path: reference/E20_ideal.sdf
+        bytes: 4011
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "E20"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/E20_ideal.sdf https://files.rcsb.org/ligands/download/E20_ideal.sdf"
+    notes: >
+      Authoritative bond orders, formal charges and stereo for donepezil
+      (framework Part VII: the CCD is the Regime II chemistry oracle).
+      C24H29NO3, neutral, 28 heavy atoms of 57 total, and — unlike JZ4 —
+      it carries a genuine stereocentre, so O1's stereocentre comparison
+      is exercised rather than trivially satisfied on this system.
+
+      Only its GRAPH is authoritative. Its coordinates are idealized
+      rather than the bound pose, so it is never the O2 reference.

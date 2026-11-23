@@ -1,0 +1,2613 @@
+{
+ "experiment": "B",
+ "experiment_name": "final benchmark",
+ "per_target": [
+  {
+   "target_id": "thrombin",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 368,
+      "fraction_in_ties": 0.16,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.4799652327461287,
+       "ef_1pct": 15.384615384615385,
+       "ef_5pct": 10.76923076923077,
+       "roc_auc": 0.79566686543431
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.48001782109874935,
+       "ef_1pct": 15.384615384615385,
+       "ef_5pct": 10.76923076923077,
+       "roc_auc": 0.7958656330749381
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 381,
+      "fraction_in_ties": 0.0925,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.3256896703649583,
+       "ef_1pct": 23.076923076923077,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7537268932617789
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.3256896703649583,
+       "ef_1pct": 23.076923076923077,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7537268932617789
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.439,
+      "rank": 26,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 70.4,
+      "rank": 39,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.4166666666666667
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "cox2",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 385,
+      "fraction_in_ties": 0.075,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.8208195043992053,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 15.384615384615385,
+       "roc_auc": 0.9101570264360995
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.8208195043992053,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 15.384615384615385,
+       "roc_auc": 0.9101570264360995
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 378,
+      "fraction_in_ties": 0.11,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.8373363099984853,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 15.384615384615385,
+       "roc_auc": 0.951898230967999
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.8374187849527152,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 15.384615384615385,
+       "roc_auc": 0.9520969986086271
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -11.276,
+      "rank": 3,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 1.8000000000000003,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.6666666666666666
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "alr2",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 382,
+      "fraction_in_ties": 0.09,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.30188002401289327,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.8165374677002589
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.30237975700330916,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.8169350029815151
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 383,
+      "fraction_in_ties": 0.0825,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.14396307596927355,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5158020274299351
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.14413769530263656,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5163983303518194
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -8.889,
+      "rank": 79,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 32.2,
+      "rank": 3,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.9
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "bcl2",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 368,
+      "fraction_in_ties": 0.1575,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.17508787467705167,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.6267143709004188
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.17514530290932426,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.627111906181675
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 383,
+      "fraction_in_ties": 0.085,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.2587903594657949,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7274895646988685
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.2587903594657949,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7274895646988685
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -8.597,
+      "rank": 19,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 71.19999999999999,
+      "rank": 34,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "er-beta",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 386,
+      "fraction_in_ties": 0.065,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.25931978789090604,
+       "ef_1pct": 0.0,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.5567481613993215
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.25931978789090604,
+       "ef_1pct": 0.0,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.5567481613993215
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 384,
+      "fraction_in_ties": 0.0775,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.5365949025223292,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 9.23076923076923,
+       "roc_auc": 0.6493738819320203
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.5365949025223292,
+       "ef_1pct": 30.76923076923077,
+       "ef_5pct": 9.23076923076923,
+       "roc_auc": 0.6493738819320203
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -10.174,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 10.3,
+      "rank": 3,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.36363636363636365
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "erbb2",
+   "engine": "vina",
+   "n_evaluable": 399,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 399,
+      "distinct_values": 382,
+      "fraction_in_ties": 0.085213,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.07822332125316588,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5346153846153845,
+       "roc_auc": 0.5703467516939018
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.07891751257331403,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5346153846153845,
+       "roc_auc": 0.5707453168593064
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 399,
+      "distinct_values": 393,
+      "fraction_in_ties": 0.030075,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.25445602695327885,
+       "ef_1pct": 0.0,
+       "ef_5pct": 4.603846153846154,
+       "roc_auc": 0.683937823834195
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.25445602695327885,
+       "ef_1pct": 0.0,
+       "ef_5pct": 4.603846153846154,
+       "roc_auc": 0.683937823834195
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -11.282,
+      "rank": 20,
+      "n_ranked": 400,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 8.6,
+      "rank": 1,
+      "n_ranked": 400,
+      "fingerprint_similarity": 0.8571428571428571
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "gr",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 373,
+      "fraction_in_ties": 0.1325,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.005116507016435314,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.47266944941363614
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.005266843543722991,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.4732657523355205
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 387,
+      "fraction_in_ties": 0.065,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.08989932625456258,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.48717948717948834
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.08989932625456258,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.48717948717948834
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -11.618,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 1.0,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 1.0
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "hiv1pr",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 375,
+      "fraction_in_ties": 0.12,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.15140827130756207,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.6841582190419414
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.1516824703036091,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.6845557543231976
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 389,
+      "fraction_in_ties": 0.0525,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.28446517886075406,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.769628304512026
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.28446517886075406,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.769628304512026
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.342,
+      "rank": 191,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 112.1,
+      "rank": 78,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.3181818181818182
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "hmgr",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 370,
+      "fraction_in_ties": 0.1425,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.051036166321329304,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.6652752931822706
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.051041404746474346,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.666070363744783
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 381,
+      "fraction_in_ties": 0.0875,
+      "largest_tie_group": 4,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.45881260562154147,
+       "ef_1pct": 0.0,
+       "ef_5pct": 9.23076923076923,
+       "roc_auc": 0.8600675809978151
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.45881260562154147,
+       "ef_1pct": 0.0,
+       "ef_5pct": 9.23076923076923,
+       "roc_auc": 0.8600675809978151
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -7.919,
+      "rank": 86,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 53.0,
+      "rank": 12,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "igf1r",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 376,
+      "fraction_in_ties": 0.1175,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.23848328628900237,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.7741999602464736
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.23906297697550752,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.7743987278871017
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 383,
+      "fraction_in_ties": 0.085,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 18
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.19853591370554044,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5990856688531111
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.1985360896643518,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5992844364937392
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.951,
+      "rank": 3,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 1.8000000000000003,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.7
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "itk",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 372,
+      "fraction_in_ties": 0.1375,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.06582287541654766,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5519777380242502
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.06582937993000648,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5523752733055064
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 384,
+      "fraction_in_ties": 0.08,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 18
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.08829070481969166,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5706618962432916
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.08847425826085253,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5710594315245477
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -8.785,
+      "rank": 36,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 16.8,
+      "rank": 2,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.6
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "jnk2",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 377,
+      "fraction_in_ties": 0.11,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.1053967369499075,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5752335519777382
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.1053967369499075,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5752335519777382
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 380,
+      "fraction_in_ties": 0.095,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.12569501569413716,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5428344265553565
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.1256978788814931,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.5434307294772408
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -13.618,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 1.0,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.6470588235294118
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "mdm2",
+   "engine": "vina",
+   "n_evaluable": 399,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 399,
+      "distinct_values": 378,
+      "fraction_in_ties": 0.102757,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.0007909426907853762,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.21104025508170612
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.0007909943494978137,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.2112395376644084
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 399,
+      "distinct_values": 381,
+      "fraction_in_ties": 0.087719,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.05835386773123151,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5346153846153845,
+       "roc_auc": 0.49083300119569556
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.05835386773123151,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5346153846153845,
+       "roc_auc": 0.49083300119569556
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -8.564,
+      "rank": 34,
+      "n_ranked": 400,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 14.8,
+      "rank": 1,
+      "n_ranked": 400,
+      "fingerprint_similarity": 0.5
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "parp-1",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 381,
+      "fraction_in_ties": 0.095,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.21613432556631232,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.6887298747763876
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.2162772755296297,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.6889286424170157
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 382,
+      "fraction_in_ties": 0.09,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.31887625221508087,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 6.153846153846154,
+       "roc_auc": 0.8342277877161606
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.31887625221508087,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 6.153846153846154,
+       "roc_auc": 0.8342277877161606
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -10.002,
+      "rank": 44,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 27.200000000000003,
+      "rank": 4,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "pde5",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 378,
+      "fraction_in_ties": 0.11,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.03335263524737718,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.552971576227391
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.03335263524737718,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.552971576227391
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 381,
+      "fraction_in_ties": 0.095,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.19000949537540734,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5951103160405491
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.19000949537540734,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5951103160405491
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.601,
+      "rank": 124,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 51.7,
+      "rank": 11,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "pnp",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 376,
+      "fraction_in_ties": 0.12,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.11473467030166991,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.7841383422778774
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.11478995491678608,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.7843371099185055
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 386,
+      "fraction_in_ties": 0.0675,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.2666240974561711,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7563108725899428
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.2666240974561711,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 4.615384615384615,
+       "roc_auc": 0.7563108725899428
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.215,
+      "rank": 7,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 3.4000000000000004,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.7777777777777778
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "prkcq",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 385,
+      "fraction_in_ties": 0.07,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.151071729847727,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.804611409262573
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.151071729847727,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.804611409262573
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 386,
+      "fraction_in_ties": 0.0675,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.09630197810754756,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.664678990260387
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.09630197810754756,
+       "ef_1pct": 0.0,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.664678990260387
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -14.363,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 1.0,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.875
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "pygl-out",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 362,
+      "fraction_in_ties": 0.1825,
+      "largest_tie_group": 3,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.213714301772614,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.827270920294176
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.2143458673256972,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.8278672232160604
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 383,
+      "fraction_in_ties": 0.085,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.3074396587106195,
+       "ef_1pct": 0.0,
+       "ef_5pct": 7.6923076923076925,
+       "roc_auc": 0.8336314847942753
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.30988485680895217,
+       "ef_1pct": 0.0,
+       "ef_5pct": 7.6923076923076925,
+       "roc_auc": 0.8340290200755316
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -9.844,
+      "rank": 172,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 120.3,
+      "rank": 85,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.35
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "rock-1",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 379,
+      "fraction_in_ties": 0.105,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.07682234604122339,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.6871397336513632
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.07721299145483193,
+       "ef_1pct": 0.0,
+       "ef_5pct": 0.0,
+       "roc_auc": 0.6879348042138755
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 382,
+      "fraction_in_ties": 0.09,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 19
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.14355867593263186,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.7384217849334145
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.14355867641466133,
+       "ef_1pct": 0.0,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.7386205525740426
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -8.946,
+      "rank": 90,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 42.3,
+      "rank": 20,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5454545454545454
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  },
+  {
+   "target_id": "vegfr1",
+   "engine": "vina",
+   "n_evaluable": 400,
+   "n_actives": 13,
+   "gate_passed": true,
+   "gate_failures": [],
+   "arms": {
+    "baseline": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 389,
+      "fraction_in_ties": 0.055,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.149693576521999,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5175909361955892
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.149693576521999,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 3.076923076923077,
+       "roc_auc": 0.5175909361955892
+      }
+     }
+    },
+    "dock2md": {
+     "tie_diagnostics": {
+      "n": 400,
+      "distinct_values": 386,
+      "fraction_in_ties": 0.07,
+      "largest_tie_group": 2,
+      "distinct_values_in_top_fraction": 20
+     },
+     "metrics": {
+      "pessimistic": {
+       "bedroc_alpha20": 0.11815296399106334,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.4529914529914533
+      },
+      "optimistic": {
+       "bedroc_alpha20": 0.11815296399106334,
+       "ef_1pct": 7.6923076923076925,
+       "ef_5pct": 1.5384615384615385,
+       "roc_auc": 0.4529914529914533
+      }
+     }
+    }
+   },
+   "reference_diagnostic": {
+    "declared": true,
+    "reference_id": "REFLIG",
+    "arms": {
+     "baseline": {
+      "present": true,
+      "score": -10.88,
+      "rank": 15,
+      "n_ranked": 401,
+      "fingerprint_similarity": null
+     },
+     "dock2md": {
+      "present": true,
+      "score": 12.6,
+      "rank": 1,
+      "n_ranked": 401,
+      "fingerprint_similarity": 0.5625
+     }
+    },
+    "self_match_rule": "withdrawn by DD-232; reported for information only"
+   }
+  }
+ ],
+ "n_targets_total": 20,
+ "n_targets_included": 20,
+ "contrasts": {
+  "baseline_vs_dock2md:bedroc_alpha20": {
+   "contrast": "baseline -> dock2md",
+   "metric": "bedroc_alpha20",
+   "tie_policy": "pessimistic",
+   "n_targets": 20,
+   "per_target": [
+    {
+     "target_id": "thrombin",
+     "baseline": 0.4799652327461287,
+     "dock2md": 0.3256896703649583,
+     "delta": -0.1542755623811704
+    },
+    {
+     "target_id": "cox2",
+     "baseline": 0.8208195043992053,
+     "dock2md": 0.8373363099984853,
+     "delta": 0.016516805599280038
+    },
+    {
+     "target_id": "alr2",
+     "baseline": 0.30188002401289327,
+     "dock2md": 0.14396307596927355,
+     "delta": -0.15791694804361972
+    },
+    {
+     "target_id": "bcl2",
+     "baseline": 0.17508787467705167,
+     "dock2md": 0.2587903594657949,
+     "delta": 0.0837024847887432
+    },
+    {
+     "target_id": "er-beta",
+     "baseline": 0.25931978789090604,
+     "dock2md": 0.5365949025223292,
+     "delta": 0.2772751146314232
+    },
+    {
+     "target_id": "erbb2",
+     "baseline": 0.07822332125316588,
+     "dock2md": 0.25445602695327885,
+     "delta": 0.17623270570011296
+    },
+    {
+     "target_id": "gr",
+     "baseline": 0.005116507016435314,
+     "dock2md": 0.08989932625456258,
+     "delta": 0.08478281923812726
+    },
+    {
+     "target_id": "hiv1pr",
+     "baseline": 0.15140827130756207,
+     "dock2md": 0.28446517886075406,
+     "delta": 0.133056907553192
+    },
+    {
+     "target_id": "hmgr",
+     "baseline": 0.051036166321329304,
+     "dock2md": 0.45881260562154147,
+     "delta": 0.4077764393002122
+    },
+    {
+     "target_id": "igf1r",
+     "baseline": 0.23848328628900237,
+     "dock2md": 0.19853591370554044,
+     "delta": -0.039947372583461926
+    },
+    {
+     "target_id": "itk",
+     "baseline": 0.06582287541654766,
+     "dock2md": 0.08829070481969166,
+     "delta": 0.022467829403144
+    },
+    {
+     "target_id": "jnk2",
+     "baseline": 0.1053967369499075,
+     "dock2md": 0.12569501569413716,
+     "delta": 0.020298278744229653
+    },
+    {
+     "target_id": "mdm2",
+     "baseline": 0.0007909426907853762,
+     "dock2md": 0.05835386773123151,
+     "delta": 0.05756292504044613
+    },
+    {
+     "target_id": "parp-1",
+     "baseline": 0.21613432556631232,
+     "dock2md": 0.31887625221508087,
+     "delta": 0.10274192664876855
+    },
+    {
+     "target_id": "pde5",
+     "baseline": 0.03335263524737718,
+     "dock2md": 0.19000949537540734,
+     "delta": 0.15665686012803015
+    },
+    {
+     "target_id": "pnp",
+     "baseline": 0.11473467030166991,
+     "dock2md": 0.2666240974561711,
+     "delta": 0.1518894271545012
+    },
+    {
+     "target_id": "prkcq",
+     "baseline": 0.151071729847727,
+     "dock2md": 0.09630197810754756,
+     "delta": -0.05476975174017942
+    },
+    {
+     "target_id": "pygl-out",
+     "baseline": 0.213714301772614,
+     "dock2md": 0.3074396587106195,
+     "delta": 0.09372535693800552
+    },
+    {
+     "target_id": "rock-1",
+     "baseline": 0.07682234604122339,
+     "dock2md": 0.14355867593263186,
+     "delta": 0.06673632989140847
+    },
+    {
+     "target_id": "vegfr1",
+     "baseline": 0.149693576521999,
+     "dock2md": 0.11815296399106334,
+     "delta": -0.03154061253093565
+    }
+   ],
+   "bootstrap": {
+    "median": 0.07521940734007584,
+    "ci95_low": 0.018407542171754845,
+    "ci95_high": 0.11789941710098027,
+    "n": 20,
+    "resamples": 10000,
+    "seed": 20260818
+   },
+   "n_exact_zero_deltas": 0,
+   "wilcoxon": {
+    "statistic": 47.0,
+    "p_value": 0.029575347900390625,
+    "n": 20,
+    "alternative": "two-sided",
+    "method": "exact"
+   },
+   "wilcoxon_withheld_reason": null
+  },
+  "baseline_vs_dock2md:ef_1pct": {
+   "contrast": "baseline -> dock2md",
+   "metric": "ef_1pct",
+   "tie_policy": "pessimistic",
+   "n_targets": 20,
+   "per_target": [
+    {
+     "target_id": "thrombin",
+     "baseline": 15.384615384615385,
+     "dock2md": 23.076923076923077,
+     "delta": 7.692307692307692
+    },
+    {
+     "target_id": "cox2",
+     "baseline": 30.76923076923077,
+     "dock2md": 30.76923076923077,
+     "delta": 0.0
+    },
+    {
+     "target_id": "alr2",
+     "baseline": 7.6923076923076925,
+     "dock2md": 0.0,
+     "delta": -7.6923076923076925
+    },
+    {
+     "target_id": "bcl2",
+     "baseline": 7.6923076923076925,
+     "dock2md": 7.6923076923076925,
+     "delta": 0.0
+    },
+    {
+     "target_id": "er-beta",
+     "baseline": 0.0,
+     "dock2md": 30.76923076923077,
+     "delta": 30.76923076923077
+    },
+    {
+     "target_id": "erbb2",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "gr",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "hiv1pr",
+     "baseline": 0.0,
+     "dock2md": 7.6923076923076925,
+     "delta": 7.6923076923076925
+    },
+    {
+     "target_id": "hmgr",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "igf1r",
+     "baseline": 7.6923076923076925,
+     "dock2md": 7.6923076923076925,
+     "delta": 0.0
+    },
+    {
+     "target_id": "itk",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "jnk2",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "mdm2",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "parp-1",
+     "baseline": 7.6923076923076925,
+     "dock2md": 7.6923076923076925,
+     "delta": 0.0
+    },
+    {
+     "target_id": "pde5",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "pnp",
+     "baseline": 0.0,
+     "dock2md": 7.6923076923076925,
+     "delta": 7.6923076923076925
+    },
+    {
+     "target_id": "prkcq",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "pygl-out",
+     "baseline": 7.6923076923076925,
+     "dock2md": 0.0,
+     "delta": -7.6923076923076925
+    },
+    {
+     "target_id": "rock-1",
+     "baseline": 0.0,
+     "dock2md": 0.0,
+     "delta": 0.0
+    },
+    {
+     "target_id": "vegfr1",
+     "baseline": 7.6923076923076925,
+     "dock2md": 7.6923076923076925,
+     "delta": 0.0
+    }
+   ],
+   "bootstrap": {
+    "median": 0.0,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0,
+    "n": 20,
+    "resamples": 10000,
+    "seed": 20260818
+   },
+   "n_exact_zero_deltas": 14,
+   "wilcoxon": {
+    "statistic": 7.0,
+    "p_value": 0.5625,
+    "n": 20,
+    "alternative": "two-sided",
+    "method": "exact"
+   },
+   "wilcoxon_withheld_reason": null
+  },
+  "baseline_vs_dock2md:ef_5pct": {
+   "contrast": "baseline -> dock2md",
+   "metric": "ef_5pct",
+   "tie_policy": "pessimistic",
+   "n_targets": 20,
+   "per_target": [
+    {
+     "target_id": "thrombin",
+     "baseline": 10.76923076923077,
+     "dock2md": 4.615384615384615,
+     "delta": -6.153846153846155
+    },
+    {
+     "target_id": "cox2",
+     "baseline": 15.384615384615385,
+     "dock2md": 15.384615384615385,
+     "delta": 0.0
+    },
+    {
+     "target_id": "alr2",
+     "baseline": 4.615384615384615,
+     "dock2md": 3.076923076923077,
+     "delta": -1.5384615384615379
+    },
+    {
+     "target_id": "bcl2",
+     "baseline": 3.076923076923077,
+     "dock2md": 4.615384615384615,
+     "delta": 1.5384615384615379
+    },
+    {
+     "target_id": "er-beta",
+     "baseline": 4.615384615384615,
+     "dock2md": 9.23076923076923,
+     "delta": 4.615384615384615
+    },
+    {
+     "target_id": "erbb2",
+     "baseline": 1.5346153846153845,
+     "dock2md": 4.603846153846154,
+     "delta": 3.06923076923077
+    },
+    {
+     "target_id": "gr",
+     "baseline": 0.0,
+     "dock2md": 1.5384615384615385,
+     "delta": 1.5384615384615385
+    },
+    {
+     "target_id": "hiv1pr",
+     "baseline": 3.076923076923077,
+     "dock2md": 4.615384615384615,
+     "delta": 1.5384615384615379
+    },
+    {
+     "target_id": "hmgr",
+     "baseline": 0.0,
+     "dock2md": 9.23076923076923,
+     "delta": 9.23076923076923
+    },
+    {
+     "target_id": "igf1r",
+     "baseline": 3.076923076923077,
+     "dock2md": 3.076923076923077,
+     "delta": 0.0
+    },
+    {
+     "target_id": "itk",
+     "baseline": 1.5384615384615385,
+     "dock2md": 1.5384615384615385,
+     "delta": 0.0
+    },
+    {
+     "target_id": "jnk2",
+     "baseline": 1.5384615384615385,
+     "dock2md": 1.5384615384615385,
+     "delta": 0.0
+    },
+    {
+     "target_id": "mdm2",
+     "baseline": 0.0,
+     "dock2md": 1.5346153846153845,
+     "delta": 1.5346153846153845
+    },
+    {
+     "target_id": "parp-1",
+     "baseline": 3.076923076923077,
+     "dock2md": 6.153846153846154,
+     "delta": 3.076923076923077
+    },
+    {
+     "target_id": "pde5",
+     "baseline": 0.0,
+     "dock2md": 3.076923076923077,
+     "delta": 3.076923076923077
+    },
+    {
+     "target_id": "pnp",
+     "baseline": 1.5384615384615385,
+     "dock2md": 4.615384615384615,
+     "delta": 3.0769230769230766
+    },
+    {
+     "target_id": "prkcq",
+     "baseline": 1.5384615384615385,
+     "dock2md": 1.5384615384615385,
+     "delta": 0.0
+    },
+    {
+     "target_id": "pygl-out",
+     "baseline": 3.076923076923077,
+     "dock2md": 7.6923076923076925,
+     "delta": 4.615384615384615
+    },
+    {
+     "target_id": "rock-1",
+     "baseline": 0.0,
+     "dock2md": 3.076923076923077,
+     "delta": 3.076923076923077
+    },
+    {
+     "target_id": "vegfr1",
+     "baseline": 3.076923076923077,
+     "dock2md": 1.5384615384615385,
+     "delta": -1.5384615384615385
+    }
+   ],
+   "bootstrap": {
+    "median": 1.5384615384615379,
+    "ci95_low": 0.0,
+    "ci95_high": 3.0769230769230766,
+    "n": 20,
+    "resamples": 10000,
+    "seed": 20260818
+   },
+   "n_exact_zero_deltas": 5,
+   "wilcoxon": {
+    "statistic": 22.5,
+    "p_value": 0.03533935546875,
+    "n": 20,
+    "alternative": "two-sided",
+    "method": "exact"
+   },
+   "wilcoxon_withheld_reason": null
+  },
+  "baseline_vs_dock2md:roc_auc": {
+   "contrast": "baseline -> dock2md",
+   "metric": "roc_auc",
+   "tie_policy": "pessimistic",
+   "n_targets": 20,
+   "per_target": [
+    {
+     "target_id": "thrombin",
+     "baseline": 0.79566686543431,
+     "dock2md": 0.7537268932617789,
+     "delta": -0.04193997217253109
+    },
+    {
+     "target_id": "cox2",
+     "baseline": 0.9101570264360995,
+     "dock2md": 0.951898230967999,
+     "delta": 0.041741204531899445
+    },
+    {
+     "target_id": "alr2",
+     "baseline": 0.8165374677002589,
+     "dock2md": 0.5158020274299351,
+     "delta": -0.30073544027032384
+    },
+    {
+     "target_id": "bcl2",
+     "baseline": 0.6267143709004188,
+     "dock2md": 0.7274895646988685,
+     "delta": 0.10077519379844968
+    },
+    {
+     "target_id": "er-beta",
+     "baseline": 0.5567481613993215,
+     "dock2md": 0.6493738819320203,
+     "delta": 0.0926257205326988
+    },
+    {
+     "target_id": "erbb2",
+     "baseline": 0.5703467516939018,
+     "dock2md": 0.683937823834195,
+     "delta": 0.11359107214029318
+    },
+    {
+     "target_id": "gr",
+     "baseline": 0.47266944941363614,
+     "dock2md": 0.48717948717948834,
+     "delta": 0.01451003776585219
+    },
+    {
+     "target_id": "hiv1pr",
+     "baseline": 0.6841582190419414,
+     "dock2md": 0.769628304512026,
+     "delta": 0.08547008547008461
+    },
+    {
+     "target_id": "hmgr",
+     "baseline": 0.6652752931822706,
+     "dock2md": 0.8600675809978151,
+     "delta": 0.19479228781554447
+    },
+    {
+     "target_id": "igf1r",
+     "baseline": 0.7741999602464736,
+     "dock2md": 0.5990856688531111,
+     "delta": -0.17511429139336254
+    },
+    {
+     "target_id": "itk",
+     "baseline": 0.5519777380242502,
+     "dock2md": 0.5706618962432916,
+     "delta": 0.018684158219041347
+    },
+    {
+     "target_id": "jnk2",
+     "baseline": 0.5752335519777382,
+     "dock2md": 0.5428344265553565,
+     "delta": -0.03239912542238166
+    },
+    {
+     "target_id": "mdm2",
+     "baseline": 0.21104025508170612,
+     "dock2md": 0.49083300119569556,
+     "delta": 0.2797927461139894
+    },
+    {
+     "target_id": "parp-1",
+     "baseline": 0.6887298747763876,
+     "dock2md": 0.8342277877161606,
+     "delta": 0.145497912939773
+    },
+    {
+     "target_id": "pde5",
+     "baseline": 0.552971576227391,
+     "dock2md": 0.5951103160405491,
+     "delta": 0.04213873981315808
+    },
+    {
+     "target_id": "pnp",
+     "baseline": 0.7841383422778774,
+     "dock2md": 0.7563108725899428,
+     "delta": -0.027827469687934592
+    },
+    {
+     "target_id": "prkcq",
+     "baseline": 0.804611409262573,
+     "dock2md": 0.664678990260387,
+     "delta": -0.139932419002186
+    },
+    {
+     "target_id": "pygl-out",
+     "baseline": 0.827270920294176,
+     "dock2md": 0.8336314847942753,
+     "delta": 0.006360564500099253
+    },
+    {
+     "target_id": "rock-1",
+     "baseline": 0.6871397336513632,
+     "dock2md": 0.7384217849334145,
+     "delta": 0.05128205128205132
+    },
+    {
+     "target_id": "vegfr1",
+     "baseline": 0.5175909361955892,
+     "dock2md": 0.4529914529914533,
+     "delta": -0.06459948320413583
+    }
+   ],
+   "bootstrap": {
+    "median": 0.030212681375470396,
+    "ci95_low": -0.030113297555158125,
+    "ci95_high": 0.0890479030013917,
+    "n": 20,
+    "resamples": 10000,
+    "seed": 20260818
+   },
+   "n_exact_zero_deltas": 0,
+   "wilcoxon": {
+    "statistic": 78.0,
+    "p_value": 0.3299827575683594,
+    "n": 20,
+    "alternative": "two-sided",
+    "method": "exact"
+   },
+   "wilcoxon_withheld_reason": null
+  }
+ },
+ "tie_bracket": {
+  "baseline_vs_dock2md": {
+   "contrast": "baseline -> dock2md",
+   "metric": "bedroc_alpha20",
+   "median_delta_sign": {
+    "pessimistic": 1,
+    "optimistic": 1
+   },
+   "separable_from_tie_breaking": true,
+   "verdict": "direction consistent under both tie policies",
+   "acts_as_gate": false,
+   "note": "Reported, not gating. Spec \u00a75.3: this experiment's tie structure must be characterised on its own terms before the bracket rule is applied as a decision rule, because \u00a70.2's granularity mechanism is specific to the g0/g1 contrast."
+  }
+ },
+ "run_valid": true,
+ "run_verdict": "valid run",
+ "manifest": {
+  "spec": "docs/BENCHMARK_EVALUATION_SPEC.md",
+  "frozen_constants": {
+   "bedroc_alpha": 20.0,
+   "ef_fractions": [
+    0.01,
+    0.05
+   ],
+   "wilcoxon_min_n": 6,
+   "bootstrap_resamples": 10000,
+   "bootstrap_seed": 20260818,
+   "headline_tie_policy": "pessimistic",
+   "min_actives_per_target": 5,
+   "min_coverage": 0.95,
+   "max_redock_rmsd_A": 2.0,
+   "min_valid_targets": 3
+  },
+  "targets": [
+   "thrombin",
+   "cox2",
+   "alr2",
+   "bcl2",
+   "er-beta",
+   "erbb2",
+   "gr",
+   "hiv1pr",
+   "hmgr",
+   "igf1r",
+   "itk",
+   "jnk2",
+   "mdm2",
+   "parp-1",
+   "pde5",
+   "pnp",
+   "prkcq",
+   "pygl-out",
+   "rock-1",
+   "vegfr1"
+  ],
+  "input_checksums": {
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/thrombin_baseline_final_ranking.csv": "f5414163d90de3514c8dbf871bbf08c1030f0519a770b9477708bf7635a0014c",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/thrombin_dock2md_final_ranking.csv": "9b7890149254ffa6751e85a0de54786fca09d57ce5bec6b5d132dca20e8eacca",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/labels.csv": "05b533d67a6f70739537760c3697eeeb04626336eecab781cc16d0ccc55a258c",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/cox2_baseline_final_ranking.csv": "98cdad645a16aa54f73ec2f9c9f7ba07795f0b3e5a22c2a53b2ae5c955c472ab",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/cox2_dock2md_final_ranking.csv": "d5ee23dc77992093eb4679a347bc37309c08c472e1a1a1bac89a6ad7ec3c02c7",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/cox2/labels.csv": "26729016dc7d2a52062db13f024720e8d0ba0daea226e2764aba0786f4a5e162",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/alr2_baseline_final_ranking.csv": "b15f2064ea3d710131f1121d476e09dbff1ce1d7765d3ecff301c2b8c3791ab4",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/alr2_dock2md_final_ranking.csv": "b9a194432506da8e8bf8c4d1a394a2e020cd932df5a40d2950fc599ba3d7420d",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/alr2/labels.csv": "d7f4d28570a7c45e072e7aeb32563cb51f303e375e4f5380b22617b7b44c8327",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/bcl2_baseline_final_ranking.csv": "2b386274c9f9e4199379307fffdf74f780dbe651fdf637371d48d1baca7e5080",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/bcl2_dock2md_final_ranking.csv": "379869c5ffa8da4b47231f6a070d73ecd4b353b25a7ecaf81356dc19ccd28805",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/bcl2/labels.csv": "cdf6ce7affbd331179b9234fa71d499068655013d5c478febb715f9654f16611",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/er-beta_baseline_final_ranking.csv": "7ed225f67d0b40b4f2d0c1b9c36393ab68a773d31a571d65f2a7b3867f40fb8f",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/er-beta_dock2md_final_ranking.csv": "ecd22e8ac524e6c230c5ee1a2a452ece02e00828e15444144254997466640fce",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/er-beta/labels.csv": "a33c50ee23bcf28fc7394fa3f75cf4f7b1ea96a6b5a972db9d22949637102bb7",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/erbb2_baseline_final_ranking.csv": "f4b6d2a1cb4643db8f0a736a702c4670e96f82640d3377a927f40ee9edc47fb5",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/erbb2_dock2md_final_ranking.csv": "5a4617ce1e18d0091c743cce7a778a76bcbfdf77e87c324995e99cc3af1b095b",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/erbb2/labels.csv": "34c9a7de353ee03584667dd8adfed58bc7d45fd6fc63f1637f42fdeebe81b79b",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/gr_baseline_final_ranking.csv": "7a2eb0a1d7839bb6db775ba3a9d1e69ece04002834d60a4e3daf42c5b0258675",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/gr_dock2md_final_ranking.csv": "dc5147a46f34d05b98e3e163b41823f6ec03a830f33920c72450150754f88189",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/gr/labels.csv": "8c7e55169b77ea9c20db3b6d6201c3fdd2f13a5eda2327ed7e6ce9f1f864eb05",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/hiv1pr_baseline_final_ranking.csv": "4ddd0f19834501879df0485e3f6f5992e55d23d5b248ebc0e14827d288b6e995",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/hiv1pr_dock2md_final_ranking.csv": "d218994ec8028442e709c7944d522865ebf5bdb553ff4c1695b59aaa65bac42f",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hiv1pr/labels.csv": "a0d608e38225893a5d57510ddeeb8ea5b6d12bd0b324160bdfb014eebd2c0404",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/hmgr_baseline_final_ranking.csv": "cbc331b540b985b0096a7f4c9f3304438c7f548314917ea02cc261601b460933",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/hmgr_dock2md_final_ranking.csv": "3f8c01e3c9ea0b2ab930578a4de4a918ed3ce70ca9305586c78a54d0ad06eb3d",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hmgr/labels.csv": "2d2f67f11515a07545a2ab0ebeeeac3db1fa6b0f8523cbdb8b9c06f89ee0fb3d",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/igf1r_baseline_final_ranking.csv": "f94ef48a67b0fb3353db0c88ef48a20f8f6731a21cfdd61e9193b9063937313c",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/igf1r_dock2md_final_ranking.csv": "b37a6d8c1be11509d31996e9cc913b4e2a356dd78449afcaae8e1afeb469f71a",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/igf1r/labels.csv": "7c8e8c06399e00340328ceb4896c24702538298e78c2040f5b34465b5b34d8d2",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/itk_baseline_final_ranking.csv": "ebf9d0e01f5ce8efaa1fe6413f8129ede0d1bd55f5c9f0f5ae0c57be1fac0545",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/itk_dock2md_final_ranking.csv": "1eefa940c7fdbfc7b3806ad1a90c0ffdb59fe0db698b3e807ea67b3a6cd6e652",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/itk/labels.csv": "27cbe81655831585a4f4d5fdf3fb7a643c520ac38cbb886a0c96fcaa58d49dde",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/jnk2_baseline_final_ranking.csv": "8c48b59a2f07265972ddcbc24a264412ff40b85aaae0f97c8aacbb292f0cff86",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/jnk2_dock2md_final_ranking.csv": "2eedce7cbab6ca8e7b6ab8809008fdf93cb89b9efe4675f7844e694e0b800708",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/jnk2/labels.csv": "8211397043de8340444294141408227eecf68fe78b48995b7f2b47bb261fd08f",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/mdm2_baseline_final_ranking.csv": "1e3d61a88b825afd214a9eef34d8a65bfb6e5cf6ca1607a1c9a5a4aadeae154b",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/mdm2_dock2md_final_ranking.csv": "fb2caa61e2ec859c73f075fe6bdb3382346641a54fbcd3cf700ed115acdb04a8",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/mdm2/labels.csv": "4f21895f6d4cc2e43dcf628abb126faf01916a2e89676ffb31088413f60d9edf",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/parp-1_baseline_final_ranking.csv": "c386abc496110b9d68b40b5c20c9ed88769c30cc63fb169483c75fff2bf6a58f",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/parp-1_dock2md_final_ranking.csv": "ea986790537c2614ddb733aee73efbb6e3b1abed04fd917daac40ebdbcb68e8c",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/parp-1/labels.csv": "e85bb56f8712afc85ac268e267b2a99e16e988ef4f990d10aabe762c96462660",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pde5_baseline_final_ranking.csv": "7d6a39684ef2432adc9c67a402f7d85f0ecd2eea33dc8872fec7f791d8e5e7b1",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pde5_dock2md_final_ranking.csv": "d1863bd5c2fd0b8a1f2673fa175236a400d5edaebb9672979c713cda8eec5adc",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pde5/labels.csv": "614fd1e445eccb8d52c7f7fbbfa40a7c49f49fbb21f62902d578d89c70dc5d12",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pnp_baseline_final_ranking.csv": "07da5cd32226b1f7b360bba00290d41fa5a67a3b3eb1fa889dd4d9d623e12b5a",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pnp_dock2md_final_ranking.csv": "ca8e0ff51e47f2ef43023a8f65ec21d775858632ce0a933aff8038fc467e0898",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pnp/labels.csv": "0bf698895c83545736799e3e9fcadbd1e64c234f1b534430338780e0c6896b23",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/prkcq_baseline_final_ranking.csv": "1d02f53a304392d45fcdfd3e37189a58302c9d8c72f9e3c8539ca719d98cfab8",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/prkcq_dock2md_final_ranking.csv": "761fc5e757a4d740e67d7779defc97994e7c2fb0c792fed581e7a173666dd360",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/prkcq/labels.csv": "82013159734894d9fa8e360458c801c42c5f033c47bcd2d88d898c511eff3140",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pygl-out_baseline_final_ranking.csv": "8c67260acca14ca2a889c6e611946aff7c992ef6d696cba222f8829212b9ec50",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/pygl-out_dock2md_final_ranking.csv": "bfbd16e94dd136f4e018e23b418ef50caeb1841fb25fe8dc47433360bdf5f304",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pygl-out/labels.csv": "8172ba9b5e896a06438602f6351644db718ff905cc467718e7ff96923183b127",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/rock-1_baseline_final_ranking.csv": "3bd4cbace5d63cfa49e8893e7b8d6a5469c020532de0e532b8e6249ed5e07e84",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/rock-1_dock2md_final_ranking.csv": "bc73f49b36c730c3a40ec7d1df447d87512e3299265b5ccdcd4aeec3a5bfcd55",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/rock-1/labels.csv": "ee40a9462903489f4aadb6cae5a05364ed89ede8c74a1e0943da5a130742878b",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/vegfr1_baseline_final_ranking.csv": "20211a339c1a3b36a70c1c689394ac82367d857e6fc4234cc53f0ae93b03b6ef",
+   "/home/mushakibbb/dock2md-experiment-b-2026-10-07/output/vegfr1_dock2md_final_ranking.csv": "0f32e999f856c2d0682327105272a3dd01cfc4de21c9392482b68fd74bc2a3bc",
+   "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/vegfr1/labels.csv": "292f93da9a5c41e28234f765d803db152b2846f6c764740a7b8cd6614f4515ce"
+  },
+  "frozen_dataset_verification": {
+   "thrombin": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/thrombin",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "cox2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/cox2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/cox2",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "alr2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/alr2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/alr2",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "bcl2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/bcl2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/bcl2",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "er-beta": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/er-beta/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/er-beta",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "erbb2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/erbb2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/erbb2",
+    "n_verified": 1626,
+    "n_artifacts_listed_in_full_report": 1626
+   },
+   "gr": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/gr/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/gr",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "hiv1pr": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hiv1pr/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hiv1pr",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "hmgr": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hmgr/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/hmgr",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "igf1r": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/igf1r/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/igf1r",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "itk": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/itk/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/itk",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "jnk2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/jnk2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/jnk2",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "mdm2": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/mdm2/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/mdm2",
+    "n_verified": 1623,
+    "n_artifacts_listed_in_full_report": 1623
+   },
+   "parp-1": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/parp-1/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/parp-1",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "pde5": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pde5/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pde5",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "pnp": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pnp/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pnp",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "prkcq": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/prkcq/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/prkcq",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "pygl-out": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pygl-out/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/pygl-out",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "rock-1": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/rock-1/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/rock-1",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   },
+   "vegfr1": {
+    "checksums_file": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/vegfr1/checksums.sha256",
+    "root": "/mnt/d/Research_works/Dock2MD/benchmark_data/campaign/DEKOIS/vegfr1",
+    "n_verified": 1627,
+    "n_artifacts_listed_in_full_report": 1627
+   }
+  },
+  "arm_orderings": {
+   "thrombin": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "cox2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "alr2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "bcl2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "er-beta": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "erbb2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "gr": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "hiv1pr": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "hmgr": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "igf1r": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "itk": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "jnk2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "mdm2": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "parp-1": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "pde5": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "pnp": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "prkcq": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "pygl-out": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "rock-1": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   },
+   "vegfr1": {
+    "baseline": {
+     "score_column": "docking_score",
+     "lower_is_better": true,
+     "direction_basis": "file (docking_score_direction)"
+    },
+    "dock2md": {
+     "score_column": "aggregate_rank_value",
+     "lower_is_better": true,
+     "direction_basis": "rank column (aggregate_rank_value)"
+    }
+   }
+  }
+ },
+ "_note": "Trimmed copy of report_experiment_b.json: each target's list of verified artifact paths is replaced by its count. Nothing else is changed. The full report is in ~/dock2md-experiment-b-2026-10-07/output/."
+}

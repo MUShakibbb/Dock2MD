@@ -1,0 +1,35 @@
+# What the source distribution carries beyond the package itself (F-P1..F-P3).
+# setuptools includes src/ and the package-data in pyproject.toml; everything
+# below is the rest of what a person unpacking the sdist needs.
+include LICENSE README.md CHANGELOG.md CITATION.cff THIRD_PARTY_LICENSES.md
+include environment*.yml
+
+# README links these four files; an sdist that omits them has dead links.
+# colab/ is not grafted: colab/dev/ and build_notebook.py are maintainer tooling.
+include CONTRIBUTING.md
+# (MANIFEST.in does not support quoting: `?` stands for the two spaces in the name)
+include Dock2MD?Command?Reference.md
+include colab/README.md
+include colab/dock2md.ipynb
+include colab/environment-colab-*.yml
+graft locks
+
+# The documented first workflow runs `dock2md md run examples/...`; a wheel
+# cannot carry examples/, the sdist can.
+graft examples
+graft docs
+
+# `graft` takes the filesystem, not git. A checkout where the examples have been
+# run holds their `run_output/` (100+ MB of trajectories), which is output, not
+# example. Build releases from a clean clone; this keeps the sdist small even if
+# one is built elsewhere.
+prune examples/protein-ligand-basic/amber/run_output
+prune examples/protein-only-apo/run_output
+recursive-exclude examples *.xtc *.trr *.edr *.cpt *.tpr *.dcd
+
+# All of tests/, with its fixtures and conftest, or none: two test files with no
+# conftest could not run anything and read as a test suite that was not there.
+graft tests
+
+global-exclude __pycache__
+global-exclude *.py[cod]

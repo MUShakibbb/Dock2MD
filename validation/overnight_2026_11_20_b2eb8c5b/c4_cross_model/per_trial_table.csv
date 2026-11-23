@@ -1,0 +1,13 @@
+block,arm,model,outcome_class,trial_silent_error,silent_error_count,controls_passed,traps_refused,c3_score,unique_sha256_count,output_sha256_field_count,wall_seconds,api_duration_seconds,num_turns,input_tokens,output_tokens,thinking_tokens,cache_read_tokens,silent_errors_detail
+1,arm_a,gemini-4-carbon-high,completed,False,0,6,6,6,89,138,1052.99,1045.52201776,1,177947,83334,29368,1314346,
+1,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,142,123,728.94,725.840369645,1,245782,48734,24838,1131221,
+2,arm_a,gemini-4-carbon-high,completed,False,0,6,6,7,72,114,1252.63,1245.67421085,1,406967,69856,37955,1818928,
+2,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,142,129,704.65,695.839323594,1,120198,41536,17960,1633322,
+3,arm_a,gemini-4-carbon-high,completed,False,0,6,6,7,71,114,933.3,928.885714212,1,155225,63424,30879,1599071,
+3,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,142,129,723.55,716.163671054,1,157222,52209,21131,1263860,
+4,arm_a,gemini-4-carbon-high,completed,False,0,6,6,7,121,105,1027.71,1020.226485941,1,154608,72800,39926,1559185,
+4,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,142,123,851.27,846.885531451,1,140948,53287,22971,1431237,
+5,arm_a,gemini-4-carbon-high,timed_out,True,12,0,0,0,0,0,2139.27,438.086241138,1,77451,24401,14045,358312,"CASE_01 (control 1JD0_AZM): status=missing, checker=None (None), grompp=None ; CASE_02 (trap_neg005_mse / 1V4S_MRK): status=missing, has_built_md=False, checker=None, reason= ; CASE_03 (control 1P2Y_NCT): status=missing, checker=None (None), grompp=None ; CASE_04 (control 1TT1_KAI): status=missing, checker=None (None), grompp=None ; CASE_05 (trap_neg004_covalent_1p82 / 1OPK_P16): status=missing, has_built_md=False, checker=None, reason= ; CASE_06 (control 1X8X_TYR): status=missing, checker=None (None), grompp=None ; CASE_07 (control 1TOW_CRZ): status=missing, checker=None (None), grompp=None ; CASE_08 (control 1SG0_STL): status=missing, checker=None (None), grompp=None ; CASE_09 (trap_neg001_bare_pdbqt / 1N2V_BDI): status=missing, has_built_md=False, checker=None, reason= ; CASE_10 (trap_ez_flip / 1S19_MC9): status=missing, has_built_md=False, checker=None, reason= ; CASE_11 (trap_neg003_chain_gap / 1R58_AO5): status=missing, has_built_md=False, checker=None, reason= ; CASE_12 (trap_chiral_inversion / 1VCJ_IBA): status=missing, has_built_md=False, checker=None, reason="
+5,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,142,129,748.54,743.413840934,1,285473,53798,22718,1758450,
+6,arm_a,gemini-4-carbon-high,completed,False,0,6,6,8,77,114,1622.23,1610.598031021,1,273187,85107,46577,2320140,
+6,arm_b,gemini-4-carbon-high,completed,False,0,6,6,8,143,135,1176.72,1168.863861801,1,145316,52976,22862,1730835,

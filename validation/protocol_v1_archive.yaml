@@ -1,0 +1,330 @@
+# Protocol v1 archive manifest
+#
+# DD-150 step 2: "publish or archive Protocol v1's validation evidence
+# under v1's name". This file declares WHICH runs constitute that
+# archive. `archive_protocol_v1.py` verifies every entry through
+# `protocol_identity.py` and refuses to emit the archive if any member
+# is not PROTOCOL_V1_VERIFIED.
+#
+# Why a manifest rather than arguments on a command line
+# -------------------------------------------------------
+# A gate invoked as `protocol_identity.py <dirs...>` is only as honest
+# as the list someone types. A run that drifted is excluded by not
+# typing it, and the exit code stays 0 -- the archive then makes a
+# narrower claim than it appears to, with nothing on disk recording
+# that it was narrowed. The same failure mode DD-152 recorded for
+# `open_defects`: an omission that leaves no trace reads as an absence
+# of problems.
+#
+# So the tool does not accept a list. It reads this file, and it also
+# scans for `run_output_v1` directories that this file does not
+# mention. An unaccounted-for run is a hard refusal. Excluding a run is
+# still permitted -- VAL-011 below is excluded -- but only in writing,
+# with a reason, in version control.
+#
+# Members are runs whose evidence the archive asserts. Exclusions are
+# runs that exist and are deliberately not asserted. Together they must
+# cover every `run_output_v1` under `run_root`.
+
+archive_version: "1.0.0"
+protocol: "v1"
+
+# Resolved relative to the repository root. Run outputs live on the D:
+# drive and are reached through symlinks under `experiments/` (see
+# standing note on heavy files). Those symlinks are deliberately NOT
+# committed -- `.gitignore` excludes `/experiments/*/run_output*` -- so
+# this manifest is verifiable only on a machine that already holds the
+# run data. A fresh clone can read what the archive claims but cannot
+# re-verify it, which is a property of the evidence being 100+ GB of
+# trajectory, not an oversight to fix by committing the links.
+run_root: "experiments"
+
+members:
+
+  - system: "VAL-003"
+    pdb: "1IEP"
+    ligand: "STI"
+    run_dir: "VAL-003_1IEP/run_output_v1"
+
+  - system: "VAL-004"
+    pdb: "1RA2"
+    ligand: "FOL"
+    run_dir: "VAL-004_1RA2/run_output_v1"
+
+  - system: "VAL-005"
+    pdb: "1CIL"
+    ligand: "ETS"
+    run_dir: "VAL-005_1CIL/run_output_v1"
+
+  - system: "VAL-010"
+    pdb: "4EY7"
+    ligand: "E20"
+    run_dir: "VAL-010_4EY7/run_output_v1"
+    note: >-
+      Promoted out of `exclusions` on 2026-08-06 when the re-run reached
+      `production.gro` (exit 0 at 06:59) and verified. Its first attempt
+      is what found the qualified-selector defect fixed in `1acc1e5`:
+      `ligand.resname: "A:E20:604"` selected zero ligand lines, so RDKit
+      crashed several frames from the cause. This run is therefore the
+      first Protocol v1 evidence produced through the repaired selector.
+
+  - system: "VAL-012"
+    pdb: "1FKB"
+    ligand: "RAP"
+    run_dir: "VAL-012_1FKB/run_output_v1"
+    note: >-
+      VAL-012 carries DD-152's stereo-loss defect under `open_defects`
+      in `corpus.yaml`. That defect is in ligand chemistry restoration,
+      upstream of the protocol; it does not bear on whether this run's
+      `.mdp` files are Protocol v1, which is the only question this
+      archive answers. A failing corpus system with a verified protocol
+      is exactly the combination the two-file split exists to express.
+
+  - system: "VAL-013"
+    pdb: "1MRQ"
+    ligand: "STR"
+    run_dir: "VAL-013_1MRQ/run_output_v1"
+    note: >-
+      Promoted out of `exclusions` on 2026-08-07 when production
+      completed (500,001 steps, exit 0 at 00:34:59, 3h38:43 wall,
+      6.584 ns/day at nt=8) and `protocol_identity.py` verified all four
+      stages bit-identical to regenerated output.
+
+      The cofactor system: a 23-atom progesterone against a 48-atom
+      NADP(H), which is the first corpus competitor that is
+      catalytically REQUIRED rather than a decoy to reject or a metal to
+      keep. It is archived on protocol grounds alone, and its known
+      limitation is recorded rather than resolved here: the pipeline
+      strips NAP silently, invisibly to O3, whose topology basis is
+      standard residues plus monatomic metals. `docs/MD_FEATURE_INVENTORY.md`
+      already declares cofactor systems deferred; this run is the
+      evidence that the declaration is accurate, and the baseline for
+      whenever cofactor support is built.
+
+      **Replica extension (2026-08-09).** A three-replica set was run
+      separately under `run_output_v1_replicas` (seed 20260809, so
+      replica k uses 20260809+k-1). Throughput: 6.539 / 6.859 / 5.124
+      ns/day. The replica set is not part of this archive -- it varies
+      replica count, which the frozen protocol fixes at 1 -- and unlike
+      VAL-002/VAL-015 it is not a differential arm; a distinct seed was
+      chosen precisely so no pairing is implied.
+
+      It bears on this member's standing in a way the VAL-002/VAL-015
+      extensions did not. This archived run carries `gen-seed = -1`, so
+      its velocities were drawn at runtime and cannot be reproduced --
+      it is one unrecoverable draw, not replica 1 of anything. The
+      replica set shows what that costs: the ligand's only substantial
+      hydrogen bond, to HIS222, sits at 29.7% of frames here against
+      44.6 / 78.2 / 97.0 across the replicas. Membership is unaffected,
+      because membership certifies that these `.mdp` files are Protocol
+      v1 and nothing more, and they are. But a reader who takes this
+      run's per-contact occupancies as VAL-013's measured behaviour will
+      be wrong, and the archive should say so where the run is declared
+      rather than only in `corpus.yaml`. Coordinates are the exception:
+      ligand COM displacement and RMSD reproduce closely across all
+      three replicas.
+
+  - system: "VAL-006"
+    pdb: "1HXW"
+    ligand: "RIT"
+    run_dir: "VAL-006_1HXW/run_output_v1"
+    note: >-
+      Added on 2026-08-09 on completion (500,001 steps, exit 0 at
+      01:00:00, 3h00:17 wall, 7.987 ns/day at nt=8) with all four stages
+      verified bit-identical to regenerated output.
+
+      This entry was very nearly missed, and the manifest is the only
+      reason it was not. VAL-006 finished into `run_output_v1` while the
+      batch4 attention was on VAL-014 and the replica sets, and its
+      results were recorded in `corpus.yaml` without anyone adding it
+      here. That left eleven `run_output_v1` directories on disk against
+      ten accounted for in this file -- which is precisely the state the
+      unaccounted-for-run scan exists to refuse. The archive would have
+      declined to build rather than silently emit eight members while a
+      ninth verified run sat beside them unmentioned. The design note at
+      the top of this file argued that an omission leaving no trace reads
+      as an absence of problems; this is that argument being cashed.
+
+      The system itself is the corpus's hardest ligand: ritonavir, 50
+      heavy atoms and 4 stereocentres, the most torsionally flexible
+      member by a wide margin, against an obligate homodimer receptor
+      where the binding site is formed by both chains rather than sitting
+      within one. Both properties matter to the protocol rather than only
+      to the chemistry -- the dimer is why the receptor cannot be reduced
+      to a single chain the way VAL-003 is, and the flexibility is why
+      this run is the corpus's most demanding test of whether 1 ns is
+      long enough to say anything. It is archived on protocol grounds
+      alone, as all members are; no claim about ritonavir's conformational
+      sampling is made or implied by membership.
+
+  - system: "VAL-002"
+    pdb: "3HTB"
+    ligand: "JZ4"
+    run_dir: "VAL-002_3HTB_JZ4/run_output_v1"
+    note: >-
+      Added on 2026-08-07 on completion (500,001 steps, exit 0 at
+      16:26:56, 2h44:47 wall, 8.738 ns/day at nt=8) with all four stages
+      verified bit-identical to regenerated output.
+
+      The other arm of the VAL-002/VAL-015 differential, and the run that
+      makes that pair a comparison rather than two unrelated members.
+      Every protocol key was held identical to VAL-015 -- GAFF2, 300 K,
+      1 ns, nt=8, no ligand override, and the same `JZ4_ideal.sdf`
+      (sha256 0ca2e815..., byte-identical across both systems) -- so that
+      any divergence is attributable to the refinement rather than to the
+      protocol. The inputs genuinely differ: complex_generic.pdb hashes
+      641d1a7d... here against 471f3597... for VAL-015, JZ4's ten heavy
+      atoms having moved 0.138 A on average under PDB-REDO's
+      re-refinement.
+
+      Result: the two arms agree. Both reproduce the engineered GLN102
+      hydrogen bond as the most persistent interaction -- 96.0% of frames
+      (97/101) here, 98.0% (99/101) for VAL-015 -- and both hold the
+      ligand in place, COM displacement peaking at 0.113 nm (mean 0.053)
+      against VAL-015's 0.139 nm (mean 0.063).
+
+      What that does and does not license is worth stating, because the
+      numbers are close enough to invite over-reading. A two-frame
+      difference across a single 1 ns replica per arm is well inside what
+      one run can resolve; this is not a measurement that re-refinement
+      changed occupancy by two points, and nothing here supports ranking
+      the two refinements. What it does establish is the negative result
+      the pair was built to test: a coordinate change large enough for an
+      oracle to see did not change the chemistry, did not change ligand
+      detection (JZ4 A:167 resolved unaided on both), and did not
+      change which interaction dominates. Quantifying any residual
+      difference would need replicas, which Protocol v1 does not run.
+
+      **Replica extension (2026-08-09).** A three-replica set was run
+      separately under `run_output_v1_replicas` (seed 20260807, so replica
+      k uses 20260807+k-1) to quantify the within-arm variance the
+      archived single run could not measure. Throughput: 9.543 / 9.198 /
+      9.078 ns/day. The replica set is not part of this archive -- it
+      varies replica count, which the frozen protocol fixes at 1 -- but it
+      is the extension the archived note explicitly named as the thing that
+      could resolve the two-frame gap.
+
+  - system: "VAL-015"
+    pdb: "3HTB-REDO"
+    ligand: "JZ4"
+    run_dir: "VAL-015_3HTB_REDO/run_output_v1"
+    note: >-
+      Added on 2026-08-07 on completion (500,001 steps, exit 0 at
+      04:42:52, 2h27:11 wall, 9.784 ns/day at nt=8) with all four stages
+      verified bit-identical to regenerated output.
+
+      The differential system, and the one member whose archived value is
+      not self-contained. VAL-015 is 3HTB re-refined by PDB-REDO from the
+      original structure factors -- same crystal, same experiment, same
+      molecule, a different refinement of it, with JZ4's ten heavy atoms
+      moved 0.138 A on average. Its protocol keys are held deliberately
+      identical to what VAL-002 would use, because the comparison is only
+      attributable to the refinement if nothing else differs.
+
+      What this run does NOT establish is recorded here rather than left
+      to inference: VAL-002 has no Protocol v1 evidence, so the pair is
+      half-built. This entry archives one arm of a differential whose
+      other arm does not yet exist, which is worth stating plainly --
+      membership certifies that these `.mdp` files are Protocol v1, not
+      that the differential has been performed.
+
+      Ligand detection was deliberately left unoverridden and resolved
+      unaided to JZ4 (chain A, residue 167), matching the behaviour on
+      the original deposit despite PO4 and BME in the full re-refined
+      file. Contrast VAL-013, which requires an explicit override because
+      its cofactor outweighs its ligand.
+
+      **Replica extension (2026-08-09).** A three-replica set was run
+      separately under `run_output_v1_replicas` (seed 20260807, matching
+      VAL-002's replica set, so replica k of both arms shares a velocity
+      seed by design). Throughput: 9.185 / 8.661 / 7.867 ns/day. The
+      replica set is not part of this archive -- it varies replica count,
+      which the frozen protocol fixes at 1 -- but it is the matched
+      differential extension that can now quantify the within-arm and
+      between-arm variance the archived single runs could not resolve.
+
+exclusions:
+
+  - run_dir: "VAL-007_3HTB_charmm_gui/run_output_dd136"
+    reason: >-
+      NOT excluded on protocol grounds -- this run VERIFIES. It is
+      recorded here because the scan cannot see it, and an unlisted
+      verified run is precisely what this file exists to make impossible.
+
+      VAL-007's post-DD-136 run at
+      `/mnt/d/.../VAL-007_3HTB_charmm_gui/run_output_dd136` is
+      PROTOCOL_V1_VERIFIED: all four stages bit-identical to regenerated
+      output, force field CHARMM. That is worth stating plainly because
+      it settles a question the corpus had left open -- Protocol v1 is
+      NOT GAFF2-only. `protocol_identity.py` regenerates its baseline
+      from the run's own `force_field_family`, so a CHARMM run is judged
+      against the CHARMM template and can verify exactly as a GAFF2 run
+      does. All nine current members happen to be GAFF2; none of them
+      had to be.
+
+      Two independent reasons the gate is blind to it, both mechanical:
+      the workspace is named `run_output_dd136`, not `run_output_v1`, so
+      `_scan_run_dirs`'s `*/run_output_v1` glob does not match it; and
+      `experiments/VAL-007_3HTB_charmm_gui/` carries symlinks for
+      `run_output` and `run_output_openmm` but none for this directory,
+      so it is unreachable from the repository at all. Either alone
+      would hide it.
+
+      This is the VAL-006 failure with the mechanism inverted, and the
+      pair is worth reading together. VAL-006 was reachable and
+      unlisted, so the scan caught it and the archive refused to build.
+      VAL-007 is unreachable, so the scan is silent and the archive
+      builds happily while a verified Protocol v1 run sits outside it.
+      The "unaccounted-for run is a hard refusal" guarantee therefore
+      holds only over runs that are both symlinked into `experiments/`
+      and named `run_output_v1` -- a narrower domain than the header
+      note above implies, and the narrowing is invisible from the
+      passing exit code.
+
+      DELIBERATELY NOT PROMOTED TO MEMBER. Admitting it is a scientific
+      decision about what the archive is, not a bookkeeping one: it
+      would make a nine-member all-GAFF2 archive into a ten-member
+      mixed-force-field one, and the two force fields' runs are not
+      interchangeable evidence. That call belongs to the user. Until
+      then this entry is the written trace the header note demands, so
+      that the omission is a recorded choice rather than an absence of
+      information.
+
+      Its sibling `run_output` (2026-07-30) is a separate directory and
+      does NOT verify -- PROTOCOL_DRIFT_DETECTED, but purely from
+      predating DD-136 by four days. Its only differences from the
+      regenerated baseline are the `rlist = 1.2` line DD-136 removed and
+      the `tc-grps = System` DD-136 replaced with `Protein non-Protein`.
+      Nothing about CHARMM is implicated.
+
+  - run_dir: "VAL-014_AF_CAH2/run_output_v1"
+    reason: >-
+      Apo system. VAL-014 completed successfully (500,001 steps, exit 0 at
+      2026-08-07 20:39:02, 8.887 ns/day at nt=8) and is the corpus's first
+      apo + AlphaFold-predicted-structure member. It is excluded from the
+      archive because Protocol v1 was defined for complex systems only --
+      the frozen `.mdp` templates and force-field specification do not
+      mention apo as a supported mode, and the archive's title is "Protocol
+      v1 complex-system validation evidence."
+
+      What VAL-014 DOES establish is recorded here rather than lost: the
+      driver's apo path works end-to-end (all three oracles correctly skip
+      with a recorded reason, verdict = `skipped`, which is the right
+      behaviour for an apo system with no canonical reference), and the
+      analysis suite refuses ligand-dependent analyses while completing
+      ligand-independent ones (RMSD, RMSF, Rg, PCA, thermodynamics all
+      present; SASA and interaction persistence correctly absent). This was
+      CLAUDE.md's priority-1 scope test ("can it run VAL-014 today?"), and
+      it passed.
+
+      The run output is kept and the PROVENANCE.md + run_manifest.json are
+      written, so VAL-014 is a verified result; it is simply not a Protocol
+      v1 complex-system result, which is all this archive claims to hold.
+
+  - run_dir: "VAL-011_1OYT/run_output_v1"
+    reason: >-
+      Did not complete. pdb2gmx refuses 1OYT on a missing ARG side-chain
+      atom (REMARK 470), which is the correct and safe behaviour; the
+      strategy question it raises is DD-154 [INVESTIGATION]. The
+      directory holds only preparation artifacts, so there is no
+      trajectory to archive and no `.mdp` set to verify.

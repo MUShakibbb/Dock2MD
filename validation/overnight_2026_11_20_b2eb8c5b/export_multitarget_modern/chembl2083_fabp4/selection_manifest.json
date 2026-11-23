@@ -1,0 +1,11 @@
+{
+  "target_key": "chembl2083_fabp4",
+  "chembl_id": "CHEMBL2083",
+  "seed": 20261120,
+  "available_actives_sdf": 131,
+  "available_inactives_sdf": 64,
+  "n_each": 64,
+  "total_drawn": 128,
+  "library_sdf_sha256": "dd5e2492cbdb746472365860a620749e3b3ad1178f09a8e5298b263c89c4d9b4",
+  "dock2md_run_wall_s": 2253.21
+}

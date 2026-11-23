@@ -1,0 +1,135 @@
+# VAL-004 — E. coli dihydrofolate reductase + folate, with NADPH present
+#
+# The ligand-detection stress case. 1RA2 carries two substantial
+# heteroatom residues: FOL (folate, 32 heavy atoms) and NAP (NADPH, 48
+# heavy atoms). Automatic detection picks NAP — it is simply larger —
+# and folate is additionally on PLIP's curated BioLiP exclusion list,
+# being a common crystallization additive elsewhere. Neither behaviour
+# is wrong; the system is genuinely ambiguous, and DD-115's
+# `--ligand-resname` override hint was written for this exact case.
+#
+# So this is the first corpus system that declares `ligand_selector`.
+# What it costs is honest: the branches here no longer test automatic
+# detection, because automatic detection cannot succeed on this input
+# unaided. What it buys is that everything downstream of detection —
+# extraction, chemistry restoration, receptor filtering — is tested on
+# a system where the target is NOT the obvious candidate.
+
+asset_schema_version: "1.1.0"
+system: VAL-004
+
+# The disambiguation a real user must supply, exactly as they would
+# type it after `--ligand-resname`. Not the reference identity: that is
+# `canonical_reference.ligand` below, which the software never sees.
+#
+# CHAIN:RESNAME:RESNUM, not the bare `FOL`, and the difference is not
+# cosmetic. A bare residue name is matched only against candidates that
+# already SURVIVED automatic exclusion — and folate is BioLiP-excluded,
+# so it is not in that set and a bare selector is rejected outright. The
+# fully-qualified form is matched against the full HETATM set. That
+# asymmetry is DD-109's, confirmed here by a run that failed with
+# "'FOL' does not match any automatically-detected candidate" before the
+# selector was qualified.
+ligand_selector: "A:FOL:161"
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: FOL
+    resnum: 161
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "e27e5cb581dfc2cf52da734e6a838e8262555e20c9a3db7f8efa9e2f53cf66ff"
+    location:
+      in_repo:
+        path: inputs/1RA2.pdb
+        bytes: 156411
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1RA2"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1RA2.pdb https://files.rcsb.org/download/1RA2.pdb"
+    notes: >
+      The deposit unmodified: 138 waters, folate, and the NADPH
+      cofactor. Keeping NADPH is what makes this system a detection
+      test at all — a receptor with the cofactor already removed would
+      be unambiguous, and the coverage would be lost.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "023802737ad538d77f65c60a4a0d7c1710c8ec12b0add2f66316683de6e73e78"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 105543
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1RA2 protein + FOL, waters and NADPH removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk 'function resn(){r=substr($0,18,3); gsub(/ /,"",r); return r}
+        /^CRYST1/ || /^ATOM  / || /^TER/ || /^END/ || (/^HETATM/ && resn()=="FOL")'
+        inputs/1RA2.pdb > inputs/complex_generic.pdb
+    notes: >
+      NADPH is removed here, unlike the zinc in VAL-005's complex, and
+      the difference is deliberate rather than inconsistent. A catalytic
+      metal is part of the receptor's topology and its loss is a defect;
+      a cofactor that the user has already stripped is a normal input
+      shape. The result is that EP-2 and EP-6 read the ambiguous deposit
+      while EP-4 reads an unambiguous complex — two different detection
+      situations from one system.
+
+  - id: docked_smina
+    role: docking_output
+    format: sdf
+    sha256: "9285d8f70d8b3c48a637bbab39259c0b2edb25189ba1ef9890065848725c034c"
+    location:
+      in_repo:
+        path: inputs/docked_smina.sdf
+        bytes: 17995
+    entry_points: [EP-3]
+    provenance:
+      source: generated
+      identifier: "smina 2020.12.10 (AutoDock Vina 1.1.2), 5 modes"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        smina -r <1RA2 protein + NAP> -l reference/FOL_ideal.sdf
+        --autobox_ligand <FOL HETATM records> --autobox_add 4
+        --seed 42 --exhaustiveness 8 --num_modes 5 --cpu 1
+        -o inputs/docked_smina.sdf
+    notes: >
+      The docking receptor keeps NADPH: the folate site is formed
+      partly by the cofactor, so removing it would be docking into a
+      different pocket. Top pose −9.2 kcal/mol.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "c73eb52962cf94c57f9487fae96c1d6533a72fdebaceecf023498b600fe5b092"
+    location:
+      in_repo:
+        path: reference/FOL_ideal.sdf
+        bytes: 3584
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "FOL"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/FOL_ideal.sdf https://files.rcsb.org/ligands/download/FOL_ideal.sdf"
+    notes: >
+      Folate: a pterin, a benzamide and a glutamate tail with one
+      stereocentre and two carboxylates, so this system also carries the
+      corpus's first formally charged ligand.

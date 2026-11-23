@@ -1,0 +1,55 @@
+# =====================================================================
+# VAL-006 -- HIV-1 protease homodimer + ritonavir (RIT)
+#
+# Protocol v1 evidence run. VAL-006 has older outputs in this directory
+# (`run_output`, `run_output_openmm`, and the DD-136 cutoff series) from
+# before Protocol v1 was frozen; none of them are v1 and none are
+# archivable. This run writes to `run_output_v1` and is the first
+# Protocol v1 evidence for this system.
+#
+# Why this system is worth the wall time. It is the corpus's obligate
+# HOMODIMER -- two chains, with the active site formed at the interface
+# rather than inside one subunit, so a protocol that mishandled chain
+# boundaries would show up here and nowhere else in the archive. Its
+# ligand is also the corpus's most flexible: ritonavir, 50 heavy atoms
+# and 17 rotatable bonds, the highest torsional count measured in the
+# corpus (VAL-012's RAP is larger at 65 atoms but its macrocycle locks
+# most bonds into the ring).
+#
+# Protocol keys are the frozen v1 set, identical to VAL-002, VAL-013 and
+# VAL-015: GAFF2, 300 K, 1 ns. Held fixed on purpose -- the archive's
+# value is that every member ran the same protocol, so cross-system
+# differences are attributable to the system.
+#
+# See md_basic.yaml for the full explanation of every key;
+# md_advanced.yaml for the complete schema reference.
+# =====================================================================
+
+complex: complex_generic.pdb        # 1HXW chains A+B protein + RIT, waters removed
+
+ligand:
+  identifier: RIT                   # ritonavir; RIT is the deposit's only
+                                     # heteroatom species, so detection has no
+                                     # competitor to reject here. The corpus
+                                     # records the ligand at B:RIT:301 -- chain
+                                     # B, which matters only in that the pose
+                                     # sits in the dimer interface.
+  reference: RIT_ideal.sdf          # wwPDB CCD ideal SDF. C37H48N6O5S2, neutral,
+                                     # 50 heavy atoms, 4 tetrahedral stereocentres,
+                                     # no C=C stereo -- so DD-152's double-bond
+                                     # stereo defect is out of play, but the four
+                                     # tetrahedral centres are the most this
+                                     # protocol has carried apart from VAL-012.
+
+force_field:
+  family: GAFF2                     # frozen v1 force field
+
+protocol:
+  temperature_k: 300.0              # frozen v1 temperature
+  production_length_ns: 1.0         # frozen v1 production length
+
+output:
+  workspace: run_output_v1           # frozen Protocol v1 evidence
+
+execution:
+  resume: true

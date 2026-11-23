@@ -1,0 +1,428 @@
+# DEKOIS 2.0 pilot targets — frozen provenance manifest
+#
+# Recorded BEFORE any docking (2026-08-20), per BENCHMARK_EXECUTION_PLAN.md
+# Step 2b/2c. Every structure below was identified from the DEKOIS source
+# files themselves and then VERIFIED against RCSB by coordinate comparison --
+# not taken from a literature search, and not chosen by us.
+#
+# The bulk data (218 MB of archives, ligand libraries, receptors) lives outside
+# the repository under /mnt/d/Research_works/Dock2MD/benchmark_data/ per the
+# project's heavy-files convention. This manifest is the tracked record of what
+# that data IS and where it came from.
+
+schema_version: "1.0.0"
+recorded: "2026-08-20"
+benchmark: "DEKOIS 2.0"
+citation: "Bauer MR, Ibrahim TM, Vogel SM, Boeckler FM. J Chem Inf Model 2013;53:1447-1462. doi:10.1021/ci400115b"
+
+# ---------------------------------------------------------------------------
+# Acquisition provenance -- read this before citing the dataset
+# ---------------------------------------------------------------------------
+acquisition:
+  original_host: "http://www.dekois.com"
+  original_host_status: >-
+    DEFUNCT as of 2026-08-20. The domain now redirects to the University of
+    Tuebingen's general homepage; the benchmark is no longer served there. The
+    original download cannot be cited as the source, and this is a fact about
+    the dataset's availability rather than a choice we made.
+  sources_used:
+    - id: zenodo-8131256
+      title: "DEKOIS2.0 for KarmaDock"
+      url: "https://zenodo.org/records/8131256"
+      license: CC-BY-4.0
+      file: DEKOIS2.zip
+      sha256: b5be05498d52fa01b167706be45ba0721b99494bb1aeba3e92f38ddf3f54333a
+      role: >-
+        AUTHORITATIVE for receptors and reference ligands. Its per-target
+        `protein/` directory carries PDB-format receptors that RETAIN their
+        original REMARK/TITLE provenance records, plus mol2 reference ligands
+        with bond orders. This is where every mapping below was recovered from.
+      known_defect: >-
+        Its `active_decoys.smi` libraries are INCOMPLETE. Measured decoy counts
+        are 1173 (thrombin), 1156 (cdk2), 818 (cox2) against DEKOIS 2.0's
+        documented 1200 -- a 32% shortfall for cox2. Nothing in the files
+        announces this. Do NOT use these SMILES as the screening library.
+    - id: zenodo-17050764
+      title: "DEKOIS2.0 Converted Dataset (PDBQT format)"
+      url: "https://zenodo.org/records/17050764"
+      license: CC-BY-4.0
+      file: DEKOIS2_pdbqt.tar.gz
+      sha256: ec27a907322b9b42049095bd1fc5058539260cee6cba85bbc40a6e89db784cf1
+      role: >-
+        AUTHORITATIVE for the compound libraries and their labels. Carries the
+        canonical 40 actives + 1200 decoys per target in explicit `active/`
+        and `decoy/` directories, so activity labels are read from the data
+        rather than inferred.
+      not_used_for: >-
+        Its `glide_pos/` directory holds Glide-docked poses. These are NEVER
+        used: this campaign docks with Vina itself, and consuming someone
+        else's poses would make the result a comparison of their docking, not
+        ours. Its PDBQT receptors are also unused -- PDBQT lacks CONECT records
+        and merges nonpolar hydrogens, which degrades PLIP interaction
+        detection, and PLIP quality is the quantity this benchmark measures.
+  label_rule:
+    rule: "active/ directory => active; decoy/ directory => decoy"
+    corroboration: >-
+      Independently cross-checked against the SMILES packaging's identifier
+      prefixes: BDB* (BindingDB) appears exactly 40 times per target, matching
+      DEKOIS 2.0's documented 40 actives, and ZINC* accounts for every decoy.
+      Two packagings produced by different groups agree, so the labelling is
+      corroborated rather than assumed from one convention.
+
+# ---------------------------------------------------------------------------
+# Verification method (applied identically to every target)
+# ---------------------------------------------------------------------------
+verification:
+  step_1_identify: >-
+    Read the PDB entry code out of the DEKOIS receptor's own header records
+    (REMARK 4 / TITLE). Not obtained from a literature search: an early attempt
+    to search for the mapping returned a candidate largely because the query
+    named it, which is confirmation bias, and was discarded.
+  step_2_confirm: >-
+    Download the named entry from RCSB and compare CA coordinates residue by
+    residue, matched on (chain, residue number, insertion code).
+  interpretation: >-
+    Sub-0.1 A deviations on a small minority of atoms with a median of 0.000 A
+    are Maestro preparation (hydrogen placement / restrained minimisation) --
+    two of the DEKOIS files say `prep_maestro` in their titles outright. They
+    confirm identity rather than refute it. A different entry would disagree by
+    angstroms, not hundredths.
+
+# ---------------------------------------------------------------------------
+# Structures verified in the FIRST provenance pass (2026-08-20)
+#
+# NOTE: this section records structure identification and verification only.
+# It is NOT the final pilot set -- cdk2 and pparg were subsequently EXCLUDED by
+# the Step 0 redocking gate below, and are retained here because their
+# provenance work stands and their exclusion is evidence. See
+# `step0_screening` and `final_pilot_set` for what the campaign actually runs.
+# ---------------------------------------------------------------------------
+verified_structures:
+
+  - name: thrombin
+    role: "serine protease"
+    pdb_id: "3RM2"
+    rcsb_title: "Human Thrombin in complex with MI003"
+    resolution_A: 1.23
+    evidence_in_dekois_file: "REMARK 4 3RM2 ... ; TITLE HUMAN THROMBIN IN COMPLEX WITH MI003"
+    title_matches_rcsb_verbatim: true
+    coordinate_check:
+      ca_shared: 251
+      ca_in_rcsb_entry: 289
+      identical_under_0.01A: 246
+      max_deviation_A: 0.078
+      median_deviation_A: 0.000
+      verdict: confirmed
+    chains_retained: ["H"]
+    note: >-
+      DEKOIS retained 251 of the entry's 289 CA atoms. Numbering follows the
+      chymotrypsinogen convention (chain H ends at Gly246), which is thrombin's
+      literature convention and must not be renumbered.
+
+  - name: cdk2
+    role: "kinase"
+    pdb_id: "1CKP"
+    rcsb_title: "HUMAN CYCLIN DEPENDENT KINASE 2 COMPLEXED WITH THE INHIBITOR PURVALANOL B"
+    resolution_A: 2.05
+    evidence_in_dekois_file: "TITLE 1ckp_cdk2_prep_maestro"
+    title_matches_rcsb_verbatim: false
+    coordinate_check:
+      ca_shared: 279
+      ca_in_rcsb_entry: 279
+      identical_under_0.01A: 278
+      max_deviation_A: 0.102
+      median_deviation_A: 0.000
+      verdict: confirmed
+    chains_retained: ["A"]
+
+  - name: pparg
+    role: "nuclear receptor (non-kinase, hydrophobic pocket)"
+    pdb_id: "1FM9"
+    rcsb_title: >-
+      THE 2.1 ANGSTROM RESOLUTION CRYSTAL STRUCTURE OF THE HETERODIMER OF THE
+      HUMAN RXRALPHA AND PPARGAMMA LIGAND BINDING DOMAINS RESPECTIVELY BOUND
+      WITH 9-CIS RETINOIC ACID AND GI262570 AND CO-ACTIVATOR PEPTIDES
+    resolution_A: 2.1
+    evidence_in_dekois_file: "TITLE 1fm9_pparg_prep_maestro"
+    title_matches_rcsb_verbatim: false
+    coordinate_check:
+      ca_shared: 288
+      ca_in_rcsb_entry: 530
+      identical_under_0.01A: 288
+      max_deviation_A: 0.000
+      median_deviation_A: 0.000
+      verdict: confirmed
+    chains_retained: ["D", "E"]
+    reference_ligand:
+      het_code: "570"
+      common_name: "GI262570 (farglitazar)"
+      chain: "D"
+      heavy_atoms_in_entry: 41
+      atoms_in_dekois_mol2: 70
+      note: >-
+        Checked explicitly because 1FM9 is a HETERODIMER carrying TWO different
+        ligands: `570` on PPARgamma's chain D, and `9CR` (9-cis retinoic acid)
+        on RXRalpha's chain A. DEKOIS retained chains D and E only, which
+        excludes chain A and therefore excludes 9CR. The reference fingerprint
+        is built from the PPARgamma ligand, which is correct. Had chain A been
+        retained, the reference could have been built from the wrong molecule
+        entirely -- silently, since both are legitimate co-crystallised
+        ligands. The 70-atom mol2 is farglitazar with hydrogens (40 heavy + 30 H).
+
+# ---------------------------------------------------------------------------
+# Target selection, and one substitution
+# ---------------------------------------------------------------------------
+selection:
+  planned: >-
+    BENCHMARK_EXECUTION_PLAN.md Part B.2 specifies three pilot targets spanning
+    protease / kinase / non-kinase classes, and names the third as
+    "COX-2 or PPAR-gamma".
+  substitution:
+    from: "cox2 (1CX2)"
+    to: "pparg (1FM9)"
+    decided: "2026-08-20, before any docking"
+    reason: >-
+      REFERENCE STRUCTURE QUALITY. 1CX2 is 3.00 A, which crosses
+      VALIDATION_FRAMEWORK.md challenge D9's threshold ("Low resolution
+      (>2.8 A): poor ligand density; Regime II reference unreliable"). Its
+      ligand SC-558 would define the reference interaction fingerprint that
+      Experiment A's entire contrast is measured against, so a poorly resolved
+      reference is a weakness in precisely the experiment meant to validate
+      Geometry. 1FM9 at 2.1 A sits comfortably inside D9 while preserving the
+      intended non-kinase / hydrophobic-pocket class.
+    explicitly_not_the_reason: >-
+      NOT chosen because PPAR-gamma is expected to rank better. No enrichment
+      number existed when this decision was made, for any target, and none
+      could have informed it. Selecting targets on expected ranking performance
+      would invalidate the benchmark; selecting on experimental reference
+      quality, against a threshold this project wrote down long beforehand,
+      does not. The plan already sanctioned either target, so this is a choice
+      between two pre-approved options rather than a substitution of a newer
+      structure for a designated one.
+    cox2_status: >-
+      Not disqualified as a target and not deleted from the plan. Available for
+      a later, wider run where its lower-resolution reference can be reported
+      as the caveat it is.
+
+# ---------------------------------------------------------------------------
+# Receptor preparation, as received
+# ---------------------------------------------------------------------------
+preparation:
+  performed_by: "DEKOIS 2.0 authors (Schrodinger Maestro), not by this project"
+  our_modifications: "none -- receptors are used exactly as distributed"
+  heteroatoms: >-
+    NONE. Every DEKOIS receptor examined contains zero HETATM records: the
+    COX-2 heme, thrombin's NAG glycans and all crystallographic waters were
+    already removed by DEKOIS's own preparation. This is a property of the
+    benchmark that applies identically to everyone who uses it, not a Dock2MD
+    behaviour and not something introduced here. It does mean any cofactor
+    contribution to binding is absent from every arm equally -- which leaves
+    the arm-to-arm contrast unaffected, since all arms re-rank one dataset.
+  implication_for_ranking: >-
+    Because all arms consume the same receptors and the same interactions.csv,
+    preparation choices cancel in every contrast. They would matter for an
+    absolute claim about binding; this benchmark makes only relative claims
+    between rankings.
+
+# ===========================================================================
+# STEP 0 SCREENING (2026-08-20) -- the pre-registered redocking gate, applied
+# ===========================================================================
+#
+# Gate, UNCHANGED throughout: redock each target's own reference ligand and
+# require the TOP-SCORED pose (never best-of-N, DD-097) to be <= 2.0 A
+# heavy-atom RMSD, at Vina exhaustiveness 8, seed 20260820.
+#
+# Eleven targets were screened. Every result is recorded, including failures:
+# a gate that never excludes anything is not a gate, and the excluded targets
+# are the evidence that it works.
+
+step0_screening:
+  gate: "top-scored pose heavy-atom RMSD <= 2.0 A"
+  engine: vina
+  exhaustiveness: 8
+  seed: 20260820
+  best_of_n_policy: >-
+    Recorded for every target as DIAGNOSTIC information only. It never decides
+    the gate. A real screen cannot cherry-pick the crystal-closest pose, so
+    grading on best-of-N would be optimistically biased (DD-097).
+
+  # ---- PASSED -------------------------------------------------------------
+  passed:
+    - target: thrombin
+      pdb: 3RM2
+      resolution_A: 1.23
+      class: "serine protease"
+      top_scored_rmsd_A: 1.04
+      best_of_n_rmsd_A: 1.04
+      score: -10.474
+      in_preregistered_shortlist: true
+      selected: true
+
+    - target: p38-alpha
+      pdb: 1OUK
+      resolution_A: 2.50
+      class: "kinase"
+      top_scored_rmsd_A: 0.89
+      best_of_n_rmsd_A: 0.89
+      score: -10.718
+      in_preregistered_shortlist: true
+      selected: true
+      reference_ligand_note: >-
+        RDKit could not parse this target's mol2; converted with OpenBabel
+        instead. Same molecule, same coordinates -- a container change, not a
+        chemistry change.
+
+    - target: ar
+      pdb: 1E3G
+      resolution_A: 2.40
+      class: "nuclear receptor"
+      top_scored_rmsd_A: 0.63
+      best_of_n_rmsd_A: 0.63
+      score: -11.758
+      in_preregistered_shortlist: false
+      selected: true
+      why_admitted: >-
+        The pre-registered shortlist's nuclear-receptor slot was PPAR-gamma,
+        which failed the gate. AR fills that slot, preserving the plan's
+        protease / kinase / non-kinase class structure.
+
+    - target: lck
+      pdb: 3MPM
+      resolution_A: 1.95
+      class: "kinase"
+      top_scored_rmsd_A: 0.40
+      best_of_n_rmsd_A: 0.40
+      score: -9.939
+      in_preregistered_shortlist: false
+      selected: false
+      why_not_selected: >-
+        Passed, and passed BETTER than p38-alpha (0.40 A vs 0.89 A) -- and is
+        still not used. p38-alpha is in the pre-registered shortlist and LCK is
+        not, so the shortlist wins; and a second kinase would duplicate a class
+        already covered. Recorded deliberately: choosing the worse-docking of
+        two passing kinases is the clearest available demonstration that
+        selection here follows pre-registration and class diversity, not
+        docking quality.
+
+  # ---- FAILED THE GATE ----------------------------------------------------
+  # Kept in the record. These are not embarrassments to delete; they are the
+  # evidence that the gate discriminates.
+  failed_gate:
+    - target: cdk2
+      pdb: 1CKP
+      resolution_A: 2.05
+      top_scored_rmsd_A: 7.48
+      best_of_n_rmsd_A: 3.65
+      score: -7.537
+      diagnostic: >-
+        At exhaustiveness 32 the top-scored pose was UNCHANGED at 7.48 A while
+        best-of-N improved to 1.45 A. The correct pose is findable; Vina's
+        scoring does not rank it first. This is DD-097's argument made
+        concrete: best-of-N would have called this a success.
+      contributing_factor: >-
+        DEKOIS's cdk2 reference is NOT the deposited ligand. It is an
+        18-heavy-atom 6-(3-chloroanilino)-9-methylpurine -- purvalanol B's
+        scaffold with its substituents truncated -- against the deposit's 26,
+        sitting 1.00 A away in the same site. A fragment in a large ATP pocket
+        has many near-degenerate placements, consistent with the weak -7.54
+        score and the failure.
+
+    - target: pparg
+      pdb: 1FM9
+      resolution_A: 2.10
+      top_scored_rmsd_A: 3.47
+      best_of_n_rmsd_A: 2.06
+      score: -13.621
+      diagnostic: >-
+        At exhaustiveness 32: 3.45 A, essentially identical. Not a search
+        failure. Farglitazar is large (41 heavy atoms) and flexible; Vina
+        scores a non-crystal pose best, confidently.
+
+    - target: src
+      pdb: 2SRC
+      resolution_A: 1.50
+      top_scored_rmsd_A: 3.04
+      best_of_n_rmsd_A: 2.14
+      score: -8.556
+
+    - target: ace
+      pdb: null
+      resolution_A: null
+      top_scored_rmsd_A: 9.69
+      best_of_n_rmsd_A: 7.95
+      score: -8.086
+      note: >-
+        No PDB code recoverable from this receptor's header, so its provenance
+        is unverified. It failed the gate regardless and was not pursued.
+
+  # ---- NOT TESTABLE -------------------------------------------------------
+  # These never reached the gate. Recorded separately because "failed to
+  # prepare" and "failed to reproduce the pose" are different findings, and
+  # collapsing them would overstate how many targets the gate rejected.
+  not_testable:
+    - target: fxa
+      pdb: 1F0R
+      resolution_A: 2.10
+      reason: >-
+        Reference mol2 contains one bond of TRIPOS type `un` (unspecified);
+        Dock2MD refuses with "Non integer-order bonds are not allowed."
+    - target: egfr
+      pdb: 1M17
+      resolution_A: 2.60
+      reason: >-
+        Meeko receptor preparation failed: "Explicit valence for atom # 4 C, 5,
+        is greater than permitted."
+    - target: hsp90
+      pdb: 1UY6
+      resolution_A: 1.90
+      reason: >-
+        Meeko receptor preparation failed: "No template matched for
+        residue_key='A:75'" -- a complete, standard GLU with 9 heavy atoms and
+        its hydrogens, so the rejection is not obviously a defect in the
+        structure.
+    - target: cox2
+      pdb: 1CX2
+      resolution_A: 3.00
+      reason: >-
+        Excluded before docking: 3.00 A breaches VALIDATION_FRAMEWORK.md
+        challenge D9 (>2.8 A -- poor ligand density, Regime II reference
+        unreliable).
+
+  # ---- What the screening itself revealed ---------------------------------
+  observations:
+    input_robustness: >-
+      Three of eleven targets could not be prepared at all, from two different
+      layers (a TRIPOS `un` bond in a reference ligand; two Meeko receptor
+      rejections). A further two references needed a mol2->SDF conversion
+      before Dock2MD could map them onto themselves, and one of those needed
+      OpenBabel because RDKit could not parse the mol2. These are third-party
+      Maestro-prepared structures of a kind users will realistically supply.
+      Worth reporting as a robustness finding in its own right; NOT fixed here,
+      since input-preparation changes are another session's scope and would
+      alter the pipeline mid-campaign.
+    gate_behaviour: >-
+      Four of eight testable targets failed the redocking gate. The gate is
+      doing real work rather than rubber-stamping, which is the point of
+      running it before spending the campaign's compute.
+
+# ===========================================================================
+# FINAL PILOT SET
+# ===========================================================================
+final_pilot_set:
+  decided: "2026-08-20, before any library docking, PLIP, ranking or enrichment"
+  targets: [thrombin, p38-alpha, ar]
+  classes: ["serine protease", "kinase", "nuclear receptor"]
+  count: 3
+  meets_spec_6_2_minimum: true
+  selection_basis: >-
+    The pre-registered validity gate and target-class diversity, in that order.
+    No enrichment, BEDROC, EF or AUC value has been computed for any target, on
+    any arm, so no ranking result could have informed this set -- and the
+    clearest evidence of that is LCK, which passed the gate more cleanly than
+    the target chosen over it.
+  deviation_from_shortlist: >-
+    The plan's Part A shortlist named eight candidates. Only thrombin and
+    p38-alpha both survive the gate and prepare successfully; the other six
+    failed, were untestable, or breached D9. AR was admitted to fill the
+    nuclear-receptor slot PPAR-gamma vacated, keeping the intended class
+    structure intact.

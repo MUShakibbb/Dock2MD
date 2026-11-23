@@ -1,0 +1,55 @@
+[1/6] Loading docked ligand pose...
+INFO: Detected ligand residue: ETS (chain A, residue 263)
+[14:28:17] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[14:28:17] WARNING: More than one matching pattern found - picking one
+
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (GAFF2)...
+[2/6] Ligand parameterization (GAFF2)... done (21.3s)
+[3/6] System preparation (topology merge, solvation, neutralization)...
+INFO: Preserving metal ion ZN A:262 (force-field-supported) -- putative coordinating residues: HIS119, HIS94, HIS96.
+INFO: Keeping 1 force-field-supported metal ion(s).
+[3/6] System preparation (topology merge, solvation, neutralization)... done (0.9s)
+[4/6] Molecular dynamics (em/nvt/npt/production)...
+WARNING: netCDF4 is not available. Writing AMBER ncdf files will be slow.
+[4/6] Molecular dynamics (em/nvt/npt/production)... done (25532.8s)
+[5/6] Trajectory analysis...
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'altLocs' Using default value of ' '
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'icodes' Using default value of ' '
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'chainIDs' Using default value of ''
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'occupancies' Using default value of '1.0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'tempfactors' Using default value of '0.0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'record_types' Using default value of 'ATOM'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1282: UserWarning: Found no information for attr: 'formalcharges' Using default value of '0'
+  warnings.warn(
+/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/MDAnalysis/coordinates/PDB.py:1336: UserWarning: Found missing chainIDs. Corresponding atoms will use value of 'X'
+  warnings.warn(
+[5/6] Trajectory analysis... done (29.2s)
+[6/6] Writing run manifest...
+WARNING: Failed to write PROVENANCE.md/CITATION.txt -- run_manifest.json was written successfully regardless.
+Traceback (most recent call last):
+  File "/home/mushakibbb/Gromacs/claude/src/dock2md/md_run_orchestrator.py", line 653, in run_md_workflow
+    write_provenance_markdown(
+  File "/home/mushakibbb/Gromacs/claude/src/dock2md/publication_provenance.py", line 834, in write_provenance_markdown
+    protocol_summary = _equilibration_production_summary(md_stage)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mushakibbb/Gromacs/claude/src/dock2md/publication_provenance.py", line 159, in _equilibration_production_summary
+    derived = md_stage.derived_parameters or {}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'MDStageDetailV2' object has no attribute 'derived_parameters'
+[6/6] Writing run manifest... done (0.0s)
+Execution Environment
+----------------------
+Engine: GROMACS
+GPU-capable build: No
+Device preference: auto
+Resolved execution: runtime-selected by GROMACS
+Threads: 8
+MD run complete. Manifest: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/run_output_v2_dd151_replica_01/run_manifest.json
+Analysis report: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/run_output_v2_dd151_replica_01/analysis/report.md

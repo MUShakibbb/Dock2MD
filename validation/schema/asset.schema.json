@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dock2md/dock2md/validation/schema/asset.schema.json",
+  "schema_version": "1.1.0",
+  "title": "Dock2MD validation system asset manifest",
+  "description": "Contract for the bytes of one corpus system. corpus.yaml (via system.schema.json) says what a system MEANS and why it is admitted; this document says where its files are, how to know they are intact, and which entry point consumes each one. The two are deliberately separate owners: adding a file to a system does not change what the system claims, and restating a system's metadata here would create a second copy free to drift from the registry. See docs/VALIDATION_FRAMEWORK.md §17 (layout), §18 (size policy) and §18c (version declaration), and DESIGN_DECISIONS.md DD-145.",
+  "type": "object",
+  "required": [
+    "asset_schema_version",
+    "system",
+    "assets"
+  ],
+  "additionalProperties": false,
+
+  "properties": {
+    "asset_schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of asset.schema.json this manifest was authored against. Asserted by field, never inferred from a filename (framework §18c). The loader accepts a manifest whose MAJOR matches its own and whose MINOR is no greater; anything else is refused by version rather than failing obscurely on an unknown key."
+    },
+
+    "system": {
+      "type": "string",
+      "pattern": "^(VAL|NEG|T0)-[0-9]{3}$",
+      "description": "Corpus entry these assets belong to. Must exist in corpus.yaml; the loader cross-checks, so a manifest can never drift into describing a system the registry does not admit."
+    },
+
+    "ligand_selector": {
+      "type": "string",
+      "description": "Added in schema 1.1.0 (DD-145). The disambiguation a real user would have to supply on the command line as `--ligand-resname`, for systems where automatic ligand detection cannot resolve the target on its own. Branches pass it through `resolve_ligand_resname`, which is the documented override path (DD-105, DD-109, DD-115). ABSENT is the normal case and the stronger test: a system with no selector exercises automatic detection as well as everything downstream of it. Declaring one narrows what the branch asserts to extraction and restoration — which is honest, because detection genuinely cannot succeed unaided on that input, and a corpus that only contained self-resolving systems would not represent real use. Distinct from `canonical_reference.ligand`, which states the deposited identity for the REFERENCE and is never given to the software.",
+      "examples": ["FOL", "A:STI:201"]
+    },
+
+    "canonical_reference": {
+      "type": "object",
+      "description": "Which assets supply the ground truth the oracles compare against. Present only for systems validated differentially (framework §10). This is what keeps the reference INDEPENDENT of the software under test: the ligand's identity is declared here, from the deposit, rather than re-derived by the same detector a branch exercises -- otherwise a detection defect would move the reference and the branch together, and the comparison would agree for the wrong reason.",
+      "required": ["chemistry_asset", "structure_asset"],
+      "additionalProperties": false,
+      "properties": {
+        "chemistry_asset": {
+          "type": "string",
+          "description": "Asset id supplying authoritative bond orders, formal charges and stereo -- normally the wwPDB Chemical Component Dictionary entry, which framework Part VII names as the Regime II chemistry oracle."
+        },
+        "structure_asset": {
+          "type": "string",
+          "description": "Asset id supplying the deposited coordinates and receptor topology (O2 and O3 ground truth)."
+        },
+        "ligand": {
+          "type": "object",
+          "description": "Fully-qualified identity of the reference ligand inside `structure_asset`, as deposited. Stated explicitly so the reference never consults Dock2MD's own ligand detection.",
+          "required": ["chain", "resname", "resnum"],
+          "additionalProperties": false,
+          "properties": {
+            "chain": { "type": "string", "minLength": 1 },
+            "resname": { "type": "string", "minLength": 1 },
+            "resnum": { "type": "integer" },
+            "icode": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every file this system needs, in-repo or out. An asset absent from this list is invisible to the loader and therefore cannot be used by any entry point -- which is the point: a validation run may only consume declared, hashed bytes.",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "format", "sha256", "location"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Stable key, unique within the manifest. Referenced by `canonical_reference` and by entry-point builders."
+          },
+
+          "role": {
+            "enum": [
+              "receptor",
+              "complex",
+              "ligand_reference",
+              "ligand_pose",
+              "docking_output",
+              "charmm_gui_package",
+              "topology",
+              "trajectory",
+              "expected_summary"
+            ],
+            "description": "What this file IS to the pipeline, independent of its format. Three roles -- `trajectory`, `topology`, `charmm_gui_package` -- are refused in-repo categorically, per framework §18, regardless of measured size: a small trajectory is still a trajectory, and admitting one on a size argument establishes the precedent that makes the repository unclonable."
+          },
+
+          "format": {
+            "enum": [
+              "pdb", "sdf", "mol2", "pdbqt", "smi",
+              "yaml", "json", "csv",
+              "xtc", "trr", "dcd", "tpr", "top", "itp",
+              "directory", "tar_gz", "zip"
+            ]
+          },
+
+          "entry_points": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^EP-[1-9]$" },
+            "description": "Entry points from framework §12 that consume this asset. This is the field that lets the loader answer 'what does EP-5 need, and is it here?' -- which is what turns a missing out-of-repo package into a recorded skip with a reason rather than a crash."
+          },
+
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Content hash, REQUIRED for in-repo and external assets alike. Integrity is not conditional on where a file happens to live; an out-of-repo asset is the case where verification matters most. For a `directory` asset this is the hash of its sorted per-file manifest, not of any single file."
+          },
+
+          "location": {
+            "description": "Exactly one of `in_repo` or `external`, per framework §18. The split is the size policy made mechanical rather than remembered.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "in_repo": {
+                "type": "object",
+                "required": ["path", "bytes"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_][A-Za-z0-9_./-]*$",
+                    "description": "Path relative to this manifest's own directory. Relative, forward-slashed, and with no `..` segment, so a corpus checkout is relocatable. The loader independently confirms the resolved path stays inside the system directory: a pattern is a spelling rule, and containment is the property that actually matters."
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Declared size, checked against the file on resolve. A declared size that no longer matches is caught before the hash, so the failure names the right problem."
+                  }
+                }
+              },
+              "external": {
+                "type": "object",
+                "required": ["uri", "bytes"],
+                "additionalProperties": false,
+                "properties": {
+                  "uri": {
+                    "type": "string",
+                    "description": "Where the asset is archived or obtained. Resolved against the local asset cache root by relative name; the URI records origin, not a download the loader performs."
+                  },
+                  "cache_name": {
+                    "type": "string",
+                    "pattern": "^[^/][^\\\\]*$",
+                    "description": "Name under the local cache root. Defaults to the asset id when absent."
+                  },
+                  "doi": {
+                    "type": "string",
+                    "description": "Archival DOI, as framework §18 requires for out-of-repo assets. Optional while the corpus is a draft -- an asset cannot have a DOI before the corpus version that archives it is frozen -- so the loader reports its absence as a release-readiness warning rather than an error."
+                  },
+                  "bytes": { "type": "integer", "minimum": 0 },
+                  "note": { "type": "string" }
+                }
+              }
+            },
+            "oneOf": [
+              { "required": ["in_repo"] },
+              { "required": ["external"] }
+            ]
+          },
+
+          "provenance": {
+            "type": "object",
+            "description": "Per-asset origin, per VALIDATION_STRATEGY.md §5. Distinct from the system-level `provenance` in corpus.yaml, which records where the SYSTEM came from: a system sourced from RCSB can still carry generated assets, and conflating the two is how an artifact's real history gets lost.",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "enum": ["RCSB", "wwPDB-CCD", "PDB-REDO", "AlphaFoldDB", "PubChem", "ChEBI", "CHARMM-GUI", "generated", "hand-built", "donated"]
+              },
+              "identifier": { "type": "string" },
+              "retrieved": { "type": "string", "format": "date" },
+              "license": { "type": "string" },
+              "regeneration_command": {
+                "type": ["string", "null"],
+                "description": "Command reproducing a generated asset from its documented external reference (VALIDATION_STRATEGY.md §4.2). Null only where regeneration is genuinely impractical, in which case the artifact itself is the fixture."
+              }
+            }
+          },
+
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

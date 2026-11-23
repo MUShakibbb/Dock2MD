@@ -1,0 +1,170 @@
+name: tests-full
+
+# DD-086: the full suite, including everything marked "slow" (real
+# ACPYPE/OpenFF/GROMACS subprocess runs -- genuine, unavoidable wall
+# time that grows with every new real engine/force-field ecosystem).
+# Deliberately NOT run on every push/pull_request -- that's tests.yml's
+# job, and stays fast. This runs nightly, and on demand via the Actions
+# tab (workflow_dispatch) for anyone actively working on a slow-tested
+# area who wants full confidence before merging.
+#
+# #119: real docking-engine binaries. Until 2026-09-24 this job installed no
+# docking engine and no GROMACS, so every test gated on one skipped here --
+# and the tests that went stale unnoticed (#172) and the smina/Open Babel
+# crash (DD-243) were all in that never-run set. vina and smina are now
+# installed into a SEPARATE conda env (as on the production machine, where
+# smina lives in its own env), pinned to the production versions, and its
+# bin/ is APPENDED to PATH for the test step only. Nothing here touches a
+# shipped environment-*.yml: the engines are external executables by
+# design, and a user's environment must not change meaning or size.
+# GROMACS (stage 3) is installed the same way: pinned to the production
+# release, 2026.3, in the probed conda-forge build (nompi, mixed precision,
+# AVX2), in its own env, appended to PATH. That build has OpenCL where
+# production has GPU support disabled, so the test step sets
+# GMX_DISABLE_GPU_DETECTION=1 and GROMACS runs CPU-only, as production
+# does. Most GROMACS tests ALSO need untracked data (force fields, CGenFF
+# tooling, docked complexes) that CI lacks. The skip report counts those
+# separately, as "missing untracked data".
+#
+# CAVEAT: CI builds differ from production builds (vina here reports
+# `36dd023-mod` for 1.2.5; production is the Debian v1.2.5 build). A green
+# nightly proves the CODE PATH runs against real binaries. It is not
+# scientific validation and must never be cited as such (EV-LIMIT-053).
+"on":
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  test-full:
+    runs-on: ubuntu-latest
+    # #119: a hard budget. Real GROMACS on a 2-CPU runner can run for hours
+    # if a workstation-scale test slips in; a timeout fails loudly (and the
+    # alert below fires) instead of silently burning private-repo minutes.
+    timeout-minutes: 90
+    # Issues: the failure alert below opens/updates/closes one issue.
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up conda environment (environment.yml)
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          environment-file: environment.yml
+          activate-environment: dock2md
+          miniforge-version: latest
+          auto-update-conda: false
+
+      - name: Install Dock2MD (editable, --no-deps)
+        shell: bash -el {0}
+        run: pip install -e . --no-deps
+
+      - name: Install test dependency
+        shell: bash -el {0}
+        run: pip install pytest
+
+      # This is the ONLY job that runs against the declared, minimal
+      # environment (ubuntu-latest + environment.yml + `--no-deps`), so
+      # it is also the only job that can catch a code path quietly
+      # depending on something environment.yml never declared. tests.yml
+      # runs on a self-hosted runner with a much richer environment, so
+      # it can never see this class of gap at all.
+      #
+      # `spyrmsd` is declared in both the `docking` and `validation`
+      # extras. The redocking validator needs it only on the
+      # symmetry-corrected path (DD-214); a coordinates-only input does
+      # not. Without it installed here, that path is never exercised,
+      # which is how the M4 regression reached main with every fast
+      # check green.
+      #
+      # Install the package directly, not `pip install -e ".[docking]"`
+      # or `.[validation]`. Those re-resolve Dock2MD's base dependencies
+      # and re-open the PLIP/PyPI-openbabel replacement hazard documented
+      # in tests.yml. The exact transitive set is environment-dependent
+      # and is checked by the diagnostics below.
+      - name: Install the DD-214 symmetry-RMSD dependency (spyrmsd)
+        shell: bash -el {0}
+        run: pip install "spyrmsd>=0.9.0,<0.10"
+
+      # #119 stage 2. Versions pinned to production: smina 2020.12.10 is
+      # the identical conda-forge build (hecca717_2); vina 1.2.5 matches
+      # the production release. A separate env, never `dock2md`.
+      - name: Install docking-engine binaries (separate env, pinned)
+        shell: bash -el {0}
+        run: |
+          conda create -y -q -n ci-docking -c conda-forge --override-channels \
+            "vina=1.2.5" "smina=2020.12.10=hecca717_2"
+          "$CONDA/envs/ci-docking/bin/vina" --version
+          "$CONDA/envs/ci-docking/bin/smina" --version
+
+      # #119 stage 3. Exact build probed in #193: 2026.3, nompi, mixed
+      # precision, AVX2_256 -- the production release and precision.
+      - name: Install GROMACS 2026.3 (separate env, pinned)
+        shell: bash -el {0}
+        run: |
+          conda create -y -q -n ci-gromacs -c conda-forge --override-channels \
+            "gromacs=2026.3=nompi_h26635d9_100"
+          "$CONDA/envs/ci-gromacs/bin/gmx" --version | grep -iE "GROMACS version|Precision|GPU support|SIMD"
+
+      - name: Environment diagnostics
+        shell: bash -el {0}
+        run: |
+          python --version
+          which python
+          conda info
+          pip list
+          python -c "import sys; print(sys.path)"
+          pytest --version
+
+      # `-rs` prints every skip reason; the conftest summary groups them
+      # as "requires_gromacs / requires_docking: N skipped (missing binary
+      # N, missing untracked data N)" so a skip is a line to read.
+      - name: Run the full test suite (including "slow")
+        shell: bash -el {0}
+        run: |
+          # APPEND, never prepend: dock2md's own env stays first on PATH.
+          export PATH="$PATH:$CONDA/envs/ci-docking/bin:$CONDA/envs/ci-gromacs/bin"
+          # CPU-only, as the production GROMACS build is (GPU support disabled).
+          export GMX_DISABLE_GPU_DETECTION=1
+          # `workstation_md`: the four full em/nvt/npt/production CLI runs
+          # (~20-25 min each at 8 threads; far longer on 2 CPUs) are
+          # deselected by time budget -- a deliberate, named exclusion that
+          # still runs locally, not a skip. `--durations` reports the most
+          # expensive tests every night so this budget is revisited with data.
+          python -m pytest tests/ -rs -m "not workstation_md" --durations=30
+
+      # #119: tests-full went red and stayed red unnoticed for weeks (#164).
+      # A scheduled failure now opens (or comments on) one issue; the next
+      # green scheduled run closes it. Manual dispatches do not alert, since
+      # someone is watching those.
+      - name: Alert -- open or update the nightly-failure issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly tests-full is failing"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "The scheduled tests-full run failed: $RUN_URL . This issue is closed automatically by the next green scheduled run."
+          fi
+
+      - name: Alert -- close the nightly-failure issue on recovery
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly tests-full is failing"
+          for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+                       --search "\"$title\" in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "Recovered: $RUN_URL"
+          done

@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dock2md/dock2md/validation/schema/report.schema.json",
+  "schema_version": "1.0.0",
+  "title": "Dock2MD validation run report",
+  "description": "Structured output of one validation run: a single (system, pathway, tier) execution, or an aggregate over many. This is the fourth machine-readable pillar of the framework, completing system.schema.json -> validation run -> report.schema.json -> paper tables / CI / dashboards. Everything the paper reports as a metric must be derivable from a set of these documents without human transcription; a number that cannot be regenerated from reports is not a result. See docs/VALIDATION_FRAMEWORK.md Part IV and §17.",
+  "type": "object",
+  "required": [
+    "report_version",
+    "schema_version",
+    "run",
+    "checks",
+    "outcome"
+  ],
+  "additionalProperties": false,
+
+  "properties": {
+    "report_version": {
+      "const": "1.0.0",
+      "description": "Version of this report document's own format. Bumped only when the report structure changes."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of report.schema.json this document was validated against. Compatibility is asserted by field, never inferred from filename."
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of validation/failure_taxonomy.yaml the `class` fields resolve against. Required whenever `failures` is non-empty; a failure class without its taxonomy version cannot be interpreted after a taxonomy change."
+    },
+    "corpus_version": {
+      "type": "string",
+      "description": "Version of validation/corpus.yaml the system definitions came from. Two reports are only directly comparable when this matches, because a major bump means an expected output changed."
+    },
+
+    "run": {
+      "type": "object",
+      "required": ["system", "tier", "started", "duration_s", "environment"],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "pattern": "^(VAL|NEG|T0)-[0-9]{3}$",
+          "description": "Corpus entry exercised. Must exist in corpus.yaml at `corpus_version`."
+        },
+        "pathway": {
+          "type": ["string", "null"],
+          "pattern": "^W(1[0-9]|2[0-3]|[1-9])$",
+          "description": "Workflow pathway ID from framework §12. Null for checks that are not pathway-specific."
+        },
+        "tier": { "enum": ["T0", "T1", "T2", "T3"] },
+        "started": { "type": "string", "format": "date-time" },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "command": {
+          "type": "string",
+          "description": "Exact command executed, so the run is reproducible from the report alone."
+        },
+        "dock2md_version": { "type": "string" },
+        "git_commit": { "type": "string", "pattern": "^[a-f0-9]{7,40}$" },
+        "environment": {
+          "type": "object",
+          "description": "External-tool versions. Recorded because engine and force-field version drift is a known source of output divergence, and a report that does not name its toolchain cannot be diffed against another.",
+          "additionalProperties": { "type": "string" },
+          "properties": {
+            "python": { "type": "string" },
+            "rdkit": { "type": "string" },
+            "gromacs": { "type": "string" },
+            "openmm": { "type": "string" },
+            "cgenff": { "type": "string" },
+            "docking_engine": { "type": "string" },
+            "posebusters": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "ledger": {
+      "type": "object",
+      "description": "Transformation Ledger summary (framework §6). `balanced` is the atom-accounting reconciliation, which is a primary metric in its own right.",
+      "required": ["sha256", "event_count", "balanced"],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash of the full ledger, which is stored alongside the report rather than inlined."
+        },
+        "event_count": { "type": "integer", "minimum": 0 },
+        "balanced": {
+          "type": "boolean",
+          "description": "Output atom count equals input plus declared additions minus declared deletions. False is always a blocking defect."
+        },
+        "atoms_in": { "type": "integer", "minimum": 0 },
+        "atoms_out": { "type": "integer", "minimum": 0 },
+        "atoms_created": { "type": "integer", "minimum": 0 },
+        "atoms_removed": { "type": "integer", "minimum": 0 },
+        "policy_decisions": {
+          "type": "array",
+          "description": "Every choice made under ambiguity. An ambiguity resolved without a corresponding entry here is a BEHAVIOR.SILENT_GUESS defect, which is what makes this field load-bearing rather than decorative.",
+          "items": {
+            "type": "object",
+            "required": ["decision", "chosen", "stage"],
+            "additionalProperties": false,
+            "properties": {
+              "decision": { "type": "string", "description": "e.g. 'altloc_selection', 'his_tautomer', 'water_policy'." },
+              "chosen": { "type": "string" },
+              "alternatives": { "type": "array", "items": { "type": "string" } },
+              "stage": { "type": "string" },
+              "warned": { "type": "boolean", "description": "Whether the user was warned, as Appendix C requires for this decision class." }
+            }
+          }
+        }
+      }
+    },
+
+    "checks": {
+      "type": "array",
+      "description": "Every check attempted, passed or not. Recording passes as well as failures is what makes a pass rate computable and what distinguishes 'check passed' from 'check never ran'.",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "description": "Stable identifier of the check, e.g. 'graph_fidelity', 'max_coord_deviation'." },
+          "status": {
+            "enum": ["pass", "fail", "skip", "error"],
+            "description": "`skip` means deliberately not applicable; `error` means the check itself could not run, which is not the same as the check failing."
+          },
+          "skip_reason": { "type": "string" },
+          "evidence_level": {
+            "enum": ["E5", "E4", "E3", "E2", "E1"],
+            "description": "Framework §4. Determines how strongly the result may be worded."
+          },
+          "metric_family": {
+            "enum": ["chemistry", "coordinates", "metadata", "execution", "corroborating"],
+            "description": "Framework §15 grouping, so metric tables can be generated without a separate mapping file."
+          },
+          "observed": { "description": "Actual value; type varies by check." },
+          "expected": { "description": "Reference value; type varies by check." },
+          "tolerance": { "description": "Threshold applied, where one exists." },
+          "reference_source": {
+            "enum": ["input", "second_run", "ccd", "posebusters", "molprobity", "physics", "literature"],
+            "description": "What the check compared against. This is what distinguishes Regime I from Regime II mechanically rather than by convention."
+          }
+        }
+      }
+    },
+
+    "failures": {
+      "type": "array",
+      "description": "Classified failures. Empty for a clean run. For NEG-* systems a correctly-classified failure has expected_failure true and counts toward the run passing.",
+      "items": {
+        "type": "object",
+        "required": ["class", "severity", "detected_by", "observed", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "class": {
+            "type": "string",
+            "pattern": "^[A-Z]+\\.[A-Z_]+$",
+            "description": "Must resolve in failure_taxonomy.yaml at `taxonomy_version`."
+          },
+          "severity": { "enum": ["blocking", "major", "minor"] },
+          "detected_by": { "type": "string", "description": "Name of the check, matching an entry in `checks`." },
+          "observed": {},
+          "expected": {},
+          "evidence_level": { "enum": ["E5", "E4", "E3", "E2", "E1"] },
+          "expected_failure": {
+            "type": "boolean",
+            "default": false,
+            "description": "True for a negative control failing as designed. Excluded from defect counts and reported as a refusal-matrix pass."
+          },
+          "ledger_event": { "type": "string", "description": "Ledger event id implicated, where the failure is attributable to one." },
+          "dd_reference": { "type": "string", "pattern": "^DD-[0-9]{3}[A-Z]?$", "description": "Filled in once diagnosed, linking the report back to DESIGN_DECISIONS.md." },
+          "atoms": { "type": "array", "items": { "type": "string" }, "description": "Specific atoms implicated, so a single-atom defect stays visible instead of being averaged away." }
+        }
+      }
+    },
+
+    "metrics": {
+      "type": "object",
+      "description": "Computed values for this run, grouped by the framework §15 families. Aggregate reports carry rates; single-run reports carry the underlying values. Every published metric must be derivable from these fields.",
+      "additionalProperties": false,
+      "properties": {
+        "chemistry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "graph_fidelity": { "type": "boolean" },
+            "canonical_smiles": { "type": "string" },
+            "stereocentres_total": { "type": "integer" },
+            "stereocentres_preserved": { "type": "integer" },
+            "net_charge_in": { "type": "integer" },
+            "net_charge_out": { "type": "integer" },
+            "formal_charges_preserved": { "type": "boolean" },
+            "rings_preserved": { "type": "boolean" },
+            "aromaticity_preserved": { "type": "boolean" },
+            "sanitize_pass": { "type": "boolean" }
+          }
+        },
+        "coordinates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_deviation_A": {
+              "type": "number",
+              "description": "Per-atom maximum, deliberately not RMSD: RMSD hides single-atom faults, which is the defect class this framework exists to catch."
+            },
+            "mean_deviation_A": { "type": "number" },
+            "posebusters_checks_total": { "type": "integer" },
+            "posebusters_checks_passed": { "type": "integer" },
+            "posebusters_failed_checks": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "chains_preserved": { "type": "boolean" },
+            "resnames_preserved": { "type": "boolean" },
+            "resnums_preserved": { "type": "boolean" },
+            "element_column_complete": { "type": "boolean" },
+            "bfactor_preserved": { "type": "boolean" },
+            "occupancy_preserved": { "type": "boolean" },
+            "altloc_handled": { "type": "boolean" },
+            "ledger_balanced": { "type": "boolean" }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "topology_gromacs": { "enum": ["success", "warning", "fail", "not_attempted"] },
+            "topology_openmm": { "enum": ["success", "fail", "not_attempted"] },
+            "grompp_warnings": { "type": "integer", "minimum": 0 },
+            "cross_backend_equivalent": { "type": ["boolean", "null"] },
+            "cross_backend_deltas": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "Per-quantity differences where the backends disagree: atom count, net charge, per-atom charge max delta, bonded-term counts."
+            },
+            "deterministic": { "type": ["boolean", "null"], "description": "Null when determinism was not tested on this run." },
+            "output_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "refusal_correct": { "type": ["boolean", "null"], "description": "NEG-* only: refused with the right class, message, and exit code." }
+          }
+        },
+        "corroborating": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Reported, never claimed on. E2/E1 evidence.",
+          "properties": {
+            "minimization_converged": { "type": "boolean" },
+            "final_fmax_kj_mol_nm": { "type": "number" },
+            "md_completed_ns": { "type": "number" },
+            "replicas": { "type": "integer", "minimum": 1 },
+            "density_kg_m3": { "type": "number" },
+            "rmsd_plateau_nm": { "type": "number" },
+            "energy_drift": { "type": "number" },
+            "peak_memory_mb": { "type": "number" },
+            "wallclock_by_stage_s": { "type": "object", "additionalProperties": { "type": "number" } },
+            "interactions_recovered": {
+              "type": "array",
+              "description": "Regime II interaction recovery. Reported as case-study evidence rather than a rate, because the reference is literature rather than exact.",
+              "items": {
+                "type": "object",
+                "required": ["residue", "type", "occupancy"],
+                "additionalProperties": false,
+                "properties": {
+                  "residue": { "type": "string" },
+                  "type": { "type": "string" },
+                  "occupancy": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "outcome": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["pass", "fail", "pass_with_warnings", "error", "skipped"],
+          "description": "`pass` for a NEG-* entry means it refused correctly. `error` means the harness itself failed, which must never be silently counted as a pass."
+        },
+        "blocking_failures": { "type": "integer", "minimum": 0 },
+        "major_failures": { "type": "integer", "minimum": 0 },
+        "minor_failures": { "type": "integer", "minimum": 0 },
+        "environment_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "ENV.* count, tracked separately and excluded from every defect rate so those rates stay honest."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "aggregate": {
+      "type": "object",
+      "description": "Present only on roll-up reports covering many runs. Individual run reports omit this. Paper tables and CI dashboards read this object.",
+      "additionalProperties": false,
+      "properties": {
+        "runs_total": { "type": "integer" },
+        "runs_passed": { "type": "integer" },
+        "systems_covered": { "type": "array", "items": { "type": "string" } },
+        "pathways_covered": { "type": "array", "items": { "type": "string" } },
+        "pathways_total": { "type": "integer" },
+        "challenges_covered": { "type": "array", "items": { "type": "string" } },
+        "failure_class_counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" },
+          "description": "Counts per taxonomy class, the failure-distribution metric of framework §15."
+        },
+        "primary_metric_rates": {
+          "type": "object",
+          "additionalProperties": { "type": "number" },
+          "description": "Rates for each primary metric. Every one targets 1.0 by construction, so any value below it is a defect rather than a score."
+        }
+      }
+    }
+  }
+}

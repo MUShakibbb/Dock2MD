@@ -1,0 +1,62 @@
+# VALIDATION D — D3: CNN score + Dock2MD ranking
+#
+# The stronger claim: does Dock2MD's interaction-based ranking add
+# information beyond a learned (CNN) scoring function, not just beyond a
+# classical docking score? Compared against D1 (this DD-197's D3-vs-D1
+# pre-registered contrast) over the SAME gnina_screen_out/interactions.csv
+# D1 uses.
+#
+# Structurally identical to experiment_b/dock2md_production.yaml -- same
+# strategy, same 0.40/0.60 weights (DD-197 does not re-tune them; they
+# remain the pre-specified, frozen-before-any-DEKOIS-data choice D2
+# inherits, applied here to a different engine's docking_score term, not
+# re-justified or re-fit for GNINA), same reference_compound. Only
+# `engine` differs.
+
+engine: gnina                                   # [1]
+
+ranking:
+  strategy: weighted_rank_sum                   # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    docking_score:
+      weight: 0.40                              # [4]
+    interaction_similarity:
+      weight: 0.60                              # [4]
+      # geometry:                               # [5]
+      #   enabled: true
+  reference_compound:
+    pose: 1
+    interactions_csv: REPLACE_ME_INTERACTIONS_CSV         # [6]
+    identifier: REFLIG                        # [7]
+
+# ---------------------------------------------------------------------
+# [1] Resolves score direction for GNINA CNNscore (higher is better) and
+#     GNINA-specific metrics. The interaction_similarity term itself is
+#     engine-independent -- it depends only on the reconstructed 3D
+#     complex, which DD-195's rescoring never altered (--score_only,
+#     coordinates unchanged from the frozen Vina pose) -- so D3's
+#     interaction-similarity values are expected to closely track D2's,
+#     by construction, not by re-derivation.
+# [2] weighted_rank_sum: aggregate = sum(w_i * rank_i) / sum(w_i),
+#     rank-space, identical mechanics to D2. Not re-derived here --
+#     see dock2md_production.yaml's own [2] for the full reasoning,
+#     unchanged by which engine produced docking_score.
+# [3] Pinned to docking_score, matching every other D-arm, so D1 and D3
+#     rank the same representative poses.
+# [4] **Not re-tuned for GNINA.** The 0.40/0.60 split was frozen
+#     2026-08-20 on design grounds, before any DEKOIS data existed, for
+#     the Vina-based D2 arm. Reusing it unchanged for D3 is a deliberate
+#     choice, not an oversight: re-deriving a "correct" weight for GNINA
+#     specifically would be exactly the kind of post-hoc tuning DD-195's
+#     production config already prohibits, and D2-vs-D3 comparability
+#     requires the blend mechanics to be identical, weights included --
+#     changing the weight would confound "GNINA changes the blend" with
+#     "GNINA changes the underlying scores", which is a different
+#     question than D3 vs D1 is asking.
+# [5] Commented out, identical status to D2: Geometry's place in the
+#     production ranking is Experiment A's question, not restated here.
+# [6] Same crystal reference SDF as every other D-arm, byte-identical --
+#     substituted per-target the same way D0/D2/D1's configs are, a file
+#     path, not a scientific parameter.
+# ---------------------------------------------------------------------

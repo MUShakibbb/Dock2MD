@@ -1,0 +1,1595 @@
+# Dock2MD validation corpus — machine-readable registry
+#
+# Each entry conforms to validation/schema/system.schema.json.
+# Human-readable per-system records (acquisition provenance, full run
+# logs, candidate-selection reasoning) remain in
+# docs/VALIDATION_CORPUS.md §4 and are NOT duplicated here.
+#
+# Admission criteria: docs/VALIDATION_STRATEGY.md §3
+# Methodology:        docs/VALIDATION_FRAMEWORK.md
+#
+# STATUS OF THIS FILE (2026-08-18): VAL-001 through VAL-007 are
+# transcribed from the existing validated records. VAL-010 through
+# VAL-015 have been MATERIALIZED — assets acquired, pipeline run,
+# outcomes recorded per entry — and are no longer placeholders. Of
+# those, VAL-010/012/013/014/015 are `validated`; VAL-011 is held at
+# `candidate` with its blocking condition stated in its own notes.
+# VAL-016 remains a DELIBERATE placeholder: searched for and
+# intentionally not filled, which is a decision rather than an
+# omission. NEG-001 through NEG-010 are implemented controls run by
+# `python -m validation.negative.runner`: 9 of 10 refused correctly at
+# 27c39e1 with GROMACS on PATH (EV-BENCH-278), NEG-006 failing there
+# (DD-201's gate scanned only a fixed metal list); after the DD-456 gate
+# merged (#475, a8c2fd8) all 10 refuse correctly (EV-BENCH-282). NEG-011
+# is implemented for its nucleic-acid half only (DD-473, 2026-11-09): the
+# membrane-protein half has no implementation. All NEG entries stay
+# `candidate` (updated 2026-10-31; the 2026-08-18 text here said "design
+# placeholders").
+#
+# Fields that would require running the pipeline to determine
+# (canonical SMILES, atom counts, ledger hashes) are deliberately
+# absent rather than guessed. Where a materialized system's values
+# HAVE been measured, they are recorded in that entry's `notes` and
+# are promoted into `expected_outcomes` only when there is a
+# validation reason to bind them — that promotion is a MAJOR corpus
+# version bump (framework §19) and is not taken for tidiness.
+
+# Versions are declared explicitly rather than assumed from filenames.
+# `corpus_version` bumps: minor to add a system, MAJOR to change any
+# expected output (framework §19). The schema and taxonomy versions
+# record what this file was authored and validated against, so a
+# consumer can detect drift instead of failing obscurely.
+#
+# 0.3.0-draft (2026-10-23, DD-434): NEG-003's expected output changed,
+# `must_suggest` from "--allow-gaps" to "TER". The old value named a flag
+# Dock2MD never had; DD-311/DD-316 decided the remedy is loop modelling
+# or a TER record at each gap, and the refusal says so. Below 1.0 a change
+# to an expected output bumps the minor number: 1.0.0 is reserved for the
+# frozen corpus that accompanies the paper (framework §19).
+corpus_version: "0.3.0-draft"
+schema: "schema/system.schema.json"
+schema_version: "1.4.0"
+taxonomy: "failure_taxonomy.yaml"
+taxonomy_version: "1.1.0"
+# DD-145: the third schema. `system.schema.json` says what a system
+# means; `asset.schema.json` says where its bytes are and how to know
+# they are intact. Declared as a version rather than assumed, on the
+# same §18c grounds as the other two: a manifest read by a reader of
+# the wrong major version is not a manifest, it is a guess.
+asset_schema: "schema/asset.schema.json"
+asset_schema_version: "1.1.0"
+updated: "2026-09-29"
+
+systems:
+
+  # -------------------------------------------------------------------
+  # Retained and re-roled from the original VAL-001..009 corpus
+  # -------------------------------------------------------------------
+
+  - id: VAL-001
+    name: "T4 lysozyme L99A/M102Q, apo"
+    added: "2026-07-20"
+    status: validated
+    support_status: fully_supported
+    tier: [T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 3HTB
+      resolution_A: 1.65
+      license: public-domain
+      retrieved: "2026-07-20"
+      regeneration_command: null
+    challenges: [D11]
+    pathways: [W16, W17]
+    selection_rationale: >
+      Sole apo (no-ligand) entry point. Exercises the receptor-only MD
+      pathway on both backends with no reconstruction step, isolating
+      preparation and topology generation from ligand chemistry.
+    regression_permanent: false
+    defects_discovered: []
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+      topology: {gromacs: success, openmm: success}
+
+  - id: VAL-002
+    name: "T4 lysozyme L99A/M102Q + JZ4 (2-propylphenol)"
+    added: "2026-07-20"
+    status: validated
+    support_status: fully_supported
+    tier: [T1, T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 3HTB
+      resolution_A: 1.65
+      license: public-domain
+      retrieved: "2026-07-20"
+      regeneration_command: null
+    challenges: [A1, A2, "ligand.rigid", "ligand.fragment"]
+    pathways: [W1]
+    selection_rationale: >
+      Baseline drug-like complex AND the designated
+      provenance-multiplication substrate (framework §10). Small, fast,
+      fully characterized chemistry, which is exactly what makes it the
+      right system to drive through all nine entry points as a
+      controlled experiment. Its scientific ordinariness is the point.
+    regression_permanent: true
+    defects_discovered: []
+    assets: systems/VAL-002_3HTB_JZ4
+    notes: >
+      Phase 1 roadmap target: extend `pathways` to the full EP-1..EP-9
+      multiplication set. Any chemistry divergence between branches is
+      a defect by construction (E4 evidence).
+      DD-145: the first system with a materialized asset manifest. Its
+      inputs are the RCSB deposit and the wwPDB CCD entry for JZ4, both
+      unmodified and hashed. Four branches run today: EP-2 (co-crystal
+      extraction) and EP-4 (generic pre-made complex) on all three
+      oracles, EP-3 (real smina output) on O1 alone since it generates
+      a pose and carries no receptor, and EP-6 (apo receptor) on O3
+      alone since it carries no ligand. The remaining entry points are
+      recorded as skips with reasons until their builders exist.
+      O1 is defined on the heavy-atom graph across every branch —
+      three different hydrogen conventions reach it (the CCD's full
+      complement, the restorer's none, smina's polar-only) and all are
+      normalized to that basis. Whether hydrogen chemistry deserves an
+      oracle of its own is a separate scientific question, deliberately
+      left open rather than settled by whichever branch landed first.
+    expected_outcomes:
+      topology: {gromacs: success, openmm: success}
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-07"
+        throughput_ns_per_day: 8.738
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the velocities
+          were drawn at runtime and no seed is recorded. Recorded on
+          2026-09-29 (DD-282) for a run that predates this field. This
+          is the archived single run, not the replica set below.
+      md_replicas_v1:
+        completed: true
+        completed_date: "2026-08-08"
+        replica_count: 3
+        seed: 20260807
+        throughput_ns_per_day: [9.543, 9.198, 9.078]
+        production_length_ns: 1.0
+        note: >
+          Three-replica set run 2026-08-08 (completed_date corrected
+          from 2026-08-09 on 2026-09-29, DD-282: the last replica's
+          production.log ends 2026-08-08 17:40 on the UTC+06 clock) as the original-refinement
+          arm of the VAL-002/VAL-015 differential. Paired with
+          VAL-015's replica set (same seed 20260807, same replica
+          count, same protocol keys) to quantify the GLN102
+          hydrogen-bond occupancy gap that the archived single runs
+          measured at 96.0% vs 98.0%. Not part of the Protocol v1
+          archive (replicas vary execution.replicas, which the frozen
+          protocol fixes at 1). Workspace: run_output_v1_replicas.
+
+  - id: VAL-003
+    name: "Abl kinase + imatinib (STI)"
+    added: "2026-07-29"
+    status: validated
+    support_status: fully_supported
+    tier: [T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 1IEP
+      resolution_A: 2.10
+      license: public-domain
+      retrieved: "2026-07-29"
+      regeneration_command: null
+    challenges: [A4, "ligand.flexible", "ligand.drug_like"]
+    pathways: [W2, W4, W6, W21, W23]
+    selection_rationale: >
+      Only corpus system with a high rotatable-bond count paired with a
+      textbook-documented hinge hydrogen bond, giving both a
+      flexibility stress case and a reliable Regime II reference.
+      Also carries the external-docking entry point (EP-3): its
+      `reconstructed_complex.pdb` was fed to `md run` with no Dock2MD
+      docking step, which is what satisfied the former VAL-009 role.
+    regression_permanent: false
+    defects_discovered: []
+    references:
+      - {note: "1IEP primary citation — to be filled"}
+    known_interactions:
+      - {residue: MET318, type: hydrogen_bond, source: literature}
+    expected_outcomes:
+      docking: {verdict: excellent, rmsd_A: 0.38}
+      topology: {gromacs: success, openmm: success}
+    notes: >
+      W4 (EP-1 -> TP-2, OpenMM) ran on pre-DD-124 code. Re-run required
+      in Phase 1.
+    evidence:
+      md_replicas_5ns_v1:
+        completed: true
+        completed_date: "2026-10-29"
+        replica_count: 3
+        seed: 61011
+        throughput_ns_per_day: [185.729, 185.917, 185.826]
+        production_length_ns: 5.0
+        note: >
+          DD-442 replica study (EV-BENCH-276): three 5 ns Protocol v1
+          runs, shipped md_standard, one NVIDIA L4 (--device gpu
+          --threads 8), Dock2MD d0b7d20, run 2026-10-28/29; the date is
+          that of the last replica's "Finished mdrun" line on the VM's
+          UTC clock, the throughput of each run's own production.log.
+          Starting pose is the archived docked pose (0.767 A from the crystal ligand). All three PROTOCOL_V1_VERIFIED, 501 frames each.
+          MET318 hydrogen_bond held in 3 of 3 (0.998, 1.0, 1.0); pose kept 3 of 3; no excursion 3 of 3. Thresholds fixed before the runs
+          (validation/replicas_2026_11/manifest.yaml). Not part of the
+          Protocol v1 archive (workspaces run_output_v1_rep5ns_replica_0N;
+          the archive scans */run_output_v1 only). GPU, not the archive's
+          CPU; no equivalence claim.
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-05"
+        throughput_ns_per_day: 7.258
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the
+          velocities were drawn at runtime and no seed is recorded.
+          Recorded on 2026-09-29 for a run that predates this field:
+          its per-frame interaction outputs were analysed by DN-014
+          option (a) (EV-BENCH-232). The run is a GROMACS run; the
+          W4 OpenMM route named in the notes above is not this record.
+
+  - id: VAL-004
+    name: "E. coli dihydrofolate reductase + folic acid (FOL)"
+    added: "2026-07-29"
+    status: validated
+    support_status: fully_supported
+    tier: [T1, T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 1RA2
+      license: public-domain
+      retrieved: "2026-07-29"
+      regeneration_command: null
+    challenges: [A7, C4, "ligand.charged"]
+    pathways: [W5]
+    selection_rationale: >
+      Charged-ligand role, and the system that surfaced DD-109: FOL is
+      BioLiP-listed, so ligand auto-detection rejected the real ligand.
+      Permanent regression fixture for the exclusion-list false-negative
+      class.
+    regression_permanent: true
+    defects_discovered: [DD-109]
+    assets: systems/VAL-004_1RA2_FOL
+    notes: >
+      DD-145: the first system to declare `ligand_selector`. Automatic
+      detection picks NADPH over folate — folate is smaller and
+      BioLiP-excluded — which is the DD-109/DD-115 case, so the branches
+      pass the documented `--ligand-resname` override. Detection is not
+      under test here because it cannot succeed unaided; everything
+      downstream of it is, on a system where the target is not the
+      obvious candidate.
+    known_interactions:
+      - {residue: ASP27, type: salt_bridge, source: literature}
+    expected_outcomes:
+      docking: {verdict: poor, rmsd_A: 2.09}
+      topology: {gromacs: success, openmm: success}
+    notes: >
+      Docking FAIL is honest negative evidence about the engine and the
+      system, not a Dock2MD defect (framework §1). Real 1 ns MD was run
+      from the crystal pose and reproduced the Asp27 salt bridge in
+      100% of frames.
+    evidence:
+      md_replicas_5ns_v1:
+        completed: true
+        completed_date: "2026-10-29"
+        replica_count: 3
+        seed: 61021
+        throughput_ns_per_day: [353.775, 345.939, 354.675]
+        production_length_ns: 5.0
+        note: >
+          DD-442 replica study (EV-BENCH-276): three 5 ns Protocol v1
+          runs, shipped md_standard, one NVIDIA L4 (--device gpu
+          --threads 8), Dock2MD d0b7d20, run 2026-10-28/29; the date is
+          that of the last replica's "Finished mdrun" line on the VM's
+          UTC clock, the throughput of each run's own production.log.
+          Crystal-pose start. All three PROTOCOL_V1_VERIFIED, 501 frames each.
+          ASP27 salt_bridge held in 3 of 3 (0.966, 1.0, 1.0); pose kept 2 of 3 and no excursion 2 of 3: replica 1 (seed 61021) has median pose RMSD 0.865 nm, max 1.104 nm, while keeping the ASP27 salt bridge (ligand centre of mass moves about 0.5 nm in ns 1-3 and stays; not inspected visually). Thresholds fixed before the runs
+          (validation/replicas_2026_11/manifest.yaml). Not part of the
+          Protocol v1 archive (workspaces run_output_v1_rep5ns_replica_0N;
+          the archive scans */run_output_v1 only). GPU, not the archive's
+          CPU; no equivalence claim.
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-05"
+        throughput_ns_per_day: 15.631
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the
+          velocities were drawn at runtime and no seed is recorded.
+          Recorded on 2026-09-29 for a run that predates this field:
+          its per-frame interaction outputs were analysed by DN-014
+          option (a) (EV-BENCH-232).
+
+  - id: VAL-005
+    name: "Human carbonic anhydrase II + ETS"
+    added: "2026-07-29"
+    status: validated
+    support_status: partially_supported
+    tier: [T1, T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 1CIL
+      license: public-domain
+      retrieved: "2026-07-29"
+      regeneration_command: null
+    challenges: [D3, A11]
+    pathways: [W5]
+    selection_rationale: >
+      Metalloprotein role — catalytic Zn coordination is not
+      expressible as a standard bond. Exposed the metal-ion PRESENCE
+      gap closed by DD-111, and then the metal-COORDINATION gap
+      recorded as DD-201. Permanent fixture for the metal path.
+    regression_permanent: true
+    defects_discovered: [DD-111, DD-201]
+    # DD-201, 2026-09-01. `support_status` was `fully_supported`, which
+    # this system no longer is: under DD-201's gate it REFUSES, because
+    # its Zn holds the ligand's N13 at 1.947 A and the nonbonded
+    # point-charge model in force cannot represent that coordination.
+    #
+    # `status: validated` is retained deliberately and is not a
+    # contradiction. What was validated is that the metal survives
+    # preparation — DD-111's PRESENCE claim, which was true then and is
+    # true now. What was never validated, and was read into the record,
+    # is that the coordination is REPRESENTED: measured across three
+    # completed trajectories, Zn–ligand-N occupancy is 0.0% at 2.8 A and
+    # still 0.0% at 3.5 A, against a crystallographic 1.947 A.
+    #
+    # The refusal is the correct outcome, not a regression, and this
+    # system is now the fixture that proves the gate FIRES — with
+    # VAL-011 as the paired control proving it does not fire on a metal
+    # that does not coordinate its ligand. Restoring `fully_supported`
+    # requires a validated metal model (DD-201 §9), not a change here.
+    # See docs/METAL_COORDINATION_AUDIT.md.
+    assets: systems/VAL-005_1CIL_ETS
+    notes: >
+      DD-145: the second system with an asset manifest, and the one
+      that shows the builders are system-agnostic — EP-2, EP-3, EP-4
+      and EP-6 all run here unchanged, written against VAL-002. The
+      zinc is what this system adds: O3 counts monatomic metal ions, so
+      a receptor that silently lost its catalytic Zn fails the oracle
+      rather than reading as preserved. ETS is also the harder
+      chemistry — 19 heavy atoms and two stereocentres against JZ4's 10
+      and none.
+    # DD-272 option A, 2026-09-28. These three were declared as
+    # `known_interactions` (HIS94/96/119, `metal_complex`, `literature`).
+    # They are the Zn's own first shell, not ligand contacts. PLIP
+    # reports them from the Zn's own site (`ZN:A:262`), and
+    # `interactions --complex-dir` on this file with the ETS removed
+    # returns the identical three rows. So no pose could ever fail them.
+    # The coordination fact is kept, as a receptor fact, with the atoms
+    # and distances of 1CIL's own LINK records. VAL-005 now declares no
+    # `known_interactions`: it has no externally sourced ligand contact.
+    # The ETS N13–Zn bond (LINK, 1.95 A) is a ligand–metal contact, which
+    # PLIP never reports, so it is not recorded here either (DD-272, B
+    # not taken).
+    metal_sites:
+      - metal: "A:ZN:262"
+        source: crystal_contact
+        coordinating_atoms:
+          - {residue: "A:HIS:94", atom: NE2, distance_A: 2.01}
+          - {residue: "A:HIS:96", atom: NE2, distance_A: 2.08}
+          - {residue: "A:HIS:119", atom: ND1, distance_A: 1.98}
+    expected_outcomes:
+      docking: {verdict: excellent, rmsd_A: 0.47}
+      topology: {gromacs: success, openmm: success}
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-05"
+        throughput_ns_per_day: 11.003
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the
+          velocities were drawn at runtime and no seed is recorded.
+          Recorded on 2026-09-29 for a run that predates this field:
+          its per-frame interaction outputs were analysed by DN-014
+          option (a) (EV-BENCH-232), which found this system's
+          zinc-site histidine hydrogen-bond occupancies differ between
+          Open Babel builds by up to 0.129.
+
+  - id: VAL-006
+    name: "HIV-1 protease homodimer + ritonavir (RIT)"
+    added: "2026-07-29"
+    status: validated
+    support_status: fully_supported
+    tier: [T2, T3]
+    provenance:
+      source: RCSB
+      identifier: 1HXW
+      resolution_A: 1.80
+      license: public-domain
+      retrieved: "2026-07-29"
+      regeneration_command: null
+    challenges: [D1, C5, C2, "ligand.flexible"]
+    pathways: [W5]
+    selection_rationale: >
+      Obligate homodimer whose active site spans both chains, so the
+      receptor cannot be reduced to a single chain — the only corpus
+      entry that genuinely exercises multi-chain handling through the
+      whole pipeline rather than by convenience.
+    assets: systems/VAL-006_1HXW_RIT
+    notes: >
+      DD-145: the corpus's first multi-chain asset manifest. Before it,
+      every system gave O3 a one-element `chain_ids` and a one-key
+      `sequence_by_chain`, so a defect that dropped, reordered or merged
+      chains could not have been detected by anything in the corpus.
+      Ritonavir is also the largest ligand here — 50 heavy atoms and
+      four stereocentres against JZ4's 10 and none.
+    regression_permanent: false
+    defects_discovered: []
+    known_interactions:
+      - {residue: "A:ASP25", type: hydrogen_bond, source: literature}
+      - {residue: "A:ASP29", type: hydrogen_bond, source: literature}
+    expected_outcomes:
+      docking: {verdict: poor, rmsd_A: 3.90}
+      topology: {gromacs: success, openmm: success}
+    evidence:
+      md_replicas_5ns_v1:
+        completed: true
+        completed_date: "2026-10-29"
+        replica_count: 3
+        seed: 61031
+        throughput_ns_per_day: [220.863, 220.84, 222.804]
+        production_length_ns: 5.0
+        note: >
+          DD-442 replica study (EV-BENCH-276): three 5 ns Protocol v1
+          runs, shipped md_standard, one NVIDIA L4 (--device gpu
+          --threads 8), Dock2MD d0b7d20, run 2026-10-28/29; the date is
+          that of the last replica's "Finished mdrun" line on the VM's
+          UTC clock, the throughput of each run's own production.log.
+          Crystal-pose start; labels are chain-merged (DD-440). All three PROTOCOL_V1_VERIFIED, 501 frames each.
+          ASP25 hydrogen_bond held in 2 of 3 (0.994, 0.379, 0.986; replica 2 loses it over ns 2-5 while the ligand stays in place); ASP29 hydrogen_bond held in 3 of 3 (1.0, 0.906, 0.974); pose kept 3 of 3; no excursion 3 of 3. Thresholds fixed before the runs
+          (validation/replicas_2026_11/manifest.yaml). Not part of the
+          Protocol v1 archive (workspaces run_output_v1_rep5ns_replica_0N;
+          the archive scans */run_output_v1 only). GPU, not the archive's
+          CPU; no equivalence claim.
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-08"
+        throughput_ns_per_day: 7.987
+        production_length_ns: 1.0
+        note: >
+          completed_date corrected from 2026-08-09 on 2026-09-29
+          (DD-282): production.log ends 2026-08-08 01:00 on the UTC+06
+          clock (2026-08-07 19:00 UTC, per md.ledger.csv), and the
+          archive's own note gives that exit time. 2026-08-09 was the
+          date the run was recorded. Obligate homodimer, most torsionally flexible ligand in the
+          corpus (50 heavy atoms, 4 stereocentres). First run of this
+          system under Protocol v1. Archived in protocol_v1_archive.yaml
+          exclusions as "not yet run" prior to this completion.
+
+  - id: VAL-007
+    name: "CHARMM-GUI export of T4 lysozyme + JZ4"
+    added: "2026-07-30"
+    status: validated
+    support_status: fully_supported
+    tier: [T1, T2, T3]
+    provenance:
+      source: CHARMM-GUI
+      identifier: "charmm-gui export of 3HTB+JZ4"
+      license: public-domain
+      retrieved: "2026-07-30"
+      regeneration_command: null
+    challenges: [C1, C9, B2]
+    pathways: [W14, W15]
+    selection_rationale: >
+      Highest-yield system in the corpus and chemically the least
+      novel: identical molecular system to VAL-002, arriving through a
+      different door. Three real defects (DD-117, DD-123, DD-125). This
+      entry is the empirical basis for the framework's
+      provenance-over-chemistry argument (§9).
+    regression_permanent: true
+    defects_discovered: [DD-117, DD-119, DD-123, DD-125]
+    expected_outcomes:
+      topology: {gromacs: success, openmm: success}
+    notes: >
+      A CHARMM-GUI web export cannot be deterministically regenerated,
+      so this artifact IS the fixture and is preserved rather than
+      regenerated (VALIDATION_STRATEGY.md §7). A periodic re-export
+      check should be added to detect upstream convention changes.
+
+  # -------------------------------------------------------------------
+  # Planned additions — target profiles, not yet acquired
+  # -------------------------------------------------------------------
+
+  - id: VAL-010
+    name: "Human acetylcholinesterase + donepezil (E20)"
+    added: "2026-08-04"
+    status: validated
+    support_status: experimental
+    tier: [T1, T2]
+    provenance:
+      source: RCSB
+      identifier: "4EY7"
+      resolution_A: 2.35
+      license: public-domain
+      retrieved: "2026-08-04"
+      regeneration_command: >-
+        curl -o 4EY7.pdb https://files.rcsb.org/download/4EY7.pdb
+    challenges: [C5, C6, A8]
+    pathways: [W5]
+    selection_rationale: >
+      The only corpus system whose ligand Dock2MD's own detector cannot
+      find unaided. The ligand-detection cluster produced six DD
+      entries (DD-104..DD-110) and until now every system resolved
+      automatically, so the override path those entries exist for was
+      never exercised on real deposited coordinates. 4EY7 presents the
+      genuine article rather than a constructed one: a drug-like ligand
+      competing with four N-acetylglucosamine residues, two fucoses and
+      two ethylene-glycol cryoprotectant molecules. Donepezil also
+      carries a stereocentre, which no other corpus ligand does, so
+      O1's stereocentre comparison stops being trivially satisfied.
+    regression_permanent: false
+    defects_discovered: [DD-311]
+    assets: systems/VAL-010_4EY7_E20
+    notes: >
+      DD-145. Materialized 2026-08-04. Verified before admission rather
+      than assumed: `detect_ligand_residue` REFUSES on the receptor
+      asset, naming three candidates (A:E20:604, C:FUC:3, D:FUC:3) and
+      suggesting `--ligand-resname`. That is the correct behaviour, and
+      it is what makes this system a positive control for the refusal
+      NEG-002 asserts synthetically.
+
+      One observation recorded rather than acted on: the four NAG
+      residues are NOT among the candidates while both fucoses are.
+      Both are N-glycan components of the same trees. Whichever list
+      admits FUC and excludes NAG is asymmetric, and DD-109 is the
+      entry that established such a list can produce false negatives on
+      real ligands. Not investigated here — a corpus entry records what
+      it observed; diagnosing it is a Dock2MD DD.
+
+      A second observation, and the more consequential one. Running
+      this system emits RDKit's "More than one matching pattern found -
+      picking one" twice; VAL-002 emits it zero times, so it is
+      specific to this ligand rather than ambient. Donepezil's
+      monosubstituted phenyl carries a 2-fold automorphism, so the
+      bond-order template match is genuinely ambiguous and the
+      atom correspondence chosen among symmetry-equivalent mappings is
+      arbitrary. This is the precondition DD-145 deferred as
+      hypothetical — "O2 is order-sensitive and not symmetry-corrected
+      ... spyrmsd is required before the oracle is trusted anywhere
+      order may legitimately permute". VAL-010 is the first corpus
+      system where that condition actually holds.
+
+      O2 passes here, so no defect is claimed. What has changed is that
+      the assumption is now testable on a real system instead of being
+      argued about, and any future symmetry-correction work has a
+      system that exercises it. DD-103 (atom mapping, still open) is
+      the entry this belongs to.
+
+      The receptor is one biological unit (chain A plus its glycan
+      chains C and D) rather than the full deposit, because 4EY7 is
+      794 KB and framework §18 caps in-repo inputs at 500 KB. The
+      reduction is one recorded, reproducible filter and drops only the
+      second protomer — no heteroatom was cleaned away.
+
+      DD-151/DD-157 pre-experiment audit (2026-08-09): this entry had
+      no `known_interactions` block, though DD-151's design cited
+      "VAL-010's Phe295/Tyr337" as an already-validated literature
+      contact. Traced rather than assumed: that citation's real origin
+      is `tests/fixtures/cid3152` (a pre-VAL-010 Vina/PLIP docking
+      fixture against the same donepezil/human-AChE system, confirmed
+      by matching receptor residue identity at 86/286/295/337 — PLIP
+      there reports `A:PHE295:hydrogen_bond`/`A:TYR337:hydrophobic` on
+      a DOCKED pose), not from VAL-010's own admission, which never ran
+      a docking/PLIP step (`expected_outcomes.docking.verdict:
+      not_attempted` below). Better evidence exists and is used
+      instead: VAL-010's own archived Protocol v1 run already computed
+      real per-frame contact occupancy
+      (`run_output_v1/analysis/interaction_occupancy.csv`), which is
+      the DD-151 endpoint's actual target quantity, from the actual
+      crystal-pose MD rather than a docked pose. Recorded below,
+      corrected to what that file actually shows: the occupancy CSV
+      reports `hydrogen_bond` for BOTH residues, not the fixture's
+      `hydrogen_bond`/`hydrophobic` split. That is the analysis
+      file's own vocabulary; the corpus records it in the schema's,
+      where the term is `hbond` — one concept, one spelling, which is
+      what the `type` enum exists to hold. The `source` is
+      `md_v1_own_run` rather than `literature` precisely because of
+      the mis-citation traced above: this is our own run describing
+      itself, and must never be promoted to an oracle expectation.
+
+      **Promoted to `validated` 2026-08-18, and the own-run contacts
+      replaced with independent evidence — which corrected one of
+      them.** Both `md_v1_own_run` entries above are gone. Their
+      replacement is PDBe's computed ligand-interaction annotation for
+      E20 at A:604, retrieved from
+      `https://www.ebi.ac.uk/pdbe/graph-api/pdb/bound_ligand_interactions/4ey7/A/604`
+      on 2026-08-18. That is a wwPDB partner resource annotating the
+      DEPOSITED 4EY7 coordinates, so it is independent of Dock2MD in
+      the sense the `source` enum cares about; it is COMPUTED rather
+      than curated, and it is emphatically NOT a statement made in the
+      primary paper. Recorded here rather than left implicit because
+      `system.schema.json` 1.3.1 makes naming the producing resource an
+      obligation of using this source value.
+
+      The correction is the part worth keeping. PDBe reports PHE295 as
+      `hbond`, which CORROBORATES the own-run entry. It reports TYR337
+      as `hydrophobic` and `CATIONPI` and specifically NOT as an
+      hbond — so the own-run entry had the residue right and the
+      INTERACTION TYPE wrong, and recorded it at occupancy 1.0000.
+      Independent literature descriptions of this complex agree with
+      PDBe rather than with our run: donepezil's indanone carbonyl
+      hydrogen-bonds Phe295 while the piperidine makes a cation-pi
+      contact with Tyr337. TYR337 is therefore recorded as `pi_cation`.
+
+      This is the concrete vindication of the rule the `source` enum
+      was written to enforce. The prohibition on promoting
+      `md_v1_own_run` to an oracle was argued from provenance
+      hygiene — our output cannot be evidence about itself. It turns
+      out the quarantined entry was also simply wrong, and only an
+      external observer could show that. A self-citation does not
+      merely fail to add evidence; it can preserve an error
+      indefinitely at a confident-looking occupancy of 1.0.
+
+      TRP86 and TRP286 pi-stacking contacts are also reported by PDBe
+      and are deliberately NOT added: this system's declared corpus
+      role is ligand detection and the override path, not interaction
+      recovery, and contacts admitted beyond that role would be
+      coverage this entry does not exist to provide.
+
+      Reconstruction was re-measured at promotion and matches the
+      deposit exactly: C24H29NO3, 28 heavy atoms, formal charge 0,
+      canonical SMILES
+      `COc1cc2c(cc1OC)C(=O)[C@H](CC1CCN(Cc3ccccc3)CC1)C2`, coordinates
+      exact at 0.0 A max deviation, all three oracles passing on EP-2
+      and EP-4. Those figures are recorded here as measured values and
+      deliberately NOT written into `expected_outcomes`, which would
+      be a MAJOR corpus version bump (framework 19) taken purely for
+      consistency with neighbouring entries rather than for a
+      validation need.
+
+      **Receptor chain gaps, found 2026-10-02 (DD-154 addendum,
+      DD-311).** The deposit has two `REMARK 465` gaps in chain A,
+      PRO 258 to ASN 265 (0.711 nm between C and N) and ASP 494 to
+      PRO 498 (0.405 nm), and GROMACS `pdb2gmx` bridged both with a
+      real peptide bond. Every archived GROMACS run of this system,
+      v1 and v2 arms alike, carries the two bonds; minimisation pulls
+      them to about 0.135 nm. They sit 2.3 to 3.1 nm from donepezil,
+      so ligand-contact observables are expected to be affected
+      weakly, but **global protein observables from these runs (RMSD,
+      RMSF, radius of gyration, PCA, DCCM) are not to be cited until
+      re-measured with the loops modelled**: the size of that effect
+      has not been measured. This is not an `open_defects` entry on
+      purpose: that field declares a failing oracle check and is
+      enforced against the corpus report, and no oracle check fails
+      here, so a declaration would be reported as stale. `status:
+      validated` is unchanged: what VAL-010 validates (ligand
+      detection and override, the stereocentre, the contact
+      annotations) does not depend on the gap residues. DD-311
+      proposes the GROMACS refusal that would stop this recurring.
+    known_interactions:
+      - {residue: PHE295, type: hydrogen_bond, source: wwpdb_annotation}
+      - {residue: TYR337, type: pi_cation, source: wwpdb_annotation}
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+    evidence:
+      md_replicas_5ns_v1:
+        completed: true
+        completed_date: "2026-10-29"
+        replica_count: 3
+        seed: 61041
+        throughput_ns_per_day: [140.519, 140.915, 141.07]
+        production_length_ns: 5.0
+        note: >
+          DD-442 replica study (EV-BENCH-276): three 5 ns Protocol v1
+          runs, shipped md_standard, one NVIDIA L4 (--device gpu
+          --threads 8), Dock2MD d0b7d20, run 2026-10-28/29; the date is
+          that of the last replica's "Finished mdrun" line on the VM's
+          UTC clock, the throughput of each run's own production.log.
+          Runs from complex_ter_split.pdb (a labelled corpus input), not the archived bridged input. All three PROTOCOL_V1_VERIFIED, 501 frames each.
+          PHE295 hydrogen_bond held in 3 of 3 (0.996, 0.994, 0.996); TYR337 pi_cation (secondary) 0 of 3, as expected; pose kept 3 of 3; no excursion 3 of 3. Thresholds fixed before the runs
+          (validation/replicas_2026_11/manifest.yaml). Not part of the
+          Protocol v1 archive (workspaces run_output_v1_rep5ns_replica_0N;
+          the archive scans */run_output_v1 only). GPU, not the archive's
+          CPU; no equivalence claim.
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-06"
+        throughput_ns_per_day: 5.184
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the
+          velocities were drawn at runtime and no seed is recorded.
+          This is the re-run that followed the qualified-selector
+          defect fixed in 1acc1e5; the archive records it as promoted
+          out of exclusions on 2026-08-06. Recorded on 2026-09-29 for a
+          run that predates this field: its per-frame interaction
+          outputs were analysed by DN-014 option (a) (EV-BENCH-232).
+
+  - id: VAL-011
+    name: "Human alpha-thrombin + non-covalent active-site inhibitor (FSN)"
+    added: "2026-08-04"
+    status: candidate
+    support_status: experimental
+    tier: [T1, T2]
+    provenance:
+      source: RCSB
+      identifier: "1OYT"
+      resolution_A: 1.70
+      license: public-domain
+      retrieved: "2026-08-04"
+      regeneration_command: "curl -o 1OYT.pdb https://files.rcsb.org/download/1OYT.pdb"
+    challenges: [B3, B6, C8, D2, A2, A5]
+    pathways: [W5]
+    selection_rationale: >
+      Insertion codes as biological convention rather than deposit
+      quirk. Thrombin is numbered by the chymotrypsinogen scheme, so
+      the 60-loop is 60B–60I and four other regions carry codes too —
+      309 insertion-coded atom records survive even into the trimmed
+      complex. No other corpus system exercises `icode` at all, and
+      renumbering them sequentially would destroy the residue
+      identities the entire thrombin literature refers to.
+
+      Admitted for that, but it pays for itself several times over:
+      three chains, two DIFFERENT metals in one structure (Na and Ca,
+      where VAL-005 contributes one), a decoy heteroatom, and a ligand
+      that is charged (+1 amidinium), fluorinated, and carries FOUR
+      stereocentres. It also needs no derivation — at 272 KB the
+      unmodified deposit fits in-repo, so its chain of custody is a
+      single download.
+    regression_permanent: false
+    defects_discovered: []
+    assets: systems/VAL-011_1OYT_FSN
+    notes: >
+      DD-145. Materialized 2026-08-04. Verified before admission:
+      `detect_ligand_residue` resolves this deposit UNAIDED to
+      ('FSN', 'H', 501) despite the succinate, sodium and calcium also
+      being present. No `ligand_selector` is declared, deliberately —
+      absence is the stronger test, because it exercises detection as
+      well as everything downstream. VAL-010 is where the override path
+      is exercised; this is where detection is expected to succeed, and
+      the two together assert both halves of DD-105/DD-109's behaviour.
+
+      Two honest limits, stated rather than left to be discovered.
+      First, the deposit carries NO alternate locations, so
+      `META.ALTLOC_UNHANDLED` remains uncovered by the corpus and needs
+      a different system — the placeholder this entry replaces had
+      claimed altlocs as part of the role.
+
+      Second, this ligand substantially pre-empts VAL-012's declared
+      "high-density ligand chemistry" role: four stereocentres and a
+      formal charge is most of what that placeholder was for. VAL-012
+      should be re-scoped to what FSN does NOT reach — high rotatable
+      bond count (FSN has only 4), macrocycles, or tautomer ambiguity —
+      rather than admitted for chemistry this system already covers.
+      Recorded here because the corpus is optimized for information
+      gain, and a second system testing the same failure mode is the
+      specific thing framework §9 argues against.
+
+      **Reviewed for promotion 2026-08-18 and deliberately HELD at
+      `candidate`.** Recorded so the decision is not re-derived, and
+      so its passing checks are not mistaken for a promotion that was
+      simply never applied.
+
+      It passes everything it is able to run. All three oracles pass
+      on EP-2 and EP-4, EP-6 passes on topology, coordinates are exact
+      at 0.0 A, and `expected_outcomes.reconstruction` (net_charge +1,
+      30 heavy) is met exactly — the same 7-pass / 0-fail profile the
+      three systems promoted alongside it produced, and the same
+      profile as the already-validated VAL-015.
+
+      That is precisely why it is held. The profile is identical
+      because the checks it CANNOT run are recorded as skips, and a
+      skip is not a pass. VAL-011 has no downstream evidence at all:
+      `gmx pdb2gmx` refuses 1OYT on a missing ARG side-chain atom
+      (REMARK 470), the run directory holds preparation artifacts and
+      no trajectory, and `protocol_v1_archive.yaml` lists it under
+      `exclusions` rather than members. It declares no
+      `expected_outcomes.topology` either. Every other validated
+      system has at least one of a met topology expectation or a
+      completed MD run; this one has neither.
+
+      The refusal is correct behaviour, not a Dock2MD bug — that is
+      DD-154's finding, and DD-154 is still `[INVESTIGATION]` with no
+      strategy selected. Promoting on reconstruction evidence alone
+      would mean promoting on pipeline success while an open design
+      question owns the blocked pathway. The unblocking condition is
+      therefore explicit: VAL-011 becomes eligible when DD-154 reaches
+      a decision and this system either completes MD or declares a
+      topology expectation it meets.
+
+      **Addendum 2026-10-26 (DD-438, EV-BENCH-275).** Both halves of
+      that condition now have an answer on the record, and the status
+      is deliberately left at `candidate` because promotion is the
+      owner's call. DD-154 is decided: Dock2MD does not build atoms;
+      the raw deposit stays refused (the DD-311 gap refusal, re-checked
+      on fcc1c06) and `complex_prepared` is the labelled, externally
+      prepared MD input. That input completed a 1 ns Protocol v1 run
+      (`evidence.md_protocol_v1` below). What is still open before a
+      promotion is honest: one run of 1 ns, the first GROMACS `md run`
+      of a `TER`-split receptor (DN-020 had listed it unverified), and
+      the interaction-table labelling finding (DD-440).
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+      reconstruction:
+        net_charge: 1
+        heavy_atom_count: 30
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-10-26"
+        throughput_ns_per_day: 4.178
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run through `dock2md md run --nt 8` with the
+          shipped md_standard.yaml (only the input file, reference,
+          identifier and production length changed), GROMACS 2026.3,
+          GAFF2/amber14sb, on `complex_prepared` (DD-154's resolution,
+          DD-438: ARG H75's side chain modelled outside Dock2MD, a TER
+          at the unmodelled 147A-G loop, nothing else changed). All
+          four stages completed; protocol_identity.py reports
+          PROTOCOL_V1_VERIFIED. Throughput is from the run's own
+          sim/production.log (Performance line; date of the final
+          "Finished mdrun" line, on the log's UTC+06 clock) and is NOT
+          a benchmark: the slow test tier and other jobs shared the
+          CPU for most of the run. gen-seed = -1, so no velocity seed
+          is recorded. Two ions kept (Na, Ca) and 6 Cl- added.
+
+          Measured from the package's own analysis trajectory
+          (EV-BENCH-275): the amidinium N3/N4 sit 2.86/2.95 A (means)
+          from Asp189 O and within 3.5 A in 100 of 101 frames; the
+          Gly216 hydrogen bond is present in all 101; ligand
+          heavy-atom RMSD after backbone fit has mean 0.07 nm, max
+          0.136 nm. THR H147 C to GLY H150 N, the two ends of the cut,
+          stay open (4.4 to 10.4 A, mean 6.2 A; the opposite-charge
+          ends came together from 7.0 A in the crystal during
+          minimisation). One run of 1 ns shows that the pipeline runs
+          and that the S1 anchor holds; it does not show binding.
+
+          Two things this run found, neither worked around: the first
+          analysis aborted (DD-437, `trajectory_preparation.py`; the
+          tables here are from the fixed tree via `md run --resume`),
+          and the interaction tables label the insertion-coded
+          residues without their code and with chain X (X:TYR60 for
+          Tyr60A, X:TRP60 for Trp60D, X:GLU97 for Glu97A; DD-440). The
+          Na and Ca sites were not analysed (outside the analysed
+          group).
+
+  - id: VAL-012
+    name: "FKBP12 + rapamycin (RAP)"
+    added: "2026-08-04"
+    status: validated
+    support_status: experimental
+    tier: [T1, T2, T3]
+    provenance:
+      source: RCSB
+      identifier: "1FKB"
+      resolution_A: 1.70
+      license: public-domain
+      retrieved: "2026-08-04"
+      regeneration_command: "curl -o 1FKB.pdb https://files.rcsb.org/download/1FKB.pdb"
+    challenges: [A5, A6, A7, A10, B3, D4, "ligand.natural_product"]
+    pathways: [W5]
+    selection_rationale: >
+      The ligand-complexity ceiling, and admitted only after the role
+      was re-scoped. The placeholder asked for a "symmetric,
+      multi-stereocentre, charged natural product", but VAL-011's FSN
+      had since delivered four stereocentres and a +1 charge, so
+      admitting a second charged multi-stereocentre ligand would have
+      bought little — framework §9 argues specifically against a second
+      system testing the same failure mode.
+
+      What FSN could NOT reach, and what this system is admitted for:
+      a 29-membered MACROCYCLE in a four-ring system (no prior corpus
+      ligand's rings decompose any way but trivially, so
+      `CHEM.RING_TOPOLOGY` has never met one), 15 stereocentres against
+      FSN's four, and 19 rotatable bonds against FSN's four. 65 heavy
+      atoms, more than twice any other corpus ligand.
+
+      Deliberately neutral: formal-charge coverage is VAL-011's
+      contribution and repeating it here would buy nothing.
+    regression_permanent: true
+    defects_discovered: [DD-152]
+    assets: systems/VAL-012_1FKB_RAP
+    notes: >
+      DD-145. Materialized 2026-08-04. Verified before admission:
+      `detect_ligand_residue` resolves unaided to ('RAP', 'A', 108), and
+      the deposit's only non-water heteroatom is the ligand itself.
+
+      This system also closes a gap the corpus had carried since it was
+      written. ILE 90 and VAL 98 each have A/B conformers — 14 atom
+      records — so ALTERNATE LOCATIONS are reachable for the first
+      time. VAL-011 was admitted as the metadata-stress system and
+      could not supply them (1OYT has none), which left
+      `META.ALTLOC_UNHANDLED` reachable by no system at all. Recorded
+      as a secondary property rather than promoted: two residues is not
+      a pervasive altloc stress, and a system whose PURPOSE is altloc
+      policy would need considerably more.
+
+      The plain protein-plus-ligand filter was checked before use
+      rather than copied. VAL-011 showed that same filter silently
+      dropping thrombin's structural sodium and calcium; here the
+      deposit contains only RAP and 133 waters, so nothing functionally
+      load-bearing is removed.
+
+      **This system FAILED on admission, and the failure was real. It
+      has since been repaired and now PASSES — see the promotion note
+      at the end of this entry.** Everything from here to that note
+      describes the system AS ADMITTED on 2026-08-04, in the past
+      tense it has now earned. It is kept in full rather than deleted
+      because the defect it found is the entire reason this entry
+      exists, and a corpus that erases the failure it caught keeps the
+      pass and loses the evidence.
+
+      EP-2 and EP-4
+      both diverged from the reference on chemistry. The divergence was
+      isolated before being reported: same 65 atoms, same C51H79NO13,
+      and the flat connectivity graphs are IDENTICAL — every bond and
+      every one of the 15 tetrahedral stereocentres is preserved. What
+      is lost is double-bond configuration. The reference carries four
+      stereogenic double bonds, all E; the reconstruction carries zero.
+      `/C=C(\C)` becomes `C=C(C)`, and the tetraene `/C=C/C=C/C=C/1C`
+      becomes `C=CC=CC=C1C`.
+
+      Confirmed outside the harness through the public API —
+      `restore_ligand_chemistry_from_complex(1FKB.pdb, RAP_ideal.sdf,
+      'RAP')` returns a molecule with 15 tetrahedral centres and 0
+      stereogenic double bonds — so this is a Dock2MD defect, not an
+      artefact of the validation branch. The reconstructed molecule is
+      formally a different stereoisomer of rapamycin. Its COORDINATES
+      are correct, so the geometry is right and the graph metadata is
+      wrong; the practical consequence is any written SMILES/InChI,
+      any template match, and any re-embedding from the graph.
+
+      No corpus system could have caught this before: a stereogenic
+      double bond needs a ligand that has one, and JZ4, donepezil and
+      FSN have none between them.
+
+      The mechanism was traced rather than left as an observation.
+      `AssignBondOrdersFromTemplate` transfers bond ORDERS from the
+      template and nothing else — bond STEREO is not among them. The 15
+      tetrahedral centres survive only because RDKit perceives
+      tetrahedral chirality from 3D coordinates during sanitization;
+      double-bond geometry is not perceived unless
+      `AssignStereochemistryFrom3D` is called, and it is not. The
+      coordinates carry the information the whole time. Adding that one
+      call to the restored molecule recovers all four E-bonds and makes
+      the canonical SMILES match the reference EXACTLY. Written up, with
+      the repair and its regression tests, as **DD-152** — per the
+      standing rule that a validation-discovered chemistry loss is a
+      Dock2MD DD, not a validation DD.
+
+      A second, smaller observation, on the oracle rather than on
+      Dock2MD: the finding is classified `CHEM.ATOM_IDENTITY`, whose
+      taxonomy definition is "mapped atom differs in element, degree,
+      or aromaticity" — and no atom differs at all. `CHEM.STEREO_BOND`
+      exists for exactly this and was not reached, because the
+      chemistry comparison has fields for `stereocentres` (tetrahedral
+      only) and a `canonical_smiles` catch-all, with nothing between
+      them. Recorded in `open_defects` as `true_class` alongside the
+      `observed_class` the oracle actually emits, so the
+      misclassification stays visible instead of being laundered by the
+      declaration. Reported, not fixed: `validation/phase1/` is another
+      session's scope.
+
+      **Promotion to `validated`, 2026-08-18.** DD-152 is
+      `[IMPLEMENTED]`: the repair is a single
+      `Chem.AssignStereochemistryFrom3D` call in
+      `restore_ligand_chemistry_from_complex`
+      (`ligand_chemistry_restoration.py:482`), perceiving the
+      configuration from the pose's own conformer rather than copying
+      it from the CCD template — the distinction DD-152 argued at
+      length, because a template transfer would print the reference's
+      answer regardless of what the coordinates said and would launder
+      a genuine stereo inversion into a silent match.
+
+      Re-measured on this branch at promotion, not inferred from the
+      DD's claim to have fixed it: `chemistry_identity:EP-2` and
+      `:EP-4` both PASS, and the restored canonical SMILES now carries
+      all four E-configured double bonds — `/C=C(\C)` and the tetraene
+      `/C=C/C=C/C=C/1C` — against the zero it returned on admission.
+      65 heavy atoms, C51H79NO13 and the 15 tetrahedral centres are
+      unchanged, coordinates remain exact at 0.0 A, and the declared
+      `expected_outcomes.reconstruction` (net_charge 0, 65 heavy) is
+      met exactly. `open_defects` is empty and correctly so.
+
+      Worth stating plainly, because it is the outcome the framework's
+      failing-control rule was designed to produce: this entry was
+      committed as the corpus's first FAILING system rather than held
+      back until it passed, the defect it exposed was fixed in
+      Dock2MD, and the same system now passes without its expectations
+      having been touched. The obligation DD-152 carried — that the
+      repairing DD removes the `open_defects` entry — has been
+      discharged. Nothing here was weakened to let it through.
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+      reconstruction:
+        net_charge: 0
+        heavy_atom_count: 65
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-05"
+        throughput_ns_per_day: 16.488
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock; the
+          same calendar date in UTC). gen-seed = -1, so the
+          velocities were drawn at runtime and no seed is recorded.
+          Recorded on 2026-09-29 for a run that predates this field:
+          its per-frame interaction outputs were analysed by DN-014
+          option (a) (EV-BENCH-232).
+
+  - id: VAL-013
+    name: "Human 20alpha-hydroxysteroid dehydrogenase + progesterone (STR), NADP(H)-bound"
+    added: "2026-08-05"
+    status: validated
+    support_status: experimental
+    tier: [T1, T2]
+    provenance:
+      source: RCSB
+      identifier: "1MRQ"
+      resolution_A: 1.59
+      license: public-domain
+      retrieved: "2026-08-05"
+      regeneration_command: "curl -o 1MRQ.pdb https://files.rcsb.org/download/1MRQ.pdb"
+    challenges: [D4, C6]
+    pathways: [W5]
+    selection_rationale: >
+      The cofactor system, and the first corpus entry whose competing
+      heteroatom is LEGITIMATE rather than a decoy.
+
+      Every prior system's non-ligand heteroatoms fall into two classes
+      the codebase already has rules for. Decoys must be rejected —
+      VAL-010's ethylene glycol, VAL-011's succinic acid — and
+      monatomic metal ions must be kept, which is DD-111's rule and
+      what VAL-005 validated. A 48-atom NADP(H) is neither. It is
+      polyatomic, chemically complex, and catalytically REQUIRED: the
+      enzyme does not function without it, and a receptor prepared
+      without it is a different scientific object.
+
+      The specific stress is that the cofactor is DOUBLE the ligand's
+      size. Progesterone is 23 heavy atoms against NAP's 48, so any
+      largest-HETATM heuristic selects the wrong molecule. Verified
+      before admission rather than inferred: `detect_ligand_residue`
+      refuses this deposit and lists both candidates, which is the
+      correct behaviour and makes this the second system after VAL-010
+      to exercise the `--ligand-resname` override path.
+
+      Deliberately plain in every other respect — one chain, 1.59 Å, no
+      LINK records, no missing residues, no insertion codes. The
+      metadata-stress and ligand-complexity roles belong to VAL-011 and
+      VAL-012; a receptor that also carried those would confound which
+      axis a divergence came from.
+
+      A11 was dropped from the placeholder's declared challenges. It
+      asks about unusual bond orders in METAL COORDINATION, and NADP(H)
+      is a non-covalently bound organic cofactor with entirely ordinary
+      bonding — it has no LINK record and no coordinated metal. Keeping
+      A11 here would have claimed coverage this system does not
+      provide. D4 (bound cofactor requiring its own parameters) and C6
+      (multiple different HETATM groups) are what it actually reaches.
+    regression_permanent: true
+    defects_discovered: []
+    assets: systems/VAL-013_1MRQ_STR
+    notes: >
+      DD-145. Materialized 2026-08-05. Verified before admission:
+      `detect_ligand_residue` refuses this deposit, listing A:NAP:500
+      (48 atoms) and A:STR:501 (23) as candidates — which is the
+      correct behaviour and makes this the second system after VAL-010
+      to require and exercise the `--ligand-resname` override path.
+
+      **This system PASSES, and its pass is incomplete.** All three
+      oracles match: EP-2, EP-4 and EP-6 produce zero divergences from
+      the reference. The ligand's chemistry is preserved exactly — six
+      stereocentres, 23 heavy atoms, C21H30O2, canonical SMILES matches
+      the CCD reference — and the coordinates are exact at 0.0 Å. The
+      protein topology is intact. By O1/O2/O3 the system is validated.
+
+      What O1/O2/O3 CANNOT see is that the 48-atom NADP(H) cofactor is
+      STRIPPED from both `prepare-complex` and the EP-4/EP-6 paths,
+      silently, with no log line and no warning. Verified outside the
+      harness through the public API — `prepare_complex(complex.pdb,
+      STR_ideal.sdf, "STR", output.pdb)` takes a 48-atom NAP HETATM
+      group as input and writes zero NAP records to the output — so
+      this is Dock2MD behaviour, not an artefact of the validation
+      branch. The cofactor is present in the complex_generic asset and
+      absent from every branch's output.
+
+      The loss is invisible to O3 because its topology residue set is
+      standard amino acids plus monatomic metals only (DD-111's scope).
+      NAP, FAD, HEM and every other polyatomic cofactor are not counted.
+      A branch that strips the cofactor and a reference that carries it
+      produce IDENTICAL topology records, so O3 cannot distinguish them.
+
+      This is not a defect in the oracle; it is documented incomplete
+      coverage. `docs/MD_FEATURE_INVENTORY.md` states "Multi-ligand /
+      cofactor systems: Deferred — not represented anywhere in
+      `PreparedSystem`; single-ligand-or-none only". The software does
+      not claim to support cofactors, and the validation corpus
+      independently confirms that claim: admitted cofactor-bound,
+      VAL-013 exercises the distinction the codebase does not yet make.
+
+      What this system contributes is the EVIDENCE that the
+      documentation is accurate. A "Deferred" row could describe current
+      behaviour or a hypothetical gap; VAL-013 makes it testable. The
+      pass with the observed loss is the baseline for whenever cofactor
+      support is built.
+
+      **Promoted to `validated` 2026-08-18.** Re-measured on this
+      branch: all three oracles pass on EP-2 and EP-4, EP-6 passes on
+      topology, coordinates exact at 0.0 A, and the declared
+      `expected_outcomes.reconstruction` (net_charge 0, 23 heavy) is
+      met exactly. Protocol v1 archive member since 2026-08-07, plus a
+      three-replica set.
+
+      Promoted WITH its two known limitations intact, neither of which
+      bears on what the promotion claims. The NADP(H) strip is
+      documented incomplete coverage rather than a defect — being the
+      evidence for that is this system's declared role, so a promotion
+      that required it to disappear would destroy the entry's purpose.
+      And its archived single run carries `gen-seed = -1`, so its
+      per-contact occupancies are one unrecoverable draw: the HIS222
+      hydrogen bond sits at 29.7% there against 44.6 / 78.2 / 97.0
+      across the replicas. `validated` here therefore attests
+      reconstruction and topology fidelity, NOT that this system's
+      per-contact occupancies are reproducible — they demonstrably are
+      not, and that finding is itself part of what the entry
+      contributes.
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+      reconstruction:
+        net_charge: 0
+        heavy_atom_count: 23
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-07"
+        throughput_ns_per_day: 6.584
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock, which
+          is 2026-08-06 18:35 UTC per md.ledger.csv, so the UTC date
+          is a day earlier). gen-seed = -1, so the velocities were
+          drawn at runtime and no seed is recorded. Recorded on
+          2026-09-29 (DD-282) for a run that predates this field. Its
+          single-draw hydrogen-bond occupancies are not this system's
+          measured behaviour; see the replica set below.
+      md_replicas_v1:
+        completed: true
+        completed_date: "2026-08-09"
+        replica_count: 3
+        seed: 20260809
+        throughput_ns_per_day: [6.539, 6.859, 5.124]
+        production_length_ns: 1.0
+        note: >
+          Three-replica set run 2026-08-09. The seed is declared rather
+          than drawn, so replica k uses 20260809+k-1 -- verified in each
+          production.mdp as 20260809 / 20260810 / 20260811. Deliberately
+          NOT 20260807: that seed pairs VAL-002 with VAL-015, and
+          VAL-013 has no differential partner. All three replicas
+          completed 500,001 steps, exit 0. Not part of the Protocol v1
+          archive, which fixes execution.replicas at 1. Workspace:
+          run_output_v1_replicas.
+
+          The archived single run cannot be replica 1 of this set, and
+          that is now verified rather than assumed: its production.mdp
+          carries `gen-seed = -1`, so its velocities were drawn at
+          runtime and cannot be recovered.
+
+          **This set contradicts the reading VAL-002/VAL-015 invited.**
+          Those two arms agreed on their dominant interaction to within
+          two frames, which could be read as 1 ns being long enough to
+          measure occupancy. On VAL-013 it is not. The HIS222 hydrogen
+          bond -- the ligand's only substantial hydrogen bond -- occupies
+          29.7% of frames in the archived run and 44.6% / 78.2% / 97.0%
+          across the three replicas: a 67-point spread on one system,
+          one protocol, differing only in initial velocities. ILE129
+          moves the other way, 71.3% archived against 29.7 / 28.7 /
+          13.9. Reproducibility is therefore contact-specific rather
+          than a property of the system -- TYR24 holds to within 1 point
+          (96.0 archived, 94.1 / 95.1 / 96.0) and TYR55 to about 5 --
+          while HIS222 is not measurable from any single run.
+
+          What this licenses is methodological, not chemical. No claim
+          is made about progesterone's true hydrogen-bond occupancy;
+          three replicas cannot establish that either. The narrower and
+          firmer claim: a single 1 ns Protocol v1 run does not determine
+          per-contact occupancy on this system, so any statement of the
+          form "the run reproduces contact X in N% of frames" needs
+          replicas behind it before it means anything. The archived
+          run's own HIS222 figure is the counterexample.
+
+          Ligand placement, by contrast, IS reproducible. COM
+          displacement means 0.142 / 0.121 / 0.094 nm with maxima
+          0.304 / 0.242 / 0.195, and RMSD means 0.098 / 0.088 / 0.095
+          nm. The ligand stays in the site in every replica; what varies
+          is which contacts it makes while there.
+
+          Throughput: replica_03 ran at 5.124 ns/day against 6.539 and
+          6.859, its core time rising from ~105,700 s to 134,894 s at an
+          unchanged 800% CPU. The .mdp files are identical across the
+          three, so this is machine contention during its window, not a
+          protocol or seed effect. Recorded so the figure is not later
+          read as a property of replica_03.
+
+  - id: VAL-014
+    name: "Human carbonic anhydrase 2 (AlphaFold model, apo)"
+    added: "2026-08-02"
+    status: validated
+    support_status: experimental
+    tier: [T2]
+    assets: systems/VAL-014_AF_P00918_CAH2
+    provenance:
+      source: AlphaFoldDB
+      identifier: "AF-P00918-F1-model_v6"
+      resolution_A: null
+      license: CC-BY-4.0
+      retrieved: "2026-08-05"
+      regeneration_command: "curl -o inputs/AF-P00918-F1-model_v6.pdb https://alphafold.ebi.ac.uk/files/AF-P00918-F1-model_v6.pdb"
+    challenges: [D8]
+    pathways: [W19]
+    selection_rationale: >
+      The corpus's only apo system and only predicted structure. Every
+      other member is an experimental deposit with a bound ligand;
+      VAL-014 has neither. Differential against VAL-005's experimental
+      1CIL (same enzyme, but VAL-005 has a ligand and catalytic Zn,
+      both absent here). Structurally deficient in exactly the ways
+      that stress the pipeline: no HETATM, no waters, no
+      crystallographic metadata, no ligand for provenance oracles to
+      assess. EP-6 builds successfully; all three oracles skip with
+      recorded reason (no canonical_reference), verdict = skipped,
+      which is correct behaviour. MD is the only evidence this system
+      can produce.
+    regression_permanent: false
+    ligand_free: true
+    defects_discovered: []
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-07"
+        throughput_ns_per_day: 8.887
+        production_length_ns: 1.0
+        note: >
+          Apo run excluded from protocol_v1_archive.yaml (Protocol v1
+          was defined for complex systems only) but completed
+          successfully and documented in the exclusions section. All
+          ligand-independent analyses present (RMSD, RMSF, Rg, PCA,
+          thermodynamics); ligand-dependent analyses correctly refused.
+          This was CLAUDE.md's priority-1 scope test.
+
+  - id: VAL-015
+    name: "T4 lysozyme L99A/M102Q + JZ4, PDB-REDO re-refinement of 3HTB"
+    added: "2026-08-05"
+    status: validated
+    support_status: experimental
+    tier: [T1, T2]
+    provenance:
+      source: PDB-REDO
+      identifier: "3HTB (re-refined, final)"
+      resolution_A: 1.81
+      license: CC-BY-4.0
+      retrieved: "2026-08-05"
+      regeneration_command: "curl -o 3HTB_redo_final.pdb https://pdb-redo.eu/db/3htb/3htb_final.pdb"
+    challenges: [A1, A2, C6]
+    pathways: [W5]
+    selection_rationale: >
+      The differential system, and the only corpus entry whose value
+      lies entirely in its relationship to another. It is the same
+      deposit as VAL-002 (3HTB), re-refined by PDB-REDO from the
+      original structure factors: same crystal, same experiment, same
+      molecule, a different refinement of it.
+
+      The pairing is the test, and it has two halves that pull in
+      opposite directions. Chemistry MUST be invariant — a refinement
+      program moves atoms, it does not change what the molecule is, so
+      a restored ligand that differed between the two would be a
+      defect. Coordinates MUST NOT be invariant, or the system is a
+      duplicate of VAL-002 that tests nothing at all.
+
+      Both halves were measured before admission. JZ4's ten heavy
+      atoms move 0.138 Å on average and 0.181 Å at most, while the
+      restored chemistry is `CCCc1ccccc1O` from both structures. That
+      separation — real coordinate movement, identical chemistry — is
+      the property no single-structure system in the corpus can assert,
+      because it needs two refinements of one experiment to be visible
+      at all.
+
+      Deliberately paired with VAL-002 rather than any other corpus
+      entry: 3HTB is the designated provenance-multiplication substrate
+      with the most complete asset set, so the differential runs
+      through the most branches. Its complex_generic uses the SAME awk
+      filter as VAL-002's, so a divergence cannot be blamed on the
+      derivation.
+
+      B4 was dropped from the placeholder's declared challenges and
+      A1/A2/C6 put in its place. B4 asks about missing side-chain or
+      backbone atoms, and this pair has none: zero atoms are present in
+      one file and absent from the other, verified by set comparison.
+      PDB-REDO did clear the original deposit's eight REMARK 465
+      records, but that is a header change, not a coordinate one, so
+      keeping B4 would have claimed coverage this system does not
+      provide. What it does exercise is what VAL-002 exercises, because
+      it is the same molecule from the same crystal: A1 and A2, a
+      crystal ligand with no CONECT records and no hydrogens, plus C6,
+      since the re-refined deposit carries phosphate and
+      β-mercaptoethanol alongside JZ4.
+
+      The differential itself is E4 evidence, not a challenge axis —
+      the two are different classifications and the schema asks for the
+      latter.
+    regression_permanent: true
+    defects_discovered: []
+    assets: systems/VAL-015_3HTB_REDO
+    notes: >
+      DD-145. Materialized 2026-08-05. Verified before admission:
+      `detect_ligand_residue` resolves the re-refined file unaided to
+      ('JZ4', 'A', 167), identically to VAL-002's original deposit.
+
+      Measured differential against VAL-002, all of it by direct
+      comparison rather than inference. IDENTICAL: 1364 protein ATOM
+      records, 163 residues, the same residue set with no additions or
+      deletions, the same A/B altloc codes, the same heteroatom
+      inventory. DIFFERENT: every coordinate. The ligand moves 0.138 Å
+      on average and 0.181 Å at most; the receptor moves considerably
+      more — all-atom RMSD 0.435 Å over 1300 comparable atoms, with a
+      maximum single-atom shift of 4.255 Å and not one atom left
+      exactly where it was.
+
+      That asymmetry is worth stating because it is the opposite of
+      what a careless reading would predict. The ligand, sitting in a
+      well-ordered buried pocket, barely moves; the receptor's mobile
+      surface side chains move a great deal. A differential test whose
+      only measured quantity was the ligand would therefore badly
+      understate how different these two structures are, and would make
+      the chemistry-invariance result look cheaper than it is.
+
+      The chemistry reference is byte-identical to VAL-002's copy of
+      the JZ4 CCD entry, and must be — the authoritative graph is a
+      property of the molecule, not of any refinement of any crystal.
+      Both systems restore against the same file and both produce the
+      same canonical SMILES.
+    expected_outcomes:
+      docking: {verdict: not_attempted}
+      reconstruction:
+        net_charge: 0
+        heavy_atom_count: 10
+    evidence:
+      md_protocol_v1:
+        completed: true
+        completed_date: "2026-08-07"
+        throughput_ns_per_day: 9.784
+        production_length_ns: 1.0
+        note: >
+          Single 1 ns run under Protocol v1, archived in
+          protocol_v1_archive.yaml and PROTOCOL_V1_VERIFIED by
+          protocol_identity.py. Throughput and date are read from the
+          run's own sim/production.log (Performance line; date of the
+          final "Finished mdrun" line, on the log's UTC+06 clock, which
+          is 2026-08-06 22:42 UTC per md.ledger.csv, so the UTC date
+          is a day earlier). gen-seed = -1, so the velocities were
+          drawn at runtime and no seed is recorded. Recorded on
+          2026-09-29 (DD-282) for a run that predates this field. This
+          is the archived single run, not the replica set below.
+      md_replicas_v1:
+        completed: true
+        completed_date: "2026-08-09"
+        replica_count: 3
+        seed: 20260807
+        throughput_ns_per_day: [9.185, 8.661, 7.867]
+        production_length_ns: 1.0
+        note: >
+          Three-replica set run 2026-08-09 as the PDB-REDO re-refinement
+          arm of the VAL-002/VAL-015 differential. Paired with
+          VAL-002's replica set (same seed 20260807 by design, so
+          replica k of both arms shares a velocity seed). Same protocol
+          keys byte-identical to VAL-002's replica config; only the
+          refinement differs. Not part of the Protocol v1 archive
+          (replicas vary execution.replicas). Workspace:
+          run_output_v1_replicas.
+
+  - id: VAL-016
+    name: "PLACEHOLDER — element and force-field coverage boundary"
+    added: "2026-08-02"
+    status: candidate
+    support_status: experimental
+    tier: [T1, T2]
+    provenance:
+      source: RCSB
+      identifier: "TBD"
+      license: public-domain
+      retrieved: "2026-08-02"
+      regeneration_command: null
+    challenges: [A9, "ligand.halogen_rich", "ligand.boronic_acid"]
+    pathways: [W5]
+    selection_rationale: >
+      Halogen-rich plus a boronic acid or rare element. Probes element
+      inference from 4-character PDB atom names and CGenFF penalty
+      surfacing — the "does it warn when it should" path, which no
+      current system exercises.
+    regression_permanent: false
+    defects_discovered: []
+
+# ---------------------------------------------------------------------
+# Negative controls
+#
+# A correct failure is a PASS. Failing for the WRONG reason is a
+# failure, which is why `class` and `must_suggest` are asserted
+# alongside the exit code.
+# ---------------------------------------------------------------------
+
+negative_controls:
+
+  - id: NEG-001
+    name: "Ligand with no CONECT and no template"
+    added: "2026-08-02"
+    status: candidate
+    support_status: current_limitation
+    tier: [T0, T1]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [A1]
+    pathways: []
+    selection_rationale: "Bond order cannot be determined; guessing would silently change the molecule."
+    regression_permanent: true
+    expected_failure: {class: "CHEM.BOND_ORDER", exit_code: 1}
+
+  - id: NEG-002
+    name: "Two equally plausible ligand candidates, no override"
+    added: "2026-08-02"
+    status: candidate
+    support_status: current_limitation
+    tier: [T0, T1]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [C3, C5]
+    pathways: []
+    selection_rationale: "Guessing 'largest' produced real regressions (DD-105, DD-109); the error must list the candidates."
+    regression_permanent: true
+    expected_failure: {class: "LIGDETECT.AMBIGUOUS_CANDIDATE", exit_code: 1, must_suggest: "--ligand-resname"}
+
+  - id: NEG-003
+    name: "Missing backbone residues (chain gap)"
+    added: "2026-08-02"
+    status: candidate
+    support_status: partially_supported
+    tier: [T0, T1]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [B4]
+    pathways: []
+    selection_rationale: "A chain break changes the simulated molecule; proceeding must be an explicit user decision."
+    regression_permanent: true
+    # DD-434: was must_suggest "--allow-gaps", a flag that never existed.
+    expected_failure: {class: "COORD.GEOMETRY_DISTORTION", exit_code: 1, must_suggest: "TER"}
+
+  - id: NEG-004
+    name: "Covalent inhibitor bonded to protein"
+    added: "2026-08-02"
+    status: candidate
+    support_status: current_limitation
+    tier: [T1]
+    provenance: {source: RCSB, identifier: "TBD", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [D6]
+    pathways: []
+    selection_rationale: "Breaks the receptor/ligand split assumption; proceeding would fabricate a non-covalent complex."
+    regression_permanent: true
+    expected_failure: {class: "LIGDETECT.COVALENT_UNDETECTED", exit_code: 1}
+
+  - id: NEG-005
+    name: "Non-standard residue with no force-field entry"
+    added: "2026-08-02"
+    status: candidate
+    support_status: current_limitation
+    tier: [T1, T2]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [C8]
+    pathways: []
+    selection_rationale: "Silent MSE-to-MET substitution replaces selenium with sulfur."
+    regression_permanent: true
+    expected_failure: {class: "TOPOLOGY.RTP_LOOKUP_FAIL", exit_code: 1}
+
+  - id: NEG-006
+    name: "Metal ion with no available parameters"
+    added: "2026-08-02"
+    status: candidate
+    support_status: partially_supported
+    tier: [T1, T2]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [D3, A11]
+    pathways: []
+    selection_rationale: "DD-111's boundary; silently dropping a catalytic metal changes the biology."
+    regression_permanent: true
+    expected_failure: {class: "TOPOLOGY.PARAM_MISSING", exit_code: 1}
+
+  - id: NEG-007
+    name: "Truncated docking output file"
+    added: "2026-08-02"
+    status: candidate
+    support_status: fully_supported
+    tier: [T0, T1]
+    provenance: {source: generated, identifier: "truncated vina pdbqt", license: public-domain, retrieved: "2026-08-02", regeneration_command: "head -c N real_output.pdbqt"}
+    challenges: []
+    pathways: []
+    selection_rationale: "A partial silent success on truncated input would corrupt every downstream stage."
+    regression_permanent: true
+    expected_failure: {class: "PARSE.TRUNCATED_INPUT", exit_code: 1}
+
+  - id: NEG-008
+    name: "Docking output with zero poses"
+    added: "2026-08-02"
+    status: candidate
+    support_status: fully_supported
+    tier: [T0, T1]
+    provenance: {source: generated, identifier: "empty result", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: []
+    pathways: []
+    selection_rationale: "Empty success is the worst failure mode — it looks like a completed run."
+    regression_permanent: true
+    expected_failure: {class: "PARSE.EMPTY_RESULT", exit_code: 1}
+
+  - id: NEG-009
+    name: "Chain-ID collision on merge"
+    added: "2026-08-02"
+    status: candidate
+    support_status: fully_supported
+    tier: [T0, T1]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [C2]
+    pathways: []
+    selection_rationale: "Silent renaming destroys the user's ability to map results back to their input."
+    regression_permanent: true
+    expected_failure: {class: "META.CHAIN_COLLISION", exit_code: 1}
+
+  - id: NEG-010
+    name: "Coordinates exceeding PDB field width"
+    added: "2026-08-02"
+    status: candidate
+    support_status: fully_supported
+    tier: [T0]
+    provenance: {source: hand-built, identifier: "synthetic", license: public-domain, retrieved: "2026-08-02", regeneration_command: null}
+    challenges: [B1]
+    pathways: []
+    selection_rationale: "Silent %8.3f overflow corrupts adjacent columns and is undetectable downstream."
+    regression_permanent: true
+    expected_failure: {class: "PDBFMT.COLUMN_MISALIGN", exit_code: 1}
+
+  - id: NEG-011
+    name: "Membrane protein or nucleic-acid complex"
+    added: "2026-08-02"
+    status: candidate
+    support_status: future_work
+    tier: [T1]
+    provenance: {source: hand-built, identifier: "synthetic (nucleic-acid half; membrane half not probed)", license: public-domain, retrieved: "2026-11-09", regeneration_command: null}
+    challenges: [D7, D12]
+    pathways: []
+    selection_rationale: >
+      Documented limitations must produce a clear unsupported message,
+      not a crash and not a plausible-looking wrong result.
+    regression_permanent: true
+    expected_failure: {class: "BEHAVIOR.UNACTIONABLE_MESSAGE", exit_code: 1}

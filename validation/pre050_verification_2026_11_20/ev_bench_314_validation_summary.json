@@ -1,0 +1,123 @@
+{
+  "evidence_id": "EV-BENCH-314",
+  "worktree": "/home/mushakibbb/Gromacs/wt-export-dataset-validation",
+  "imported_package": "/home/mushakibbb/Gromacs/wt-export-dataset-validation/src/dock2md/__init__.py",
+  "git_head_sha": "2c0baa45be31e3aacad8ea6402a80361711b1e9c",
+  "git_dirty": false,
+  "targets_count": 21,
+  "targets": [
+    "alr2",
+    "bcl2",
+    "cox2",
+    "er-beta",
+    "erbb2",
+    "gr",
+    "hiv1pr",
+    "hmgr",
+    "igf1r",
+    "itk",
+    "jnk2",
+    "mdm2",
+    "p38-alpha",
+    "parp-1",
+    "pde5",
+    "pnp",
+    "prkcq",
+    "pygl-out",
+    "rock-1",
+    "thrombin",
+    "vegfr1"
+  ],
+  "excluded_vina_only_targets": [
+    "ar"
+  ],
+  "label_source_caveat": "Derived from DEKOIS labels.csv (14 activity=1 rows = 13 active BDB* + 1 crystal reference REFLIG, vs 387 activity=0 rows = 387 property-matched ZINC* decoys); exercises the non-ChEMBL label join path ONLY, not biological potency or predictive AUROC.",
+  "totals": {
+    "core_runs": 105,
+    "core_passed": 105,
+    "repeat_runs": 42,
+    "repeat_byte_identical": 42,
+    "custom_id_runs": 3,
+    "custom_id_byte_identical": 3,
+    "ml_ingestion_checked": 63,
+    "ml_ingestion_passed": 63,
+    "total_compounds_rows": 176156,
+    "total_matrix_rows": 166523,
+    "total_interaction_rows": 1443401,
+    "total_binary_cells_verified": 11642436,
+    "total_quality_cells_verified": 11642436,
+    "total_cells_verified": 23284872,
+    "schema_alignment_pairs_checked": 42,
+    "schema_alignment_exact_matches": 42,
+    "negative_controls_checked": 6,
+    "negative_controls_passed": 6
+  },
+  "aggregate_ranges": {
+    "vina_features_min_max": [
+      42,
+      98
+    ],
+    "gnina_native_features_min_max": [
+      42,
+      97
+    ],
+    "gnina_zero_padded_cols_total": 6,
+    "gnina_outside_vina_min_max": [
+      0,
+      0
+    ],
+    "multipose_outside_pose1_min_max": [
+      9,
+      31
+    ],
+    "multipose_outside_pose1_total": 359,
+    "multipose_zero_interactions_total": 44,
+    "multipose_failed_total": 4815,
+    "multipose_ok_total": 70921
+  },
+  "negative_controls": [
+    {
+      "name": "NC-1_missing_explicit_id_col",
+      "returncode": 1,
+      "expected_token": "nonexistent_col",
+      "clean_no_output": true,
+      "elapsed_s": 0.4991
+    },
+    {
+      "name": "NC-2_no_recognized_id_col",
+      "returncode": 1,
+      "expected_token": "molecule_chembl_id",
+      "clean_no_output": true,
+      "elapsed_s": 0.508
+    },
+    {
+      "name": "NC-3_id_col_without_labels",
+      "returncode": 1,
+      "expected_token": "requires --actives",
+      "clean_no_output": true,
+      "elapsed_s": 0.4376
+    },
+    {
+      "name": "NC-4_pharmacophore_without_coords",
+      "returncode": 1,
+      "expected_token": "interactions.coordinates.csv",
+      "clean_no_output": true,
+      "elapsed_s": 0.5059
+    },
+    {
+      "name": "NC-5_directory_as_actives",
+      "returncode": 1,
+      "expected_token": "directory",
+      "clean_no_output": true,
+      "elapsed_s": 0.4415
+    },
+    {
+      "name": "NC-6_dock2md_table_as_actives",
+      "returncode": 1,
+      "expected_token": "Dock2MD pose/dataset table",
+      "clean_no_output": true,
+      "elapsed_s": 0.4902
+    }
+  ],
+  "elapsed_total_s": 224.34
+}

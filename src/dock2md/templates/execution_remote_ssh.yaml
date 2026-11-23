@@ -1,0 +1,100 @@
+# =====================================================================
+# Dock2MD execution profile -- REMOTE LINUX WORKSTATION (over SSH)
+#
+# Run:  dock2md run --config workflow.yaml --execution execution_remote_ssh.yaml
+#
+# Preview it first, without connecting to anything:
+#
+#     dock2md run --config workflow.yaml \
+#         --execution execution_remote_ssh.yaml --execution-dry-run
+#
+# The SAME workflow.yaml runs locally and here. Nothing in it changes,
+# and nothing in it refers to this file.
+#
+# How a dispatch works, in one paragraph: Dock2MD uploads the directory
+# containing your workflow file, runs the ordinary `dock2md run` command
+# inside it on the far side, watches it, and brings the results back.
+# That is why every path in your workflow file must be RELATIVE and stay
+# inside that directory -- an absolute /home/you/data/receptor.pdb does
+# not exist on the other machine. Dock2MD checks this before uploading
+# anything and tells you which paths are the problem.
+#
+# Example values -- edit before use: connection, remote_workdir, environment.
+# Details: docs/USAGE.md, "Running somewhere else".
+# =====================================================================
+
+meta:
+  schema_version: 1
+
+backend: ssh
+
+connection:
+  host: workstation.lab.example
+  username: you
+  # [OFF] port: 22
+  # [OFF] identity_file: ~/.ssh/id_ed25519
+  # Extra ssh flags, passed through verbatim. Your ~/.ssh/config already
+  # applies -- Dock2MD drives the system ssh, so ProxyJump, agent
+  # forwarding and host aliases all work as they normally do.
+  # [OFF] ssh_options: ["-o", "ServerAliveInterval=30"]
+
+# A per-dispatch subdirectory is created INSIDE this, so two runs never
+# collide. On a shared machine prefer a scratch filesystem over $HOME --
+# home directories usually have a quota a trajectory will exceed.
+remote_workdir: ~/dock2md/runs
+
+# This section is not optional decoration. A non-interactive SSH session
+# sources no login profile -- most .bashrc files exit at the top for
+# non-interactive shells -- so `module`, `conda activate` and anything
+# else you added to your profile are simply ABSENT unless declared here.
+# A run that dies instantly with "dock2md: command not found" almost
+# always means this section is missing or wrong.
+environment:
+  # [OFF] modules: [gromacs/2024.3]
+  conda_env: dock2md
+  prelude: |
+    export OMP_NUM_THREADS=8
+
+transfer:
+  # rsync -- incremental and resumable; the default, and worth it
+  # tar   -- streams over this same SSH connection; needs only tar on
+  #          the far side, which matters on minimal hosts and containers
+  method: rsync
+
+  upload:
+    # Never uploaded regardless: .git/, __pycache__/, *.pyc, .DS_Store
+    exclude:
+      - "*.log"
+
+  download:
+    results: true          # CSVs, manifests, PROVENANCE.md, reports
+    logs: true
+    # `trajectories:` is deliberately NOT set here, so this one profile
+    # suits both commands. Left unset, the default follows what the
+    # command produces: `dock2md run` does not retrieve trajectories
+    # (docking makes none, and they would be gigabytes of nothing),
+    # while `dock2md md run` does (there, the trajectory IS the result).
+    # Setting it explicitly overrides that in either direction.
+    # [OFF] trajectories: false
+    # Retrieve output even when the run fails. Keep this true: a long
+    # run killed partway through is exactly when its partial output is
+    # worth the most.
+    on_failure: true
+
+monitor:
+  poll_interval: 30        # seconds
+  stream_logs: true        # print the remote log as it is produced
+  # Give up (and cancel the job) after this many seconds. Omitted means
+  # wait as long as it takes.
+  # [OFF] timeout: 86400
+
+# keep    -- leave the remote workspace in place (the default)
+# remove  -- delete it after a SUCCESSFUL run. A failed run's workspace
+#            is always kept: it is the evidence.
+cleanup: keep
+
+# Not shown here because there is no scheduler in this profile:
+# `resources:` (cpus / memory / gpus / walltime / partition / account).
+# Those are requests a scheduler grants, and Dock2MD refuses a profile
+# that declares them with nothing to honour them -- rather than letting
+# you discover 24 hours later that your walltime meant nothing.

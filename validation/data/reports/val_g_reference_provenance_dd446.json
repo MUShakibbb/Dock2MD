@@ -1,0 +1,15 @@
+{
+ "n_manifest": 120,
+ "checked": 115,
+ "missing_either_file": [
+  "8BO3_QV3",
+  "29TM_A1J4O",
+  "9HQZ_FAR",
+  "9HNX_A1IWH",
+  "9I29_A1IZC"
+ ],
+ "cache_sha256_equals_manifest": 115,
+ "cache_hash_mismatch": [],
+ "rewritten_copy_same_molecule": 115,
+ "rewritten_copy_differs": []
+}

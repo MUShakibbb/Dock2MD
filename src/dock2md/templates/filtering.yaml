@@ -1,0 +1,122 @@
+# Dock2MD compound filtering (DD-160/DD-163). Optional -- most runs
+# don't need this file.
+#
+#   dock2md run  --config workflow.yaml --filter-config filtering.yaml
+#   dock2md dock --config workflow.yaml --filter-config filtering.yaml
+#
+# Every section: `enabled: true/false` switches the whole category.
+# Individual numeric filters: comment out a line to disable just that
+# one -- absence is always a safe no-op, never a default or an error.
+# Individual model/catalog entries (admet/structural_alerts) have their
+# own `enabled` since each is a separate call, not a plain threshold.
+#
+# Full rationale for every filter and rule set: docs/DESIGN_DECISIONS.md
+# DD-055/DD-056/DD-160/DD-163. Named rule-set recipes (Lipinski, Veber,
+# Ghose, Egan, Muegge, Rule-of-Three): docs/USAGE.md.
+
+meta:
+  version: 1
+
+# ---- Physicochemical (RDKit descriptors) --------------------------------
+# Ships OFF (DD-241). A copied starter template must not silently discard
+# compounds: MW <= 500 and TPSA <= 140 are a rule-of-thumb, not a property
+# of your target, and a run that quietly drops a third of a library looks
+# exactly like a run that found nothing. The thresholds below are the
+# documented example -- flip `enabled:` to true to apply them.
+physicochemical:
+  enabled: false
+
+  molecular_weight:      # Da
+    max: 500
+  tpsa:                  # topological polar surface area, A^2
+    max: 140
+  # logp:
+  #   max: 5
+  # rotatable_bonds:
+  #   max: 10
+  # hbd:
+  #   max: 5
+  # hba:
+  #   max: 10
+  # heavy_atom_count:
+  #   min: 5
+  #   max: 50
+  # formal_charge:
+  #   min: -2
+  #   max: 2
+  # fraction_csp3:        # sp3-carbon fraction, 0-1 (Lovering 2009)
+  #   min: 0.25
+  # ring_count:
+  #   max: 6
+  # aromatic_ring_count:
+  #   max: 4
+  # stereocenter_count:
+  #   max: 4
+
+# ---- Drug-likeness --------------------------------------------------------
+druglikeness:
+  enabled: false
+
+  qed:                    # QED desirability score, 0-1 (Bickerton 2012)
+    min: 0.5
+
+# ---- Structural alerts (RDKit FilterCatalog) ------------------------------
+structural_alerts:
+  enabled: false
+
+  pains:                  # Baell & Holloway 2010
+    enabled: true
+  brenk:                  # Brenk 2008
+    enabled: false
+  nih:
+    enabled: false
+  zinc:
+    enabled: false
+
+# ---- Toxicity (ADMET-AI endpoints) ----------------------------------------
+# Needs the optional extra: pip install "dock2md[admet]"
+toxicity:
+  enabled: false
+
+  herg:
+    enabled: true
+    probability_max: 0.30
+  ames:
+    enabled: true
+    probability_max: 0.30
+  dili:
+    enabled: true
+    probability_max: 0.30
+
+# ---- ADMET (remaining ADMET-AI endpoints) ---------------------------------
+# Needs the optional extra: pip install "dock2md[admet]"
+# probability_min for a GOOD property (want it high); probability_max
+# for a LIABILITY (want it low). Thresholds below are illustrative --
+# Dock2MD does not recommend universal ADMET cutoffs.
+admet:
+  enabled: false
+
+  bbb:                   # uncalibrated for kinase/CNS compounds: see USAGE
+    enabled: true
+    probability_min: 0.70
+  hia:
+    enabled: true
+    probability_min: 0.70
+  pgp_inhibition:
+    enabled: false
+    probability_max: 0.30
+  cyp1a2:
+    enabled: false
+    probability_max: 0.30
+  cyp2c19:
+    enabled: false
+    probability_max: 0.30
+  cyp2c9:
+    enabled: false
+    probability_max: 0.30
+  cyp2d6:
+    enabled: false
+    probability_max: 0.30
+  cyp3a4:
+    enabled: false
+    probability_max: 0.30

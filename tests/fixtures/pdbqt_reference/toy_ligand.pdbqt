@@ -1,0 +1,9 @@
+REMARK SMILES CC(=O)O
+REMARK SMILES IDX 1 1 2 2 3 3 4 4
+ROOT
+ATOM      1  C   LIG L   1      -0.934  -0.060  -0.230  1.00  0.00     0.000 C
+ATOM      2  C   LIG L   1       0.494   0.279   0.047  1.00  0.00     0.000 C
+ATOM      3  O   LIG L   1       1.033   1.357  -0.136  1.00  0.00     0.000 OA
+ATOM      4  O   LIG L   1       1.181  -0.764   0.546  1.00  0.00     0.000 OA
+ENDROOT
+TORSDOF 1

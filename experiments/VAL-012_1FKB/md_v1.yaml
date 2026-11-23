@@ -1,0 +1,71 @@
+# =====================================================================
+# Dock2MD minimal MD workflow
+#
+# The smallest complete, scientifically sensible MD run: one docked
+# receptor+ligand complex, GAFF2/ACPYPE parameterization (fully
+# automated -- no external submission needed), default protocol
+# lengths and solvation. Copy this file, point the two paths below at
+# your own real files, and run:
+#
+#   dock2md md run md_basic.yaml
+#
+# Every key below is required; everything else in the real schema is
+# optional and defaults to real, documented values (see md_advanced.yaml
+# for the complete, every-capability reference and docs/USAGE.md
+# section 8c for the full written explanation).
+#
+# Want CHARMM36/CGenFF instead of GAFF2? Want to change solvation,
+# thermostat/barostat, analysis capabilities, or resume behavior? See
+# md_advanced.yaml. Want a protein-only (no ligand) run? See the
+# separate, standalone md_apo.yaml template. Just want to verify your
+# install/environment works, or demo the workflow, as fast as
+# possible -- not a scientifically meaningful run? See md_quick_check.yaml
+# instead (10 ps protocol, not 1-10 ns).
+# =====================================================================
+
+complex: complex_generic.pdb        # 1FKB protein + rapamycin, waters removed (corpus asset)
+                                     # file (DD-075) -- Dock2MD derives a clean,
+                                     # protein-only receptor from this file's own
+                                     # ATOM lines automatically; no separate
+                                     # receptor.pdb needed. Have a separate
+                                     # receptor.pdb + docked-pose file instead
+                                     # (e.g. from a non-Dock2MD tool)? See
+                                     # md_advanced.yaml for that supported
+                                     # alternative form.
+
+ligand:
+  identifier: RAP                 # corpus ligand resname
+  reference: RAP_ideal.sdf         # RCSB CCD ideal SDF -- bond orders/formal charges
+                                     # (e.g. the SDF you docked from) -- PDB HETATM
+                                     # records never carry bond orders themselves
+
+force_field:
+  family: GAFF2                     # GAFF2/ACPYPE -- fully automated end to end,
+                                     # nothing to obtain by hand first. CHARMM36/
+                                     # CGenFF is equally real and supported, not
+                                     # experimental -- it needs a few extra files
+                                     # you obtain yourself first; see
+                                     # md_advanced.yaml for that path.
+
+protocol:                           # every protocol key is optional and has a
+                                     # real default (see md_advanced.yaml for the
+                                     # full reference) -- the two shown here are
+                                     # the ones most worth setting deliberately:
+  temperature_k: 300.0              # simulation temperature, Kelvin
+  production_length_ns: 1.0         # production MD length, nanoseconds --
+                                     # Dock2MD's own default is 10.0 ns; shorten
+                                     # for a quick check, lengthen for a real
+                                     # production run
+
+output:
+  workspace: run_output_v1           # frozen Protocol v1 evidence
+                                     # parameterization, prepared system, real
+                                     # GROMACS em/nvt/npt/production output,
+                                     # trajectory analysis, and the run manifest
+
+execution:
+  resume: true                      # see md_basic.yaml -- production MD is long
+                                     # enough that an interruption is a normal
+                                     # event, and this is what makes the run
+                                     # survive one instead of restarting from
+                                     # energy minimization.

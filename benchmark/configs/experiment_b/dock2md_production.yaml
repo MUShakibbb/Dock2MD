@@ -1,0 +1,88 @@
+# EXPERIMENT B (final benchmark) — DOCK2MD: the production ranking
+#
+# The manuscript's primary claim: does Dock2MD's ranking beat conventional
+# docking-score ranking? Compared against
+# experiment_b/baseline_docking_score.yaml over the SAME frozen docking
+# dataset Experiment A uses.
+#
+# NOT RUN YET, and one key here is deliberately undecided — see [5].
+
+engine: vina                                    # [1]
+
+ranking:
+  strategy: weighted_rank_sum                   # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    docking_score:
+      weight: 0.40                              # [4]
+    interaction_similarity:
+      weight: 0.60                              # [4]
+      # geometry:                               # [5]
+      #   enabled: true
+  reference_compound:
+    pose: REPLACE_ME/crystal_ligand.sdf         # [6]
+
+# ---------------------------------------------------------------------
+# [1] Identical to every other arm. One docking campaign feeds all of them.
+#
+# [2] **These weights apply to RANK POSITIONS, not raw scores.**
+#     `weighted_rank_sum` computes
+#
+#         aggregate = sum(w_i * rank_i) / sum(w_i)      (ascending, 1 = best)
+#
+#     so 0.40/0.60 means "docking contributes 40% of the ranking decision",
+#     NOT "0.40 x docking_score + 0.60 x similarity". Those are different
+#     quantities and the distinction must survive into the manuscript.
+#     Rank-space is deliberate: -9.2 kcal/mol and a 0.85 similarity have no
+#     common unit, and blending them in score space would invent one.
+#
+# [3] Pinned to docking_score exactly as in every other arm, so the baseline
+#     and this arm rank the SAME representative poses and differ only in how
+#     those poses are ordered.
+#
+# [4] **Pre-specified engineering choice, frozen 2026-08-20, BEFORE any
+#     DEKOIS data exists. Never to be tuned on the benchmark.**
+#
+#     The justification is design intent, not optimization: interaction
+#     similarity is the quantity Dock2MD adds and the one the ranking claim
+#     is about, so it carries the majority weight; docking score is retained
+#     at a substantial minority because it remains the only term that
+#     reflects fit and complementarity to the pocket as a whole, and a
+#     ranking that ignored it entirely would reward a pose that reproduces
+#     contacts while sitting badly.
+#
+#     60:40 rather than 70:30 or 50:50 is a judgement, and it is recorded as
+#     one. What makes it defensible is not the specific ratio but that it was
+#     fixed in advance and never moved afterwards. If a reviewer asks "why
+#     60:40?", the honest answer is "chosen on design grounds before seeing
+#     any result, and not revisited" -- which is a far stronger answer than a
+#     ratio that happened to maximise BEDROC.
+#
+#     Tuning these against DEKOIS output would convert the benchmark from a
+#     test into a fit, and is prohibited.
+#
+# [5] **Commented out on purpose: Experiment A decides this key.**
+#
+#     Whether Geometry belongs in the production ranking is precisely the
+#     question Experiment A (g0 vs g1) answers, so it cannot be assumed here.
+#
+#       - Experiment A shows a robust Geometry benefit  -> uncomment.
+#       - Experiment A shows none, or a benefit that does not survive the
+#         tie-breaking bracket                          -> leave commented.
+#
+#     Geometry does not enter the production ranking merely because it was
+#     built. Leaving the block written-but-inert makes the decision visible
+#     and reversible in one line, rather than hiding it in a default.
+#
+# [6] The same reference pose as Experiment A's arms, byte-identical. It
+#     defines the reference fingerprint and is EXCLUDED from the enrichment
+#     population -- it would otherwise score 1.0 against itself and take
+#     rank 1 trivially. See docs/BENCHMARK_EVALUATION_SPEC.md.
+#
+# NOTE ON METRIC OVERLAP. `hydrogen_bonds`, `important_residue_coverage` and
+# `binding_site_coverage` are deliberately ABSENT. `interaction_similarity`
+# already scores whether the pose reproduces the reference's contact pattern,
+# which substantially subsumes all three; including them would reward the
+# same biological feature several times and inflate its effective weight
+# beyond the 0.60 written above.
+# ---------------------------------------------------------------------

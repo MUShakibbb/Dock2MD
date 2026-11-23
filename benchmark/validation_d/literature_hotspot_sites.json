@@ -1,0 +1,23 @@
+{
+  "_about": "Hand-picked ligand-recognition residues per DEKOIS target, written 2026-10-07 for DD-349 BEFORE any ranking with them was computed. Chosen from general medicinal-chemistry knowledge of each target family (kinase hinge + catalytic Lys + DFG Asp; protease specificity pocket; nuclear-receptor polar clamp), not from this campaign's interaction tables or activity labels. Every key was checked against the campaign receptor file for residue name at that chain and number, and nothing else. NOT independently reviewed by the project owner: these are an assistant's draft and are labelled so wherever a result uses them.",
+  "_status": "Exploratory record of DD-349 only. NOT a confirmatory benchmark set: a confirmatory experiment needs independently justified, owner-reviewed sets and a specification frozen before the relevant benchmark outcomes are seen.",
+  "_same_as_annotation": "For bcl2, hmgr, pnp and pygl-out no separate set was written (construct numbering or site could not be assigned with confidence, or the annotation set already is the literature binding site); they reuse curated_sites_resolved.json unchanged.",
+  "sites": {
+    "thrombin": {"residues": ["H:ASP189", "H:GLY216", "H:GLY219"], "basis": "S1 specificity pocket Asp189; Gly216/Gly219 backbone hydrogen bonds of the classical inhibitor binding mode"},
+    "p38-alpha": {"residues": ["A:MET109", "A:LYS53", "A:GLU71", "A:ASP168"], "basis": "hinge Met109; catalytic Lys53; alphaC Glu71; DFG Asp168"},
+    "cox2": {"residues": ["A:ARG120", "A:TYR355", "A:SER530", "A:ARG513", "A:VAL523", "A:TYR385"], "basis": "Arg120/Tyr355 constriction; Ser530; COX-2 side pocket Arg513/Val523; Tyr385"},
+    "alr2": {"residues": ["A:TYR48", "A:HIS110", "A:TRP111", "A:LEU300", "A:TRP20"], "basis": "anion-binding pocket Tyr48/His110/Trp111; specificity pocket Leu300; Trp20"},
+    "er-beta": {"residues": ["A:GLU305", "A:ARG346", "A:HIS475"], "basis": "Glu305/Arg346 phenol clamp; His475 (identical to the annotation set)"},
+    "erbb2": {"residues": ["A:MET801", "A:LYS753", "A:ASP863", "A:THR798"], "basis": "hinge Met801; catalytic Lys753; DFG Asp863; gatekeeper Thr798"},
+    "gr": {"residues": ["A:ASN564", "A:GLN570", "A:ARG611", "A:GLN642", "A:THR739"], "basis": "steroid polar contacts (identical to the annotation set)"},
+    "hiv1pr": {"residues": ["A:ASP25", "B:ASP125", "A:GLY27", "B:GLY127", "A:ASP29", "B:ASP129", "A:ILE50", "B:ILE150"], "basis": "catalytic Asp25/25'; Gly27/27'; Asp29/29'; flap Ile50/50' (chain B is numbered 101-199 in this file)"},
+    "igf1r": {"residues": ["A:MET1052", "A:GLU1050", "A:LYS1003", "A:ASP1123"], "basis": "hinge Glu1050/Met1052; catalytic Lys1003; DFG Asp1123 (mature numbering, as in this file)"},
+    "itk": {"residues": ["A:MET438", "A:GLU436", "A:LYS391", "A:ASP500"], "basis": "hinge Glu436/Met438; catalytic Lys391; DFG Asp500"},
+    "pde5": {"residues": ["A:GLN817", "A:PHE820", "A:VAL782", "A:TYR612", "A:PHE786"], "basis": "invariant Gln817; hydrophobic clamp Phe820/Val782; Tyr612; Phe786"},
+    "rock-1": {"residues": ["A:MET156", "A:GLU154", "A:LYS105", "A:ASP216"], "basis": "hinge Glu154/Met156; catalytic Lys105; DFG Asp216"},
+    "prkcq": {"residues": ["A:LEU461", "A:GLU459", "A:LYS409", "A:ASP522"], "basis": "hinge Glu459/Leu461; catalytic Lys409; DFG Asp522"},
+    "parp-1": {"residues": ["A:GLY202", "A:SER243", "A:TYR246", "A:TYR235", "A:GLU327"], "basis": "nicotinamide pocket Gly863/Ser904/Tyr907/Tyr896 and Glu988 of human PARP-1, at this construct's numbering (offset 661)"},
+    "vegfr1": {"residues": ["A:CYS912", "A:GLU910", "A:LYS861", "A:ASP1040", "A:GLU878"], "basis": "hinge Glu910/Cys912; catalytic Lys861; DFG Asp1040; alphaC Glu878"},
+    "mdm2": {"residues": ["A:LEU54", "A:GLY58", "A:ILE61", "A:MET62", "A:TYR67", "A:GLN72", "A:VAL93", "A:HIS96", "A:ILE99"], "basis": "p53-binding cleft (Phe19/Trp23/Leu26 sub-pockets)"}
+  }
+}

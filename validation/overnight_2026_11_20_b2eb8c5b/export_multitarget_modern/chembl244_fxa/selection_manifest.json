@@ -1,0 +1,11 @@
+{
+  "target_key": "chembl244_fxa",
+  "chembl_id": "CHEMBL244",
+  "seed": 20261120,
+  "available_actives_sdf": 1045,
+  "available_inactives_sdf": 450,
+  "n_each": 100,
+  "total_drawn": 200,
+  "library_sdf_sha256": "55d46668d056cecb284e1f0d4d81bd5714c15dd4537776400ddd76a9a8854c56",
+  "dock2md_run_wall_s": 7117.16
+}

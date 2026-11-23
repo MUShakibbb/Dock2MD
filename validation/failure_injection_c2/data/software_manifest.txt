@@ -1,0 +1,13 @@
+# Software used for the C2 failure-injection study (collected 2026-11-19 on the machine that ran it)
+dock2md tree: ebb6ff3e7bdcd03a604864ece7bd1cafefea5fef (git archive of src and pyproject.toml; python -m dock2md; dock2md 0.5.0)
+gmx (routes D and B): GROMACS version:     2026.3
+gmx (StreaMD environment): GROMACS version:     2025.3-conda_forge
+dock2md env python: Python 3.12.13
+rdkit: 2026.03.6
+posebusters: 0.6.5
+openbabel: Open Babel 3.1.0 -- Nov 30 2023 -- 20:44:30
+acpype: 2023.10.27 (from acpype.log)
+ambertools: 24.8 (conda-meta of the dock2md environment)
+streamd: Version: 0.6.1
+scipy: 1.18.0
+OS: Linux 6.18.33.2-microsoft-standard-WSL2; cores: 14; OMP_NUM_THREADS=4, mdrun -nt 4, three jobs in parallel

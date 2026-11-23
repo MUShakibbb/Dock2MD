@@ -1,0 +1,5090 @@
+benchmark: Validation G Stage 2 Confirmatory Benchmark Report
+version: 1.0-confirmatory
+start_time: '2026-09-15T14:12:37.790116+00:00'
+end_time: '2026-09-15T14:36:44.846051+00:00'
+total_duration_seconds: 1447.06
+sample_size: 96
+provenance:
+  main_commit_sha: b36065f2bcd4ba3898118f070a2afa5367aeaf22
+  execution_branch: feat/validation-g-stage2-execution
+  manifest_hash: 5baac08497974e9960a6e0acfe0d8a6b6d76252e47faf76b8556a3fc53a9796d
+summary:
+  total_attempted: 96
+  endpoint_c_validator_correctness:
+    valid: 58
+    ler: 0
+    tool_limit: 11
+    crash: 27
+    silent_chemical_errors: 0
+  endpoint_a_sampling:
+    success: 41
+    marginal: 0
+    failure: 17
+  endpoint_b_ranking:
+    success: 25
+    marginal: 0
+    failure: 33
+    scoring_failures: 16
+strata_summary:
+  S1_baseline:
+    count: 16
+    endpoint_c_validation:
+      valid: 8
+      ler: 0
+      tool_limit: 2
+      crash: 6
+      sce: 0
+    endpoint_a_sampling:
+      success: 7
+      marginal: 0
+      failure: 1
+    endpoint_b_ranking:
+      success: 5
+      marginal: 0
+      failure: 3
+    pass_count: 5
+    marginal_count: 1
+    fail_count: 2
+    mean_top_rmsd: 2.0926
+    mean_best_rmsd: 0.9331
+  S2_symmetry:
+    count: 16
+    endpoint_c_validation:
+      valid: 8
+      ler: 0
+      tool_limit: 0
+      crash: 8
+      sce: 0
+    endpoint_a_sampling:
+      success: 5
+      marginal: 0
+      failure: 3
+    endpoint_b_ranking:
+      success: 3
+      marginal: 0
+      failure: 5
+    pass_count: 3
+    marginal_count: 1
+    fail_count: 4
+    mean_top_rmsd: 3.7561
+    mean_best_rmsd: 1.9592
+  S3_stereochemistry:
+    count: 16
+    endpoint_c_validation:
+      valid: 13
+      ler: 0
+      tool_limit: 3
+      crash: 0
+      sce: 0
+    endpoint_a_sampling:
+      success: 11
+      marginal: 0
+      failure: 2
+    endpoint_b_ranking:
+      success: 9
+      marginal: 0
+      failure: 4
+    pass_count: 9
+    marginal_count: 1
+    fail_count: 3
+    mean_top_rmsd: 2.1501
+    mean_best_rmsd: 1.1595
+  S4_charged:
+    count: 16
+    endpoint_c_validation:
+      valid: 6
+      ler: 0
+      tool_limit: 6
+      crash: 4
+      sce: 0
+    endpoint_a_sampling:
+      success: 4
+      marginal: 0
+      failure: 2
+    endpoint_b_ranking:
+      success: 1
+      marginal: 0
+      failure: 5
+    pass_count: 1
+    marginal_count: 1
+    fail_count: 4
+    mean_top_rmsd: 4.4427
+    mean_best_rmsd: 2.2704
+  S5_flexible:
+    count: 16
+    endpoint_c_validation:
+      valid: 7
+      ler: 0
+      tool_limit: 0
+      crash: 9
+      sce: 0
+    endpoint_a_sampling:
+      success: 2
+      marginal: 0
+      failure: 5
+    endpoint_b_ranking:
+      success: 0
+      marginal: 0
+      failure: 7
+    pass_count: 0
+    marginal_count: 0
+    fail_count: 7
+    mean_top_rmsd: 7.5338
+    mean_best_rmsd: 4.1457
+  S6_metal_proximal:
+    count: 16
+    endpoint_c_validation:
+      valid: 16
+      ler: 0
+      tool_limit: 0
+      crash: 0
+      sce: 0
+    endpoint_a_sampling:
+      success: 12
+      marginal: 0
+      failure: 4
+    endpoint_b_ranking:
+      success: 7
+      marginal: 0
+      failure: 9
+    pass_count: 7
+    marginal_count: 2
+    fail_count: 7
+    mean_top_rmsd: 3.1383
+    mean_best_rmsd: 1.4267
+entries:
+- pdb_id: 10BT
+  ccd_id: A1C4R
+  stratum: S1_baseline
+  ligand_selector: A:A1C:301
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -7.683
+  top_scored_rmsd: 0.5377
+  top_scored_raw_rmsd: 2.2692
+  best_rmsd_pose: 1
+  best_rmsd: 0.5377
+  automorphism_count: 2
+  num_poses: 6
+  execution_time_seconds: 25.0
+  poses:
+  - pose: 1
+    score: -7.683
+    rmsd: 0.5376813182545959
+    raw_rmsd: 2.269221246742298
+    automorphism_count: 2
+  - pose: 2
+    score: -7.459
+    rmsd: 0.5926605548991204
+    raw_rmsd: 0.5926605548991204
+    automorphism_count: 2
+  - pose: 3
+    score: -5.83
+    rmsd: 8.731539768754038
+    raw_rmsd: 8.860064089309212
+    automorphism_count: 2
+  - pose: 4
+    score: -5.187
+    rmsd: 1.9439609735451657
+    raw_rmsd: 1.9439609735451657
+    automorphism_count: 2
+  - pose: 5
+    score: -4.905
+    rmsd: 9.870343570514656
+    raw_rmsd: 9.870343570514656
+    automorphism_count: 2
+  - pose: 6
+    score: -4.781
+    rmsd: 9.24896318873995
+    raw_rmsd: 9.24896318873995
+    automorphism_count: 2
+  error: null
+- pdb_id: 10KZ
+  ccd_id: A1C6O
+  stratum: S1_baseline
+  ligand_selector: A:A1C:801
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 3.32
+  poses: []
+  error: "Docking execution failed: Meeko receptor preparation failed for '/tmp/dock2md_validate_receptor_u07iuaxm/receptor_from_complex.pdb':\
+    \ matched with excess inter-residue bond(s): A:548\nTraceback (most recent call\
+    \ last):\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py\"\
+    , line 6, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/cli/mk_prepare_receptor.py\"\
+    , line 628, in main\n    polymer = Polymer.from_pdb_string(\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1139, in from_pdb_string\n    polymer = cls(\n              ^^^^\n  File\
+    \ \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 931, in __init__\n    padded_mols = self._build_padded_mols(self.monomers,\
+    \ bonds, padders)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1801, in _build_padded_mols\n    raise RuntimeError(err_msg)\nRuntimeError:\
+    \ Expected 4 paddings for (A:548, A:563) with bonds [(9, 9), (10, 9)], but got\
+    \ 1"
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko receptor preparation
+      failed for ''/tmp/dock2md_validate_receptor_u07iuaxm/receptor_from_c'
+- pdb_id: 10LR
+  ccd_id: A1C6Q
+  stratum: S1_baseline
+  ligand_selector: A:A1C:702
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -11.871
+  top_scored_rmsd: 0.3229
+  top_scored_raw_rmsd: 0.8546
+  best_rmsd_pose: 1
+  best_rmsd: 0.3229
+  automorphism_count: 2
+  num_poses: 5
+  execution_time_seconds: 12.85
+  poses:
+  - pose: 1
+    score: -11.871
+    rmsd: 0.3229
+    raw_rmsd: 0.8546
+    automorphism_count: 2
+  - pose: 2
+    score: -11.265
+    rmsd: 2.5412
+    raw_rmsd: 2.6642
+    automorphism_count: 2
+  - pose: 3
+    score: -9.585
+    rmsd: 9.2726
+    raw_rmsd: 9.2726
+    automorphism_count: 2
+  - pose: 4
+    score: -9.083
+    rmsd: 9.4009
+    raw_rmsd: 9.4009
+    automorphism_count: 2
+  - pose: 5
+    score: -8.918
+    rmsd: 8.9639
+    raw_rmsd: 8.9639
+    automorphism_count: 2
+  error: null
+- pdb_id: 10MV
+  ccd_id: A1C6X
+  stratum: S1_baseline
+  ligand_selector: A:A1C:702
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -11.475
+  top_scored_rmsd: 0.231
+  top_scored_raw_rmsd: 0.8664
+  best_rmsd_pose: 1
+  best_rmsd: 0.231
+  automorphism_count: 2
+  num_poses: 8
+  execution_time_seconds: 11.16
+  poses:
+  - pose: 1
+    score: -11.475
+    rmsd: 0.231
+    raw_rmsd: 0.8664
+    automorphism_count: 2
+  - pose: 2
+    score: -9.815
+    rmsd: 9.4407
+    raw_rmsd: 9.4464
+    automorphism_count: 2
+  - pose: 3
+    score: -9.655
+    rmsd: 8.9452
+    raw_rmsd: 8.9452
+    automorphism_count: 2
+  - pose: 4
+    score: -9.277
+    rmsd: 9.3412
+    raw_rmsd: 9.3412
+    automorphism_count: 2
+  - pose: 5
+    score: -9.173
+    rmsd: 9.6551
+    raw_rmsd: 9.6572
+    automorphism_count: 2
+  - pose: 6
+    score: -8.988
+    rmsd: 8.336
+    raw_rmsd: 8.336
+    automorphism_count: 2
+  - pose: 7
+    score: -8.883
+    rmsd: 8.7447
+    raw_rmsd: 8.7468
+    automorphism_count: 2
+  - pose: 8
+    score: -8.554
+    rmsd: 9.3913
+    raw_rmsd: 9.3913
+    automorphism_count: 2
+  error: null
+- pdb_id: 10QV
+  ccd_id: SWF
+  stratum: S1_baseline
+  ligand_selector: A:SWF:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -7.766
+  top_scored_rmsd: 1.3248
+  top_scored_raw_rmsd: 1.3248
+  best_rmsd_pose: 1
+  best_rmsd: 1.3248
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 15.69
+  poses:
+  - pose: 1
+    score: -7.766
+    rmsd: 1.3248
+    raw_rmsd: 1.3248
+    automorphism_count: 2
+  - pose: 2
+    score: -7.63
+    rmsd: 6.618
+    raw_rmsd: 6.618
+    automorphism_count: 2
+  - pose: 3
+    score: -7.497
+    rmsd: 5.9454
+    raw_rmsd: 5.9454
+    automorphism_count: 2
+  - pose: 4
+    score: -7.444
+    rmsd: 7.7483
+    raw_rmsd: 7.7483
+    automorphism_count: 2
+  - pose: 5
+    score: -7.304
+    rmsd: 5.8083
+    raw_rmsd: 5.8283
+    automorphism_count: 2
+  - pose: 6
+    score: -7.19
+    rmsd: 4.8591
+    raw_rmsd: 4.8591
+    automorphism_count: 2
+  - pose: 7
+    score: -7.179
+    rmsd: 5.9101
+    raw_rmsd: 5.9101
+    automorphism_count: 2
+  - pose: 8
+    score: -7.12
+    rmsd: 5.8768
+    raw_rmsd: 5.8781
+    automorphism_count: 2
+  - pose: 9
+    score: -7.005
+    rmsd: 7.3635
+    raw_rmsd: 7.3887
+    automorphism_count: 2
+  error: null
+- pdb_id: 11ZL
+  ccd_id: A1DA9
+  stratum: S1_baseline
+  ligand_selector: A:A1D:401
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 1.08
+  poses: []
+  error: "Docking execution failed: Meeko receptor preparation failed for '/tmp/dock2md_validate_receptor_82s8tcku/receptor_from_complex.pdb':\
+    \ [RDKit] ERROR:[20:13:21] Explicit valence for atom # 5 C, 5, is greater than\
+    \ permitted\nTraceback (most recent call last):\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py\"\
+    , line 6, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/cli/mk_prepare_receptor.py\"\
+    , line 628, in main\n    polymer = Polymer.from_pdb_string(\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1101, in from_pdb_string\n    tmp_raw_input_mols = cls._pdb_to_residue_mols(\n\
+    \                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1897, in _pdb_to_residue_mols\n    pdbmol, _, missed_altloc, needed_altloc\
+    \ = _aux_altloc_mol_build(\n                                              ^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/utils/rdkitutils.py\"\
+    , line 415, in _aux_altloc_mol_build\n    _ = Chem.SanitizeMol(pdbmol)\n     \
+    \   ^^^^^^^^^^^^^^^^^^^^^^^^\nrdkit.Chem.rdchem.AtomValenceException: Explicit\
+    \ valence for atom # 5 C, 5, is greater than permitted"
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko receptor preparation
+      failed for ''/tmp/dock2md_validate_receptor_82s8tcku/receptor_from_c'
+- pdb_id: 13CU
+  ccd_id: A1DFC
+  stratum: S1_baseline
+  ligand_selector: A:A1D:301
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.11
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1DFC_ideal.sdf' (19\
+    \ heavy atoms) and complex ligand 'A:A1D:301' in '13CU.pdb' (18 heavy atoms).\n\
+    \nExpected:\n  19 heavy atoms matching reference\nFound:\n  18 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1DFC_ideal.sdf'\
+      \ (19 heavy atoms) and complex ligand 'A:A1D:301' in '13CU.pdb' (18 heavy atoms).\n\
+      \nExpected:\n  19 heavy atoms matching reference\nFo"
+- pdb_id: 13CV
+  ccd_id: A1DFD
+  stratum: S1_baseline
+  ligand_selector: A:A1D:301
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.15
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1DFD_ideal.sdf' (20\
+    \ heavy atoms) and complex ligand 'A:A1D:301' in '13CV.pdb' (19 heavy atoms).\n\
+    \nExpected:\n  20 heavy atoms matching reference\nFound:\n  19 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1DFD_ideal.sdf'\
+      \ (20 heavy atoms) and complex ligand 'A:A1D:301' in '13CV.pdb' (19 heavy atoms).\n\
+      \nExpected:\n  20 heavy atoms matching reference\nFo"
+- pdb_id: 13DF
+  ccd_id: A1DFE
+  stratum: S1_baseline
+  ligand_selector: A:A1D:301
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.13
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1DFE_ideal.sdf' (22\
+    \ heavy atoms) and complex ligand 'A:A1D:301' in '13DF.pdb' (21 heavy atoms).\n\
+    \nExpected:\n  22 heavy atoms matching reference\nFound:\n  21 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1DFE_ideal.sdf'\
+      \ (22 heavy atoms) and complex ligand 'A:A1D:301' in '13DF.pdb' (21 heavy atoms).\n\
+      \nExpected:\n  22 heavy atoms matching reference\nFo"
+- pdb_id: 13EA
+  ccd_id: A1DFJ
+  stratum: S1_baseline
+  ligand_selector: A:A1D:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -9.265
+  top_scored_rmsd: 2.4752
+  top_scored_raw_rmsd: 2.5354
+  best_rmsd_pose: 2
+  best_rmsd: 2.0212
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 7.55
+  poses:
+  - pose: 1
+    score: -9.265
+    rmsd: 2.4752
+    raw_rmsd: 2.5354
+    automorphism_count: 2
+  - pose: 2
+    score: -9.193
+    rmsd: 2.0212
+    raw_rmsd: 2.0896
+    automorphism_count: 2
+  - pose: 3
+    score: -8.888
+    rmsd: 3.0148
+    raw_rmsd: 3.0367
+    automorphism_count: 2
+  - pose: 4
+    score: -8.77
+    rmsd: 3.5381
+    raw_rmsd: 3.5414
+    automorphism_count: 2
+  - pose: 5
+    score: -8.589
+    rmsd: 5.4184
+    raw_rmsd: 5.4339
+    automorphism_count: 2
+  - pose: 6
+    score: -8.484
+    rmsd: 4.9388
+    raw_rmsd: 4.9403
+    automorphism_count: 2
+  - pose: 7
+    score: -8.335
+    rmsd: 3.897
+    raw_rmsd: 3.9061
+    automorphism_count: 2
+  - pose: 8
+    score: -8.308
+    rmsd: 8.7643
+    raw_rmsd: 8.7729
+    automorphism_count: 2
+  - pose: 9
+    score: -8.275
+    rmsd: 4.1635
+    raw_rmsd: 4.1683
+    automorphism_count: 2
+  error: null
+- pdb_id: 13LW
+  ccd_id: A1DG6
+  stratum: S1_baseline
+  ligand_selector: A:A1D:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -9.758
+  top_scored_rmsd: 6.9673
+  top_scored_raw_rmsd: 6.9673
+  best_rmsd_pose: 2
+  best_rmsd: 0.6145
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 6.26
+  poses:
+  - pose: 1
+    score: -9.758
+    rmsd: 6.9673
+    raw_rmsd: 6.9673
+    automorphism_count: 2
+  - pose: 2
+    score: -9.746
+    rmsd: 0.6145
+    raw_rmsd: 1.0709
+    automorphism_count: 2
+  - pose: 3
+    score: -9.403
+    rmsd: 2.3226
+    raw_rmsd: 2.4812
+    automorphism_count: 2
+  - pose: 4
+    score: -9.303
+    rmsd: 6.9502
+    raw_rmsd: 6.9502
+    automorphism_count: 2
+  - pose: 5
+    score: -8.98
+    rmsd: 5.451
+    raw_rmsd: 5.451
+    automorphism_count: 2
+  - pose: 6
+    score: -8.85
+    rmsd: 6.1988
+    raw_rmsd: 6.2212
+    automorphism_count: 2
+  - pose: 7
+    score: -8.788
+    rmsd: 4.7517
+    raw_rmsd: 4.7517
+    automorphism_count: 2
+  - pose: 8
+    score: -8.748
+    rmsd: 4.7719
+    raw_rmsd: 4.8408
+    automorphism_count: 2
+  - pose: 9
+    score: -8.547
+    rmsd: 6.2693
+    raw_rmsd: 6.2693
+    automorphism_count: 2
+  error: null
+- pdb_id: 13RK
+  ccd_id: A1CXT
+  stratum: S1_baseline
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.12
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RK.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RK.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RU
+  ccd_id: A1CX3
+  stratum: S1_baseline
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.11
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RU.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RU.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RV
+  ccd_id: A1CX4
+  stratum: S1_baseline
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.1
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RV.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RV.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13TC
+  ccd_id: 2FX
+  stratum: S1_baseline
+  ligand_selector: B:2FX:102
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -5.325
+  top_scored_rmsd: 1.3486
+  top_scored_raw_rmsd: 1.4949
+  best_rmsd_pose: 1
+  best_rmsd: 1.3486
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 5.1
+  poses:
+  - pose: 1
+    score: -5.325
+    rmsd: 1.3486
+    raw_rmsd: 1.4949
+    automorphism_count: 1
+  - pose: 2
+    score: -4.891
+    rmsd: 6.7919
+    raw_rmsd: 6.797
+    automorphism_count: 1
+  - pose: 3
+    score: -4.732
+    rmsd: 2.5495
+    raw_rmsd: 2.5495
+    automorphism_count: 1
+  - pose: 4
+    score: -4.607
+    rmsd: 4.3212
+    raw_rmsd: 4.3212
+    automorphism_count: 1
+  - pose: 5
+    score: -4.598
+    rmsd: 6.5495
+    raw_rmsd: 6.5614
+    automorphism_count: 1
+  - pose: 6
+    score: -4.232
+    rmsd: 5.4182
+    raw_rmsd: 5.4182
+    automorphism_count: 1
+  - pose: 7
+    score: -4.223
+    rmsd: 6.1101
+    raw_rmsd: 6.1101
+    automorphism_count: 1
+  - pose: 8
+    score: -4.162
+    rmsd: 4.7828
+    raw_rmsd: 4.7828
+    automorphism_count: 1
+  - pose: 9
+    score: -3.907
+    rmsd: 2.1091
+    raw_rmsd: 2.2684
+    automorphism_count: 1
+  error: null
+- pdb_id: 13TD
+  ccd_id: 36R
+  stratum: S1_baseline
+  ligand_selector: B:36R:102
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -4.848
+  top_scored_rmsd: 3.5334
+  top_scored_raw_rmsd: 3.5334
+  best_rmsd_pose: 8
+  best_rmsd: 1.0638
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 4.47
+  poses:
+  - pose: 1
+    score: -4.848
+    rmsd: 3.5334
+    raw_rmsd: 3.5334
+    automorphism_count: 1
+  - pose: 2
+    score: -4.545
+    rmsd: 2.1354
+    raw_rmsd: 2.1354
+    automorphism_count: 1
+  - pose: 3
+    score: -4.359
+    rmsd: 2.9477
+    raw_rmsd: 2.9477
+    automorphism_count: 1
+  - pose: 4
+    score: -4.192
+    rmsd: 4.8414
+    raw_rmsd: 4.8414
+    automorphism_count: 1
+  - pose: 5
+    score: -4.043
+    rmsd: 5.3292
+    raw_rmsd: 5.3292
+    automorphism_count: 1
+  - pose: 6
+    score: -3.988
+    rmsd: 2.0126
+    raw_rmsd: 2.0126
+    automorphism_count: 1
+  - pose: 7
+    score: -3.982
+    rmsd: 5.4036
+    raw_rmsd: 5.4036
+    automorphism_count: 1
+  - pose: 8
+    score: -3.798
+    rmsd: 1.0638
+    raw_rmsd: 1.0638
+    automorphism_count: 1
+  - pose: 9
+    score: -3.593
+    rmsd: 3.0218
+    raw_rmsd: 3.0218
+    automorphism_count: 1
+  error: null
+- pdb_id: 10MW
+  ccd_id: A1C6Z
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:702
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -11.667
+  top_scored_rmsd: 2.5463
+  top_scored_raw_rmsd: 2.5918
+  best_rmsd_pose: 2
+  best_rmsd: 0.59
+  automorphism_count: 6
+  num_poses: 9
+  execution_time_seconds: 17.31
+  poses:
+  - pose: 1
+    score: -11.667
+    rmsd: 2.5463
+    raw_rmsd: 2.5918
+    automorphism_count: 6
+  - pose: 2
+    score: -11.518
+    rmsd: 0.59
+    raw_rmsd: 0.7867
+    automorphism_count: 6
+  - pose: 3
+    score: -10.48
+    rmsd: 2.8438
+    raw_rmsd: 2.8655
+    automorphism_count: 6
+  - pose: 4
+    score: -10.089
+    rmsd: 9.1162
+    raw_rmsd: 9.1162
+    automorphism_count: 6
+  - pose: 5
+    score: -9.193
+    rmsd: 9.566
+    raw_rmsd: 9.5787
+    automorphism_count: 6
+  - pose: 6
+    score: -9.191
+    rmsd: 9.107
+    raw_rmsd: 9.107
+    automorphism_count: 6
+  - pose: 7
+    score: -9.079
+    rmsd: 4.2194
+    raw_rmsd: 4.2397
+    automorphism_count: 6
+  - pose: 8
+    score: -9.018
+    rmsd: 3.4061
+    raw_rmsd: 3.4061
+    automorphism_count: 6
+  - pose: 9
+    score: -8.993
+    rmsd: 8.3965
+    raw_rmsd: 8.3965
+    automorphism_count: 6
+  error: null
+- pdb_id: 10OQ
+  ccd_id: A1C66
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:801
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.977
+  top_scored_rmsd: 9.6181
+  top_scored_raw_rmsd: 9.6267
+  best_rmsd_pose: 2
+  best_rmsd: 3.5716
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 15.34
+  poses:
+  - pose: 1
+    score: -8.977
+    rmsd: 9.6181
+    raw_rmsd: 9.6267
+    automorphism_count: 4
+  - pose: 2
+    score: -8.964
+    rmsd: 3.5716
+    raw_rmsd: 3.5716
+    automorphism_count: 4
+  - pose: 3
+    score: -8.953
+    rmsd: 8.9254
+    raw_rmsd: 8.9289
+    automorphism_count: 4
+  - pose: 4
+    score: -8.608
+    rmsd: 8.5815
+    raw_rmsd: 8.6069
+    automorphism_count: 4
+  - pose: 5
+    score: -8.601
+    rmsd: 8.1388
+    raw_rmsd: 8.1806
+    automorphism_count: 4
+  - pose: 6
+    score: -8.529
+    rmsd: 7.4706
+    raw_rmsd: 7.5047
+    automorphism_count: 4
+  - pose: 7
+    score: -8.518
+    rmsd: 4.6309
+    raw_rmsd: 4.6309
+    automorphism_count: 4
+  - pose: 8
+    score: -8.518
+    rmsd: 8.6419
+    raw_rmsd: 8.6419
+    automorphism_count: 4
+  - pose: 9
+    score: -8.408
+    rmsd: 6.847
+    raw_rmsd: 6.8694
+    automorphism_count: 4
+  error: null
+- pdb_id: 10PI
+  ccd_id: A1C68
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:1509
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -10.23
+  top_scored_rmsd: 1.6758
+  top_scored_raw_rmsd: 2.2308
+  best_rmsd_pose: 1
+  best_rmsd: 1.6758
+  automorphism_count: 24
+  num_poses: 9
+  execution_time_seconds: 14.7
+  poses:
+  - pose: 1
+    score: -10.23
+    rmsd: 1.6758
+    raw_rmsd: 2.2308
+    automorphism_count: 24
+  - pose: 2
+    score: -10.2
+    rmsd: 2.7627
+    raw_rmsd: 3.0684
+    automorphism_count: 24
+  - pose: 3
+    score: -10.135
+    rmsd: 2.7423
+    raw_rmsd: 3.0989
+    automorphism_count: 24
+  - pose: 4
+    score: -9.91
+    rmsd: 11.0334
+    raw_rmsd: 11.1245
+    automorphism_count: 24
+  - pose: 5
+    score: -9.565
+    rmsd: 2.0507
+    raw_rmsd: 2.0507
+    automorphism_count: 24
+  - pose: 6
+    score: -9.416
+    rmsd: 11.0627
+    raw_rmsd: 11.0794
+    automorphism_count: 24
+  - pose: 7
+    score: -9.32
+    rmsd: 2.0142
+    raw_rmsd: 2.4202
+    automorphism_count: 24
+  - pose: 8
+    score: -9.191
+    rmsd: 10.5402
+    raw_rmsd: 10.5899
+    automorphism_count: 24
+  - pose: 9
+    score: -9.187
+    rmsd: 10.4467
+    raw_rmsd: 10.4729
+    automorphism_count: 24
+  error: null
+- pdb_id: 10PJ
+  ccd_id: A1C68
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:1302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -10.999
+  top_scored_rmsd: 1.8151
+  top_scored_raw_rmsd: 2.324
+  best_rmsd_pose: 1
+  best_rmsd: 1.8151
+  automorphism_count: 24
+  num_poses: 9
+  execution_time_seconds: 17.02
+  poses:
+  - pose: 1
+    score: -10.999
+    rmsd: 1.8151
+    raw_rmsd: 2.324
+    automorphism_count: 24
+  - pose: 2
+    score: -10.414
+    rmsd: 1.9547
+    raw_rmsd: 2.0073
+    automorphism_count: 24
+  - pose: 3
+    score: -10.099
+    rmsd: 1.984
+    raw_rmsd: 2.0223
+    automorphism_count: 24
+  - pose: 4
+    score: -9.653
+    rmsd: 2.4938
+    raw_rmsd: 2.5403
+    automorphism_count: 24
+  - pose: 5
+    score: -9.536
+    rmsd: 1.9185
+    raw_rmsd: 2.3673
+    automorphism_count: 24
+  - pose: 6
+    score: -9.397
+    rmsd: 11.081
+    raw_rmsd: 11.128
+    automorphism_count: 24
+  - pose: 7
+    score: -9.182
+    rmsd: 11.0715
+    raw_rmsd: 11.0829
+    automorphism_count: 24
+  - pose: 8
+    score: -9.097
+    rmsd: 11.1874
+    raw_rmsd: 11.2688
+    automorphism_count: 24
+  - pose: 9
+    score: -8.898
+    rmsd: 4.4874
+    raw_rmsd: 4.5293
+    automorphism_count: 24
+  error: null
+- pdb_id: 11LI
+  ccd_id: A1DE3
+  stratum: S2_symmetry
+  ligand_selector: A:A1D:501
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -7.279
+  top_scored_rmsd: 0.5124
+  top_scored_raw_rmsd: 1.0811
+  best_rmsd_pose: 1
+  best_rmsd: 0.5124
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 11.3
+  poses:
+  - pose: 1
+    score: -7.279
+    rmsd: 0.5124
+    raw_rmsd: 1.0811
+    automorphism_count: 4
+  - pose: 2
+    score: -7.168
+    rmsd: 2.3922
+    raw_rmsd: 2.5476
+    automorphism_count: 4
+  - pose: 3
+    score: -7.009
+    rmsd: 3.5316
+    raw_rmsd: 3.5731
+    automorphism_count: 4
+  - pose: 4
+    score: -6.849
+    rmsd: 3.4376
+    raw_rmsd: 3.4712
+    automorphism_count: 4
+  - pose: 5
+    score: -6.779
+    rmsd: 2.761
+    raw_rmsd: 2.8899
+    automorphism_count: 4
+  - pose: 6
+    score: -6.645
+    rmsd: 2.323
+    raw_rmsd: 2.391
+    automorphism_count: 4
+  - pose: 7
+    score: -6.601
+    rmsd: 3.2787
+    raw_rmsd: 3.3178
+    automorphism_count: 4
+  - pose: 8
+    score: -6.562
+    rmsd: 6.8072
+    raw_rmsd: 6.8184
+    automorphism_count: 4
+  - pose: 9
+    score: -6.474
+    rmsd: 6.6043
+    raw_rmsd: 6.6043
+    automorphism_count: 4
+  error: null
+- pdb_id: 12AK
+  ccd_id: A1CKY
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.07
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1CKY_ideal.sdf' (22\
+    \ heavy atoms) and complex ligand 'A:A1C:201' in '12AK.pdb' (21 heavy atoms).\n\
+    \nExpected:\n  22 heavy atoms matching reference\nFound:\n  21 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1CKY_ideal.sdf'\
+      \ (22 heavy atoms) and complex ligand 'A:A1C:201' in '12AK.pdb' (21 heavy atoms).\n\
+      \nExpected:\n  22 heavy atoms matching reference\nFo"
+- pdb_id: 12RH
+  ccd_id: KDH
+  stratum: S2_symmetry
+  ligand_selector: A:KDH:200
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.032
+  top_scored_rmsd: 7.3414
+  top_scored_raw_rmsd: 7.512
+  best_rmsd_pose: 4
+  best_rmsd: 3.5475
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 29.09
+  poses:
+  - pose: 1
+    score: -8.032
+    rmsd: 7.3414
+    raw_rmsd: 7.512
+    automorphism_count: 4
+  - pose: 2
+    score: -8.01
+    rmsd: 9.0021
+    raw_rmsd: 9.0021
+    automorphism_count: 4
+  - pose: 3
+    score: -7.988
+    rmsd: 7.333
+    raw_rmsd: 7.3701
+    automorphism_count: 4
+  - pose: 4
+    score: -7.905
+    rmsd: 3.5475
+    raw_rmsd: 4.0766
+    automorphism_count: 4
+  - pose: 5
+    score: -7.859
+    rmsd: 7.7108
+    raw_rmsd: 7.7108
+    automorphism_count: 4
+  - pose: 6
+    score: -7.64
+    rmsd: 6.124
+    raw_rmsd: 6.2577
+    automorphism_count: 4
+  - pose: 7
+    score: -7.584
+    rmsd: 7.7843
+    raw_rmsd: 7.8246
+    automorphism_count: 4
+  - pose: 8
+    score: -7.546
+    rmsd: 6.246
+    raw_rmsd: 6.3337
+    automorphism_count: 4
+  - pose: 9
+    score: -7.459
+    rmsd: 6.9757
+    raw_rmsd: 7.1013
+    automorphism_count: 4
+  error: null
+- pdb_id: 13RO
+  ccd_id: A1CXX
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.14
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RO.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RO.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RP
+  ccd_id: A1CXY
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.11
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RP.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RP.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RT
+  ccd_id: A1CX2
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.11
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RT.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RT.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RW
+  ccd_id: A1CX5
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.12
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RW.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RW.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RX
+  ccd_id: A1CX6
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.13
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RX.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RX.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RY
+  ccd_id: A1CX7
+  stratum: S2_symmetry
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.11
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RY.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RY.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13TL
+  ccd_id: A1C1G
+  stratum: S2_symmetry
+  ligand_selector: B:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.1
+  poses: []
+  error: "Could not parse ligand 'B:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13TL.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'B:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13TL.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13TM
+  ccd_id: A1C1H
+  stratum: S2_symmetry
+  ligand_selector: B:A1C:101
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -5.613
+  top_scored_rmsd: 3.3461
+  top_scored_raw_rmsd: 3.4818
+  best_rmsd_pose: 8
+  best_rmsd: 2.6345
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 6.74
+  poses:
+  - pose: 1
+    score: -5.613
+    rmsd: 3.3461
+    raw_rmsd: 3.4818
+    automorphism_count: 4
+  - pose: 2
+    score: -5.194
+    rmsd: 5.2562
+    raw_rmsd: 5.4575
+    automorphism_count: 4
+  - pose: 3
+    score: -5.148
+    rmsd: 3.2168
+    raw_rmsd: 3.298
+    automorphism_count: 4
+  - pose: 4
+    score: -5.052
+    rmsd: 5.9913
+    raw_rmsd: 6.1241
+    automorphism_count: 4
+  - pose: 5
+    score: -4.866
+    rmsd: 6.9591
+    raw_rmsd: 6.9621
+    automorphism_count: 4
+  - pose: 6
+    score: -4.746
+    rmsd: 2.9368
+    raw_rmsd: 3.0132
+    automorphism_count: 4
+  - pose: 7
+    score: -4.694
+    rmsd: 3.0078
+    raw_rmsd: 3.2142
+    automorphism_count: 4
+  - pose: 8
+    score: -4.513
+    rmsd: 2.6345
+    raw_rmsd: 2.7948
+    automorphism_count: 4
+  - pose: 9
+    score: -4.459
+    rmsd: 5.9429
+    raw_rmsd: 5.9798
+    automorphism_count: 4
+  error: null
+- pdb_id: 13TQ
+  ccd_id: 5GT
+  stratum: S2_symmetry
+  ligand_selector: B:5GT:101
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -5.756
+  top_scored_rmsd: 3.1932
+  top_scored_raw_rmsd: 3.2895
+  best_rmsd_pose: 6
+  best_rmsd: 1.3269
+  automorphism_count: 6
+  num_poses: 9
+  execution_time_seconds: 5.36
+  poses:
+  - pose: 1
+    score: -5.756
+    rmsd: 3.1932
+    raw_rmsd: 3.2895
+    automorphism_count: 6
+  - pose: 2
+    score: -5.435
+    rmsd: 5.0382
+    raw_rmsd: 5.0983
+    automorphism_count: 6
+  - pose: 3
+    score: -5.434
+    rmsd: 5.5918
+    raw_rmsd: 5.5918
+    automorphism_count: 6
+  - pose: 4
+    score: -5.366
+    rmsd: 4.8577
+    raw_rmsd: 4.8773
+    automorphism_count: 6
+  - pose: 5
+    score: -5.082
+    rmsd: 3.3168
+    raw_rmsd: 3.4135
+    automorphism_count: 6
+  - pose: 6
+    score: -5.003
+    rmsd: 1.3269
+    raw_rmsd: 1.5307
+    automorphism_count: 6
+  - pose: 7
+    score: -4.97
+    rmsd: 5.0751
+    raw_rmsd: 5.0848
+    automorphism_count: 6
+  - pose: 8
+    score: -4.828
+    rmsd: 3.4501
+    raw_rmsd: 3.5222
+    automorphism_count: 6
+  - pose: 9
+    score: -4.604
+    rmsd: 2.9636
+    raw_rmsd: 3.0243
+    automorphism_count: 6
+  error: null
+- pdb_id: 10HZ
+  ccd_id: A1C5G
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:301
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -7.699
+  top_scored_rmsd: 0.6363
+  top_scored_raw_rmsd: 0.9952
+  best_rmsd_pose: 1
+  best_rmsd: 0.6363
+  automorphism_count: 12
+  num_poses: 9
+  execution_time_seconds: 31.01
+  poses:
+  - pose: 1
+    score: -7.699
+    rmsd: 0.6363
+    raw_rmsd: 0.9952
+    automorphism_count: 12
+  - pose: 2
+    score: -6.8
+    rmsd: 6.1606
+    raw_rmsd: 6.1849
+    automorphism_count: 12
+  - pose: 3
+    score: -6.742
+    rmsd: 5.4654
+    raw_rmsd: 5.4882
+    automorphism_count: 12
+  - pose: 4
+    score: -6.705
+    rmsd: 5.6465
+    raw_rmsd: 5.679
+    automorphism_count: 12
+  - pose: 5
+    score: -6.506
+    rmsd: 7.8423
+    raw_rmsd: 7.8423
+    automorphism_count: 12
+  - pose: 6
+    score: -6.358
+    rmsd: 7.4778
+    raw_rmsd: 7.5093
+    automorphism_count: 12
+  - pose: 7
+    score: -6.106
+    rmsd: 6.9125
+    raw_rmsd: 6.9313
+    automorphism_count: 12
+  - pose: 8
+    score: -6.018
+    rmsd: 7.3117
+    raw_rmsd: 7.3441
+    automorphism_count: 12
+  - pose: 9
+    score: -5.843
+    rmsd: 6.6788
+    raw_rmsd: 6.6915
+    automorphism_count: 12
+  error: null
+- pdb_id: 10IA
+  ccd_id: A1C5H
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:301
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -7.477
+  top_scored_rmsd: 0.3927
+  top_scored_raw_rmsd: 0.5308
+  best_rmsd_pose: 1
+  best_rmsd: 0.3927
+  automorphism_count: 12
+  num_poses: 9
+  execution_time_seconds: 22.59
+  poses:
+  - pose: 1
+    score: -7.477
+    rmsd: 0.3927
+    raw_rmsd: 0.5308
+    automorphism_count: 12
+  - pose: 2
+    score: -6.83
+    rmsd: 6.2449
+    raw_rmsd: 6.2791
+    automorphism_count: 12
+  - pose: 3
+    score: -6.687
+    rmsd: 6.3726
+    raw_rmsd: 6.3962
+    automorphism_count: 12
+  - pose: 4
+    score: -6.546
+    rmsd: 6.6334
+    raw_rmsd: 6.6334
+    automorphism_count: 12
+  - pose: 5
+    score: -6.447
+    rmsd: 2.1861
+    raw_rmsd: 2.3025
+    automorphism_count: 12
+  - pose: 6
+    score: -6.222
+    rmsd: 6.1297
+    raw_rmsd: 6.1333
+    automorphism_count: 12
+  - pose: 7
+    score: -6.121
+    rmsd: 6.5585
+    raw_rmsd: 6.577
+    automorphism_count: 12
+  - pose: 8
+    score: -6.056
+    rmsd: 7.7037
+    raw_rmsd: 7.7206
+    automorphism_count: 12
+  - pose: 9
+    score: -6.034
+    rmsd: 6.8399
+    raw_rmsd: 6.8466
+    automorphism_count: 12
+  error: null
+- pdb_id: 10LX
+  ccd_id: A1C6V
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:501
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -9.369
+  top_scored_rmsd: 1.1086
+  top_scored_raw_rmsd: 1.339
+  best_rmsd_pose: 1
+  best_rmsd: 1.1086
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 29.98
+  poses:
+  - pose: 1
+    score: -9.369
+    rmsd: 1.1086
+    raw_rmsd: 1.339
+    automorphism_count: 4
+  - pose: 2
+    score: -8.67
+    rmsd: 5.1304
+    raw_rmsd: 5.2045
+    automorphism_count: 4
+  - pose: 3
+    score: -8.67
+    rmsd: 4.451
+    raw_rmsd: 4.5535
+    automorphism_count: 4
+  - pose: 4
+    score: -8.289
+    rmsd: 6.5262
+    raw_rmsd: 6.5272
+    automorphism_count: 4
+  - pose: 5
+    score: -8.154
+    rmsd: 9.8147
+    raw_rmsd: 9.8544
+    automorphism_count: 4
+  - pose: 6
+    score: -7.955
+    rmsd: 6.6682
+    raw_rmsd: 6.7004
+    automorphism_count: 4
+  - pose: 7
+    score: -7.949
+    rmsd: 6.4649
+    raw_rmsd: 6.4744
+    automorphism_count: 4
+  - pose: 8
+    score: -7.852
+    rmsd: 7.397
+    raw_rmsd: 7.418
+    automorphism_count: 4
+  - pose: 9
+    score: -7.803
+    rmsd: 4.7039
+    raw_rmsd: 4.7734
+    automorphism_count: 4
+  error: null
+- pdb_id: 10NU
+  ccd_id: A1C6Y
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:203
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -11.584
+  top_scored_rmsd: 2.1758
+  top_scored_raw_rmsd: 2.1758
+  best_rmsd_pose: 2
+  best_rmsd: 1.0479
+  automorphism_count: 1
+  num_poses: 2
+  execution_time_seconds: 30.45
+  poses:
+  - pose: 1
+    score: -11.584
+    rmsd: 2.1758
+    raw_rmsd: 2.1758
+    automorphism_count: 1
+  - pose: 2
+    score: -11.247
+    rmsd: 1.0479
+    raw_rmsd: 1.0479
+    automorphism_count: 1
+  error: null
+- pdb_id: 10OH
+  ccd_id: A1C9K
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:602
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.664
+  top_scored_rmsd: 5.7862
+  top_scored_raw_rmsd: 5.7862
+  best_rmsd_pose: 3
+  best_rmsd: 2.8708
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 13.43
+  poses:
+  - pose: 1
+    score: -6.664
+    rmsd: 5.7862
+    raw_rmsd: 5.7862
+    automorphism_count: 1
+  - pose: 2
+    score: -6.564
+    rmsd: 3.5218
+    raw_rmsd: 3.5218
+    automorphism_count: 1
+  - pose: 3
+    score: -6.493
+    rmsd: 2.8708
+    raw_rmsd: 2.8708
+    automorphism_count: 1
+  - pose: 4
+    score: -6.41
+    rmsd: 4.1921
+    raw_rmsd: 4.1921
+    automorphism_count: 1
+  - pose: 5
+    score: -6.388
+    rmsd: 4.2829
+    raw_rmsd: 4.2829
+    automorphism_count: 1
+  - pose: 6
+    score: -6.257
+    rmsd: 4.9399
+    raw_rmsd: 4.9399
+    automorphism_count: 1
+  - pose: 7
+    score: -6.197
+    rmsd: 3.3026
+    raw_rmsd: 3.3026
+    automorphism_count: 1
+  - pose: 8
+    score: -6.191
+    rmsd: 3.2705
+    raw_rmsd: 3.2705
+    automorphism_count: 1
+  - pose: 9
+    score: -5.987
+    rmsd: 5.7482
+    raw_rmsd: 5.7482
+    automorphism_count: 1
+  error: null
+- pdb_id: 10QG
+  ccd_id: DAN
+  stratum: S3_stereochemistry
+  ligand_selector: A:DAN:601
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 2.22
+  poses: []
+  error: "Docking execution failed: Meeko receptor preparation failed for '/tmp/dock2md_validate_receptor_e77v3mem/receptor_from_complex.pdb':\
+    \ Traceback (most recent call last):\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py\"\
+    , line 6, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/cli/mk_prepare_receptor.py\"\
+    , line 628, in main\n    polymer = Polymer.from_pdb_string(\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1125, in from_pdb_string\n    bonds = find_inter_mols_bonds(raw_input_mols)\n\
+    \            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 179, in find_inter_mols_bonds\n    raise RuntimeError(f\"Element {periodic_table.GetElementSymbol(atom.GetAtomicNum())}\
+    \ doesn't have an implemented covalent radius, which was required for the perception\
+    \ of intermolecular bonds. \")\nRuntimeError: Element Cd doesn't have an implemented\
+    \ covalent radius, which was required for the perception of intermolecular bonds."
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko receptor preparation
+      failed for ''/tmp/dock2md_validate_receptor_e77v3mem/receptor_from_c'
+- pdb_id: 10QH
+  ccd_id: SLB
+  stratum: S3_stereochemistry
+  ligand_selector: A:SLB:618
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 2.24
+  poses: []
+  error: "Docking execution failed: Meeko receptor preparation failed for '/tmp/dock2md_validate_receptor_4ojuf411/receptor_from_complex.pdb':\
+    \ Traceback (most recent call last):\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py\"\
+    , line 6, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/cli/mk_prepare_receptor.py\"\
+    , line 628, in main\n    polymer = Polymer.from_pdb_string(\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1125, in from_pdb_string\n    bonds = find_inter_mols_bonds(raw_input_mols)\n\
+    \            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 179, in find_inter_mols_bonds\n    raise RuntimeError(f\"Element {periodic_table.GetElementSymbol(atom.GetAtomicNum())}\
+    \ doesn't have an implemented covalent radius, which was required for the perception\
+    \ of intermolecular bonds. \")\nRuntimeError: Element Cd doesn't have an implemented\
+    \ covalent radius, which was required for the perception of intermolecular bonds."
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko receptor preparation
+      failed for ''/tmp/dock2md_validate_receptor_4ojuf411/receptor_from_c'
+- pdb_id: 10QI
+  ccd_id: SIA
+  stratum: S3_stereochemistry
+  ligand_selector: A:SIA:601
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 2.1
+  poses: []
+  error: "Docking execution failed: Meeko receptor preparation failed for '/tmp/dock2md_validate_receptor_c3hm85cq/receptor_from_complex.pdb':\
+    \ Traceback (most recent call last):\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/bin/mk_prepare_receptor.py\"\
+    , line 6, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/cli/mk_prepare_receptor.py\"\
+    , line 628, in main\n    polymer = Polymer.from_pdb_string(\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 1125, in from_pdb_string\n    bonds = find_inter_mols_bonds(raw_input_mols)\n\
+    \            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\"\
+    , line 179, in find_inter_mols_bonds\n    raise RuntimeError(f\"Element {periodic_table.GetElementSymbol(atom.GetAtomicNum())}\
+    \ doesn't have an implemented covalent radius, which was required for the perception\
+    \ of intermolecular bonds. \")\nRuntimeError: Element Cd doesn't have an implemented\
+    \ covalent radius, which was required for the perception of intermolecular bonds."
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko receptor preparation
+      failed for ''/tmp/dock2md_validate_receptor_c3hm85cq/receptor_from_c'
+- pdb_id: 10QS
+  ccd_id: A1C7M
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1C:702
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -11.083
+  top_scored_rmsd: 0.5118
+  top_scored_raw_rmsd: 0.7135
+  best_rmsd_pose: 1
+  best_rmsd: 0.5118
+  automorphism_count: 6
+  num_poses: 6
+  execution_time_seconds: 13.03
+  poses:
+  - pose: 1
+    score: -11.083
+    rmsd: 0.5118
+    raw_rmsd: 0.7135
+    automorphism_count: 6
+  - pose: 2
+    score: -10.73
+    rmsd: 1.6126
+    raw_rmsd: 1.6142
+    automorphism_count: 6
+  - pose: 3
+    score: -9.108
+    rmsd: 2.6888
+    raw_rmsd: 2.7555
+    automorphism_count: 6
+  - pose: 4
+    score: -8.427
+    rmsd: 8.8481
+    raw_rmsd: 8.8573
+    automorphism_count: 6
+  - pose: 5
+    score: -8.258
+    rmsd: 9.1925
+    raw_rmsd: 9.2039
+    automorphism_count: 6
+  - pose: 6
+    score: -8.223
+    rmsd: 3.125
+    raw_rmsd: 3.125
+    automorphism_count: 6
+  error: null
+- pdb_id: 10ZG
+  ccd_id: UDP
+  stratum: S3_stereochemistry
+  ligand_selector: A:UDP:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.028
+  top_scored_rmsd: 0.3631
+  top_scored_raw_rmsd: 0.7831
+  best_rmsd_pose: 1
+  best_rmsd: 0.3631
+  automorphism_count: 2
+  num_poses: 6
+  execution_time_seconds: 11.85
+  poses:
+  - pose: 1
+    score: -10.028
+    rmsd: 0.3631
+    raw_rmsd: 0.7831
+    automorphism_count: 2
+  - pose: 2
+    score: -9.818
+    rmsd: 1.8156
+    raw_rmsd: 2.02
+    automorphism_count: 2
+  - pose: 3
+    score: -8.784
+    rmsd: 8.4481
+    raw_rmsd: 8.4942
+    automorphism_count: 2
+  - pose: 4
+    score: -8.619
+    rmsd: 2.5099
+    raw_rmsd: 2.6584
+    automorphism_count: 2
+  - pose: 5
+    score: -8.143
+    rmsd: 7.0412
+    raw_rmsd: 7.0742
+    automorphism_count: 2
+  - pose: 6
+    score: -7.393
+    rmsd: 9.121
+    raw_rmsd: 9.1638
+    automorphism_count: 2
+  error: null
+- pdb_id: 11GL
+  ccd_id: ZNT
+  stratum: S3_stereochemistry
+  ligand_selector: A:ZNT:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.176
+  top_scored_rmsd: 0.7409
+  top_scored_raw_rmsd: 1.0207
+  best_rmsd_pose: 1
+  best_rmsd: 0.7409
+  automorphism_count: 1
+  num_poses: 2
+  execution_time_seconds: 83.89
+  poses:
+  - pose: 1
+    score: -10.176
+    rmsd: 0.7409
+    raw_rmsd: 1.0207
+    automorphism_count: 1
+  - pose: 2
+    score: -9.791
+    rmsd: 6.8634
+    raw_rmsd: 6.8849
+    automorphism_count: 1
+  error: null
+- pdb_id: 11GM
+  ccd_id: A1AEP
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1A:400
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.122
+  top_scored_rmsd: 0.6694
+  top_scored_raw_rmsd: 1.0592
+  best_rmsd_pose: 1
+  best_rmsd: 0.6694
+  automorphism_count: 1
+  num_poses: 2
+  execution_time_seconds: 112.48
+  poses:
+  - pose: 1
+    score: -10.122
+    rmsd: 0.6694
+    raw_rmsd: 1.0592
+    automorphism_count: 1
+  - pose: 2
+    score: -10.017
+    rmsd: 7.0505
+    raw_rmsd: 7.0909
+    automorphism_count: 1
+  error: null
+- pdb_id: 11GN
+  ccd_id: 2BA
+  stratum: S3_stereochemistry
+  ligand_selector: A:2BA:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.679
+  top_scored_rmsd: 0.6098
+  top_scored_raw_rmsd: 0.814
+  best_rmsd_pose: 2
+  best_rmsd: 0.5738
+  automorphism_count: 2
+  num_poses: 4
+  execution_time_seconds: 126.16
+  poses:
+  - pose: 1
+    score: -10.679
+    rmsd: 0.6098
+    raw_rmsd: 0.814
+    automorphism_count: 2
+  - pose: 2
+    score: -10.652
+    rmsd: 0.5738
+    raw_rmsd: 6.8423
+    automorphism_count: 2
+  - pose: 3
+    score: -9.227
+    rmsd: 1.5033
+    raw_rmsd: 1.5977
+    automorphism_count: 2
+  - pose: 4
+    score: -8.87
+    rmsd: 1.7791
+    raw_rmsd: 6.8598
+    automorphism_count: 2
+  error: null
+- pdb_id: 11GV
+  ccd_id: A1DEQ
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1D:316
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.503
+  top_scored_rmsd: 7.0965
+  top_scored_raw_rmsd: 7.1071
+  best_rmsd_pose: 3
+  best_rmsd: 4.9529
+  automorphism_count: 6
+  num_poses: 9
+  execution_time_seconds: 14.29
+  poses:
+  - pose: 1
+    score: -6.503
+    rmsd: 7.0965
+    raw_rmsd: 7.1071
+    automorphism_count: 6
+  - pose: 2
+    score: -6.389
+    rmsd: 7.6119
+    raw_rmsd: 7.6119
+    automorphism_count: 6
+  - pose: 3
+    score: -6.208
+    rmsd: 4.9529
+    raw_rmsd: 4.9889
+    automorphism_count: 6
+  - pose: 4
+    score: -6.134
+    rmsd: 7.5251
+    raw_rmsd: 7.5386
+    automorphism_count: 6
+  - pose: 5
+    score: -5.968
+    rmsd: 5.5525
+    raw_rmsd: 5.5764
+    automorphism_count: 6
+  - pose: 6
+    score: -5.963
+    rmsd: 8.625
+    raw_rmsd: 8.6308
+    automorphism_count: 6
+  - pose: 7
+    score: -5.96
+    rmsd: 7.8791
+    raw_rmsd: 7.8945
+    automorphism_count: 6
+  - pose: 8
+    score: -5.853
+    rmsd: 7.9748
+    raw_rmsd: 7.9817
+    automorphism_count: 6
+  - pose: 9
+    score: -5.826
+    rmsd: 8.1672
+    raw_rmsd: 8.1869
+    automorphism_count: 6
+  error: null
+- pdb_id: 11QE
+  ccd_id: GDP
+  stratum: S3_stereochemistry
+  ligand_selector: A:GDP:201
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -8.545
+  top_scored_rmsd: 0.3964
+  top_scored_raw_rmsd: 0.9391
+  best_rmsd_pose: 1
+  best_rmsd: 0.3964
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 16.11
+  poses:
+  - pose: 1
+    score: -8.545
+    rmsd: 0.3964
+    raw_rmsd: 0.9391
+    automorphism_count: 2
+  - pose: 2
+    score: -6.968
+    rmsd: 2.4481
+    raw_rmsd: 2.5812
+    automorphism_count: 2
+  - pose: 3
+    score: -6.817
+    rmsd: 2.5367
+    raw_rmsd: 2.5367
+    automorphism_count: 2
+  - pose: 4
+    score: -6.364
+    rmsd: 8.1052
+    raw_rmsd: 8.135
+    automorphism_count: 2
+  - pose: 5
+    score: -6.358
+    rmsd: 7.576
+    raw_rmsd: 7.62
+    automorphism_count: 2
+  - pose: 6
+    score: -6.317
+    rmsd: 2.5365
+    raw_rmsd: 2.6746
+    automorphism_count: 2
+  - pose: 7
+    score: -5.753
+    rmsd: 3.495
+    raw_rmsd: 3.5948
+    automorphism_count: 2
+  - pose: 8
+    score: -5.682
+    rmsd: 2.5365
+    raw_rmsd: 2.6522
+    automorphism_count: 2
+  - pose: 9
+    score: -5.565
+    rmsd: 8.5802
+    raw_rmsd: 8.6148
+    automorphism_count: 2
+  error: null
+- pdb_id: 12AF
+  ccd_id: A1DA8
+  stratum: S3_stereochemistry
+  ligand_selector: A:A1D:402
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.023
+  top_scored_rmsd: 7.4635
+  top_scored_raw_rmsd: 7.5038
+  best_rmsd_pose: 2
+  best_rmsd: 0.8089
+  automorphism_count: 24
+  num_poses: 9
+  execution_time_seconds: 26.93
+  poses:
+  - pose: 1
+    score: -8.023
+    rmsd: 7.4635
+    raw_rmsd: 7.5038
+    automorphism_count: 24
+  - pose: 2
+    score: -7.93
+    rmsd: 0.8089
+    raw_rmsd: 0.9504
+    automorphism_count: 24
+  - pose: 3
+    score: -7.493
+    rmsd: 7.5639
+    raw_rmsd: 7.5861
+    automorphism_count: 24
+  - pose: 4
+    score: -7.48
+    rmsd: 7.871
+    raw_rmsd: 7.8906
+    automorphism_count: 24
+  - pose: 5
+    score: -7.227
+    rmsd: 4.0963
+    raw_rmsd: 4.1064
+    automorphism_count: 24
+  - pose: 6
+    score: -7.153
+    rmsd: 7.6236
+    raw_rmsd: 7.6325
+    automorphism_count: 24
+  - pose: 7
+    score: -7.145
+    rmsd: 8.2288
+    raw_rmsd: 8.252
+    automorphism_count: 24
+  - pose: 8
+    score: -7.031
+    rmsd: 8.3375
+    raw_rmsd: 8.3449
+    automorphism_count: 24
+  - pose: 9
+    score: -6.954
+    rmsd: 7.785
+    raw_rmsd: 7.8076
+    automorphism_count: 24
+  error: null
+- pdb_id: 12XX
+  ccd_id: A1DD0
+  stratum: S4_charged
+  ligand_selector: A:A1D:201
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 8.46
+  poses: []
+  error: 'Docking execution failed: Meeko ligand preparation failed for ''/tmp/dock2md_validate_eh6pa0y0/row_1.sdf'':
+    atom number 36 has None type, mol name: row_1
+
+    atom number 0 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 1 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 2 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 3 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 4 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 5 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 6 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 7 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 8 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 9 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 10 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 11 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 12 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 13 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 14 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 15 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 16 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 17 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 18 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 19 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 20 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 21 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 22 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 23 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 24 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 25 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 26 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 27 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 28 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 29 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 30 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 31 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 32 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 33 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 34 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 35 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 36 has None type, mol name: row_1
+
+    atom number 36 has non finite charge, mol name: row_1, charge: nan'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko ligand preparation
+      failed for ''/tmp/dock2md_validate_eh6pa0y0/row_1.sdf'': atom number 36'
+- pdb_id: 24AW
+  ccd_id: DNR
+  stratum: S4_charged
+  ligand_selector: A:DNR:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.508
+  top_scored_rmsd: 5.6457
+  top_scored_raw_rmsd: 5.7353
+  best_rmsd_pose: 6
+  best_rmsd: 4.5024
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 10.98
+  poses:
+  - pose: 1
+    score: -6.508
+    rmsd: 5.6457
+    raw_rmsd: 5.7353
+    automorphism_count: 2
+  - pose: 2
+    score: -5.516
+    rmsd: 6.4897
+    raw_rmsd: 6.4999
+    automorphism_count: 2
+  - pose: 3
+    score: -5.486
+    rmsd: 6.1306
+    raw_rmsd: 6.1635
+    automorphism_count: 2
+  - pose: 4
+    score: -5.359
+    rmsd: 5.2625
+    raw_rmsd: 5.3588
+    automorphism_count: 2
+  - pose: 5
+    score: -5.334
+    rmsd: 6.2747
+    raw_rmsd: 6.2995
+    automorphism_count: 2
+  - pose: 6
+    score: -5.324
+    rmsd: 4.5024
+    raw_rmsd: 4.6123
+    automorphism_count: 2
+  - pose: 7
+    score: -5.286
+    rmsd: 4.9568
+    raw_rmsd: 5.0547
+    automorphism_count: 2
+  - pose: 8
+    score: -5.191
+    rmsd: 6.3749
+    raw_rmsd: 6.4085
+    automorphism_count: 2
+  - pose: 9
+    score: -5.078
+    rmsd: 5.4089
+    raw_rmsd: 5.4183
+    automorphism_count: 2
+  error: null
+- pdb_id: 24UH
+  ccd_id: A1MFS
+  stratum: S4_charged
+  ligand_selector: A:A1M:801
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.182
+  top_scored_rmsd: 4.8415
+  top_scored_raw_rmsd: 4.8415
+  best_rmsd_pose: 2
+  best_rmsd: 0.8658
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 11.68
+  poses:
+  - pose: 1
+    score: -8.182
+    rmsd: 4.8415
+    raw_rmsd: 4.8415
+    automorphism_count: 1
+  - pose: 2
+    score: -8.169
+    rmsd: 0.8658
+    raw_rmsd: 0.8658
+    automorphism_count: 1
+  - pose: 3
+    score: -7.792
+    rmsd: 4.4374
+    raw_rmsd: 4.4374
+    automorphism_count: 1
+  - pose: 4
+    score: -7.621
+    rmsd: 2.4634
+    raw_rmsd: 2.4634
+    automorphism_count: 1
+  - pose: 5
+    score: -7.562
+    rmsd: 2.9002
+    raw_rmsd: 2.9002
+    automorphism_count: 1
+  - pose: 6
+    score: -7.317
+    rmsd: 6.4775
+    raw_rmsd: 6.4775
+    automorphism_count: 1
+  - pose: 7
+    score: -6.728
+    rmsd: 5.1804
+    raw_rmsd: 5.1804
+    automorphism_count: 1
+  - pose: 8
+    score: -6.63
+    rmsd: 5.8169
+    raw_rmsd: 5.8169
+    automorphism_count: 1
+  - pose: 9
+    score: -6.368
+    rmsd: 3.0045
+    raw_rmsd: 3.0045
+    automorphism_count: 1
+  error: null
+- pdb_id: 29LJ
+  ccd_id: A1IHW
+  stratum: S4_charged
+  ligand_selector: A:A1I:207
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 2.76
+  poses: []
+  error: 'Docking execution failed: Meeko ligand preparation failed for ''/tmp/dock2md_validate_7l1b3l8w/row_1.sdf'':
+    atom number 0 has None type, mol name: row_1
+
+    atom number 1 has None type, mol name: row_1
+
+    atom number 0 has None type, mol name: row_1
+
+    atom number 0 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 1 has None type, mol name: row_1
+
+    atom number 1 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 2 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 3 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 4 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 5 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 6 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 7 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 8 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 9 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 10 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 11 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 12 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 13 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 14 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 15 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 16 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 17 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 18 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 19 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 20 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 21 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 22 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 23 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 24 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 25 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 26 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 27 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 28 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 29 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 30 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 31 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 32 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 33 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 34 has non finite charge, mol name: row_1, charge: nan'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko ligand preparation
+      failed for ''/tmp/dock2md_validate_7l1b3l8w/row_1.sdf'': atom number 0 '
+- pdb_id: 29MR
+  ccd_id: A1IQW
+  stratum: S4_charged
+  ligand_selector: A:A1I:205
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.06
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1IQW_ideal.sdf' (31\
+    \ heavy atoms) and complex ligand 'A:A1I:205' in '29MR.pdb' (10 heavy atoms).\n\
+    \nExpected:\n  31 heavy atoms matching reference\nFound:\n  10 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1IQW_ideal.sdf'\
+      \ (31 heavy atoms) and complex ligand 'A:A1I:205' in '29MR.pdb' (10 heavy atoms).\n\
+      \nExpected:\n  31 heavy atoms matching reference\nFo"
+- pdb_id: 29MY
+  ccd_id: A1J46
+  stratum: S4_charged
+  ligand_selector: A:A1J:206
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.06
+  poses: []
+  error: "Could not parse ligand 'A:A1J:206' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/29MY.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1J:206' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/29MY.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 29UM
+  ccd_id: 1CL
+  stratum: S4_charged
+  ligand_selector: B:1CL:601
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 124.6
+  poses: []
+  error: 'Reconstruction failed for pose 1: Missing docking heavy atoms: S1, Fe2,
+    Fe3, Fe4, Fe5, Fe6, Fe7, Fe8, Fe9, S10, S11, S12, S13, S14, S15'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Reconstruction failed for pose 1: Missing docking heavy
+      atoms: S1, Fe2, Fe3, Fe4, Fe5, Fe6, Fe7, Fe8, Fe9, S10, S11, S12'
+- pdb_id: 29UN
+  ccd_id: 1CL
+  stratum: S4_charged
+  ligand_selector: B:1CL:602
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 120.17
+  poses: []
+  error: 'Reconstruction failed for pose 1: Missing docking heavy atoms: S1, Fe2,
+    Fe3, Fe4, Fe5, Fe6, Fe7, Fe8, Fe9, S10, S11, S12, S13, S14, S15'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Reconstruction failed for pose 1: Missing docking heavy
+      atoms: S1, Fe2, Fe3, Fe4, Fe5, Fe6, Fe7, Fe8, Fe9, S10, S11, S12'
+- pdb_id: 30TA
+  ccd_id: MBO
+  stratum: S4_charged
+  ligand_selector: A:MBO:302
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 3.05
+  poses: []
+  error: 'Docking execution failed: Meeko ligand preparation failed for ''/tmp/dock2md_validate_xqxbbi9j/row_1.sdf'':
+    atom number 0 has None type, mol name: row_1
+
+    atom number 0 has None type, mol name: row_1
+
+    atom number 0 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 1 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 2 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 3 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 4 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 5 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 6 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 7 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 8 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 9 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 14 has non finite charge, mol name: row_1, charge: nan'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko ligand preparation
+      failed for ''/tmp/dock2md_validate_xqxbbi9j/row_1.sdf'': atom number 0 '
+- pdb_id: 7FXM
+  ccd_id: KWB
+  stratum: S4_charged
+  ligand_selector: A:KWB:201
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -7.734
+  top_scored_rmsd: 5.1603
+  top_scored_raw_rmsd: 5.2124
+  best_rmsd_pose: 9
+  best_rmsd: 1.0725
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 4.14
+  poses:
+  - pose: 1
+    score: -7.734
+    rmsd: 5.1603
+    raw_rmsd: 5.2124
+    automorphism_count: 2
+  - pose: 2
+    score: -7.521
+    rmsd: 3.5895
+    raw_rmsd: 3.5895
+    automorphism_count: 2
+  - pose: 3
+    score: -7.4
+    rmsd: 5.7703
+    raw_rmsd: 5.8117
+    automorphism_count: 2
+  - pose: 4
+    score: -7.398
+    rmsd: 3.6264
+    raw_rmsd: 3.6974
+    automorphism_count: 2
+  - pose: 5
+    score: -7.116
+    rmsd: 2.6459
+    raw_rmsd: 2.9122
+    automorphism_count: 2
+  - pose: 6
+    score: -7.106
+    rmsd: 1.2494
+    raw_rmsd: 1.7722
+    automorphism_count: 2
+  - pose: 7
+    score: -6.98
+    rmsd: 2.5669
+    raw_rmsd: 2.7698
+    automorphism_count: 2
+  - pose: 8
+    score: -6.776
+    rmsd: 5.1155
+    raw_rmsd: 5.1554
+    automorphism_count: 2
+  - pose: 9
+    score: -6.75
+    rmsd: 1.0725
+    raw_rmsd: 1.0848
+    automorphism_count: 2
+  error: null
+- pdb_id: 7FZ3
+  ccd_id: WDO
+  stratum: S4_charged
+  ligand_selector: A:WDO:201
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -6.692
+  top_scored_rmsd: 0.8103
+  top_scored_raw_rmsd: 0.8103
+  best_rmsd_pose: 1
+  best_rmsd: 0.8103
+  automorphism_count: 8
+  num_poses: 9
+  execution_time_seconds: 6.48
+  poses:
+  - pose: 1
+    score: -6.692
+    rmsd: 0.8103
+    raw_rmsd: 0.8103
+    automorphism_count: 8
+  - pose: 2
+    score: -6.67
+    rmsd: 4.6352
+    raw_rmsd: 4.661
+    automorphism_count: 8
+  - pose: 3
+    score: -6.46
+    rmsd: 3.6076
+    raw_rmsd: 3.6469
+    automorphism_count: 8
+  - pose: 4
+    score: -6.411
+    rmsd: 3.8686
+    raw_rmsd: 3.9994
+    automorphism_count: 8
+  - pose: 5
+    score: -6.371
+    rmsd: 2.5764
+    raw_rmsd: 2.6884
+    automorphism_count: 8
+  - pose: 6
+    score: -6.312
+    rmsd: 2.9005
+    raw_rmsd: 2.9006
+    automorphism_count: 8
+  - pose: 7
+    score: -6.239
+    rmsd: 6.8274
+    raw_rmsd: 6.8418
+    automorphism_count: 8
+  - pose: 8
+    score: -6.223
+    rmsd: 4.2205
+    raw_rmsd: 4.3192
+    automorphism_count: 8
+  - pose: 9
+    score: -6.112
+    rmsd: 4.7404
+    raw_rmsd: 4.855
+    automorphism_count: 8
+  error: null
+- pdb_id: 8EMU
+  ccd_id: MBO
+  stratum: S4_charged
+  ligand_selector: A:MBO:303
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.13
+  poses: []
+  error: "No topological isomorphism found between reference ligand template 'MBO_ideal.sdf'\
+    \ and complex ligand 'A:MBO:303' in '8EMU.pdb': No matching found\n\nExpected:\n\
+    \  topologically isomorphic heavy-atom graphs\nFound:\n  no graph isomorphism\n\
+    Suggestion:\n  Confirm the reference ligand has the same 2D connectivity as the\
+    \ complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "No topological isomorphism found between reference ligand template 'MBO_ideal.sdf'\
+      \ and complex ligand 'A:MBO:303' in '8EMU.pdb': No matching found\n\nExpected:\n\
+      \  topologically isomorphic heavy-atom grap"
+- pdb_id: 8I3Z
+  ccd_id: NMN
+  stratum: S4_charged
+  ligand_selector: B:NMN:101
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -9.307
+  top_scored_rmsd: 2.5511
+  top_scored_raw_rmsd: 2.5511
+  best_rmsd_pose: 2
+  best_rmsd: 1.3085
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 11.67
+  poses:
+  - pose: 1
+    score: -9.307
+    rmsd: 2.5511
+    raw_rmsd: 2.5511
+    automorphism_count: 2
+  - pose: 2
+    score: -8.989
+    rmsd: 1.3085
+    raw_rmsd: 1.5481
+    automorphism_count: 2
+  - pose: 3
+    score: -8.512
+    rmsd: 3.0849
+    raw_rmsd: 3.0849
+    automorphism_count: 2
+  - pose: 4
+    score: -8.01
+    rmsd: 6.4337
+    raw_rmsd: 6.4576
+    automorphism_count: 2
+  - pose: 5
+    score: -7.901
+    rmsd: 3.9177
+    raw_rmsd: 3.9177
+    automorphism_count: 2
+  - pose: 6
+    score: -7.844
+    rmsd: 6.532
+    raw_rmsd: 6.5444
+    automorphism_count: 2
+  - pose: 7
+    score: -7.728
+    rmsd: 5.6199
+    raw_rmsd: 5.6349
+    automorphism_count: 2
+  - pose: 8
+    score: -7.696
+    rmsd: 4.3809
+    raw_rmsd: 4.3809
+    automorphism_count: 2
+  - pose: 9
+    score: -7.633
+    rmsd: 4.2463
+    raw_rmsd: 4.2463
+    automorphism_count: 2
+  error: null
+- pdb_id: 9PXH
+  ccd_id: NMN
+  stratum: S4_charged
+  ligand_selector: A:NMN:501
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -7.038
+  top_scored_rmsd: 7.6474
+  top_scored_raw_rmsd: 7.6474
+  best_rmsd_pose: 5
+  best_rmsd: 5.0629
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 41.76
+  poses:
+  - pose: 1
+    score: -7.038
+    rmsd: 7.6474
+    raw_rmsd: 7.6474
+    automorphism_count: 2
+  - pose: 2
+    score: -7.033
+    rmsd: 6.1572
+    raw_rmsd: 6.1572
+    automorphism_count: 2
+  - pose: 3
+    score: -6.995
+    rmsd: 6.7127
+    raw_rmsd: 6.7127
+    automorphism_count: 2
+  - pose: 4
+    score: -6.856
+    rmsd: 6.9443
+    raw_rmsd: 6.982
+    automorphism_count: 2
+  - pose: 5
+    score: -6.852
+    rmsd: 5.0629
+    raw_rmsd: 5.1058
+    automorphism_count: 2
+  - pose: 6
+    score: -6.776
+    rmsd: 7.4564
+    raw_rmsd: 7.4823
+    automorphism_count: 2
+  - pose: 7
+    score: -6.687
+    rmsd: 7.275
+    raw_rmsd: 7.3055
+    automorphism_count: 2
+  - pose: 8
+    score: -6.531
+    rmsd: 7.6414
+    raw_rmsd: 7.6741
+    automorphism_count: 2
+  - pose: 9
+    score: -6.504
+    rmsd: 8.5668
+    raw_rmsd: 8.5668
+    automorphism_count: 2
+  error: null
+- pdb_id: 9GYS
+  ccd_id: A1IQW
+  stratum: S4_charged
+  ligand_selector: A:A1I:202
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.07
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1IQW_ideal.sdf' (31\
+    \ heavy atoms) and complex ligand 'A:A1I:202' in '9GYS.pdb' (27 heavy atoms).\n\
+    \nExpected:\n  31 heavy atoms matching reference\nFound:\n  27 heavy atoms in\
+    \ complex\nSuggestion:\n  Verify the reference ligand is the identical chemical\
+    \ entity as the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1IQW_ideal.sdf'\
+      \ (31 heavy atoms) and complex ligand 'A:A1I:202' in '9GYS.pdb' (27 heavy atoms).\n\
+      \nExpected:\n  31 heavy atoms matching reference\nFo"
+- pdb_id: 9FYW
+  ccd_id: A1IHW
+  stratum: S4_charged
+  ligand_selector: B:A1I:201
+  execution_status: EXTERNAL_TOOL_LIMITATION
+  validation_status: EXTERNAL_TOOL_LIMITATION
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: EXTERNAL_TOOL_LIMITATION
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 3.0
+  poses: []
+  error: 'Docking execution failed: Meeko ligand preparation failed for ''/tmp/dock2md_validate_kycp4ptg/row_1.sdf'':
+    atom number 0 has None type, mol name: row_1
+
+    atom number 1 has None type, mol name: row_1
+
+    atom number 0 has None type, mol name: row_1
+
+    atom number 0 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 1 has None type, mol name: row_1
+
+    atom number 1 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 2 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 3 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 4 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 5 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 6 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 7 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 8 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 9 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 10 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 11 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 12 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 13 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 14 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 15 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 16 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 17 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 18 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 19 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 20 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 21 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 22 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 23 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 24 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 25 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 26 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 27 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 28 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 29 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 30 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 31 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 32 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 33 has non finite charge, mol name: row_1, charge: nan
+
+    atom number 34 has non finite charge, mol name: row_1, charge: nan'
+  failure_taxonomy:
+    class: EXTERNAL_TOOL_LIMITATION
+    detail: 'Meeko limitation: Docking execution failed: Meeko ligand preparation
+      failed for ''/tmp/dock2md_validate_kycp4ptg/row_1.sdf'': atom number 0 '
+- pdb_id: 10LW
+  ccd_id: RMT
+  stratum: S5_flexible
+  ligand_selector: A:RMT:501
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -7.184
+  top_scored_rmsd: 5.8796
+  top_scored_raw_rmsd: 5.9437
+  best_rmsd_pose: 6
+  best_rmsd: 3.5485
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 29.76
+  poses:
+  - pose: 1
+    score: -7.184
+    rmsd: 5.8796
+    raw_rmsd: 5.9437
+    automorphism_count: 2
+  - pose: 2
+    score: -7.18
+    rmsd: 6.6463
+    raw_rmsd: 6.6683
+    automorphism_count: 2
+  - pose: 3
+    score: -7.032
+    rmsd: 7.9819
+    raw_rmsd: 8.0104
+    automorphism_count: 2
+  - pose: 4
+    score: -6.993
+    rmsd: 7.7331
+    raw_rmsd: 7.7537
+    automorphism_count: 2
+  - pose: 5
+    score: -6.871
+    rmsd: 5.3226
+    raw_rmsd: 5.3876
+    automorphism_count: 2
+  - pose: 6
+    score: -6.852
+    rmsd: 3.5485
+    raw_rmsd: 3.6338
+    automorphism_count: 2
+  - pose: 7
+    score: -6.848
+    rmsd: 6.7313
+    raw_rmsd: 6.7313
+    automorphism_count: 2
+  - pose: 8
+    score: -6.799
+    rmsd: 6.2187
+    raw_rmsd: 6.2555
+    automorphism_count: 2
+  - pose: 9
+    score: -6.581
+    rmsd: 4.9944
+    raw_rmsd: 5.095
+    automorphism_count: 2
+  error: null
+- pdb_id: 10OU
+  ccd_id: A1C67
+  stratum: S5_flexible
+  ligand_selector: A:A1C:801
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.997
+  top_scored_rmsd: 3.992
+  top_scored_raw_rmsd: 3.992
+  best_rmsd_pose: 2
+  best_rmsd: 3.7353
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 14.38
+  poses:
+  - pose: 1
+    score: -8.997
+    rmsd: 3.992
+    raw_rmsd: 3.992
+    automorphism_count: 1
+  - pose: 2
+    score: -8.214
+    rmsd: 3.7353
+    raw_rmsd: 3.7353
+    automorphism_count: 1
+  - pose: 3
+    score: -8.143
+    rmsd: 4.9004
+    raw_rmsd: 4.9004
+    automorphism_count: 1
+  - pose: 4
+    score: -8.135
+    rmsd: 8.9808
+    raw_rmsd: 8.9808
+    automorphism_count: 1
+  - pose: 5
+    score: -7.962
+    rmsd: 6.9318
+    raw_rmsd: 6.9318
+    automorphism_count: 1
+  - pose: 6
+    score: -7.955
+    rmsd: 8.7657
+    raw_rmsd: 8.7657
+    automorphism_count: 1
+  - pose: 7
+    score: -7.903
+    rmsd: 9.8258
+    raw_rmsd: 9.8258
+    automorphism_count: 1
+  - pose: 8
+    score: -7.845
+    rmsd: 9.1083
+    raw_rmsd: 9.1083
+    automorphism_count: 1
+  - pose: 9
+    score: -7.842
+    rmsd: 8.4306
+    raw_rmsd: 8.4306
+    automorphism_count: 1
+  error: null
+- pdb_id: 10SB
+  ccd_id: A1C8P
+  stratum: S5_flexible
+  ligand_selector: D:A1C:3
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.08
+  poses: []
+  error: "Heavy atom count mismatch between reference template 'A1C8P_ideal.sdf' (17\
+    \ heavy atoms) and complex ligand 'D:A1C:3' in '10SB.pdb' (13 heavy atoms).\n\n\
+    Expected:\n  17 heavy atoms matching reference\nFound:\n  13 heavy atoms in complex\n\
+    Suggestion:\n  Verify the reference ligand is the identical chemical entity as\
+    \ the complex ligand."
+  failure_taxonomy:
+    class: CRASH
+    detail: "Heavy atom count mismatch between reference template 'A1C8P_ideal.sdf'\
+      \ (17 heavy atoms) and complex ligand 'D:A1C:3' in '10SB.pdb' (13 heavy atoms).\n\
+      \nExpected:\n  17 heavy atoms matching reference\nFoun"
+- pdb_id: 10ZB
+  ccd_id: KOU
+  stratum: S5_flexible
+  ligand_selector: B:KOU:1501
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.995
+  top_scored_rmsd: 9.9311
+  top_scored_raw_rmsd: 9.9518
+  best_rmsd_pose: 4
+  best_rmsd: 5.2521
+  automorphism_count: 2
+  num_poses: 8
+  execution_time_seconds: 21.28
+  poses:
+  - pose: 1
+    score: -6.995
+    rmsd: 9.9311
+    raw_rmsd: 9.9518
+    automorphism_count: 2
+  - pose: 2
+    score: -6.447
+    rmsd: 8.828
+    raw_rmsd: 8.8377
+    automorphism_count: 2
+  - pose: 3
+    score: -6.42
+    rmsd: 9.2082
+    raw_rmsd: 9.2246
+    automorphism_count: 2
+  - pose: 4
+    score: -6.398
+    rmsd: 5.2521
+    raw_rmsd: 5.2892
+    automorphism_count: 2
+  - pose: 5
+    score: -6.291
+    rmsd: 9.007
+    raw_rmsd: 9.0222
+    automorphism_count: 2
+  - pose: 6
+    score: -5.948
+    rmsd: 9.383
+    raw_rmsd: 9.4123
+    automorphism_count: 2
+  - pose: 7
+    score: -5.938
+    rmsd: 8.8888
+    raw_rmsd: 8.8898
+    automorphism_count: 2
+  - pose: 8
+    score: -5.879
+    rmsd: 8.648
+    raw_rmsd: 8.6939
+    automorphism_count: 2
+  error: null
+- pdb_id: 11YV
+  ccd_id: V5D
+  stratum: S5_flexible
+  ligand_selector: A:V5D:402
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -10.105
+  top_scored_rmsd: 12.9045
+  top_scored_raw_rmsd: 12.9045
+  best_rmsd_pose: 5
+  best_rmsd: 10.136
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 30.79
+  poses:
+  - pose: 1
+    score: -10.105
+    rmsd: 12.9045
+    raw_rmsd: 12.9045
+    automorphism_count: 1
+  - pose: 2
+    score: -9.899
+    rmsd: 11.4151
+    raw_rmsd: 11.4151
+    automorphism_count: 1
+  - pose: 3
+    score: -9.618
+    rmsd: 11.4684
+    raw_rmsd: 11.4684
+    automorphism_count: 1
+  - pose: 4
+    score: -9.403
+    rmsd: 13.3001
+    raw_rmsd: 13.3001
+    automorphism_count: 1
+  - pose: 5
+    score: -8.881
+    rmsd: 10.136
+    raw_rmsd: 10.136
+    automorphism_count: 1
+  - pose: 6
+    score: -8.872
+    rmsd: 11.5808
+    raw_rmsd: 11.5808
+    automorphism_count: 1
+  - pose: 7
+    score: -8.82
+    rmsd: 11.3906
+    raw_rmsd: 11.3906
+    automorphism_count: 1
+  - pose: 8
+    score: -8.766
+    rmsd: 12.2178
+    raw_rmsd: 12.2178
+    automorphism_count: 1
+  - pose: 9
+    score: -8.726
+    rmsd: 11.8981
+    raw_rmsd: 11.8981
+    automorphism_count: 1
+  error: null
+- pdb_id: 13DZ
+  ccd_id: A1DFI
+  stratum: S5_flexible
+  ligand_selector: A:A1D:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -10.169
+  top_scored_rmsd: 10.3322
+  top_scored_raw_rmsd: 10.3429
+  best_rmsd_pose: 8
+  best_rmsd: 4.5901
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 24.11
+  poses:
+  - pose: 1
+    score: -10.169
+    rmsd: 10.3322
+    raw_rmsd: 10.3429
+    automorphism_count: 1
+  - pose: 2
+    score: -10.16
+    rmsd: 10.8761
+    raw_rmsd: 10.8829
+    automorphism_count: 1
+  - pose: 3
+    score: -10.134
+    rmsd: 9.9806
+    raw_rmsd: 9.9906
+    automorphism_count: 1
+  - pose: 4
+    score: -10.05
+    rmsd: 10.7097
+    raw_rmsd: 10.7106
+    automorphism_count: 1
+  - pose: 5
+    score: -10.011
+    rmsd: 5.7488
+    raw_rmsd: 5.7488
+    automorphism_count: 1
+  - pose: 6
+    score: -9.985
+    rmsd: 5.7465
+    raw_rmsd: 5.7465
+    automorphism_count: 1
+  - pose: 7
+    score: -9.906
+    rmsd: 5.376
+    raw_rmsd: 5.376
+    automorphism_count: 1
+  - pose: 8
+    score: -9.857
+    rmsd: 4.5901
+    raw_rmsd: 4.5901
+    automorphism_count: 1
+  - pose: 9
+    score: -9.347
+    rmsd: 10.355
+    raw_rmsd: 10.3566
+    automorphism_count: 1
+  error: null
+- pdb_id: 13EB
+  ccd_id: A1DFK
+  stratum: S5_flexible
+  ligand_selector: A:A1D:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -10.838
+  top_scored_rmsd: 5.4505
+  top_scored_raw_rmsd: 5.4505
+  best_rmsd_pose: 4
+  best_rmsd: 0.8542
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 19.3
+  poses:
+  - pose: 1
+    score: -10.838
+    rmsd: 5.4505
+    raw_rmsd: 5.4505
+    automorphism_count: 2
+  - pose: 2
+    score: -10.189
+    rmsd: 9.0926
+    raw_rmsd: 9.1057
+    automorphism_count: 2
+  - pose: 3
+    score: -9.859
+    rmsd: 5.8421
+    raw_rmsd: 5.8421
+    automorphism_count: 2
+  - pose: 4
+    score: -9.819
+    rmsd: 0.8542
+    raw_rmsd: 0.9942
+    automorphism_count: 2
+  - pose: 5
+    score: -9.755
+    rmsd: 4.8094
+    raw_rmsd: 4.836
+    automorphism_count: 2
+  - pose: 6
+    score: -9.717
+    rmsd: 5.9875
+    raw_rmsd: 6.0096
+    automorphism_count: 2
+  - pose: 7
+    score: -9.633
+    rmsd: 5.8942
+    raw_rmsd: 5.8942
+    automorphism_count: 2
+  - pose: 8
+    score: -9.47
+    rmsd: 4.6645
+    raw_rmsd: 4.7031
+    automorphism_count: 2
+  - pose: 9
+    score: -9.399
+    rmsd: 9.3181
+    raw_rmsd: 9.3181
+    automorphism_count: 2
+  error: null
+- pdb_id: 13GN
+  ccd_id: 1GP
+  stratum: S5_flexible
+  ligand_selector: A:1GP:303
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -5.162
+  top_scored_rmsd: 4.2466
+  top_scored_raw_rmsd: 4.3851
+  best_rmsd_pose: 2
+  best_rmsd: 0.9039
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 11.82
+  poses:
+  - pose: 1
+    score: -5.162
+    rmsd: 4.2466
+    raw_rmsd: 4.3851
+    automorphism_count: 2
+  - pose: 2
+    score: -4.935
+    rmsd: 0.9039
+    raw_rmsd: 1.6643
+    automorphism_count: 2
+  - pose: 3
+    score: -4.928
+    rmsd: 1.6227
+    raw_rmsd: 2.0148
+    automorphism_count: 2
+  - pose: 4
+    score: -4.909
+    rmsd: 3.9534
+    raw_rmsd: 4.0966
+    automorphism_count: 2
+  - pose: 5
+    score: -4.862
+    rmsd: 1.4946
+    raw_rmsd: 1.9513
+    automorphism_count: 2
+  - pose: 6
+    score: -4.678
+    rmsd: 3.6825
+    raw_rmsd: 3.7781
+    automorphism_count: 2
+  - pose: 7
+    score: -4.62
+    rmsd: 4.0248
+    raw_rmsd: 4.1356
+    automorphism_count: 2
+  - pose: 8
+    score: -4.473
+    rmsd: 3.58
+    raw_rmsd: 3.7517
+    automorphism_count: 2
+  - pose: 9
+    score: -4.279
+    rmsd: 3.0848
+    raw_rmsd: 3.1198
+    automorphism_count: 2
+  error: null
+- pdb_id: 13RI
+  ccd_id: A1CXR
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.12
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RI.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RI.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RJ
+  ccd_id: A1CXS
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.15
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RJ.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RJ.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RL
+  ccd_id: A1CXU
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.18
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RL.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RL.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RM
+  ccd_id: A1CXV
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.12
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RM.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RM.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RN
+  ccd_id: A1CXW
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.15
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RN.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RN.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RQ
+  ccd_id: A1CXZ
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.14
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RQ.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RQ.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RR
+  ccd_id: A1CX0
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.14
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RR.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RR.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 13RS
+  ccd_id: A1CX1
+  stratum: S5_flexible
+  ligand_selector: A:A1C:201
+  execution_status: CRASH
+  validation_status: CRASH
+  sampling_status: ERROR
+  ranking_status: ERROR
+  validation_verdict: CRASH
+  shipped_status: ERROR
+  top_scored_pose: null
+  top_scored_score: null
+  top_scored_rmsd: null
+  top_scored_raw_rmsd: null
+  best_rmsd_pose: null
+  best_rmsd: null
+  automorphism_count: null
+  num_poses: 0
+  execution_time_seconds: 0.13
+  poses: []
+  error: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RS.pdb'.\n\
+    \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparseable\
+    \ PDB block"
+  failure_taxonomy:
+    class: CRASH
+    detail: "Could not parse ligand 'A:A1C:201' records from '/mnt/d/Research_works/Dock2MD/validation_g/confirmatory/inputs/13RS.pdb'.\n\
+      \nExpected:\n  valid PDB ATOM or HETATM records for the ligand\nFound:\n  unparse"
+- pdb_id: 10AK
+  ccd_id: A1C4L
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:1002
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -10.344
+  top_scored_rmsd: 1.5131
+  top_scored_raw_rmsd: 2.0401
+  best_rmsd_pose: 1
+  best_rmsd: 1.5131
+  automorphism_count: 16
+  num_poses: 9
+  execution_time_seconds: 18.32
+  poses:
+  - pose: 1
+    score: -10.344
+    rmsd: 1.5131
+    raw_rmsd: 2.0401
+    automorphism_count: 16
+  - pose: 2
+    score: -9.606
+    rmsd: 4.2385
+    raw_rmsd: 4.2385
+    automorphism_count: 16
+  - pose: 3
+    score: -8.899
+    rmsd: 4.6507
+    raw_rmsd: 4.7813
+    automorphism_count: 16
+  - pose: 4
+    score: -8.613
+    rmsd: 8.6165
+    raw_rmsd: 8.6165
+    automorphism_count: 16
+  - pose: 5
+    score: -8.379
+    rmsd: 6.7047
+    raw_rmsd: 6.7192
+    automorphism_count: 16
+  - pose: 6
+    score: -8.155
+    rmsd: 7.3791
+    raw_rmsd: 7.4489
+    automorphism_count: 16
+  - pose: 7
+    score: -8.144
+    rmsd: 8.8281
+    raw_rmsd: 8.8281
+    automorphism_count: 16
+  - pose: 8
+    score: -8.075
+    rmsd: 8.4428
+    raw_rmsd: 8.4554
+    automorphism_count: 16
+  - pose: 9
+    score: -7.815
+    rmsd: 8.6861
+    raw_rmsd: 8.7417
+    automorphism_count: 16
+  error: null
+- pdb_id: 10RY
+  ccd_id: A1C8O
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:402
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -10.152
+  top_scored_rmsd: 2.6883
+  top_scored_raw_rmsd: 2.8351
+  best_rmsd_pose: 2
+  best_rmsd: 1.8633
+  automorphism_count: 16
+  num_poses: 9
+  execution_time_seconds: 17.05
+  poses:
+  - pose: 1
+    score: -10.152
+    rmsd: 2.6883
+    raw_rmsd: 2.8351
+    automorphism_count: 16
+  - pose: 2
+    score: -9.989
+    rmsd: 1.8633
+    raw_rmsd: 2.0055
+    automorphism_count: 16
+  - pose: 3
+    score: -9.783
+    rmsd: 2.4092
+    raw_rmsd: 2.4229
+    automorphism_count: 16
+  - pose: 4
+    score: -9.671
+    rmsd: 4.712
+    raw_rmsd: 4.7294
+    automorphism_count: 16
+  - pose: 5
+    score: -9.568
+    rmsd: 4.4327
+    raw_rmsd: 4.5351
+    automorphism_count: 16
+  - pose: 6
+    score: -9.427
+    rmsd: 2.3744
+    raw_rmsd: 2.4094
+    automorphism_count: 16
+  - pose: 7
+    score: -9.414
+    rmsd: 13.1049
+    raw_rmsd: 13.1165
+    automorphism_count: 16
+  - pose: 8
+    score: -9.211
+    rmsd: 4.8879
+    raw_rmsd: 4.9928
+    automorphism_count: 16
+  - pose: 9
+    score: -9.174
+    rmsd: 13.3609
+    raw_rmsd: 13.3917
+    automorphism_count: 16
+  error: null
+- pdb_id: 10ZJ
+  ccd_id: A1DCC
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1D:706
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -9.954
+  top_scored_rmsd: 0.3937
+  top_scored_raw_rmsd: 0.7586
+  best_rmsd_pose: 1
+  best_rmsd: 0.3937
+  automorphism_count: 24
+  num_poses: 9
+  execution_time_seconds: 35.85
+  poses:
+  - pose: 1
+    score: -9.954
+    rmsd: 0.3937
+    raw_rmsd: 0.7586
+    automorphism_count: 24
+  - pose: 2
+    score: -8.683
+    rmsd: 8.8309
+    raw_rmsd: 8.8641
+    automorphism_count: 24
+  - pose: 3
+    score: -8.341
+    rmsd: 11.3309
+    raw_rmsd: 11.35
+    automorphism_count: 24
+  - pose: 4
+    score: -8.219
+    rmsd: 9.2527
+    raw_rmsd: 9.2851
+    automorphism_count: 24
+  - pose: 5
+    score: -8.149
+    rmsd: 11.967
+    raw_rmsd: 11.9899
+    automorphism_count: 24
+  - pose: 6
+    score: -8.062
+    rmsd: 9.4629
+    raw_rmsd: 9.4677
+    automorphism_count: 24
+  - pose: 7
+    score: -8.012
+    rmsd: 11.9096
+    raw_rmsd: 11.9331
+    automorphism_count: 24
+  - pose: 8
+    score: -7.535
+    rmsd: 11.2201
+    raw_rmsd: 11.2286
+    automorphism_count: 24
+  - pose: 9
+    score: -7.524
+    rmsd: 11.6228
+    raw_rmsd: 11.6257
+    automorphism_count: 24
+  error: null
+- pdb_id: 11UC
+  ccd_id: A1DAS
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1D:401
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -8.739
+  top_scored_rmsd: 3.8244
+  top_scored_raw_rmsd: 3.8244
+  best_rmsd_pose: 2
+  best_rmsd: 0.5571
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 17.53
+  poses:
+  - pose: 1
+    score: -8.739
+    rmsd: 3.8244
+    raw_rmsd: 3.8244
+    automorphism_count: 4
+  - pose: 2
+    score: -8.672
+    rmsd: 0.5571
+    raw_rmsd: 0.5571
+    automorphism_count: 4
+  - pose: 3
+    score: -8.494
+    rmsd: 4.3415
+    raw_rmsd: 4.3995
+    automorphism_count: 4
+  - pose: 4
+    score: -8.268
+    rmsd: 5.6778
+    raw_rmsd: 5.7219
+    automorphism_count: 4
+  - pose: 5
+    score: -8.123
+    rmsd: 4.2508
+    raw_rmsd: 4.2508
+    automorphism_count: 4
+  - pose: 6
+    score: -8.053
+    rmsd: 3.8158
+    raw_rmsd: 3.8324
+    automorphism_count: 4
+  - pose: 7
+    score: -7.938
+    rmsd: 4.3469
+    raw_rmsd: 4.3566
+    automorphism_count: 4
+  - pose: 8
+    score: -7.733
+    rmsd: 5.5351
+    raw_rmsd: 5.5351
+    automorphism_count: 4
+  - pose: 9
+    score: -7.495
+    rmsd: 5.4853
+    raw_rmsd: 5.4853
+    automorphism_count: 4
+  error: null
+- pdb_id: 12KZ
+  ccd_id: GDP
+  stratum: S6_metal_proximal
+  ligand_selector: A:GDP:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.414
+  top_scored_rmsd: 0.5443
+  top_scored_raw_rmsd: 0.5443
+  best_rmsd_pose: 1
+  best_rmsd: 0.5443
+  automorphism_count: 2
+  num_poses: 6
+  execution_time_seconds: 17.68
+  poses:
+  - pose: 1
+    score: -10.414
+    rmsd: 0.5443
+    raw_rmsd: 0.5443
+    automorphism_count: 2
+  - pose: 2
+    score: -8.661
+    rmsd: 1.897
+    raw_rmsd: 1.9555
+    automorphism_count: 2
+  - pose: 3
+    score: -7.982
+    rmsd: 2.5249
+    raw_rmsd: 2.6465
+    automorphism_count: 2
+  - pose: 4
+    score: -7.647
+    rmsd: 7.0401
+    raw_rmsd: 7.0771
+    automorphism_count: 2
+  - pose: 5
+    score: -7.644
+    rmsd: 2.1726
+    raw_rmsd: 2.2741
+    automorphism_count: 2
+  - pose: 6
+    score: -7.581
+    rmsd: 2.9426
+    raw_rmsd: 3.0309
+    automorphism_count: 2
+  error: null
+- pdb_id: 12LA
+  ccd_id: GDP
+  stratum: S6_metal_proximal
+  ligand_selector: A:GDP:302
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (excellent)
+  top_scored_pose: 1
+  top_scored_score: -10.418
+  top_scored_rmsd: 0.4722
+  top_scored_raw_rmsd: 0.884
+  best_rmsd_pose: 1
+  best_rmsd: 0.4722
+  automorphism_count: 2
+  num_poses: 6
+  execution_time_seconds: 17.14
+  poses:
+  - pose: 1
+    score: -10.418
+    rmsd: 0.4722
+    raw_rmsd: 0.884
+    automorphism_count: 2
+  - pose: 2
+    score: -8.225
+    rmsd: 2.2963
+    raw_rmsd: 2.3281
+    automorphism_count: 2
+  - pose: 3
+    score: -7.854
+    rmsd: 3.8589
+    raw_rmsd: 3.9271
+    automorphism_count: 2
+  - pose: 4
+    score: -7.837
+    rmsd: 2.8513
+    raw_rmsd: 2.8553
+    automorphism_count: 2
+  - pose: 5
+    score: -7.82
+    rmsd: 2.6615
+    raw_rmsd: 2.6615
+    automorphism_count: 2
+  - pose: 6
+    score: -7.464
+    rmsd: 4.7528
+    raw_rmsd: 4.7528
+    automorphism_count: 2
+  error: null
+- pdb_id: 12LB
+  ccd_id: A1DI6
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1D:303
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -9.635
+  top_scored_rmsd: 1.1429
+  top_scored_raw_rmsd: 1.5341
+  best_rmsd_pose: 1
+  best_rmsd: 1.1429
+  automorphism_count: 48
+  num_poses: 9
+  execution_time_seconds: 17.87
+  poses:
+  - pose: 1
+    score: -9.635
+    rmsd: 1.1429
+    raw_rmsd: 1.5341
+    automorphism_count: 48
+  - pose: 2
+    score: -9.055
+    rmsd: 3.201
+    raw_rmsd: 3.3595
+    automorphism_count: 48
+  - pose: 3
+    score: -8.53
+    rmsd: 3.687
+    raw_rmsd: 3.8241
+    automorphism_count: 48
+  - pose: 4
+    score: -8.513
+    rmsd: 2.1529
+    raw_rmsd: 2.4937
+    automorphism_count: 48
+  - pose: 5
+    score: -8.483
+    rmsd: 6.3909
+    raw_rmsd: 6.4008
+    automorphism_count: 48
+  - pose: 6
+    score: -8.219
+    rmsd: 9.8821
+    raw_rmsd: 9.9072
+    automorphism_count: 48
+  - pose: 7
+    score: -8.148
+    rmsd: 5.4857
+    raw_rmsd: 5.556
+    automorphism_count: 48
+  - pose: 8
+    score: -8.047
+    rmsd: 7.0596
+    raw_rmsd: 7.075
+    automorphism_count: 48
+  - pose: 9
+    score: -7.919
+    rmsd: 6.9648
+    raw_rmsd: 7.0136
+    automorphism_count: 48
+  error: null
+- pdb_id: 12LC
+  ccd_id: A1DI7
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1D:303
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -9.151
+  top_scored_rmsd: 1.6673
+  top_scored_raw_rmsd: 1.8832
+  best_rmsd_pose: 1
+  best_rmsd: 1.6673
+  automorphism_count: 48
+  num_poses: 9
+  execution_time_seconds: 36.47
+  poses:
+  - pose: 1
+    score: -9.151
+    rmsd: 1.6673
+    raw_rmsd: 1.8832
+    automorphism_count: 48
+  - pose: 2
+    score: -8.464
+    rmsd: 5.6607
+    raw_rmsd: 5.7102
+    automorphism_count: 48
+  - pose: 3
+    score: -8.462
+    rmsd: 2.9344
+    raw_rmsd: 3.0747
+    automorphism_count: 48
+  - pose: 4
+    score: -8.035
+    rmsd: 7.9746
+    raw_rmsd: 8.0037
+    automorphism_count: 48
+  - pose: 5
+    score: -7.989
+    rmsd: 6.9822
+    raw_rmsd: 7.0192
+    automorphism_count: 48
+  - pose: 6
+    score: -7.914
+    rmsd: 6.0027
+    raw_rmsd: 6.0631
+    automorphism_count: 48
+  - pose: 7
+    score: -7.798
+    rmsd: 5.5471
+    raw_rmsd: 5.6003
+    automorphism_count: 48
+  - pose: 8
+    score: -7.724
+    rmsd: 6.9031
+    raw_rmsd: 6.9488
+    automorphism_count: 48
+  - pose: 9
+    score: -7.711
+    rmsd: 9.1633
+    raw_rmsd: 9.1973
+    automorphism_count: 48
+  error: null
+- pdb_id: 13MU
+  ccd_id: A1AY2
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1A:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -4.995
+  top_scored_rmsd: 6.4842
+  top_scored_raw_rmsd: 6.5235
+  best_rmsd_pose: 8
+  best_rmsd: 2.0888
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 4.66
+  poses:
+  - pose: 1
+    score: -4.995
+    rmsd: 6.4842
+    raw_rmsd: 6.5235
+    automorphism_count: 2
+  - pose: 2
+    score: -4.897
+    rmsd: 2.9537
+    raw_rmsd: 2.9537
+    automorphism_count: 2
+  - pose: 3
+    score: -4.763
+    rmsd: 4.5023
+    raw_rmsd: 4.5972
+    automorphism_count: 2
+  - pose: 4
+    score: -4.272
+    rmsd: 4.8874
+    raw_rmsd: 4.8874
+    automorphism_count: 2
+  - pose: 5
+    score: -4.224
+    rmsd: 2.4317
+    raw_rmsd: 2.4412
+    automorphism_count: 2
+  - pose: 6
+    score: -4.2
+    rmsd: 4.3753
+    raw_rmsd: 4.3994
+    automorphism_count: 2
+  - pose: 7
+    score: -4.184
+    rmsd: 5.2397
+    raw_rmsd: 5.2397
+    automorphism_count: 2
+  - pose: 8
+    score: -4.139
+    rmsd: 2.0888
+    raw_rmsd: 2.0888
+    automorphism_count: 2
+  - pose: 9
+    score: -4.071
+    rmsd: 5.1888
+    raw_rmsd: 5.1888
+    automorphism_count: 2
+  error: null
+- pdb_id: 13MY
+  ccd_id: A1CUO
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -5.349
+  top_scored_rmsd: 6.0725
+  top_scored_raw_rmsd: 6.2878
+  best_rmsd_pose: 8
+  best_rmsd: 2.8748
+  automorphism_count: 12
+  num_poses: 9
+  execution_time_seconds: 5.02
+  poses:
+  - pose: 1
+    score: -5.349
+    rmsd: 6.0725
+    raw_rmsd: 6.2878
+    automorphism_count: 12
+  - pose: 2
+    score: -4.62
+    rmsd: 6.3351
+    raw_rmsd: 6.401
+    automorphism_count: 12
+  - pose: 3
+    score: -4.425
+    rmsd: 6.5711
+    raw_rmsd: 6.7957
+    automorphism_count: 12
+  - pose: 4
+    score: -4.375
+    rmsd: 4.5888
+    raw_rmsd: 4.7413
+    automorphism_count: 12
+  - pose: 5
+    score: -4.364
+    rmsd: 6.0965
+    raw_rmsd: 6.2385
+    automorphism_count: 12
+  - pose: 6
+    score: -4.314
+    rmsd: 5.5571
+    raw_rmsd: 5.6219
+    automorphism_count: 12
+  - pose: 7
+    score: -4.275
+    rmsd: 8.3971
+    raw_rmsd: 8.4539
+    automorphism_count: 12
+  - pose: 8
+    score: -4.253
+    rmsd: 2.8748
+    raw_rmsd: 3.0561
+    automorphism_count: 12
+  - pose: 9
+    score: -4.189
+    rmsd: 7.2085
+    raw_rmsd: 7.296
+    automorphism_count: 12
+  error: null
+- pdb_id: 13NC
+  ccd_id: A1CUS
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.062
+  top_scored_rmsd: 4.8095
+  top_scored_raw_rmsd: 4.8095
+  best_rmsd_pose: 3
+  best_rmsd: 1.1434
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 5.1
+  poses:
+  - pose: 1
+    score: -6.062
+    rmsd: 4.8095
+    raw_rmsd: 4.8095
+    automorphism_count: 2
+  - pose: 2
+    score: -5.87
+    rmsd: 5.0779
+    raw_rmsd: 5.0779
+    automorphism_count: 2
+  - pose: 3
+    score: -5.816
+    rmsd: 1.1434
+    raw_rmsd: 1.1434
+    automorphism_count: 2
+  - pose: 4
+    score: -5.487
+    rmsd: 4.8693
+    raw_rmsd: 4.8693
+    automorphism_count: 2
+  - pose: 5
+    score: -5.319
+    rmsd: 4.8
+    raw_rmsd: 4.9629
+    automorphism_count: 2
+  - pose: 6
+    score: -5.127
+    rmsd: 5.0853
+    raw_rmsd: 5.2418
+    automorphism_count: 2
+  - pose: 7
+    score: -5.01
+    rmsd: 5.8502
+    raw_rmsd: 5.8502
+    automorphism_count: 2
+  - pose: 8
+    score: -4.891
+    rmsd: 4.4825
+    raw_rmsd: 4.5314
+    automorphism_count: 2
+  - pose: 9
+    score: -4.435
+    rmsd: 5.0632
+    raw_rmsd: 5.1918
+    automorphism_count: 2
+  error: null
+- pdb_id: 13NI
+  ccd_id: F2L
+  stratum: S6_metal_proximal
+  ligand_selector: A:F2L:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -4.015
+  top_scored_rmsd: 3.677
+  top_scored_raw_rmsd: 3.677
+  best_rmsd_pose: 4
+  best_rmsd: 2.2968
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 4.64
+  poses:
+  - pose: 1
+    score: -4.015
+    rmsd: 3.677
+    raw_rmsd: 3.677
+    automorphism_count: 2
+  - pose: 2
+    score: -4.007
+    rmsd: 3.6759
+    raw_rmsd: 4.0137
+    automorphism_count: 2
+  - pose: 3
+    score: -4.004
+    rmsd: 2.3754
+    raw_rmsd: 2.9223
+    automorphism_count: 2
+  - pose: 4
+    score: -3.995
+    rmsd: 2.2968
+    raw_rmsd: 2.2968
+    automorphism_count: 2
+  - pose: 5
+    score: -3.986
+    rmsd: 2.301
+    raw_rmsd: 2.4334
+    automorphism_count: 2
+  - pose: 6
+    score: -3.982
+    rmsd: 2.3765
+    raw_rmsd: 2.3765
+    automorphism_count: 2
+  - pose: 7
+    score: -3.899
+    rmsd: 4.0879
+    raw_rmsd: 4.5962
+    automorphism_count: 2
+  - pose: 8
+    score: -3.869
+    rmsd: 4.0968
+    raw_rmsd: 4.0968
+    automorphism_count: 2
+  - pose: 9
+    score: -3.785
+    rmsd: 4.3958
+    raw_rmsd: 4.3958
+    automorphism_count: 2
+  error: null
+- pdb_id: 13NU
+  ccd_id: A1CU6
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: SUCCESS
+  validation_verdict: PASS
+  shipped_status: PASS (acceptable)
+  top_scored_pose: 1
+  top_scored_score: -5.859
+  top_scored_rmsd: 1.1251
+  top_scored_raw_rmsd: 1.1251
+  best_rmsd_pose: 1
+  best_rmsd: 1.1251
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 4.8
+  poses:
+  - pose: 1
+    score: -5.859
+    rmsd: 1.1251
+    raw_rmsd: 1.1251
+    automorphism_count: 2
+  - pose: 2
+    score: -5.441
+    rmsd: 4.6779
+    raw_rmsd: 4.8351
+    automorphism_count: 2
+  - pose: 3
+    score: -5.407
+    rmsd: 1.5638
+    raw_rmsd: 2.0544
+    automorphism_count: 2
+  - pose: 4
+    score: -5.177
+    rmsd: 3.5174
+    raw_rmsd: 3.6512
+    automorphism_count: 2
+  - pose: 5
+    score: -5.164
+    rmsd: 5.0503
+    raw_rmsd: 5.0503
+    automorphism_count: 2
+  - pose: 6
+    score: -4.91
+    rmsd: 5.5432
+    raw_rmsd: 5.5432
+    automorphism_count: 2
+  - pose: 7
+    score: -4.44
+    rmsd: 2.507
+    raw_rmsd: 2.507
+    automorphism_count: 2
+  - pose: 8
+    score: -4.313
+    rmsd: 3.6513
+    raw_rmsd: 3.8373
+    automorphism_count: 2
+  - pose: 9
+    score: -4.285
+    rmsd: 5.5215
+    raw_rmsd: 5.5891
+    automorphism_count: 2
+  error: null
+- pdb_id: 13NZ
+  ccd_id: W77
+  stratum: S6_metal_proximal
+  ligand_selector: A:W77:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: MARGINAL
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -6.224
+  top_scored_rmsd: 2.3615
+  top_scored_raw_rmsd: 2.3615
+  best_rmsd_pose: 4
+  best_rmsd: 0.8022
+  automorphism_count: 1
+  num_poses: 9
+  execution_time_seconds: 5.9
+  poses:
+  - pose: 1
+    score: -6.224
+    rmsd: 2.3615
+    raw_rmsd: 2.3615
+    automorphism_count: 1
+  - pose: 2
+    score: -5.892
+    rmsd: 6.7003
+    raw_rmsd: 6.7003
+    automorphism_count: 1
+  - pose: 3
+    score: -5.858
+    rmsd: 4.8435
+    raw_rmsd: 4.8435
+    automorphism_count: 1
+  - pose: 4
+    score: -5.744
+    rmsd: 0.8022
+    raw_rmsd: 0.8022
+    automorphism_count: 1
+  - pose: 5
+    score: -5.272
+    rmsd: 6.9196
+    raw_rmsd: 6.9196
+    automorphism_count: 1
+  - pose: 6
+    score: -5.225
+    rmsd: 4.8054
+    raw_rmsd: 4.8054
+    automorphism_count: 1
+  - pose: 7
+    score: -5.081
+    rmsd: 2.4926
+    raw_rmsd: 2.4926
+    automorphism_count: 1
+  - pose: 8
+    score: -5.0
+    rmsd: 6.8469
+    raw_rmsd: 6.8469
+    automorphism_count: 1
+  - pose: 9
+    score: -4.976
+    rmsd: 3.8422
+    raw_rmsd: 3.8422
+    automorphism_count: 1
+  error: null
+- pdb_id: 13OC
+  ccd_id: SNJ
+  stratum: S6_metal_proximal
+  ligand_selector: A:SNJ:403
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: SUCCESS
+  ranking_status: FAILURE
+  validation_verdict: FAIL (SCORE)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -7.409
+  top_scored_rmsd: 4.9659
+  top_scored_raw_rmsd: 4.9659
+  best_rmsd_pose: 2
+  best_rmsd: 1.0771
+  automorphism_count: 4
+  num_poses: 9
+  execution_time_seconds: 5.66
+  poses:
+  - pose: 1
+    score: -7.409
+    rmsd: 4.9659
+    raw_rmsd: 4.9659
+    automorphism_count: 4
+  - pose: 2
+    score: -6.714
+    rmsd: 1.0771
+    raw_rmsd: 1.4424
+    automorphism_count: 4
+  - pose: 3
+    score: -6.606
+    rmsd: 6.3001
+    raw_rmsd: 6.3234
+    automorphism_count: 4
+  - pose: 4
+    score: -6.555
+    rmsd: 6.1837
+    raw_rmsd: 6.2746
+    automorphism_count: 4
+  - pose: 5
+    score: -6.531
+    rmsd: 6.6114
+    raw_rmsd: 6.7067
+    automorphism_count: 4
+  - pose: 6
+    score: -6.525
+    rmsd: 2.4212
+    raw_rmsd: 2.6454
+    automorphism_count: 4
+  - pose: 7
+    score: -6.523
+    rmsd: 6.3677
+    raw_rmsd: 6.5046
+    automorphism_count: 4
+  - pose: 8
+    score: -6.461
+    rmsd: 6.4839
+    raw_rmsd: 6.4839
+    automorphism_count: 4
+  - pose: 9
+    score: -6.176
+    rmsd: 2.9148
+    raw_rmsd: 3.2274
+    automorphism_count: 4
+  error: null
+- pdb_id: 13OE
+  ccd_id: A1CVC
+  stratum: S6_metal_proximal
+  ligand_selector: A:A1C:404
+  execution_status: SUCCESS
+  validation_status: VALID
+  sampling_status: FAILURE
+  ranking_status: FAILURE
+  validation_verdict: FAIL (POOR)
+  shipped_status: FAIL (poor)
+  top_scored_pose: 1
+  top_scored_score: -3.827
+  top_scored_rmsd: 8.4716
+  top_scored_raw_rmsd: 8.4822
+  best_rmsd_pose: 3
+  best_rmsd: 3.2656
+  automorphism_count: 2
+  num_poses: 9
+  execution_time_seconds: 5.45
+  poses:
+  - pose: 1
+    score: -3.827
+    rmsd: 8.4716
+    raw_rmsd: 8.4822
+    automorphism_count: 2
+  - pose: 2
+    score: -3.729
+    rmsd: 4.589
+    raw_rmsd: 4.7564
+    automorphism_count: 2
+  - pose: 3
+    score: -3.706
+    rmsd: 3.2656
+    raw_rmsd: 3.2656
+    automorphism_count: 2
+  - pose: 4
+    score: -3.622
+    rmsd: 7.6721
+    raw_rmsd: 7.6721
+    automorphism_count: 2
+  - pose: 5
+    score: -3.621
+    rmsd: 6.3701
+    raw_rmsd: 6.4372
+    automorphism_count: 2
+  - pose: 6
+    score: -3.448
+    rmsd: 6.0241
+    raw_rmsd: 6.0386
+    automorphism_count: 2
+  - pose: 7
+    score: -3.429
+    rmsd: 5.7067
+    raw_rmsd: 5.8113
+    automorphism_count: 2
+  - pose: 8
+    score: -3.382
+    rmsd: 6.3482
+    raw_rmsd: 6.3482
+    automorphism_count: 2
+  - pose: 9
+    score: -3.372
+    rmsd: 6.9581
+    raw_rmsd: 6.9581
+    automorphism_count: 2
+  error: null

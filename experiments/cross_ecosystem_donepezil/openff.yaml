@@ -1,0 +1,45 @@
+# Cross-ecosystem consistency experiment -- OpenFF/SMIRNOFF leg.
+#
+# Same receptor + same docked donepezil pose + same reference
+# chemistry SDF as gaff2.yaml and cgenff.yaml -- only force_field.family
+# differs, so this run is the OpenFF orchestration path exercised
+# against the identical ligand-identity input the other two ecosystems
+# see.
+#
+# Run with:
+#   dock2md md run experiments/cross_ecosystem_donepezil/openff.yaml --nt 8
+
+receptor: ../../Final_receptor.pdb
+
+ligand:
+  identifier: CID3152
+  docked_complex: ../../test_md_3152/3152_pose1_complex.pdb
+  reference: ../../runner_audit_inputs/Conformer3D_COMPOUND_CID_3152.sdf
+  chemistry_basis: reference_chemistry
+  ligand_source: docked
+
+force_field:
+  family: OpenFF
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false

@@ -1,0 +1,138 @@
+# VAL-015 — T4 lysozyme L99A/M102Q + JZ4, PDB-REDO re-refinement
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-015's bytes are; validation/corpus.yaml says
+# what VAL-015 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-015 is the DIFFERENTIAL system, and the only one in the corpus
+# whose value lies entirely in its relationship to another entry. It is
+# the same PDB deposit as VAL-002 (3HTB), re-refined by PDB-REDO from
+# the original structure factors. Same crystal, same experiment, same
+# molecule — a different refinement of it.
+#
+# The pairing is what makes it a test. Chemistry MUST be invariant
+# under re-refinement: a refinement program moves atoms, it does not
+# change what the molecule is. Coordinates MUST NOT be invariant, or
+# the system would be a duplicate of VAL-002 testing nothing. Both
+# halves were measured before admission rather than assumed.
+
+asset_schema_version: "1.1.0"
+system: VAL-015
+
+# Deliberately absent, exactly as in VAL-002. `detect_ligand_residue`
+# resolves this file unaided to ('JZ4', 'A', 167) — verified by
+# running it — despite PO4 and BME also being present in the full
+# re-refined deposit. That the detector behaves identically on the
+# re-refined file is itself part of what this system asserts.
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_redo
+  ligand:
+    chain: A
+    resname: JZ4
+    resnum: 167
+
+assets:
+
+  - id: receptor_redo
+    role: receptor
+    format: pdb
+    sha256: "4d1ee6f3c07a4ccd88431ce51f93cac62aa80b6296df6dfde6d199fcfdb5294e"
+    location:
+      in_repo:
+        path: inputs/3HTB_redo_final.pdb
+        bytes: 141605
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: PDB-REDO
+      identifier: "3HTB (re-refined, final)"
+      retrieved: "2026-08-05"
+      license: CC-BY-4.0
+      regeneration_command: "curl -o inputs/3HTB_redo_final.pdb https://pdb-redo.eu/db/3htb/3htb_final.pdb"
+    notes: >
+      PDB-REDO's re-refinement of 3HTB, exactly as distributed — no
+      filter, no reduction. 142 KB, comfortably inside framework §18's
+      500 KB ceiling, so the chain of custody is a single download.
+
+      What is IDENTICAL to VAL-002's original deposit, measured rather
+      than assumed: 1364 protein ATOM records, 163 protein residues,
+      the same residue set with no additions or deletions, the same
+      A/B alternate-location codes, and the same heteroatom inventory
+      (JZ4, PO4, BME, waters). The re-refinement did not rebuild the
+      model — it improved it in place.
+
+      What DIFFERS: the coordinates. JZ4's ten heavy atoms move by
+      0.138 Å on average and 0.181 Å at most. That is a real change,
+      larger than nothing and far smaller than a rebuild, which is
+      precisely the regime a differential test wants: big enough that a
+      coordinate oracle can see it, small enough that no chemistry
+      should change. Resolution is reported as 1.81 Å against the
+      original deposit's 1.65 Å because PDB-REDO recalculates it from
+      the data; R-work improves to 0.191.
+
+      Two properties are deliberately NOT claimed. This is not a test
+      of PDB-REDO's scientific merit — Dock2MD has no opinion on which
+      refinement is better, and must handle both. And it is not an
+      altloc system: the A/B codes are inherited from 3HTB and are
+      VAL-012's territory.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "471f35971693fdcac6f90e8dcdf9a94ebc4515e8c4c6ba7d60d8a20f52a34c23"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 111397
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "3HTB PDB-REDO protein + JZ4, waters/PO4/BME removed"
+      retrieved: "2026-08-05"
+      license: CC-BY-4.0
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+        substr($0,18,3)=="JZ4") || /^END/' inputs/3HTB_redo_final.pdb >
+        inputs/complex_generic.pdb
+    notes: >
+      Built with the SAME filter VAL-002's own complex_generic uses, and
+      that identity is deliberate rather than incidental: if the two
+      systems' complexes were derived differently, a divergence between
+      them could be blamed on the derivation instead of on the
+      refinement. The filter is correct here for the same reason it is
+      correct there — 3HTB's phosphate and β-mercaptoethanol are
+      crystallization additives with no functional role, unlike
+      VAL-011's structural metals or VAL-013's catalytic cofactor.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "0ca2e8150f5b5bf27d8f06651d06faf94e6419f0ea7a85cc537ca518200f8b2e"
+    location:
+      in_repo:
+        path: reference/JZ4_ideal.sdf
+        bytes: 1574
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "JZ4"
+      retrieved: "2026-08-05"
+      license: public-domain
+      regeneration_command: "curl -o reference/JZ4_ideal.sdf https://files.rcsb.org/ligands/download/JZ4_ideal.sdf"
+    notes: >
+      Byte-identical to VAL-002's copy of the same CCD entry, and it
+      must be. The chemistry reference is a property of the MOLECULE,
+      not of any particular refinement of any particular crystal, so
+      both systems compare against the same authoritative graph.
+
+      That is what makes the differential meaningful. Both VAL-002 and
+      VAL-015 restore their ligand against this file and both must
+      produce `CCCc1ccccc1O` — verified directly, from two structures
+      whose coordinates genuinely differ. A refinement that changed the
+      restored chemistry would be a defect, and this pair is what makes
+      that statement testable rather than merely believed.
+
+      C9H12O, neutral, 10 heavy atoms, no stereocentre of any kind —
+      which keeps DD-152's open stereo defect out of this comparison.

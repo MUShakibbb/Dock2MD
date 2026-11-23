@@ -1,0 +1,48 @@
+# Dock2MD -- Colab environment for the docking/ranking layers only
+# (LigandPreparer, DockingRunner's own output-reading adapters, PLIP
+# interaction fingerprinting, ranking). Excludes everything the MD
+# module alone needs: acpype, ambertools, openff-toolkit,
+# openff-interchange, MDAnalysis, and GROMACS itself. Faster to install
+# and no GPU/CUDA solve required when you don't need `dock2md md run`
+# at all -- e.g. library-scale docking-output triage, PLIP fingerprint
+# work, or ranking-layer development.
+#
+# Note: this does NOT install any docking engine binary (Vina/Smina/
+# GNINA/rDock/Glide/AutoDock4) -- same as this repo's own
+# environment.yml, those are always separate, external, resolved via
+# `resolve_binary()`/`--<engine>-bin`, never bundled here.
+#
+# Install with ONE command, after cloning this repo (condacolab must
+# already be installed -- see colab/dock2md.ipynb §1-§2):
+#   mamba env update -n base -f Dock2MD/colab/environment-colab-docking-only.yml
+# 'base' on purpose: this file is applied with `mamba env update -n base -f <this>`
+# on Colab. A non-'base' name here can win over `-n base` in some conda/mamba
+# versions and silently build a SEPARATE env, leaving the notebook's own (base)
+# env without rdkit/plip/etc. -- a real first-run finding. Keep this as base.
+name: base
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python>=3.10        # NOT pinned to 3.12: condacolab base pins its own python (e.g. 3.10); a hard 3.12 makes `mamba env update -n base` unsolvable
+  - rdkit>=2023.09          # floor, NOT exact: Colab base pins python=3.12 + older icu/krb5; rdkit 2025.09.5 needs icu>=78 & krb5>=1.21.3 -> unsolvable there. Let mamba pick a base-compatible build.
+  - plip=3.0.0                     # = the conda pin in the package's environment*.yml (DD-245: plip is conda-only, no pip extra lists it)
+  - pytorch>=2.8                   # ADMET-AI needs torch>=2.8: from conda, so pip does not add its own torch + ~3 GB of CUDA wheels (MD tiers: over the 2.5.1 openff would pull)
+  - openbabel>=3.1          # floor too: openbabel -> libxml2 -> icu, same base-compat reason as rdkit
+  - pyyaml>=6.0
+  - bottleneck>=1.5       # pandas warns at import (UserWarning on every §6) when an older bottleneck is on the path; 1.6.0 resolves cleanly for Python 3.13 (Colab test 2026-10-28)
+  - pip
+  # pip specs use lower-bound floors, not exact ==, on purpose: this file is
+  # applied with `mamba env update -n base` onto Colab's *existing* base env,
+  # and exact pins resolve against that moving target. In particular
+  # scipy==1.18.0 declares Requires-Python >=3.12, so an exact pin fails
+  # outright on any base that is not already 3.12 (a real, reproduced Colab
+  # failure). Floors keep "at least this version" while letting pip pick one
+  # compatible with whatever Python the base actually ends up on. meeko stays
+  # pinned -- LigandPreparer depends on its current API.
+  - pip:
+      - meeko==0.7.1
+      - scipy>=1.11
+      - gemmi>=0.6.5
+      - openpyxl>=3.1
+      - spyrmsd>=0.9.0,<0.10          # = pyproject [docking]; validate-docking refuses without it (DD-214)

@@ -1,0 +1,506 @@
+{
+  "date": "2026-11-22",
+  "base_commit": "87e069c5f4e9fad418895720ef0e22a72afe305c",
+  "branch": "fix/dd505-conect-serial-sdist-and-p2-cleanups",
+  "rc_87e069c5_ptmpl_baseline": {
+    "ws_counts": {},
+    "ci_counts": {},
+    "rca_probe_7FRV_FBP": {
+      "regression": "DD-502 (c089ad6f) added assert_selected_ligand_admissible to reconstruct_ligand()",
+      "r1_commit": "6cb2aa636ee06f19eec8c2c6d18453c548e43cad",
+      "rc_commit": "87e069c5f4e9fad418895720ef0e22a72afe305c",
+      "r1_status_counts": {
+        "CFS": 541,
+        "CRASH": 56,
+        "SCE": 3
+      },
+      "rc_ws_status_counts": {
+        "CRASH": 599,
+        "CFS": 1
+      },
+      "rc_ci_status_counts": {
+        "CRASH": 599,
+        "CFS": 1
+      },
+      "rc_ws_error_buckets": {
+        "CONECT_protein_atom": 545,
+        "NO_ERROR": 1,
+        "selector_missing_5char_ccd": 54
+      },
+      "r1_error_buckets": {
+        "NO_ERROR": 544,
+        "ERROR: Dock2MD failed: The pose's coordinates invert 1 stereo element(s) the reference chemistry dec": 2,
+        "selector_missing_5char_ccd": 54
+      },
+      "cross_tabulation_r1_vs_rc": {
+        "R1:CFS(NO_ERROR) -> RC:CRASH(CONECT_protein_atom)": 540,
+        "R1:CRASH(ERROR: Dock2MD failed: The pose's coordinates invert 1 stereo element(s) the reference chemistry dec) -> RC:CRASH(CONECT_protein_atom)": 2,
+        "R1:SCE(NO_ERROR) -> RC:CRASH(CONECT_protein_atom)": 3,
+        "R1:CFS(NO_ERROR) -> RC:CFS(NO_ERROR)": 1,
+        "R1:CRASH(selector_missing_5char_ccd) -> RC:CRASH(selector_missing_5char_ccd)": 54
+      },
+      "ws_vs_ci_diffs": [],
+      "serial_overlap_check": {
+        "7FRV_FBP_failed": {
+          "n_atom_serials": 26077,
+          "n_z_hetatm_serials": 20,
+          "overlap_count": 20,
+          "sample_overlap": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ]
+        },
+        "8GXC_NMN_only_passed": {
+          "n_atom_serials": 6369,
+          "n_z_hetatm_serials": 22,
+          "overlap_count": 0,
+          "sample_overlap": []
+        }
+      },
+      "reproducing_probe_7FRV_FBP": {
+        "original_pdb": {
+          "cmd": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md reconstruct-ligand -c /tmp/dock2md_rc_87e069c5/ptmpl_rca_probe/7FRV_FBP_orig.pdb -l /tmp/dock2md_rc_87e069c5/stage2/anchor/ws/t2_popb_ptmpl/7FRV_FBP/7FRV_FBP_ligand.sdf --ligand-resname Z:FBP:1 -o /tmp/dock2md_rc_87e069c5/ptmpl_rca_probe/out_orig.sdf",
+          "returncode": 1,
+          "out_exists": false,
+          "out_bytes": 0,
+          "stdout": "",
+          "stderr": "ERROR: Dock2MD failed: 'Z:FBP:1' is covalently connected to the protein (LINK/CONECT to ['a protein atom (CONECT)']) -- extracting it would leave a broken bond on the receptor, and it would be parameterized as a free molecule it is not. Dock2MD does not build covalent-complex systems.\nSuggested fix: Simulate the covalent adduct with a force field that models it, or supply a non-covalent pose as a separate ligand file.\nDOCK2MD_OUTCOME: typed_error LigandAdmissibilityError"
+        },
+        "shifted_30000_pdb": {
+          "cmd": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md reconstruct-ligand -c /tmp/dock2md_rc_87e069c5/ptmpl_rca_probe/7FRV_FBP_shifted_30000.pdb -l /tmp/dock2md_rc_87e069c5/stage2/anchor/ws/t2_popb_ptmpl/7FRV_FBP/7FRV_FBP_ligand.sdf --ligand-resname Z:FBP:1 -o /tmp/dock2md_rc_87e069c5/ptmpl_rca_probe/out_shifted.sdf",
+          "returncode": 0,
+          "out_exists": true,
+          "out_bytes": 2894,
+          "stdout": "Reconstructed ligand written to: /tmp/dock2md_rc_87e069c5/ptmpl_rca_probe/out_shifted.sdf\n  atoms: 34 (20 heavy)\n  net formal charge: +0\nDependencies used (please cite): RDKit 2026.3.6",
+          "stderr": ""
+        }
+      },
+      "affected_locations": [
+        "src/dock2md/complex_preparation.py:127 (reconstruct_ligand calls assert_selected_ligand_admissible; added at :109 in c089ad6f)",
+        "src/dock2md/receptor_ligand_extraction.py:836-848, 889-893, 982-1028 (_find_links_between raw serial matching)",
+        "src/dock2md/receptor_ligand_extraction.py:269-273, 327-336 (_find_covalently_linked_keys raw serial matching)",
+        "src/dock2md/receptor_ligand_extraction.py:711, 721-725 (extract_and_clean_receptor CONECT serial matching)"
+      ]
+    }
+  },
+  "post_dd505_pkg_verification": {
+    "sdist_build_rc": 0,
+    "wheel_build_rc": 0,
+    "wheel_install_rc": 0,
+    "wheel_import_file": "/tmp/dd505_pkg_check/wheel_site/dock2md/__init__.py",
+    "sdist_unpacked_tests_rc": 0,
+    "sdist_unpacked_tail": "tests/unit/test_reconstruct_ligand.py::test_sdf_round_trips_the_formal_charge PASSED [ 75%]\ntests/unit/test_reconstruct_ligand.py::test_pdb_output_is_allowed_but_is_the_lossy_one PASSED [ 77%]\ntests/unit/test_reconstruct_ligand.py::test_an_unknown_extension_is_refused_rather_than_guessed PASSED [ 80%]\ntests/unit/test_reconstruct_ligand.py::test_a_missing_reference_file_is_a_typed_refusal_not_an_oserror PASSED [ 82%]\ntests/unit/test_reconstruct_ligand.py::test_a_directory_given_as_reference_is_a_typed_refusal PASSED [ 85%]\ntests/unit/test_reconstruct_ligand.py::test_cli_missing_reference_prints_no_traceback_and_fails PASSED [ 87%]\ntests/unit/test_reconstruct_ligand.py::test_refusal_without_ligand_resname_names_the_detected_residue PASSED [ 90%]\ntests/unit/test_reconstruct_ligand.py::test_refusal_with_ligand_resname_still_echoes_the_selector PASSED [ 92%]\ntests/unit/test_reconstruct_ligand.py::test_geometry_path_refusal_names_the_detected_residue PASSED [ 95%]\ntests/unit/test_reconstruct_ligand.py::test_cli_exposes_both_surfaces PASSED [ 97%]\ntests/unit/test_reconstruct_ligand.py::test_prepare_complex_and_reconstruct_share_the_hydrogen_step PASSED [100%]\n========================= skips by requirement (#119) ==========================\n\nother skips: 1 skipped (other 1)\n======================== 39 passed, 1 skipped in 30.60s ========================",
+    "wheel_cwd_tmp_tests_rc": 0,
+    "wheel_cwd_tmp_tail": "../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_classifier_outcomes[139--False-expected7] PASSED [ 87%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_classifier_outcomes[None-partial-True-expected8] PASSED [ 88%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_first_error_line PASSED [ 89%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_refuses_on_checksum_mismatch_and_on_dirty_tree PASSED [ 90%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_run_system_outcomes_with_mocks PASSED [ 91%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_command_pattern_matches_population_b_rerun PASSED [ 92%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_resume_skips_recorded_systems_and_never_retries_failures PASSED [ 93%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_download_retries_a_transient_failure_then_succeeds PASSED [ 94%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_download_reports_fetch_failed_after_all_attempts_and_leaves_no_file PASSED [ 95%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_download_uses_the_cache_without_a_request PASSED [ 96%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_download_rejects_content_that_fails_the_check PASSED [ 97%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_ligand_block_from_complex_pdb_keeps_only_the_ligand_and_its_conect PASSED [ 98%]\n../home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/tests/unit/test_population_c.py::test_ligand_block_without_the_residue_is_empty_of_atoms PASSED [100%]\n\n======================== 94 passed in 62.20s (0:01:02) ========================="
+  },
+  "post_dd505_ptmpl": {
+    "r1_6cb2aa63_status_counts": {
+      "CFS": 541,
+      "CRASH": 56,
+      "SCE": 3
+    },
+    "ws": {
+      "python_import": "/home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/src/dock2md/__init__.py 2026.03.6",
+      "dock2md_bin": "/home/mushakibbb/miniconda3/envs/dock2md/bin/dock2md",
+      "dock2md_import": "/home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/src/dock2md/__init__.py",
+      "rc": 0,
+      "n": 600,
+      "worker_errors": 0,
+      "status_counts": {
+        "CFS": 509,
+        "CRASH": 88,
+        "SCE": 3
+      },
+      "rc_counts": {
+        "0": 512,
+        "1": 88
+      },
+      "conect_refusal_count": 0
+    },
+    "ci": {
+      "python_import": "/home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/src/dock2md/__init__.py 2025.09.5",
+      "dock2md_bin": "/home/mushakibbb/miniconda3/envs/dock2md-ci/bin/dock2md",
+      "dock2md_import": "/home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/src/dock2md/__init__.py",
+      "rc": 0,
+      "n": 600,
+      "worker_errors": 0,
+      "status_counts": {
+        "CFS": 509,
+        "CRASH": 88,
+        "SCE": 3
+      },
+      "rc_counts": {
+        "0": 512,
+        "1": 88
+      },
+      "conect_refusal_count": 0
+    },
+    "ws_vs_ci_diffs": [],
+    "ws_vs_r1_diff_count": 32,
+    "raw_script_bucket_breakdown": {
+      "CFS": 509,
+      "SCE": 3,
+      "CRASH_bucket_typed_refusals_total": 88,
+      "typed_refusal_decomposition": {
+        "5char_ccd_selector_misses": 54,
+        "chiral_inversion_errors": 2,
+        "dd502_geometric_covalent_refusals": 32,
+        "conect_protein_atom_false_refusals": 0,
+        "unhandled_crashes": 0
+      }
+    },
+    "dd502_32_covalent_refusals": [
+      {
+        "system": "7GQV_LBV",
+        "returncode": 1,
+        "selector": "Z:LBV:1",
+        "ligand_atom": "LBV Z 1 C21",
+        "distance_A": 1.77,
+        "protein_atom": "CYS A 24 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7T2L_EFI",
+        "returncode": 1,
+        "selector": "Z:EFI:1",
+        "ligand_atom": "EFI Z 1 C9",
+        "distance_A": 1.68,
+        "protein_atom": "CYS A 380 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7TI1_ZXQ",
+        "returncode": 1,
+        "selector": "Z:ZXQ:1",
+        "ligand_atom": "ZXQ Z 1 B1",
+        "distance_A": 1.47,
+        "protein_atom": "SER A 84 OG",
+        "single_bond_A": 1.5,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7TSQ_AMP",
+        "returncode": 1,
+        "selector": "Z:AMP:1",
+        "ligand_atom": "AMP Z 1 O2",
+        "distance_A": 1.56,
+        "protein_atom": "ALA C 381 C",
+        "single_bond_A": 1.42,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7W7O_06Q",
+        "returncode": 1,
+        "selector": "Z:06Q:1",
+        "ligand_atom": "06Q Z 1 C18",
+        "distance_A": 1.82,
+        "protein_atom": "CYS A 115 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7WQI_80I",
+        "returncode": 1,
+        "selector": "Z:80I:1",
+        "ligand_atom": "80I Z 1 O1",
+        "distance_A": 1.31,
+        "protein_atom": "GLU A 166 N",
+        "single_bond_A": 1.37,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "7Z8D_BCL",
+        "returncode": 1,
+        "selector": "Z:BCL:1",
+        "ligand_atom": "BCL Z 1 MG1",
+        "distance_A": 2.13,
+        "protein_atom": "HIS L 173 NE2",
+        "single_bond_A": 2.12,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8C5O_4D6",
+        "returncode": 1,
+        "selector": "Z:4D6:1",
+        "ligand_atom": "4D6 Z 1 B1",
+        "distance_A": 1.45,
+        "protein_atom": "SER A 392 OG",
+        "single_bond_A": 1.5,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8C87_BCL",
+        "returncode": 1,
+        "selector": "Z:BCL:1",
+        "ligand_atom": "BCL Z 1 MG1",
+        "distance_A": 1.9,
+        "protein_atom": "HIS M 182 NE2",
+        "single_bond_A": 2.12,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8CUP_OZF",
+        "returncode": 1,
+        "selector": "Z:OZF:1",
+        "ligand_atom": "OZF Z 1 B1",
+        "distance_A": 1.45,
+        "protein_atom": "SER A 64 OG",
+        "single_bond_A": 1.5,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8EG5_UCI",
+        "returncode": 1,
+        "selector": "Z:UCI:1",
+        "ligand_atom": "UCI Z 1 C8",
+        "distance_A": 1.8,
+        "protein_atom": "CYS B 264 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8ERJ_WQF",
+        "returncode": 1,
+        "selector": "Z:WQF:1",
+        "ligand_atom": "WQF Z 1 C7",
+        "distance_A": 1.56,
+        "protein_atom": "LYS B 211 NZ",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8EZH_ENJ",
+        "returncode": 1,
+        "selector": "Z:ENJ:1",
+        "ligand_atom": "ENJ Z 1 C1",
+        "distance_A": 1.43,
+        "protein_atom": "LYS B 184 NZ",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8G9P_YV2",
+        "returncode": 1,
+        "selector": "Z:YV2:1",
+        "ligand_atom": "YV2 Z 1 C22",
+        "distance_A": 1.82,
+        "protein_atom": "CYS B 12 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8G9Z_PLR",
+        "returncode": 1,
+        "selector": "Z:PLR:1",
+        "ligand_atom": "PLR Z 1 C5",
+        "distance_A": 1.35,
+        "protein_atom": "LYS A 284 NZ",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8IF7_P1T",
+        "returncode": 1,
+        "selector": "Z:P1T:1",
+        "ligand_atom": "P1T Z 1 C8",
+        "distance_A": 1.46,
+        "protein_atom": "LYS A 62 NZ",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8JCR_E64",
+        "returncode": 1,
+        "selector": "Z:E64:1",
+        "ligand_atom": "E64 Z 1 C2",
+        "distance_A": 1.79,
+        "protein_atom": "CYS A 150 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8OXG_W5N",
+        "returncode": 1,
+        "selector": "Z:W5N:1",
+        "ligand_atom": "W5N Z 1 C13",
+        "distance_A": 1.48,
+        "protein_atom": "HIS A 231 NE2",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8QR2_WNT",
+        "returncode": 1,
+        "selector": "Z:WNT:1",
+        "ligand_atom": "WNT Z 1 C18",
+        "distance_A": 1.86,
+        "protein_atom": "CYS A 164 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8RBJ_AMP",
+        "returncode": 1,
+        "selector": "Z:AMP:1",
+        "ligand_atom": "AMP Z 1 O3",
+        "distance_A": 1.52,
+        "protein_atom": "A B 2 P",
+        "single_bond_A": 1.73,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8RLK_MER",
+        "returncode": 1,
+        "selector": "Z:MER:1",
+        "ligand_atom": "MER Z 1 C1",
+        "distance_A": 1.38,
+        "protein_atom": "SER A 131 OG",
+        "single_bond_A": 1.42,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8V1U_AMP",
+        "returncode": 1,
+        "selector": "Z:AMP:1",
+        "ligand_atom": "AMP Z 1 O3",
+        "distance_A": 1.56,
+        "protein_atom": "G C 1 P",
+        "single_bond_A": 1.73,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8V9G_MER",
+        "returncode": 1,
+        "selector": "Z:MER:1",
+        "ligand_atom": "MER Z 1 C1",
+        "distance_A": 1.42,
+        "protein_atom": "SER A 64 OG",
+        "single_bond_A": 1.42,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "8WB1_W3T",
+        "returncode": 1,
+        "selector": "Z:W3T:1",
+        "ligand_atom": "W3T Z 1 C18",
+        "distance_A": 1.44,
+        "protein_atom": "ASP A 12 OD2",
+        "single_bond_A": 1.42,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9CKT_E64",
+        "returncode": 1,
+        "selector": "Z:E64:1",
+        "ligand_atom": "E64 Z 1 C2",
+        "distance_A": 1.8,
+        "protein_atom": "CYS A 25 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9E56_COD",
+        "returncode": 1,
+        "selector": "Z:COD:1",
+        "ligand_atom": "COD Z 1 S1",
+        "distance_A": 2.07,
+        "protein_atom": "CYS A 2238 SG",
+        "single_bond_A": 2.1,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9EIF_4EY",
+        "returncode": 1,
+        "selector": "Z:4EY:1",
+        "ligand_atom": "4EY Z 1 C12",
+        "distance_A": 1.43,
+        "protein_atom": "LYS A 183 NZ",
+        "single_bond_A": 1.47,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9GOI_BO2",
+        "returncode": 1,
+        "selector": "Z:BO2:1",
+        "ligand_atom": "BO2 Z 1 B1",
+        "distance_A": 1.48,
+        "protein_atom": "SER A 289 OG",
+        "single_bond_A": 1.5,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9HG0_IMP",
+        "returncode": 1,
+        "selector": "Z:IMP:1",
+        "ligand_atom": "IMP Z 1 C9",
+        "distance_A": 1.75,
+        "protein_atom": "CYS A 303 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9HJY_E64",
+        "returncode": 1,
+        "selector": "Z:E64:1",
+        "ligand_atom": "E64 Z 1 C2",
+        "distance_A": 1.77,
+        "protein_atom": "CYS A 25 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9J4P_DY0",
+        "returncode": 1,
+        "selector": "Z:DY0:1",
+        "ligand_atom": "DY0 Z 1 O8",
+        "distance_A": 1.3,
+        "protein_atom": "ARG B 116 NH1",
+        "single_bond_A": 1.37,
+        "outcome": "typed_error LigandAdmissibilityError"
+      },
+      {
+        "system": "9MDK_E64",
+        "returncode": 1,
+        "selector": "Z:E64:1",
+        "ligand_atom": "E64 Z 1 C2",
+        "distance_A": 1.77,
+        "protein_atom": "CYS A 412 SG",
+        "single_bond_A": 1.81,
+        "outcome": "typed_error LigandAdmissibilityError"
+      }
+    ]
+  },
+  "post_dd505_fast_suite": {
+    "command": "pytest tests/ -m \"not slow\" -rs -n 4 --dist worksteal",
+    "source_import": "/home/mushakibbb/Gromacs/wt-dd505-conect-sdist-p2/src/dock2md/__init__.py",
+    "env": "dock2md (Python 3.12.13, RDKit 2026.03.6)",
+    "returncode": 0,
+    "collected": 7851,
+    "passed": 7824,
+    "skipped": 27,
+    "skip_breakdown": {
+      "missing_untracked_local_fixtures": 22,
+      "env_skips": 5
+    },
+    "failed": 0,
+    "errors": 0,
+    "warnings": 83,
+    "duration_seconds": 239.3,
+    "independent_cross_check_opus": {
+      "collected": 7849,
+      "passed": 7820,
+      "skipped": 29,
+      "failed": 0
+    }
+  }
+}

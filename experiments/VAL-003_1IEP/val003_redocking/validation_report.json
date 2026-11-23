@@ -1,0 +1,41 @@
+{
+  "engine": "vina",
+  "dock_ligand": "crystal_STI.sdf",
+  "crystal_ligand": "crystal_STI.sdf",
+  "receptor": "receptor_chainA.pdbqt",
+  "best_score": -13.042,
+  "best_rmsd": 0.3817974204604719,
+  "best_rmsd_pose": 1,
+  "top_scored_pose": 1,
+  "top_scored_score": -13.042,
+  "top_scored_rmsd": 0.3817974204604719,
+  "num_poses": 5,
+  "status": "PASS (excellent)",
+  "poses": [
+    {
+      "pose": 1,
+      "score": -13.042,
+      "rmsd": 0.3817974204604719
+    },
+    {
+      "pose": 2,
+      "score": -11.206,
+      "rmsd": 12.365030371215475
+    },
+    {
+      "pose": 3,
+      "score": -10.882,
+      "rmsd": 13.49169340041534
+    },
+    {
+      "pose": 4,
+      "score": -10.239,
+      "rmsd": 12.183975826713787
+    },
+    {
+      "pose": 5,
+      "score": -10.152,
+      "rmsd": 13.739538483141628
+    }
+  ]
+}

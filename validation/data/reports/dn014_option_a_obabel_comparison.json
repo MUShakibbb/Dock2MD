@@ -1,0 +1,401 @@
+{
+ "builds": {
+  "dn014-bdecl": {
+   "obabel": "/home/mushakibbb/miniconda3/envs/dn014-bdecl/bin/obabel",
+   "obabel_sha256": "763574be7ac40f5ece8ca4b186aaf70246915614447eca518b3be87b901d724e",
+   "obabel_V": "Open Babel 3.1.0 -- Nov 30 2023 -- 20:44:30",
+   "OBReleaseVersion": "3.1.0",
+   "python": "3.12.14",
+   "prefix": "/home/mushakibbb/miniconda3/envs/dn014-bdecl"
+  },
+  "dn014-bcand": {
+   "obabel": "/home/mushakibbb/miniconda3/envs/dn014-bcand/bin/obabel",
+   "obabel_sha256": "b4a260e06518f3b2acf9e2662991bc00579901f9cbd71c282fc8793234c7ee00",
+   "obabel_V": "Open Babel 3.2.1 -- Aug 19 2026 -- 17:02:47",
+   "OBReleaseVersion": "3.2.1",
+   "python": "3.12.14",
+   "prefix": "/home/mushakibbb/miniconda3/envs/dn014-bcand"
+  }
+ },
+ "validity": {
+  "positive_control": {
+   "dn014-bdecl": {
+    "n_atoms": 13,
+    "net_charge": 1
+   },
+   "dn014-bcand": {
+    "n_atoms": 14,
+    "net_charge": 0
+   },
+   "reproduced": true
+  },
+  "versions_ok": true,
+  "manifest_hashes": "verified in run_obabel_build.py (a mismatch aborts the run)",
+  "valid": true
+ },
+ "S1": {
+  "n": 627,
+  "counts": {
+   "concordant": 560,
+   "discordant": 67,
+   "crash_both": 0,
+   "crash_asymmetric": 0
+  },
+  "kekule_only_among_concordant": 12,
+  "discordant_rate": 0.10685805422647528,
+  "cp95_upper": 0.13371498073702842,
+  "criterion_1_pass": false,
+  "by_cohort": {
+   "valF/": {
+    "concordant": 445,
+    "discordant": 67,
+    "crash_both": 0,
+    "crash_asymmetric": 0
+   },
+   "valG/": {
+    "concordant": 115,
+    "discordant": 0,
+    "crash_both": 0,
+    "crash_asymmetric": 0
+   }
+  },
+  "discordant": {
+   "valF/1HQ2_PH2": [
+    "C@(-8.35, 8.309, 19.918): H 2->1",
+    "N@(-9.913, 9.531, 16.981): H 0->1",
+    "N@(-10.76, 10.085, 14.925): H 2->1",
+    "C@(-8.445, 7.773, 17.143): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/1HVY_D16": [
+    "N@(66.978, 39.892, 23.33): H 0->1",
+    "N@(67.433, 39.962, 25.644): H 1->0"
+   ],
+   "valF/1IA1_TQ3": [
+    "C@(8.54, 34.628, 18.216): H 1->0",
+    "N@(6.58, 36.22, 19.331): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/1OPK_P16": [
+    "C@(46.242, 18.092, 17.788): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1PMN_984": [
+    "C@(19.962, 7.222, 33.017): H 2->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1T46_STI": [
+    "C@(29.657, 25.542, 45.479): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1T9B_1CS": [
+    "C@(-5.702, 53.962, 122.743): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1U4D_DBQ": [
+    "C@(55.914, 17.281, 40.835): H 0->1",
+    "N@(53.333, 16.837, 43.501): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/1UNL_RRC": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1V0P_PVB": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/1V48_HA1": [
+    "N@(74.18, 49.912, 48.854): H 0->1",
+    "N@(74.486, 47.515, 49.27): H 1->0"
+   ],
+   "valF/1YWR_LI9": [
+    "C@(3.229, 2.809, 20.514): H 2->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/2BR1_PFP": [
+    "C@(16.197, -1.806, 9.929): H 1->0",
+    "C@(14.279, 0.038, 9.47): H 2->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/5SAK_ZRY": [
+    "N@(29.277, 3.63, 58.924): H 1->2",
+    "C@(25.744, 3.677, 59.357): H 0->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/5SB2_1K2": [
+    "C@(-18.098, -1.837, -1.326): H 1->2",
+    "C@(-16.766, -2.173, -1.57): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/5SD5_HWI": [
+    "N@(9.599, 5.968, 14.839): H 1->0",
+    "N@(10.678, 4.539, 13.407): H 1->2",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/6VS3_R6V": [
+    "C@(56.955, -25.176, -11.766): H 2->1",
+    "N@(56.335, -21.426, -11.851): H 0->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/6WTN_RXT": [
+    "C@(19.528, 12.366, 11.967): H 2->1",
+    "N@(18.979, 13.116, 13.961): H 0->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/6YT6_PKE": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/6ZCY_QF8": [
+    "C@(5.522, -0.858, 16.3): H 2->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7AS1_21G": [
+    "C@(-3.609, 8.447, 0.868): H 0->1",
+    "C@(-4.679, 7.53, 0.945): H 2->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7B0E_C2E": [
+    "N@(-21.713, -23.149, 6.494): H 0->1",
+    "N@(-23.834, -24.317, 6.221): H 1->0",
+    "N@(-23.291, -21.728, -6.708): H 0->1",
+    "N@(-24.326, -23.9, -6.324): H 1->0"
+   ],
+   "valF/7BJJ_TVW": [
+    "C@(3.813, -2.549, 20.144): H 2->1",
+    "N@(3.753, -3.717, 19.475): H 0->1",
+    "C@(5.96, -3.337, 18.734): H 1->0",
+    "N@(7.144, -1.552, 19.178): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7BTT_F8R": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7C0U_FGO": [
+    "N@(41.855, 10.631, 49.325): H 0->1",
+    "N@(42.685, 9.491, 47.427): H 1->0"
+   ],
+   "valF/7C3U_AZG": [
+    "C@(32.363, 39.428, 27.069): H 0->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7D6O_MTE": [
+    "N@(64.186, -22.647, 50.617): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7D8Q_GZF": [
+    "N@(-37.165, -10.064, 22.252): H 0->1",
+    "N@(-36.691, -7.856, 21.531): H 1->0"
+   ],
+   "valF/7F5D_EUO": [
+    "C@(5.637, -5.03, 30.682): H 2->1",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7K41_VUA": [
+    "C@(-8.755, -11.629, 10.207): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7KP6_WTP": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7LJN_GTP": [
+    "N@(-66.978, 11.842, -29.287): H 0->1",
+    "N@(-67.212, 12.17, -26.935): H 1->0"
+   ],
+   "valF/7MEU_MGP": [
+    "N@(-17.487, 11.476, 48.772): H 0->1",
+    "N@(-15.668, 12.056, 47.466): H 1->0"
+   ],
+   "valF/7MGT_ZD4": [
+    "C@(34.312, 33.452, 20.499): H 1->0",
+    "N@(35.461, 35.877, 20.258): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7MYU_ZR7": [
+    "C@(16.327, 54.347, 86.713): H 2->1",
+    "N@(17.228, 56.358, 88.448): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7NA4_1I9": [
+    "N@(-10.868, 10.056, -6.412): H 0->1",
+    "N@(-8.78, 9.759, -6.875): H 1->0"
+   ],
+   "valF/7NR6_UO8": [
+    "N@(51.736, 62.232, 287.849): H 0->1",
+    "N@(52.178, 59.901, 287.894): H 1->0"
+   ],
+   "valF/7NR8_UOE": [
+    "C@(9.695, 7.464, 44.399): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7OCB_V88": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7ODX_DGP": [
+    "N@(-38.931, 28.112, 8.215): H 0->1",
+    "N@(-39.955, 29.301, 10.014): H 1->0"
+   ],
+   "valF/7OMJ_GCP": [
+    "N@(3.075, -5.418, 17.618): H 0->1",
+    "N@(2.343, -7.639, 17.992): H 1->0"
+   ],
+   "valF/7OP9_06K": [
+    "N@(-84.14, -28.45, -33.1): H 0->1",
+    "N@(-83.215, -28.861, -36.421): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7Q2B_M6H": [
+    "C@(-28.082, -13.722, 15.35): H 1->2",
+    "N@(-29.126, -12.929, 15.538): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7QGP_DJ8": [
+    "N@(-20.668, 1.234, 11.257): H 0->1",
+    "N@(-22.176, 2.237, 12.624): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7QHL_D5P": [
+    "N@(23.254, -15.486, 37.279): H 0->1",
+    "N@(21.241, -12.703, 35.96): H 1->0",
+    "N@(23.349, -15.231, 34.859): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7R9N_F97": [
+    "C@(-39.754, -115.006, 224.843): H 2->1",
+    "C@(-40.647, -117.327, 226.014): H 2->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7REE_4LY": [
+    "C@(11.856, -20.646, 6.019): H 1->2",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7RPZ_6IC": [
+    "C@(3.695, 3.928, -23.529): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7S9H_7PP": [
+    "C@(33.875, 9.838, -26.298): H 1->0",
+    "N@(33.414, 11.131, -24.031): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7SCW_GSP": [
+    "N@(35.127, 23.934, -3.423): H 0->1",
+    "N@(32.894, 24.715, -2.87): H 1->0"
+   ],
+   "valF/7T2I_E9F": [
+    "C@(-131.168, -172.08, 112.615): H 2->1",
+    "C@(-131.715, -172.365, 113.9): H 0->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7TH4_FFO": [
+    "N@(25.014, 5.034, 6.604): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7TSF_H4B": [
+    "N@(8.914, 1.958, 31.995): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7ULC_56B": [
+    "N@(69.525, 14.135, 68.951): H 0->1",
+    "N@(68.689, 15.916, 70.286): H 1->0"
+   ],
+   "valF/7UP3_NZ0": [
+    "N@(-6.604, 5.342, -10.522): H 0->1",
+    "N@(-5.077, 5.238, -12.024): H 1->0"
+   ],
+   "valF/7UYB_OK0": [
+    "N@(-21.494, -10.361, -8.926): H 0->1",
+    "N@(-21.917, -9.672, -9.999): H 1->0"
+   ],
+   "valF/7VBU_6I4": [
+    "C@(32.937, 35.752, 61.512): H 0->1",
+    "N@(33.388, 36.902, 60.947): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7W05_GMP": [
+    "N@(2.145, 7.535, -9.883): H 0->1",
+    "N@(0.694, 7.161, -11.844): H 1->0"
+   ],
+   "valF/7X5N_5M5": [
+    "C@(82.771, 51.853, 55.387): H 1->0",
+    "C@(84.004, 52.304, 56.102): H 0->1",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/7Z7F_IF3": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/7ZL5_IWE": [
+    "N@(-14.586, 34.622, 46.646): H 0->1",
+    "N@(-16.572, 35.338, 46.618): H 1->0"
+   ],
+   "valF/8AEU_M0L": [
+    "N@(31.32, 4.203, 15.588): H 1->0",
+    "C@(30.415, 4.486, 14.732): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/8BOM_QU6": [
+    "N@(-78.87, -19.276, 84.866): H 1->0",
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/8C7Y_TXV": [
+    "C@(-10.836, 87.041, 15.249): H 1->0",
+    "C@(-10.133, 88.414, 16.88): H 1->2",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/8EAD_UY0": [
+    "bond orders differ (raw; sanitize failed in a build)"
+   ],
+   "valF/8EXL_799": [
+    "C@(-15.646, 10.387, 26.355): H 1->0",
+    "N@(-16.494, 8.46, 25.739): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ],
+   "valF/8FLV_ZB9": [
+    "C@(-15.09, 6.058, -18.534): H 0->1",
+    "C@(-16.043, 5.79, -17.513): H 1->0",
+    "bond orders differ (aromaticity-perceived)"
+   ]
+  },
+  "crash_asymmetric": {}
+ },
+ "S2_S3": {
+  "records": {
+   "S2:cid3152_ligand.mol2": "concordant",
+   "S2:multi_record.mol2": "concordant",
+   "S2:single_record.mol2": "concordant",
+   "S3:receptor_to_mol2": "concordant",
+   "S3:reference_probe_d": "concordant",
+   "S3:reference_to_sd": "concordant"
+  },
+  "discordant": 0,
+  "criterion_2_pass": true
+ },
+ "C4_summary": {
+  "n_all": 115,
+  "n_evaluable": 108,
+  "evaluable_108": {
+   "dn014-bdecl": {
+    "net_charge_differs_from_ccd": 51,
+    "crash": 0
+   },
+   "dn014-bcand": {
+    "net_charge_differs_from_ccd": 51,
+    "crash": 0
+   },
+   "builds_disagree_on_net_charge": 0
+  },
+  "all_115": {
+   "dn014-bdecl": {
+    "net_charge_differs_from_ccd": 56,
+    "crash": 0
+   },
+   "dn014-bcand": {
+    "net_charge_differs_from_ccd": 56,
+    "crash": 0
+   },
+   "builds_disagree_on_net_charge": 0
+  },
+  "reproduction_check": {
+   "EV-BENCH-231_recorded": "51 of 108 differ from the CCD net charge under 3.2.1",
+   "this_run_3_2_1": 51
+  }
+ }
+}

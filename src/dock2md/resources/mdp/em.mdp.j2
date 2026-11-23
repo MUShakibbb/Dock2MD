@@ -1,0 +1,15 @@
+; Dock2MD-generated: energy minimization
+integrator              = steep
+emtol                   = {emtol}
+emstep                  = 0.01
+nsteps                  = {em_nsteps}
+nstlist                 = 10
+cutoff-scheme           = Verlet
+vdwtype                 = Cut-off
+vdw-modifier            = {vdw_modifier}
+rvdw                    = {cutoff_nm}
+coulombtype             = PME
+rcoulomb                = {cutoff_nm}
+DispCorr                = {dispersion_correction}
+pbc                     = xyz
+{rvdw_switch_line}

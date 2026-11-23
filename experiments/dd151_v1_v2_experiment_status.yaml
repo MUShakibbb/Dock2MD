@@ -1,0 +1,207 @@
+VAL-002_v1_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-10T01:34:58+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v1_replica_04.yaml.attempt1.log
+VAL-002_v2_replica_01:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-11T05:39:49+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v2_replica_01.yaml.attempt1.log
+VAL-002_v2_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-11T14:14:29+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v2_replica_02.yaml.attempt1.log
+VAL-002_v2_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-11T22:38:50+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v2_replica_03.yaml.attempt1.log
+VAL-002_v2_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-12T06:30:57+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v2_replica_04.yaml.attempt1.log
+VAL-002_v2_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-12T14:29:44+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-002_3HTB_JZ4/dd151_v2_replica_05.yaml.attempt1.log
+VAL-013_v1_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-13T05:55:46+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v1_replica_04.yaml.attempt1.log
+VAL-013_v2_replica_01:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-13T16:32:17+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v2_replica_01.yaml.attempt1.log
+VAL-013_v2_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-14T04:13:53+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v2_replica_02.yaml.attempt1.log
+VAL-013_v2_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-14T14:14:36+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v2_replica_03.yaml.attempt1.log
+VAL-013_v2_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-14T23:39:12+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v2_replica_04.yaml.attempt1.log
+VAL-013_v2_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T08:47:47+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-013_1MRQ/dd151_v2_replica_05.yaml.attempt1.log
+VAL-004_v1_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T11:19:31+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v1_replica_02.yaml.attempt1.log
+VAL-004_v1_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T13:50:56+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v1_replica_03.yaml.attempt1.log
+VAL-004_v1_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T16:16:11+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v1_replica_04.yaml.attempt1.log
+VAL-004_v1_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T18:38:45+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v1_replica_05.yaml.attempt1.log
+VAL-004_v2_replica_01:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-15T23:45:57+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v2_replica_01.yaml.attempt1.log
+VAL-004_v2_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-16T07:23:14+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v2_replica_02.yaml.attempt1.log
+VAL-004_v2_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-16T12:47:51+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v2_replica_03.yaml.attempt1.log
+VAL-004_v2_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-16T18:11:16+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v2_replica_04.yaml.attempt1.log
+VAL-004_v2_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-16T23:30:27+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-004_1RA2/dd151_v2_replica_05.yaml.attempt1.log
+VAL-005_v1_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-17T02:42:08+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v1_replica_02.yaml.attempt1.log
+VAL-005_v1_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-17T05:50:08+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v1_replica_03.yaml.attempt1.log
+VAL-005_v1_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-17T10:41:31+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v1_replica_04.yaml.attempt1.log
+VAL-005_v1_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-17T14:28:17+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v1_replica_05.yaml.attempt1.log
+VAL-005_v2_replica_01:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-17T21:30:03+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v2_replica_01.yaml.attempt1.log
+VAL-005_v2_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-18T04:28:44+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v2_replica_02.yaml.attempt1.log
+VAL-005_v2_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-18T13:22:46+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v2_replica_03.yaml.attempt1.log
+VAL-005_v2_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-18T20:28:15+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v2_replica_04.yaml.attempt1.log
+VAL-005_v2_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-19T03:28:19+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-005_1CIL/dd151_v2_replica_05.yaml.attempt1.log
+VAL-010_v1_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-19T09:33:47+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v1_replica_02.yaml.attempt1.log
+VAL-010_v1_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-19T18:59:21+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v1_replica_03.yaml.attempt1.log
+VAL-010_v1_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-20T02:06:59+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v1_replica_04.yaml.attempt1.log
+VAL-010_v1_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-20T10:50:56+06:00'
+  log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v1_replica_05.yaml.attempt1.log
+VAL-010_v2_replica_01:
+  outcome: completed
+  attempts: 2
+  completed_at: '2026-08-26T08:23:14+00:00'
+  note: 'First 2 attempts (2026-08-20) failed under the pre-amendment protocol (density_relax
+    LINCS blow-up, DD-157 addendum). This completion is a fresh, unresumed run under
+    the refcoord-scaling=com amendment (DD-157, authorized 2026-08-26), executed via
+    a direct `dock2md md run` invocation on the GPU VM (md-runner, GROMACS 2026.3+CUDA)
+    rather than through this driver -- registered here manually since the driver did
+    not orchestrate it. Verified: all 8 stages `Finished mdrun`, zero LINCS warnings,
+    refcoord-scaling present in exactly the 4 authorized stages. See docs/DESIGN_DECISIONS.md''s
+    DD-157 addendum.
+
+    '
+  first_log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v2_replica_01.yaml.attempt1.log
+  retry_log: /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/dd151_v2_replica_01_retry1.yaml.attempt2.log
+  vm_run_log: /mnt/data/smoke_test.log (on md-runner VM)
+VAL-010_v2_replica_02:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-26T10:19:00+00:00'
+  log: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_02.yaml.attempt1.log
+VAL-010_v2_replica_03:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-26T10:50:24+00:00'
+  log: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_03.yaml.attempt1.log
+VAL-010_v2_replica_04:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-26T11:22:20+00:00'
+  log: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_04.yaml.attempt1.log
+VAL-010_v2_replica_05:
+  outcome: completed
+  attempts: 1
+  completed_at: '2026-08-26T11:53:46+00:00'
+  log: /mnt/data/dock2md-repo/experiments/VAL-010_4EY7/dd151_v2_replica_05.yaml.attempt1.log

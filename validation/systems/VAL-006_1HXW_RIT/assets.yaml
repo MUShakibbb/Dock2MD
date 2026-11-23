@@ -1,0 +1,130 @@
+# VAL-006 — HIV-1 protease homodimer + ritonavir
+#
+# The multi-chain system. Every corpus system before this one presented
+# O3 with a single chain, so `chain_ids` was a one-element tuple and
+# `sequence_by_chain` a one-key dictionary on every branch — which
+# means a defect that dropped a chain, reordered chains, or merged two
+# chains' sequences could not have been detected by anything in the
+# corpus. 1HXW is a homodimer with chains A and B, and the ligand binds
+# at the interface between them.
+#
+# `NormalizedTopology` stores sequence PER CHAIN rather than
+# concatenated precisely so a chain-ordering difference is
+# distinguishable from a residue difference. Until this system, that
+# distinction had never been exercised.
+
+asset_schema_version: "1.1.0"
+system: VAL-006
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: B
+    resname: RIT
+    resnum: 301
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "b2ea1c4b8a9397982345bdda3603bebc6b7a8e73e70236ba1636f6d2fe1ce625"
+    location:
+      in_repo:
+        path: inputs/1HXW.pdb
+        bytes: 214326
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1HXW"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1HXW.pdb https://files.rcsb.org/download/1HXW.pdb"
+    notes: >
+      The deposit unmodified: two protein chains, 300 waters, and one
+      copy of ritonavir. Automatic detection resolves the ligand
+      without help (B:RIT:301), so unlike VAL-004 this system declares
+      no `ligand_selector` and therefore exercises detection as well as
+      everything downstream of it.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "3a7cefd9f017af1a43b2f89e7fcfde9202b145846f0479728cfd59d56f2e0c96"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 154386
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1HXW both chains + RIT, waters removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk 'function resn(){r=substr($0,18,3); gsub(/ /,"",r); return r}
+        /^CRYST1/ || /^ATOM  / || /^TER/ || /^END/ || (/^HETATM/ && resn()=="RIT")'
+        inputs/1HXW.pdb > inputs/complex_generic.pdb
+    notes: >
+      Both chains are kept, and the `TER` records between them with
+      them. A "cleaned complex" that silently concatenated the two
+      chains would still contain every atom while describing a
+      different molecule, which is exactly the failure O3's per-chain
+      sequence storage exists to catch.
+
+  - id: docked_smina
+    role: docking_output
+    format: sdf
+    sha256: "ddc8517b3c8cc36c8c447b2574e4d0ced71211414fa5b4a6b6cbbe90b7885f6a"
+    location:
+      in_repo:
+        path: inputs/docked_smina.sdf
+        bytes: 24766
+    entry_points: [EP-3]
+    provenance:
+      source: generated
+      identifier: "smina 2020.12.10 (AutoDock Vina 1.1.2), 5 modes"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        smina -r <1HXW protein, both chains> -l reference/RIT_ideal.sdf
+        --autobox_ligand <RIT HETATM records> --autobox_add 4
+        --seed 42 --exhaustiveness 8 --num_modes 5 --cpu 1
+        -o inputs/docked_smina.sdf
+    notes: >
+      Top pose −10.4 kcal/mol. By far the most expensive fixture in the
+      corpus to regenerate — around eleven minutes against six seconds
+      for JZ4 — because ritonavir has 50 heavy atoms and roughly
+      fourteen rotatable bonds, and `--cpu 1` forbids the parallelism
+      that would hide it. The single thread is not negotiable: it is
+      what makes the output byte-identical at a fixed seed, and a
+      fixture that cannot be regenerated exactly is a frozen artifact
+      rather than a cached run.
+
+      The docking receptor spans BOTH chains. Ritonavir binds in the
+      homodimer's interface cavity, so a single-chain receptor would
+      present half a binding site.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "694c49d6cc9ff005228043740f85e069dc5810cb67882d686a640548a7e23671"
+    location:
+      in_repo:
+        path: reference/RIT_ideal.sdf
+        bytes: 6799
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "RIT"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/RIT_ideal.sdf https://files.rcsb.org/ligands/download/RIT_ideal.sdf"
+    notes: >
+      Ritonavir: 50 heavy atoms and four stereocentres, the largest and
+      most flexible ligand in the corpus by a wide margin — JZ4 has 10
+      atoms and no stereocentre, ETS has 19 and two. Recovering all four
+      centres through a PDB round trip, which carries no stereo
+      information of its own, is the strongest chemistry claim the
+      corpus makes.

@@ -1,0 +1,48 @@
+# =====================================================================
+# Dock2MD execution profile -- LOCAL
+#
+# Run:  dock2md run --config workflow.yaml --execution execution_local.yaml
+#
+# An execution profile says WHERE and HOW a run happens. It contains no
+# scientific parameters at all -- receptor, ligands, docking settings,
+# force field and analysis all stay in the workflow file, which never
+# needs to know this file exists.
+#
+# You do not need this file to run locally. A bare
+#
+#     dock2md run --config workflow.yaml
+#
+# already uses exactly the settings below. The file is useful when you
+# want to change one of them -- most often `--detach`, to keep a long
+# run alive after you close the terminal.
+# =====================================================================
+
+meta:
+  schema_version: 1            # set by Dock2MD -- leave it alone
+
+# local  -- run on this machine (the default)
+# ssh    -- run on another machine; see execution_remote_ssh.yaml
+backend: local
+
+# Nothing here is a resource REQUEST -- a local run takes what it takes.
+# To cap threads, set them in the environment below rather than asking a
+# scheduler that is not there. (A `resources:` block without a scheduler
+# is refused, precisely so a walltime you expect to be honoured never
+# silently isn't.)
+# [OFF] environment:
+#   conda_env: dock2md
+#   prelude: |
+#     export OMP_NUM_THREADS=8
+
+# How much narration you get while the run is watched. `stream_logs`
+# only matters for a detached run -- an attached one is already
+# printing to your terminal.
+# [OFF] monitor:
+#   poll_interval: 5           # seconds between checks (detached runs)
+#   stream_logs: true
+
+# keep    -- leave everything where it is (the default)
+# remove  -- delete the workspace afterwards. Never applies locally:
+#            the "workspace" is your own project directory, and Dock2MD
+#            removes only a directory a dispatch itself created.
+cleanup: keep

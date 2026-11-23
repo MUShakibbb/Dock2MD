@@ -1,0 +1,17 @@
+########## VAL-003_1IEP  2026-08-03T19:01:53+06:00
+VAL-003_1IEP OK 2026-08-03T22:01:52+06:00
+########## VAL-004_1RA2  2026-08-03T22:01:52+06:00
+VAL-004_1RA2 OK 2026-08-03T23:43:00+06:00
+########## VAL-005_1CIL  2026-08-03T23:43:00+06:00
+VAL-005_1CIL OK 2026-08-04T01:51:31+06:00
+########## VAL-006_1HXW  2026-08-04T01:51:31+06:00
+VAL-006_1HXW OK 2026-08-04T04:21:44+06:00
+########## VAL-007_3HTB_charmm_gui  2026-08-04T04:21:44+06:00
+VAL-007_3HTB_charmm_gui FAILED (exit 1) 2026-08-04T04:21:45+06:00
+[1/6] Loading docked ligand pose...
+[04:21:45] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (CHARMM)...
+[2/6] Ligand parameterization (CHARMM)... failed (0.1s)
+ERROR: Dock2MD failed: 'cgenff_charmm2gmx.py' was not found on PATH. Pass an explicit binary path override (e.g. --cgenff_charmm2gmx.py-bin), activate the conda environment that provides it, or install it -- see docs/INSTALL.md for how Dock2MD's own external tool dependencies are obtained (never bundled/vendored by Dock2MD itself, same policy for every one of them).
+########## CORPUS DONE 2026-08-04T04:21:45+06:00

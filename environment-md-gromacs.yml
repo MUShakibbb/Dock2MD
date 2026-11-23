@@ -1,0 +1,38 @@
+# DD-159 `md-gromacs` profile: GROMACS simulation (external binary --
+# install GROMACS itself separately, see docs/INSTALL.md) plus the
+# shared MDAnalysis/PLIP trajectory-analysis stack md_run_orchestrator.py
+# uses identically for both simulation engines. Excludes Meeko/OpenPyXL/
+# gemmi (docking-only, per DD-159 source trace) and OpenMM/
+# OpenMMForceFields/ParmEd (OpenMM-only). Note: scipy is also required
+# by clustering in MD profiles (see pyproject md-gromacs/md-openmm extras).
+#
+# ACPYPE/AmberTools (GAFF2) and OpenFF-Toolkit/OpenFF-Interchange are
+# included here even though DD-159 marks them "as selected" rather than
+# universal: `OpenFFBackend.to_gromacs_topology`/`ACPYPEBackend`'s own
+# GROMACS export path (confirmed directly against openff_backend.py)
+# both produce real GROMACS `.top`/`.gro` output, so either force-field
+# family is usable with this profile without a second environment.
+# CGenFF tooling (the `cgenff` extra's networkx/numpy in pyproject.toml,
+# plus the external cgenff_charmm2gmx script) remains a separate,
+# explicit opt-in -- not bundled here -- per DD-159's "as selected" rule.
+#
+# Then install Dock2MD with: pip install -e ".[md-gromacs]"
+name: dock2md-md-gromacs
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  - pyyaml>=6.0
+  # DD-245: PLIP and Open Babel come from conda ONLY -- no pip extra
+  # declares them, so the pip install above never replaces these.
+  - plip=3.0.0
+  - openbabel=3.1.1
+  - acpype=2023.10.27
+  - ambertools=24.8
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - pip
+  - pip:
+      - MDAnalysis==2.10.0

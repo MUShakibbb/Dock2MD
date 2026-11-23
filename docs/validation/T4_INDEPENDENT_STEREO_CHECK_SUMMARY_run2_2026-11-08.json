@@ -1,0 +1,5695 @@
+{
+ "provenance": {
+  "tree_sha_of_scripts": "1b4054539ad76d089505f8ea26d7e9719f751377",
+  "python": "3.12.13",
+  "rdkit": "2026.03.6",
+  "posebusters": "0.6.5",
+  "openbabel": "Open Babel 3.1.0 -- Nov 30 2023 -- 20:44:30",
+  "obabel_path": "/home/mushakibbb/miniconda3/envs/dock2md/bin/obabel",
+  "script_sha256": {
+   "run_t4.py": "76578330629d2931181bb62992934a3bff615c5719df7ec41ec522bd4bddee8a",
+   "stereo_routes.py": "2152f92ccaacb4e3a464e669ed0dd46e420d4edc3f86dd0937dc5c0aebcf47f0"
+  },
+  "manifest_sha256": {
+   "registry": "2a8e0b9aa47a40cad00f958638eae34e2dc6fab321c7404e24a0becd0ec2521d",
+   "popc": "6fe14ac33749466731e717900f71ca27bb6ef6ded68c3ab7b7d49bd87be5f197"
+  },
+  "report_sha256": {
+   "registry_rerun_dd242": "ffa7da4cfbc407971bd091c37c40cd35c25e2ef055bb90cb72494f725d6ca9ae",
+   "popc_report": "32f0b363c0316dcbf6af6897d827e8ba8522f52af3951f6f9f6d914857b6caf6"
+  },
+  "gated_builds_json_sha256": "b49d526f4f65ac17524553687fbcc3253d7d07c69092ddaca1025e778b983ac4",
+  "wall_s": 173.2,
+  "n_jobs": 610,
+  "n_results": 610,
+  "worker_errors": []
+ },
+ "summary": {
+  "registry/deposit": {
+   "n_subjects": 138,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "mapping_dependent": 108,
+       "same": 14,
+       "stereo_differs": 3
+      },
+      "flagged": 3,
+      "flagged_ci95": [
+       0.005,
+       0.0685
+      ],
+      "flagged_systems": [
+       "8SWQ_DIH",
+       "8TYV_I8P",
+       "9IH0_A1I43"
+      ]
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 12
+      },
+      "flagged": 12,
+      "flagged_ci95": [
+       0.7354,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "not_assessable": 2,
+       "same": 121,
+       "undetermined": 2
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "same": 121,
+       "undetermined": 4
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "route_error": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    }
+   }
+  },
+  "registry/tagbased_pdb": {
+   "n_subjects": 138,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "mapping_dependent": 109,
+       "same": 14,
+       "stereo_differs": 2
+      },
+      "flagged": 2,
+      "flagged_ci95": [
+       0.0019,
+       0.0566
+      ],
+      "flagged_systems": [
+       "8SWQ_DIH",
+       "9IH0_A1I43"
+      ]
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 12
+      },
+      "flagged": 12,
+      "flagged_ci95": [
+       0.7354,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "not_assessable": 2,
+       "same": 121,
+       "undetermined": 2
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "same": 121,
+       "undetermined": 4
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "route_error": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    }
+   }
+  },
+  "registry/tagbased_sdf": {
+   "n_subjects": 138,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "mapping_dependent": 109,
+       "same": 14,
+       "stereo_differs": 2
+      },
+      "flagged": 2,
+      "flagged_ci95": [
+       0.0019,
+       0.0566
+      ],
+      "flagged_systems": [
+       "8SWQ_DIH",
+       "9IH0_A1I43"
+      ]
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 12
+      },
+      "flagged": 12,
+      "flagged_ci95": [
+       0.7354,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "not_assessable": 2,
+       "same": 121,
+       "undetermined": 2
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "not_assessable": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 125,
+      "verdicts": {
+       "same": 121,
+       "undetermined": 4
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.0291
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 12,
+      "verdicts": {
+       "stereo_differs": 11,
+       "undetermined": 1
+      },
+      "flagged": 11,
+      "flagged_ci95": [
+       0.6152,
+       0.9979
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 1,
+      "verdicts": {
+       "route_error": 1
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.975
+      ],
+      "flagged_systems": []
+     }
+    }
+   }
+  },
+  "registry/gated_pdb": {
+   "n_subjects": 117,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 117,
+      "verdicts": {
+       "mapping_dependent": 106,
+       "same": 10,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0002,
+       0.0467
+      ],
+      "flagged_systems": [
+       "9IH0_A1I43"
+      ]
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 117,
+      "verdicts": {
+       "same": 117
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.031
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 117,
+      "verdicts": {
+       "same": 117
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.031
+      ],
+      "flagged_systems": []
+     }
+    }
+   }
+  },
+  "popc/deposit": {
+   "n_subjects": 472,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "mapping_dependent": 20,
+       "same": 432,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9T48_4WZ"
+      ]
+     },
+     "crashed": {
+      "n": 3,
+      "verdicts": {
+       "same": 3
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.7076
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 6,
+      "verdicts": {
+       "stereo_differs": 6
+      },
+      "flagged": 6,
+      "flagged_ci95": [
+       0.5407,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 10,
+      "verdicts": {
+       "mapping_dependent": 1,
+       "same": 9
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.3085
+      ],
+      "flagged_systems": []
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "not_assessable": 3,
+       "same": 449,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9VMC_A1ESS"
+      ]
+     },
+     "crashed": {
+      "n": 3,
+      "verdicts": {
+       "same": 3
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.7076
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 6,
+      "verdicts": {
+       "stereo_differs": 6
+      },
+      "flagged": 6,
+      "flagged_ci95": [
+       0.5407,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 10,
+      "verdicts": {
+       "not_assessable": 2,
+       "same": 6,
+       "stereo_differs": 1,
+       "undetermined": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0025,
+       0.445
+      ],
+      "flagged_systems": [
+       "12YZ_GRG"
+      ]
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "same": 452,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9VMC_A1ESS"
+      ]
+     },
+     "crashed": {
+      "n": 3,
+      "verdicts": {
+       "same": 3
+      },
+      "flagged": 0,
+      "flagged_ci95": [
+       0.0,
+       0.7076
+      ],
+      "flagged_systems": []
+     },
+     "genuine": {
+      "n": 6,
+      "verdicts": {
+       "stereo_differs": 6
+      },
+      "flagged": 6,
+      "flagged_ci95": [
+       0.5407,
+       1.0
+      ],
+      "flagged_systems": null
+     },
+     "refused_other": {
+      "n": 10,
+      "verdicts": {
+       "route_error": 2,
+       "same": 6,
+       "stereo_differs": 1,
+       "undetermined": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0025,
+       0.445
+      ],
+      "flagged_systems": [
+       "12YZ_GRG"
+      ]
+     }
+    }
+   }
+  },
+  "popc/gated_pdb_frozen_pass": {
+   "n_subjects": 453,
+   "routes": {
+    "R1_rdkit": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "mapping_dependent": 20,
+       "same": 432,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9T48_4WZ"
+      ]
+     }
+    },
+    "R2_posebusters": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "not_assessable": 3,
+       "same": 449,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9VMC_A1ESS"
+      ]
+     }
+    },
+    "R3_openbabel": {
+     "completed": {
+      "n": 453,
+      "verdicts": {
+       "same": 452,
+       "stereo_differs": 1
+      },
+      "flagged": 1,
+      "flagged_ci95": [
+       0.0001,
+       0.0122
+      ],
+      "flagged_systems": [
+       "9VMC_A1ESS"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "named_cases": [
+  {
+   "system": "7FC7_COA",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8BRN_R9X",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8KGB_GST",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_ez_flip_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8WDQ_IPD",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8YP5_1FM",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_ambiguous",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error StereochemicalAmbiguityError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "undetermined",
+    "R3_openbabel": "undetermined",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "undetermined",
+    "R3_openbabel": "undetermined",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "undetermined",
+    "R3_openbabel": "undetermined",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9G97_LOP",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_ez_flip_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9IXR_CTJ",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9R08_FPS",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_ez_flip_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8JZG_SAM",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8RNN_PDN",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_ez_flip_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8T5W_E4Z",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "8VCW_SAM",
+   "population": "registry",
+   "decision": {
+    "dd242_rerun_f0": "refused_inversion_DD242",
+    "genuine_registry": true,
+    "current_gated_run": "refused_typed",
+    "current_gated_message": "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_pdb": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   },
+   "tagbased_sdf": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "36WN_GRG",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "consistent",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "43EA_LBH",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "discrepant",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9G4C_A1IIL",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "discrepant",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9M5F_36J",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "discrepant",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9RG1_A1IUB",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "discrepant",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  },
+  {
+   "system": "9VCM_UT3",
+   "population": "popc",
+   "decision": {
+    "frozen_status": "refused",
+    "frozen_why": "stereo_inversion",
+    "D": "DIFF",
+    "stratum": "discrepant",
+    "genuine_popc": true,
+    "phosphate_only_success": false
+   },
+   "deposit": {
+    "R1_rdkit": "stereo_differs",
+    "R2_posebusters": "stereo_differs",
+    "R3_openbabel": "stereo_differs",
+    "cap_hit": false
+   }
+  }
+ ],
+ "route_only_flags": [
+  {
+   "system": "8SWQ_DIH",
+   "subject": "deposit",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "N"
+   ],
+   "cause_class": "other"
+  },
+  {
+   "system": "8SWQ_DIH",
+   "subject": "tagbased_pdb",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "N"
+   ],
+   "cause_class": "other"
+  },
+  {
+   "system": "8SWQ_DIH",
+   "subject": "tagbased_sdf",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "N"
+   ],
+   "cause_class": "other"
+  },
+  {
+   "system": "8TYV_I8P",
+   "subject": "deposit",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9IH0_A1I43",
+   "subject": "deposit",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9IH0_A1I43",
+   "subject": "tagbased_pdb",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9IH0_A1I43",
+   "subject": "tagbased_sdf",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9IH0_A1I43",
+   "subject": "gated_pdb",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9T48_4WZ",
+   "subject": "deposit",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9T48_4WZ",
+   "subject": "gated_pdb_frozen_pass",
+   "routes_flagging": [
+    "R1_rdkit"
+   ],
+   "r1_differing_symbols": [
+    "P"
+   ],
+   "cause_class": "phosphorus_only"
+  },
+  {
+   "system": "9VMC_A1ESS",
+   "subject": "deposit",
+   "routes_flagging": [
+    "R2_posebusters",
+    "R3_openbabel"
+   ],
+   "r1_differing_symbols": null,
+   "cause_class": "no_r1_detail"
+  },
+  {
+   "system": "9VMC_A1ESS",
+   "subject": "gated_pdb_frozen_pass",
+   "routes_flagging": [
+    "R2_posebusters",
+    "R3_openbabel"
+   ],
+   "r1_differing_symbols": null,
+   "cause_class": "no_r1_detail"
+  }
+ ],
+ "other_cases_not_completed": {
+  "mapping_dependent_or_undetermined_or_error": [
+   {
+    "system": "7U9D_M2R",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7U9D_M2R",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7U9D_M2R",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7U9D_M2R",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7X4T_2KH",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7X4T_2KH",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7X4T_2KH",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7X4T_2KH",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XQL_GNP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XQL_GNP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XQL_GNP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XQL_GNP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XWV_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XWV_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XWV_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7XWV_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7Y9G_POP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7Y9G_POP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7Y9G_POP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7Y9G_POP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YDO_3PE",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YDO_3PE",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YDO_3PE",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YDO_3PE",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YKV_IXK",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YKV_IXK",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YKV_IXK",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YKV_IXK",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YW3_HQG",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YW3_HQG",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YW3_HQG",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7YW3_HQG",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7ZG5_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7ZG5_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7ZG5_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "7ZG5_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8A45_HTL",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8A45_HTL",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8A45_HTL",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8A45_HTL",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AK5_AR6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AK5_AR6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AK5_AR6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AK5_AR6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8APQ_OA9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8APQ_OA9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8APQ_OA9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8APQ_OA9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AQ3_6OU",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AQ3_6OU",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AQ3_6OU",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AQ3_6OU",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AVQ_UDX",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AVQ_UDX",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AVQ_UDX",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8AVQ_UDX",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8B6K_DCP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8B6K_DCP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8B6K_DCP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8B6K_DCP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BCR_AT9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BCR_AT9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BCR_AT9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BCR_AT9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BEO_TDK",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BEO_TDK",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BEO_TDK",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BQH_MGD",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BQH_MGD",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BQH_MGD",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BQH_MGD",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BR0_CH1",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BR0_CH1",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BR0_CH1",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8BR0_CH1",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8CIW_ZKK",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8CIW_ZKK",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8CIW_ZKK",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8CIW_ZKK",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8D0Q_6CK",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8D0Q_6CK",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8D0Q_6CK",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8D0Q_6CK",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DHU_91P",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DHU_91P",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DHU_91P",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DHU_91P",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DIO_91P",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DIO_91P",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DIO_91P",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DIO_91P",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMR_AR6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMR_AR6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMR_AR6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMR_AR6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMT_AR6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMT_AR6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMT_AR6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8DMT_AR6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ELF_XP4",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ELF_XP4",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ELF_XP4",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ELF_XP4",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8FV8_GTF",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8FV8_GTF",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8FV8_GTF",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8FV8_GTF",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G0U_YHQ",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G0U_YHQ",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G0U_YHQ",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G0U_YHQ",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G2L_NAJ",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G2L_NAJ",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G2L_NAJ",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8G2L_NAJ",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GB1_YWI",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GB1_YWI",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GB1_YWI",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GB1_YWI",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GR9_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GR9_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GR9_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8GR9_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H2J_4BW",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H2J_4BW",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H2J_4BW",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H2J_4BW",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H53_4AD",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H53_4AD",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H53_4AD",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8H53_4AD",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HAP_NA7",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HAP_NA7",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HAP_NA7",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HAP_NA7",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HRV_DUP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HRV_DUP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HRV_DUP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8HRV_DUP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8I3Y_SCA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8I3Y_SCA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8I3Y_SCA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8I3Y_SCA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IDW_AN2",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IDW_AN2",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IDW_AN2",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IDW_AN2",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ILD_DGT",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ILD_DGT",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ILD_DGT",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ILD_DGT",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IQD_DCP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IQD_DCP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IQD_DCP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IQD_DCP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IXV_RZO",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IXV_RZO",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IXV_RZO",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8IXV_RZO",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JE4_PIS",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JE4_PIS",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JE4_PIS",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JE4_PIS",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JGQ_UG3",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JGQ_UG3",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JGQ_UG3",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JGQ_UG3",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JRD_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JRD_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JRD_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8JRD_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8OOV_PAP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8OOV_PAP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8OOV_PAP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8OOV_PAP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ORV_VZ6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ORV_VZ6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ORV_VZ6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ORV_VZ6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P0O_GDU",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P0O_GDU",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P0O_GDU",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P8C_X5T",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P8C_X5T",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P8C_X5T",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8P8C_X5T",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8PIE_7QT",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8PIE_7QT",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8PIE_7QT",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8PIE_7QT",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q23_MYA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q23_MYA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q23_MYA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q23_MYA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q9W_GNP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q9W_GNP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q9W_GNP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8Q9W_GNP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QC7_CDM",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QC7_CDM",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QC7_CDM",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QC7_CDM",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QH7_AP0",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QH7_AP0",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QH7_AP0",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QH7_AP0",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QPL_F42",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QPL_F42",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QPL_F42",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QPL_F42",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QZI_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QZI_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QZI_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8QZI_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R2V_PTY",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R2V_PTY",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R2V_PTY",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R2V_PTY",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R2Z_XR9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R2Z_XR9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R2Z_XR9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R30_XR3",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R30_XR3",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R30_XR3",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "8R66_Y65",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R66_Y65",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R66_Y65",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R66_Y65",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R7O_YGC",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R7O_YGC",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R7O_YGC",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8R7O_YGC",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RDA_A1H1A",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RDA_A1H1A",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RDA_A1H1A",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPA_AP5",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPA_AP5",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPA_AP5",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPA_AP5",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPL_6R9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPL_6R9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPL_6R9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RPL_6R9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RSM_AR6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RSM_AR6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RSM_AR6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8RSM_AR6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S1T_4KX",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S1T_4KX",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S1T_4KX",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S1T_4KX",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S84_XG4",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S84_XG4",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S84_XG4",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8S84_XG4",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SCG_DGT",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SCG_DGT",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SCG_DGT",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SCG_DGT",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SU8_GNP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SU8_GNP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SU8_GNP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8SU8_GNP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8T5Y_CMP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8T5Y_CMP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8T5Y_CMP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8T5Y_CMP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8TYV_I8P",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8TYV_I8P",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8TYV_I8P",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V3N_A1AAG",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V3N_A1AAG",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V3N_A1AAG",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V3N_A1AAG",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V6S_YG8",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V6S_YG8",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V6S_YG8",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V6S_YG8",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V8M_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V8M_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V8M_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V8M_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V9I_A1AAN",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V9I_A1AAN",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V9I_A1AAN",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8V9I_A1AAN",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8VFD_A1ACD",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8VFD_A1ACD",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8VFD_A1ACD",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8VFD_A1ACD",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8W6P_YA4",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8W6P_YA4",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8W6P_YA4",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8W6P_YA4",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8WO2_WN9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8WO2_WN9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8WO2_WN9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8WO2_WN9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XJQ_PPS",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XJQ_PPS",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XJQ_PPS",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XJQ_PPS",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XOC_GDU",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XOC_GDU",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XOC_GDU",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8XOC_GDU",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8YE0_PIS",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8YE0_PIS",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8YE0_PIS",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8YE0_PIS",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZA7_AR6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZA7_AR6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZA7_AR6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZA7_AR6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZKA_A1L14",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZKA_A1L14",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZKA_A1L14",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZKA_A1L14",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZWR_UPF",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZWR_UPF",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZWR_UPF",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "8ZWR_UPF",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9B4Q_GNP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9B4Q_GNP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9B4Q_GNP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9B4Q_GNP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9BWL_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9BWL_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9BWL_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9BWL_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9CVA_A12",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9CVA_A12",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9CVA_A12",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9CVA_A12",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DBJ_A1A3G",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DBJ_A1A3G",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DBJ_A1A3G",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DBJ_A1A3G",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DDR_TTP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DDR_TTP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DDR_TTP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DDR_TTP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DQ7_6V0",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DQ7_6V0",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DQ7_6V0",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9DQ7_6V0",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E4W_4BW",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E4W_4BW",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E4W_4BW",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E4W_4BW",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EFN_PTY",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EFN_PTY",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EFN_PTY",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EFN_PTY",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EIB_Y65",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EIB_Y65",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EIB_Y65",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EIB_Y65",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EPN_AGS",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EPN_AGS",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EPN_AGS",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9EPN_AGS",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FOL_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FOL_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FOL_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FOL_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FPP_F42",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FPP_F42",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FPP_F42",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9FPP_F42",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9GJZ_AT9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9GJZ_AT9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9GJZ_AT9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9GJZ_AT9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HJG_A1IVH",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HJG_A1IVH",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HJG_A1IVH",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HJG_A1IVH",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQB_3E9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQB_3E9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQB_3E9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQB_3E9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQD_3E9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQD_3E9",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQD_3E9",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HQD_3E9",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HS1_0O2",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HS1_0O2",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HS1_0O2",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9HS1_0O2",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2O_MGT",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2O_MGT",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2O_MGT",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2O_MGT",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2U_SFC",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2U_SFC",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2U_SFC",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9I2U_SFC",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IAF_RFP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IAF_RFP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IAF_RFP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IBA_RFP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IBA_RFP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IBA_RFP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "undetermined",
+     "R3_openbabel": "undetermined"
+    }
+   },
+   {
+    "system": "9IGQ_6YY",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IGQ_6YY",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IGQ_6YY",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IGQ_6YY",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IOQ_A1AEP",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IOQ_A1AEP",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IOQ_A1AEP",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9IOQ_A1AEP",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9J6E_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9J6E_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9J6E_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9J6E_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9JHZ_CAA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9JHZ_CAA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9JHZ_CAA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9JHZ_CAA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9KN2_RDF",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9KN2_RDF",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9KN2_RDF",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9KN2_RDF",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MGS_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MGS_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MGS_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MGS_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NTN_COA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NTN_COA",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NTN_COA",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NTN_COA",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NWN_ZAN",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NWN_ZAN",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NWN_ZAN",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9NWN_ZAN",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9OMJ_GFB",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9OMJ_GFB",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9OMJ_GFB",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9OMJ_GFB",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RS2_A1JI6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RS2_A1JI6",
+    "subject": "tagbased_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RS2_A1JI6",
+    "subject": "tagbased_sdf",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RS2_A1JI6",
+    "subject": "gated_pdb",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "10LP_A1C6U",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "10LP_A1C6U",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "28JJ_A1JZ1",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "28JJ_A1JZ1",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "31LR_A1KC6",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "31LR_A1KC6",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "33CV_A1KN5",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "33CV_A1KN5",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E5B_A1BEK",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9E5B_A1BEK",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MAS_A1ENM",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MAS_A1ENM",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MB4_A1ENL",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MB4_A1ENL",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MW1_A1BTS",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9MW1_A1BTS",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9N2P_A1C8Z",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9N2P_A1C8Z",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9QS7_B4P",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9QS7_B4P",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9QZ6_A1JCA",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9QZ6_A1JCA",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RGS_3H9",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9RGS_3H9",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9SA5_LQ1",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9SA5_LQ1",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9SXI_A1JSF",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9SXI_A1JSF",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9T0G_F7E",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9T0G_F7E",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9TCB_DQV",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9TCB_DQV",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9TPH_A1JXR",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9TPH_A1JXR",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9U7Z_A1EOD",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9U7Z_A1EOD",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9UBE_A1EOX",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9UBE_A1EOX",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "same",
+     "R2_posebusters": "not_assessable",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9UC1_PX4",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9UC1_PX4",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9W5A_DUT",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9W5A_DUT",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9WRP_CAG",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9WRP_CAG",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9XUP_9BG",
+    "subject": "deposit",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   },
+   {
+    "system": "9XUP_9BG",
+    "subject": "gated_pdb_frozen_pass",
+    "verdicts": {
+     "R1_rdkit": "mapping_dependent",
+     "R2_posebusters": "same",
+     "R3_openbabel": "same"
+    }
+   }
+  ]
+ }
+}

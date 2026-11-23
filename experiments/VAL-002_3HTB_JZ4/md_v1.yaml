@@ -1,0 +1,48 @@
+# =====================================================================
+# VAL-002 -- T4 lysozyme L99A/M102Q + JZ4, original wwPDB deposit
+#
+# The other arm of the VAL-002/VAL-015 differential. Same crystal, same
+# experiment, same molecule as VAL-015, the ORIGINAL refinement of it.
+# VAL-015 is the PDB-REDO re-refinement; this is the baseline.
+#
+# Every protocol key here is held identical to VAL-015/md_v1.yaml on
+# purpose. A protocol difference would make any divergence between the
+# two runs unattributable -- this config MUST match VAL-015's for the
+# pair to mean anything. If one changes, both must change.
+#
+# Ligand detection is NOT overridden, matching VAL-015. `detect_ligand_residue`
+# resolves this file unaided to ('JZ4', 'A', 167) despite PO4 and BME.
+#
+# Protocol v1 frozen run. See md_basic.yaml for the full explanation of
+# every key; md_advanced.yaml for the complete schema reference.
+# =====================================================================
+
+complex: complex_generic.pdb        # 3HTB protein + JZ4; waters, PO4 and BME
+                                     # removed. Same filter VAL-015 uses, on purpose:
+                                     # identical derivation → attributable divergence.
+
+ligand:
+  identifier: JZ4                   # corpus ligand resname (propylphenol)
+                                     # No `resname:` override -- detection resolves
+                                     # unaided to JZ4 (chain A, residue 167) despite
+                                     # PO4 and BME in the full deposit. Mirrors VAL-015
+                                     # exactly.
+  reference: JZ4_ideal.sdf          # wwPDB CCD ideal SDF, byte-identical to VAL-015's
+                                     # copy: `0ca2e8...`. The chemistry reference is a
+                                     # property of the MOLECULE, and must measure the
+                                     # same graph as VAL-015 or the differential is
+                                     # broken from the start. C9H12O, neutral, 10 heavy
+                                     # atoms, no stereocentre -- DD-152 out of play.
+
+force_field:
+  family: GAFF2                     # GAFF2/ACPYPE -- same as VAL-015
+
+protocol:
+  temperature_k: 300.0              # same as VAL-015
+  production_length_ns: 1.0         # same as VAL-015
+
+output:
+  workspace: run_output_v1           # frozen Protocol v1 evidence
+
+execution:
+  resume: true                      # same as VAL-015

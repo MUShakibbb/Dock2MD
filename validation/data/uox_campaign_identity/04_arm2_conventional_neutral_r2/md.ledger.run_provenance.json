@@ -1,0 +1,44 @@
+{
+  "dock2md_version": "0.2.0",
+  "effective_config": {
+    "docked_complex_path": "/mnt/data/uox_production/04_arm2_conventional_neutral_r2/complex.pdb",
+    "force_field_family": "GAFF2",
+    "identifier": "LIG",
+    "mode": "complex",
+    "protocol": {
+      "constraints": "h-bonds",
+      "em_nsteps": 50000,
+      "npt_length_ps": 100.0,
+      "nvt_length_ps": 100.0,
+      "pcoupl": "c-rescale",
+      "pcoupltype": "isotropic",
+      "pressure_bar": 1.0,
+      "production_length_ns": 100.0,
+      "seed": 20260904,
+      "tcoupl": "v-rescale",
+      "temperature_k": 300.0,
+      "timestep_fs": 2.0,
+      "trajectory_interval_ps": 10.0,
+      "v2": {
+        "density_relax_length_ps": 500.0,
+        "opening_force_constant_kj_mol_nm2": 4000.0,
+        "restraint_release_ks": [
+          2000.0,
+          1000.0,
+          0.0
+        ],
+        "restraint_release_window_ps": 200.0,
+        "rmsd_tolerance_nm": [
+          0.2,
+          0.3
+        ],
+        "solvent_relax_length_ps": 250.0,
+        "stage_sequence": "6stage_canonical",
+        "thermalize_length_ps": 250.0
+      },
+      "version": "v1"
+    },
+    "receptor_path": null,
+    "reference_ligand_path": "/mnt/data/uox_production/04_arm2_conventional_neutral_r2/reference_ligand.sdf"
+  }
+}

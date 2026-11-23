@@ -1,0 +1,11 @@
+apo_protein {"first_passing": ["1LYZ", 2.0, 1, {}], "tried": 3, "n_hits": 40}
+selenomethionine {"first_passing": ["1MWR", 2.45, 6, {"MSE": 30, "CD": 4, "CL": 4}], "tried": 2, "n_hits": 40}
+glycoprotein {"first_passing": ["2BAT", 2.0, 4, {"NAG": 7, "BMA": 2, "MAN": 4, "NGK": 1, "FUL": 1, "SIA": 1, "CA": 1}], "tried": 4, "n_hits": 40}
+fes_cluster {"first_passing": ["1FD2", 1.9, 1, {"SF4": 1, "F3S": 1}], "tried": 1, "n_hits": 40}
+covalent_inhibitor {"first_passing": ["1CXA", 2.2, 1, {"IMD": 1, "HEC": 1}], "tried": 4, "n_hits": 40}
+phospho_residue {"first_passing": ["1QJA", 2.0, 8, {"SEP": 2}], "tried": 2, "n_hits": 40}
+Traceback (most recent call last):
+  File "/home/mushakibbb/Gromacs/claude/.claude/worktrees/t8-md-scope-probe/validation/md_scope_probe/candidate_search.py", line 90, in <module>
+    print(pid, f"{st.resolution:.2f}", st.info.get("_exptl.method", ""), len(st[0]), "chains", {k: v for k, v in c.items() if k not in gemmi_std and k != "HOH"}, "connections", len(st.connections), flush=True)
+                                       ^^^^^^^^^^^
+AttributeError: 'gemmi.InfoMap' object has no attribute 'get'

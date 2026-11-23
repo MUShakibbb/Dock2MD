@@ -1,0 +1,181 @@
+# VAL-002 — T4 lysozyme L99A/M102Q + JZ4 (2-propylphenol)
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-002's bytes are; validation/corpus.yaml says
+# what VAL-002 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-002 is the designated provenance-multiplication substrate
+# (framework §10): one molecule driven through every entry point, where
+# any chemical divergence between branches is a defect by construction.
+
+asset_schema_version: "1.0.0"
+system: VAL-002
+
+# The ground truth the three oracles compare branches against.
+#
+# Both reference assets are EXTERNAL and authoritative: the deposited
+# structure and the wwPDB Chemical Component Dictionary entry. Neither
+# is produced by Dock2MD, which is what makes them a reference rather
+# than a second opinion.
+#
+# `ligand` is stated explicitly, from the deposit, rather than found by
+# Dock2MD's own ligand detector. Detection is one of the things a
+# branch exercises (DD-104..DD-110 is an entire defect cluster in that
+# code); a reference that re-derived the ligand with the same detector
+# would move together with the branch under test and agree for the
+# wrong reason.
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: JZ4
+    resnum: 167
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "69c7b4776c588526160c587e14a36289f5f74b265cb0736fcbed47c4335adfa7"
+    location:
+      in_repo:
+        path: inputs/3HTB.pdb
+        bytes: 165078
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "3HTB"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/3HTB.pdb https://files.rcsb.org/download/3HTB.pdb"
+    notes: >
+      The deposit as distributed by RCSB, unmodified — waters, BME, two
+      phosphate ions and alternate locations all present. Deliberately
+      NOT a cleaned or re-exported copy: the corpus reference must be a
+      file whose history is fully known, and a viewer-exported PDB with
+      waters already stripped has an unrecorded preparation history of
+      exactly the kind DN-001 identifies as the real risk. Being messy
+      is a feature here — the waters and altlocs are what several entry
+      points have to survive.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "641d1a7d4c335ee086bba8ae8337408c577ddb2f13c1b818eb384619b999c8f4"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 111537
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "3HTB protein+JZ4, heteroatoms removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ && substr($0,18,3)=="JZ4")
+        || /^END/' inputs/3HTB.pdb > inputs/complex_generic.pdb
+    notes: >
+      The shape a user actually brings to `prepare-complex` or
+      `md run --complex`: protein plus the ligand as HETATM, with the
+      waters, BME and phosphate ions already removed. Derived from the
+      deposit by the recorded one-line filter, which is byte-for-byte
+      reproducible (VALIDATION_STRATEGY.md §4.2 — a fixture should be a
+      cache of a recorded operation, not an unreproducible one-off).
+      Alternate locations are deliberately kept: a real user's cleaned
+      complex has them, and stripping them here would make the fixture
+      easier than the input it stands for. This is the file for which
+      `select_ligand_lines`' HETATM convention was written, and EP-4 is
+      the branch that asserts the convention holds on it — the same
+      call applied to the raw deposit instead selects 244 heteroatoms
+      and builds JZ4 plus 234 waters.
+
+  - id: docked_smina
+    role: docking_output
+    format: sdf
+    sha256: "8b07fe10536206f171351a0891fe2a15c25e0fe1dc601a7877e6711c58852e8e"
+    location:
+      in_repo:
+        path: inputs/docked_smina.sdf
+        bytes: 5345
+    entry_points: [EP-3]
+    provenance:
+      source: generated
+      identifier: "smina 2020.12.10 (AutoDock Vina 1.1.2), 5 modes"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        smina -r <protein-only 3HTB> -l reference/JZ4_ideal.sdf
+        --autobox_ligand <JZ4 HETATM records> --autobox_add 4
+        --seed 42 --exhaustiveness 8 --num_modes 5 --cpu 1
+        -o inputs/docked_smina.sdf
+    notes: >
+      A real docking engine's real output, not a hand-written pose —
+      VALIDATION_STRATEGY.md §4.2 requires one real run per engine per
+      shape variant rather than a synthesized file. Top pose scores
+      −7.7 kcal/mol.
+
+      `--cpu 1` is load-bearing, not incidental: with it the output is
+      byte-identical across runs at a fixed seed, which is what makes
+      this a regenerable fixture rather than a frozen one. Multithreaded
+      search reorders floating-point accumulation and the reproducibility
+      is lost. Verified by running twice and comparing hashes.
+
+      smina writes the ligand with polar hydrogens only (11 atoms: 10
+      heavy plus the phenol OH), which is a third hydrogen convention
+      alongside the CCD's full complement and the restorer's none. EP-3
+      compares on the heavy-atom graph like every other branch; whether
+      hydrogen conventions deserve an oracle of their own is a separate
+      scientific question, deliberately not answered here.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "0ca2e8150f5b5bf27d8f06651d06faf94e6419f0ea7a85cc537ca518200f8b2e"
+    location:
+      in_repo:
+        path: reference/JZ4_ideal.sdf
+        bytes: 1574
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "JZ4"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/JZ4_ideal.sdf https://files.rcsb.org/ligands/download/JZ4_ideal.sdf"
+    notes: >
+      The authoritative bond orders, formal charges and stereo for JZ4
+      (framework Part VII: the CCD is the Regime II chemistry oracle).
+      Carries explicit hydrogens and idealized coordinates. Only its
+      GRAPH is authoritative — its coordinates are idealized, not the
+      bound pose, so it is never the O2 reference.
+
+  - id: charmm_gui_package
+    role: charmm_gui_package
+    format: directory
+    sha256: "de8e7bb5b1cb60b4b97bc8cb5323bd98b8b408677f48c19013609af9ba7d5e04"
+    location:
+      external:
+        uri: "not-yet-archived:VAL-002/charmm-gui-8539542692"
+        cache_name: "VAL-002_charmm_gui"
+        bytes: 38878577
+        note: >
+          A real CHARMM-GUI Solution Builder export for 3HTB+JZ4, 78
+          files and ~37 MB — out-of-repo by framework §18 on two
+          independent grounds: it exceeds the 500 KB in-repo ceiling,
+          and `charmm_gui_package` is one of the three roles refused
+          in-repo categorically. The hash is real, measured over the
+          package as it exists today, not a placeholder: a manifest is
+          worthless if its integrity field is invented. What is missing
+          is the ARCHIVE — the package has no DOI yet, so the loader
+          reports a release-readiness warning and treats the asset as
+          unavailable until a cache root supplies it. EP-5 is skipped
+          with that reason recorded.
+    entry_points: [EP-5]
+    provenance:
+      source: CHARMM-GUI
+      identifier: "charmm-gui-8539542692"
+      license: academic-use
+      regeneration_command: null

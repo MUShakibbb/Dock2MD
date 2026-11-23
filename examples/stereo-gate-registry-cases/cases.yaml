@@ -1,0 +1,22 @@
+# The 12 registry cases that the geometry gate (DD-242, DD-217) refuses, plus two controls.
+# Source of the 12: validation/data/reports/validation_f_discrepancy_registry_rerun_dd242.json
+# (EV-BENCH-228), the entries whose `f0_build` is refused_inversion_DD242, refused_ez_flip_DD242 or
+# refused_ambiguous. `kind` and `recorded` are copied from that file, not computed here.
+# Controls: the first two entries of validation/data/manifests/validation_f_population_b_discrepancies.yaml
+# (manifest order) whose recorded `f0_build` is `completed`.
+cases:
+  - {pdb: 7FC7, ccd: COA, kind: tetrahedral, recorded: "invert 3 stereo elements: C10, C11, C19"}
+  - {pdb: 8BRN, ccd: R9X, kind: tetrahedral, recorded: "invert 1 stereo element: C13"}
+  - {pdb: 8JZG, ccd: SAM, kind: tetrahedral, recorded: "invert 1 stereo element: S7"}
+  - {pdb: 8T5W, ccd: E4Z, kind: tetrahedral, recorded: "invert 1 stereo element: C27"}
+  - {pdb: 8VCW, ccd: SAM, kind: tetrahedral, recorded: "invert 1 stereo element: S7"}
+  - {pdb: 8WDQ, ccd: IPD, kind: tetrahedral, recorded: "invert 1 stereo element: C0"}
+  - {pdb: 9IXR, ccd: CTJ, kind: tetrahedral, recorded: "invert 1 stereo element: C8"}
+  - {pdb: 8KGB, ccd: GST, kind: double_bond, recorded: "invert 1 stereo element: C10=C11"}
+  - {pdb: 8RNN, ccd: PDN, kind: double_bond, recorded: "invert 1 stereo element: C19=C20"}
+  - {pdb: 9G97, ccd: LOP, kind: double_bond, recorded: "invert 1 stereo element: C22=C23"}
+  - {pdb: 9R08, ccd: FPS, kind: double_bond, recorded: "invert 1 stereo element: C7=C8"}
+  - {pdb: 8YP5, ccd: 1FM, kind: ambiguous, recorded: "2 declared stereo elements geometrically ambiguous"}
+controls:
+  - {pdb: 7U9D, ccd: M2R, kind: control, recorded: "completed"}
+  - {pdb: 7X4T, ccd: 2KH, kind: control, recorded: "completed"}

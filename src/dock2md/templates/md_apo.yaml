@@ -1,0 +1,165 @@
+# =====================================================================
+# Dock2MD APO MD WORKFLOW  --  PROTEIN ONLY
+#   no ligand      no docking pose      no ligand parameterization
+# =====================================================================
+#   dock2md md run md_apo.yaml
+# For questions the receptor alone answers: intrinsic stability,
+# flexibility, conformational behavior. Same real pipeline as
+# md_standard.yaml, with the ligand removed throughout.
+# Protein-ligand complex instead? md_standard.yaml.
+# Full option reference: docs/USAGE.md §8c. Rationale: docs/DESIGN_DECISIONS.md.
+#
+# `enabled: true/false` on the force fields below is the real switch --
+# exactly one must be enabled. The input has only one mode in apo runs, so
+# it needs none. Optional settings are shown as commented examples.
+
+
+# =====================================================================
+# ENGINE
+# =====================================================================
+engine: gromacs                     # gromacs | openmm
+
+# To switch to openmm you must ALSO delete `thermodynamics` from the
+# ANALYSIS list below -- it shells out to real GROMACS, so the run is
+# REFUSED at config load, not skipped silently. openmm also ignores
+# execution.gmx_bin/nt; md_standard.yaml's OPENMM section applies here.
+
+
+# =====================================================================
+# FORCE FIELD -- exactly ONE mode below may be enabled
+# =====================================================================
+# In apo mode the force field selects only the RECEPTOR's parameters.
+# Every ligand-parameterization key (acpype_bin, str, mol2, resname,
+# offxml) is refused -- there is no ligand to parameterize.
+
+force_field:
+
+  gaff2:
+# GAFF2 / AMBER -- amber14sb, GROMACS-bundled. Supported engines: gromacs, openmm
+    enabled: true
+
+  charmm36:
+# CHARMM36 -- the receptor's own CHARMM36 port from ff_dir. Supported engine: gromacs
+# only; engine: openmm is REFUSED at config load (it would build an amber14
+# receptor instead). No ligand keys here -- apo has no ligand.
+    enabled: false
+    ff_dir: charmm36-feb2026_cgenff-5.0.ff
+                                    # required: GROMACS bundles no CHARMM36
+                                    # equivalent. A real directory name, not a
+                                    # wildcard; relative paths resolve against
+                                    # this yaml file's own directory.
+
+  openff:
+# OpenFF / SMIRNOFF -- amber14sb, 0.9 nm cutoff. Supported engines: gromacs, openmm
+    enabled: false
+
+
+# =====================================================================
+# INPUT -- apo mode is the only form this template runs
+# =====================================================================
+input:
+
+  apo:
+# Protein only, used as given -- no ligand, no docked pose.
+# Supported force fields and engines: gaff2, openff (gromacs, openmm); charmm36 (gromacs)
+# This is the only input mode apo runs have, so there is no `enabled:` to set.
+    file: receptor.pdb              # .pdb, pdb2gmx-ready: no waters, no HETATM
+    # identifier: my_protein        # names the run in the ledger and manifest;
+                                    # defaults to the filename stem (receptor.pdb
+                                    # -> receptor)
+
+  # The complex/receptor_and_pose/charmm_gui input modes are complex-mode
+  # only -- see md_standard.yaml.
+
+
+# =====================================================================
+# SOLVATION  -- optional; identical schema to complex mode
+# =====================================================================
+solvation:
+  box:
+    type: cubic                     # cubic | dodecahedron | octahedron | triclinic (triclinic: GROMACS only)
+    distance_nm: 1.2                # solute-to-box-edge margin, nm (editconf -d; OpenMM padding = 2x this)
+  ions:
+    concentration_m: 0.0            # salt molarity on top of neutralization (both engines)
+    positive: NA                    # `gmx genion -pname`; engine: openmm accepts NA/SOD, K/POT
+    negative: CL                    # `gmx genion -nname`; engine: openmm accepts CL/CLA
+  # The water model is force-field-owned, not configurable.
+
+
+# =====================================================================
+# PROTOCOL  -- optional; every value below is the real default
+# =====================================================================
+protocol:
+  # ---- Energy minimization
+  em_nsteps: 50000                  # steepest-descent ceiling; stops early on Fmax
+
+  # ---- Integrator
+  timestep_fs: 2.0                  # integration timestep, fs
+  constraints: h-bonds              # beyond 2.0 fs requires all-bonds
+
+  # ---- Thermostat / barostat
+  temperature_k: 300.0              # reference temperature, K
+  tcoupl: v-rescale                 # thermostat
+  pressure_bar: 1.0                 # reference pressure, bar; NPT/production only
+  pcoupl: c-rescale                 # barostat; NPT/production only
+  pcoupltype: isotropic             # effectively the only supported value
+
+  # ---- Stage lengths and trajectory output
+  nvt_length_ps: 100.0              # NVT equilibration, ps
+  npt_length_ps: 100.0              # NPT equilibration, ps
+  production_length_ns: 10.0        # production MD, ns
+  trajectory_interval_ps: 10.0      # `nstxout-compressed` frame interval, ps
+
+  # seed: 42                        # optional; fixes the initial velocities only (ld-seed stays -1), so it does not make a run reproducible; use replicas
+
+  # ---- Advanced -- shown at the values already in use, so uncommenting
+  # one unchanged does nothing. Applies exactly as in complex mode.
+  advanced:
+    # tau_t_ps: 0.1                 # thermostat coupling constant, ps
+    # tau_p_ps: 2.0                 # barostat coupling constant, ps
+    # compressibility_bar: 4.5e-5   # water's value at 1 atm / 300 K
+    # emtol_kj_mol_nm: 1000.0       # EM convergence target
+    # energy_output_interval_ps: 10.0     # .edr/.log cadence; no default
+    # cutoff_nm: 1.2                # force-field-owned by default. See DD-136.
+
+
+# =====================================================================
+# ANALYSIS  -- optional; the list below IS the apo default
+# =====================================================================
+analysis:
+  capabilities:
+    - rmsd                          # positional deviation vs. the starting structure
+    - rmsf                          # per-residue fluctuation
+    - radius_of_gyration            # global compactness
+    - thermodynamics                # T/P/energy series from the .edr (gromacs only)
+    - pca                           # principal component analysis
+    - covariance                    # positional covariance matrix
+    - dccm                          # dynamic cross-correlation map
+    - dssp                          # secondary-structure timeline
+    # - clustering                  # optional; off by default (no universal RMSD cutoff)
+  # sasa, interaction_persistence, ligand_com and ligand_rmsd all need a
+  # ligand and are
+  # refused here at config load, before any hours-long run starts.
+
+
+# =====================================================================
+# OUTPUT  -- required
+# =====================================================================
+output:
+  workspace: run_output             # prep/ sim/ analysis/, the MD ledger and
+                                    # run_manifest.json all land here. No param/ --
+                                    # apo mode never parameterizes a ligand.
+
+
+# =====================================================================
+# EXECUTION  -- optional; affects how the run is carried out, not the science
+# =====================================================================
+execution:
+  resume: false                     # true continues from the ledger's completed
+                                    # stages, reusing whatever is already in
+                                    # `workspace` -- after changing an input, use a
+                                    # new workspace rather than resuming
+  replicas: 1                       # >1 reuses the box/ions with fresh velocities,
+                                    # into replica_01/, replica_02/, ...
+  gmx_bin: null                     # binary override; null searches PATH
+  nt: null                          # mdrun's own -nt; null lets mdrun choose

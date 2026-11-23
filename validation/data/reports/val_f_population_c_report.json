@@ -1,0 +1,5528 @@
+{
+ "summary": {
+  "n": 472,
+  "manifest_sha256": "6fe14ac33749466731e717900f71ca27bb6ef6ded68c3ab7b7d49bd87be5f197",
+  "outcome_driver_labels": {
+   "success": 453,
+   "refused": 18,
+   "crashed": 1
+  },
+  "outcome_corrected": {
+   "success": 453,
+   "refused": 16,
+   "crashed": 3
+  },
+  "by_stratum_corrected": {
+   "consistent": {
+    "success": 437,
+    "refused": 9,
+    "crashed": 3
+   },
+   "discrepant": {
+    "success": 16,
+    "refused": 7
+   }
+  },
+  "by_post_fix_corrected": {
+   "True": {
+    "success": 45,
+    "refused": 5
+   },
+   "False": {
+    "success": 408,
+    "crashed": 3,
+    "refused": 11
+   }
+  },
+  "non_success_reasons": {
+   "('refused', 'stereo_ambiguity')": 1,
+   "('crashed', 'receptor_parse')": 2,
+   "('refused', 'stereo_inversion')": 6,
+   "('refused', 'metal_DD040')": 4,
+   "('refused', 'hydrogen_placement')": 5,
+   "('crashed', 'pose_reference_mismatch')": 1
+  },
+  "success_rate_pct_ci": [
+   95.97,
+   [
+    93.785,
+    97.559
+   ]
+  ],
+  "refused_rate_pct_ci": [
+   3.39,
+   [
+    1.95,
+    5.447
+   ]
+  ],
+  "crashed_rate_pct_ci": [
+   0.64,
+   [
+    0.131,
+    1.846
+   ]
+  ],
+  "O_consistent_successes": {
+   "match": 399,
+   "undetermined": 29,
+   "mismatch": 9
+  },
+  "O_primary_frozen": {
+   "mismatch": 9,
+   "successes": 437,
+   "determinate": 408,
+   "ci_over_successes_pct": [
+    0.946,
+    3.873
+   ],
+   "ci_over_determinate_pct": [
+    1.014,
+    4.146
+   ],
+   "rate_over_successes_pct": 2.06
+  },
+  "O_all_successes": {
+   "match": 410,
+   "undetermined": 33,
+   "mismatch": 10
+  },
+  "O_undetermined_successes_by_D": {
+   "DIFF": 2,
+   "same": 31
+  },
+  "D": {
+   "DIFF_total": 15,
+   "phosphate_only_artefacts": 9,
+   "genuine_stereoisomer_deposits": 6,
+   "genuine_by_outcome": {
+    "refused": 6
+   },
+   "gate_misses_success_and_genuine": 0,
+   "phosphate_artefacts_by_outcome": {
+    "success": 9
+   },
+   "D_same_by_outcome": {
+    "success": 444,
+    "refused": 10,
+    "crashed": 3
+   },
+   "D_nomatch_or_error": {}
+  },
+  "refused_split": {
+   "stereo_ambiguity": 1,
+   "stereo_inversion": 6,
+   "metal_DD040": 4,
+   "hydrogen_placement": 5
+  },
+  "crashed_split": {
+   "receptor_parse": 2,
+   "pose_reference_mismatch": 1
+  },
+  "post_fix_events": [],
+  "O_mismatch_ids": [
+   "9IG5_A1I31",
+   "9N23_A1BVC",
+   "9OA5_A1B98",
+   "9OLE_A1CCL",
+   "9Q8D_A1I4L",
+   "9QRK_A1I9R",
+   "9RAP_A1JD0",
+   "9RAY_A1JD1",
+   "9UAD_A1EMZ",
+   "9UJ1_A1EPD"
+  ]
+ },
+ "systems": [
+  {
+   "id": "10DJ_H8H",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "10HM_A1C5R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "10KA_A1C9L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "10LP_A1C6U",
+   "stratum": "discrepant",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C30H35N11O16P2S/31-26-21-28(34-11-33-26)40(12-35-21)30-25(45)23(43)19(56-30)10-54-59(48,49)57-58(46,47)53-9-18-22(42)24(44)29(55-18)39-8-16-20-17(52-4-3-38(16)13-39)6-32-27(37-20)14-5-36-41(7-14)60(50,51)15-1-2-15",
+    "out C30H36N11O16P2S/31-26-21-28(34-11-33-26)40(12-35-21)30-25(45)23(43)19(56-30)10-54-59(48,49)57-58(46,47)53-9-18-22(42)24(44)29(55-18)39-8-16-20-17(52-4-3-38(16)13-39)6-32-27(37-20)14-5-36-41(7-14)60(50,51)15-1-2-15"
+   ]
+  },
+  {
+   "id": "10TV_XDC",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C4H10N3O5P/1-7(2-3(8)9)4(5)6-13(10,11)12",
+    "out C4H11N3O5P/1-7(2-3(8)9)4(5)6-13(10,11)12"
+   ]
+  },
+  {
+   "id": "10YS_A1DCD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "10ZI_LAE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "11CH_A1DEZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "11IH_A1C9D",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "11IZ_A1C9F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C28H46N10O12S/29-11-3-1-5-13-37(45)21(41)9-7-19(39)31-12-4-2-6-14-38(46)22(42)10-8-20(40)35-51(47,48)49-15-18-24(43)25(44)28(50-18)36-17-34-23-26(30)32-16-33-27(23)36",
+    "out C28H50N10O12S/29-11-3-1-5-13-37(45)21(41)9-7-19(39)31-12-4-2-6-14-38(46)22(42)10-8-20(40)35-51(47,48)49-15-18-24(43)25(44)28(50-18)36-17-34-23-26(30)32-16-33-27(23)36"
+   ]
+  },
+  {
+   "id": "11LH_A1DE4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "11MQ_A1DMM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C37H38F4N2O2/1-7-43-25-16-24-22(15-21(25)18(2)17-36(43,3)4)26(27-28(35(44)45)31(39)33(41)32(40)30(27)38)23-14-19-10-8-12-42-13-9-11-20(34(19)42)29(23)37(24,5)6",
+    "out C37H39F4N2O2/1-7-43-25-16-24-22(15-21(25)18(2)17-36(43,3)4)26(27-28(35(44)45)31(39)33(41)32(40)30(27)38)23-14-19-10-8-12-42-13-9-11-20(34(19)42)29(23)37(24,5)6"
+   ]
+  },
+  {
+   "id": "11TV_A1E2O",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "11UE_A1DA1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "12KF_AH2",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "12KO_TOE",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "12YZ_GRG",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_ambiguity",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "13CH_DGD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "crashed",
+   "why": "receptor_parse",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "13DN_8PF",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "13DO_4EI",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "13LV_A1DG4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "13TG_SX1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "14UH_A1DM1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "21FO_CA7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "21JX_A1MC7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "21WF_92L",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C14H13NO7S/1-23(21,22)8-5-6-9(10(7-8)15(19)20)14(18)13-11(16)3-2-4-12(13)17",
+    "out C14H14NO7S/1-23(21,22)8-5-6-9(10(7-8)15(19)20)14(18)13-11(16)3-2-4-12(13)17"
+   ]
+  },
+  {
+   "id": "24IB_A1E6Q",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "24OS_EAM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "26XC_ES9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "27AA_KNA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "27GZ_A1MHI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "27JX_A1E05",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "28EH_A1FBS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C11H15N2O10PS/1-6-10(14)8(7(2-12-6)4-23-24(17,18)19)3-13-9(11(15)16)5-25(20,21)22",
+    "out C11H17N2O10PS/1-6-10(14)8(7(2-12-6)4-23-24(17,18)19)3-13-9(11(15)16)5-25(20,21)22"
+   ]
+  },
+  {
+   "id": "28JH_XI7",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "28JJ_A1JZ1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C31H52N7O18P3S/1-4-5-6-7-8-9-19(39)14-22(41)60-13-12-33-21(40)10-11-34-29(44)26(43)31(2,3)16-53-59(50,51)56-58(48,49)52-15-20-25(55-57(45,46)47)24(42)30(54-20)38-18-37-23-27(32)35-17-36-28(23)38",
+    "out C31H54N7O18P3S/1-4-5-6-7-8-9-19(39)14-22(41)60-13-12-33-21(40)10-11-34-29(44)26(43)31(2,3)16-53-59(50,51)56-58(48,49)52-15-20-25(55-57(45,46)47)24(42)30(54-20)38-18-37-23-27(32)35-17-36-28(23)38"
+   ]
+  },
+  {
+   "id": "28JN_A1JZU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "28NK_A1JZE",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "28OI_A1JZP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "28OQ_A1JZR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29HO_A1J2L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29LB_A1J2Y",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C9H10N2O6/10-5(9(14)15)1-4-2-7(12)8(13)3-6(4)11(16)17",
+    "out C9H11N2O6/10-5(9(14)15)1-4-2-7(12)8(13)3-6(4)11(16)17"
+   ]
+  },
+  {
+   "id": "29LI_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29LM_H04",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29MJ_6S1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29MP_A1J3B",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29SV_A1J4H",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29SY_A1J4J",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "29ZM_A1J52",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "30GR_A1J6R",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "31LR_A1KC6",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "31XQ_A1KCK",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "33CV_A1KN5",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "34TV_P6G",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "34XV_A1KUO",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "35VX_A1DIW",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "35WJ_A1DH7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "36CV_TGL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "36EZ_TGL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "36JD_A1DLO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "36WN_GRG",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "38YV_GUN",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "39ET_JES",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "43EA_LBH",
+   "stratum": "discrepant",
+   "post_fix": true,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "45TX_A1MJY",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "7I81_A1BZ1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "7I90_A1B6F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9DNH_A1BGD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9E5B_A1BEK",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C22H32N10O20P4/1-30-7-32(18-11(30)19(35)29-22(24)28-18)20-13(34)12(33)8(48-20)3-46-54(39,40)51-56(43,44)52-55(41,42)47-4-9-14(50-53(36,37)38)15(45-2)21(49-9)31-6-27-10-16(23)25-5-26-17(10)31",
+    "out C22H33N10O20P4/1-30-7-32(18-11(30)19(35)29-22(24)28-18)20-13(34)12(33)8(48-20)3-46-54(39,40)51-56(43,44)52-55(41,42)47-4-9-14(50-53(36,37)38)15(45-2)21(49-9)31-6-27-10-16(23)25-5-26-17(10)31"
+   ]
+  },
+  {
+   "id": "9ECS_RYO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9FR5_A1IE8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9G4C_A1IIL",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9GEM_A1IJI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9HZI_A1IZH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C14H15NO2/16-11-13-7-4-10-15(13)9-3-6-12-5-1-2-8-14(12)17",
+    "out C14H16NO2/16-11-13-7-4-10-15(13)9-3-6-12-5-1-2-8-14(12)17"
+   ]
+  },
+  {
+   "id": "9I3G_A1I1F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9I7R_SFS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "metal_DD040",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9I8X_IJX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9IG5_A1I31",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref='6-,8?' out='6-,8-'",
+    "/m: ref='1' out='0'"
+   ]
+  },
+  {
+   "id": "9IGD_A1I37",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9JVK_A1EC9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9JWF_A1EDT",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C13H8ClN3O4/14-12-11(4-2-9(13(12)15)17(18)19)21-7-1-3-10-8(5-7)16-6-20-10",
+    "out C13H9ClN3O4/14-12-11(4-2-9(13(12)15)17(18)19)21-7-1-3-10-8(5-7)16-6-20-10"
+   ]
+  },
+  {
+   "id": "9K9C_ZOL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9L64_A1EI0",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9LRN_A1EK7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9LZG_A1L8C",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9LZV_A1EMG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9LZX_A1EMF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M0A_HF2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M1X_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M23_A1L8D",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M37_H9R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M39_A1EMQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M5F_36J",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9M7I_A1EM0",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9M8I_A1L8P",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MAR_A1ENI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MAS_A1ENM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MAW_A1ENP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MB4_A1ENL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MBV_XIU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MIM_OW4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MJU_A1BL1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MS3_Y8I",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9MW1_A1BTS",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C23H24ClFN4O12P2/24-14-2-1-13(9-15(14)25)17-5-8-29(23(32)40-17)19-10-16(26-27-19)12-3-6-28(7-4-12)22-21(31)20(30)18(39-22)11-38-43(36,37)41-42(33,34)35",
+    "out C23H25ClFN4O12P2/24-14-2-1-13(9-15(14)25)17-5-8-29(23(32)40-17)19-10-16(26-27-19)12-3-6-28(7-4-12)22-21(31)20(30)18(39-22)11-38-43(36,37)41-42(33,34)35"
+   ]
+  },
+  {
+   "id": "9N03_0CZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N1B_A1BUN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N23_A1BVC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref='13-,17+,18-' out='13-,17-,18+'",
+    "/m: ref='1' out='0'"
+   ]
+  },
+  {
+   "id": "9N2P_A1C8Z",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N2U_A1BVO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N3L_E0G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N98_A1BWH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N9T_A1BWH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N9U_A1BWH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9N9V_A1BWH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NA0_A1BWH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NDU_HLZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NFS_A1BX1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NHG_A1BX8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NIN_A1BYW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NIX_A1BYM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NMC_A1BY2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NTR_A1B1F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NZE_A1B7L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9NZG_A1B7L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O37_A1B7X",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O3M_7V7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O4D_UYM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O4Y_A1B9P",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O5G_C2F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O73_86Q",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9O7R_UW5",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9OA5_A1B98",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref=None out='14-'",
+    "/m: ref=None out='1'"
+   ]
+  },
+  {
+   "id": "9OC3_A1CAO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9OLE_A1CCL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref=None out='15-'",
+    "/m: ref=None out='1'"
+   ]
+  },
+  {
+   "id": "9OO9_R7L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9OZB_A1CE7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9OZE_A1CFA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P05_A1EQA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P09_A1CF9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P0Q_A1CFK",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P1B_A1CF8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P1O_A1CGB",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P2U_SA8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P4E_A1C21",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P77_BHC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9P9O_VY9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PAQ_A1CHL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PC1_A1CHQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PHV_A1CIP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PLM_A1CI1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PLV_ETE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PMP_HNS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PQS_A1ANO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PRP_A1CKR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PSQ_A1CLC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PSS_A1CKP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PT7_A1CK8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PV1_BTN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PVN_A1AE5",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PVT_A1CLK",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PXR_A1AE5",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9PXZ_A1CMW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Q49_A1COB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Q5X_A1CQT",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Q8D_A1I4L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref=None out='17-,18+'",
+    "/m: ref=None out='1'"
+   ]
+  },
+  {
+   "id": "9Q8Q_A1I4N",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Q8U_8XI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Q9X_A1I5B",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QCH_CSC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "hydrogen_placement",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9QDK_AX8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QDW_A1I5M",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QDX_A1I6C",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QMF_A1I7G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QMR_A1I7K",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QMT_92L",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C14H13NO7S/1-23(21,22)8-5-6-9(10(7-8)15(19)20)14(18)13-11(16)3-2-4-12(13)17",
+    "out C14H14NO7S/1-23(21,22)8-5-6-9(10(7-8)15(19)20)14(18)13-11(16)3-2-4-12(13)17"
+   ]
+  },
+  {
+   "id": "9QN0_PD2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QO7_A1I8C",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QOS_A1I8B",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QQ2_A1I9B",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QQJ_A1I8B",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QR7_AMU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QRK_A1I9R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref='18-,22-' out='18-,22+'"
+   ]
+  },
+  {
+   "id": "9QRO_F86",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QRT_A1I9W",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QS2_A1I9X",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QS7_B4P",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QS8_A1JAC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QSM_A1JAE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QVU_GMH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QY6_A1JB5",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9QZ6_A1JCA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R0R_1S6",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R0V_A1JCI",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R1C_A1JB1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R1S_A1JBN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C12H15NO7/14-5-7-8(15)9(16)10(17)11(20-7)13-3-1-2-6(4-13)12(18)19",
+    "out C12H16NO7/14-5-7-8(15)9(16)10(17)11(20-7)13-3-1-2-6(4-13)12(18)19"
+   ]
+  },
+  {
+   "id": "9R25_BAX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R2B_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R2C_A1JCS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R3N_PA5",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R5H_A1JCV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R6I_A1JDE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R8F_A1JDI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R8I_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9R9C_A1JDW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RA3_A1JDX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RAJ_DXU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RAK_A1JDT",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RAP_A1JD0",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/t: ref='18-,22+,23-,24+,25+,27-' out='18-,22+,23+,24-,25-,27+'",
+    "/m: ref='1' out='0'"
+   ]
+  },
+  {
+   "id": "9RAY_A1JD1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/m: ref='1' out='0'"
+   ]
+  },
+  {
+   "id": "9RBL_A1H92",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RC9_A1JD7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RDD_A1JBN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C12H15NO7/14-5-7-8(15)9(16)10(17)11(20-7)13-3-1-2-6(4-13)12(18)19",
+    "out C12H16NO7/14-5-7-8(15)9(16)10(17)11(20-7)13-3-1-2-6(4-13)12(18)19"
+   ]
+  },
+  {
+   "id": "9RDF_A1JEB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RDL_OOI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9REX_PV6",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RFG_A1JFP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RG1_A1IUB",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9RGS_3H9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C27H46N7O18P3S/1-4-5-15(35)10-18(37)56-9-8-29-17(36)6-7-30-25(40)22(39)27(2,3)12-49-55(46,47)52-54(44,45)48-11-16-21(51-53(41,42)43)20(38)26(50-16)34-14-33-19-23(28)31-13-32-24(19)34",
+    "out C27H48N7O18P3S/1-4-5-15(35)10-18(37)56-9-8-29-17(36)6-7-30-25(40)22(39)27(2,3)12-49-55(46,47)52-54(44,45)48-11-16-21(51-53(41,42)43)20(38)26(50-16)34-14-33-19-23(28)31-13-32-24(19)34"
+   ]
+  },
+  {
+   "id": "9RJ2_A1JG6",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RJG_PYW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RKO_A1JHV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RO2_AU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RP6_A1JIC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RQK_A1JIE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RQQ_A1JIF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RRY_A1JJA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RS0_A1JI8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RSB_A1JJC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RT3_A1JJI",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C22H22N2OS/1-17(25)23-12-15-26-22(16-18-10-13-24(2)14-11-18)21-9-5-7-19-6-3-4-8-20(19)21",
+    "out C22H23N2OS/1-17(25)23-12-15-26-22(16-18-10-13-24(2)14-11-18)21-9-5-7-19-6-3-4-8-20(19)21"
+   ]
+  },
+  {
+   "id": "9RTE_AU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RTP_A1JJG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RUE_A1JJL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C22H20N4O4/27-20-8-6-15(12-19(20)26(29)30)7-9-21-23-18-14-25(11-10-17(18)22(28)24-21)13-16-4-2-1-3-5-16",
+    "out C22H21N4O4/27-20-8-6-15(12-19(20)26(29)30)7-9-21-23-18-14-25(11-10-17(18)22(28)24-21)13-16-4-2-1-3-5-16"
+   ]
+  },
+  {
+   "id": "9RUI_ETE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RUL_ETE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RUO_ETE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RV0_A1JJR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RXT_TOE",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9RYL_A1JKJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S2Q_A1JLG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S33_FIA",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S3J_A1JLJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S3X_A1JLU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "hydrogen_placement",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9S42_ZZ7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S56_CPS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C32H58N2O7S/1-21(8-11-29(38)33-14-6-15-34(4,5)16-7-17-42(39,40)41)24-9-10-25-30-26(20-28(37)32(24,25)3)31(2)13-12-23(35)18-22(31)19-27(30)36",
+    "out C32H59N2O7S/1-21(8-11-29(38)33-14-6-15-34(4,5)16-7-17-42(39,40)41)24-9-10-25-30-26(20-28(37)32(24,25)3)31(2)13-12-23(35)18-22(31)19-27(30)36"
+   ]
+  },
+  {
+   "id": "9S64_A1JLZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S6M_A1JL2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S6O_A1JL3",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S89_A1JMJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9S9L_A1JMS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SA5_LQ1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SCM_A1JM9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SE8_A1JNH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SE9_A1JNH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SFS_A1J4E",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SG5_A1JNO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SGF_U56",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SH7_A1JNS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SHR_A1JN0",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SI2_A1JN1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SIV_A1JN9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SNJ_A1JO2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SQK_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SS7_A1JPY",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SUC_A1JQA",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SUN_A1JP8",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SUQ_TOE",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SUV_A1JQO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SX8_A1JRE",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C6H3BrN2O4/7-5-2-1-4(8(10)11)3-6(5)9(12)13",
+    "out C6H5BrN2O4/7-5-2-1-4(8(10)11)3-6(5)9(12)13"
+   ]
+  },
+  {
+   "id": "9SXD_ZJB",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SXI_A1JSF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C32H42F3N11O14P2/1-15-8-18(28(51)42-17-4-2-16(3-5-17)37-11-32(33,34)35)43-31(41-15)45-7-6-44(14-45)29-24(49)22(47)19(58-29)9-56-61(52,53)60-62(54,55)57-10-20-23(48)25(50)30(59-20)46-13-40-21-26(36)38-12-39-27(21)46",
+    "out C32H43F3N11O14P2/1-15-8-18(28(51)42-17-4-2-16(3-5-17)37-11-32(33,34)35)43-31(41-15)45-7-6-44(14-45)29-24(49)22(47)19(58-29)9-56-61(52,53)60-62(54,55)57-10-20-23(48)25(50)30(59-20)46-13-40-21-26(36)38-12-39-27(21)46"
+   ]
+  },
+  {
+   "id": "9SY9_A1JTU",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "metal_DD040",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9SYA_CPS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C32H58N2O7S/1-21(8-11-29(38)33-14-6-15-34(4,5)16-7-17-42(39,40)41)24-9-10-25-30-26(20-28(37)32(24,25)3)31(2)13-12-23(35)18-22(31)19-27(30)36",
+    "out C32H59N2O7S/1-21(8-11-29(38)33-14-6-15-34(4,5)16-7-17-42(39,40)41)24-9-10-25-30-26(20-28(37)32(24,25)3)31(2)13-12-23(35)18-22(31)19-27(30)36"
+   ]
+  },
+  {
+   "id": "9SYI_A1ICN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SYK_A1JRY",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C22H25F3N8O7/23-22(24,25)11-5-10(1-2-13(11)33(38)39)6-31(4-3-12(26)21(36)37)7-14-16(34)17(35)20(40-14)32-9-30-15-18(27)28-8-29-19(15)32",
+    "out C22H26F3N8O7/23-22(24,25)11-5-10(1-2-13(11)33(38)39)6-31(4-3-12(26)21(36)37)7-14-16(34)17(35)20(40-14)32-9-30-15-18(27)28-8-29-19(15)32"
+   ]
+  },
+  {
+   "id": "9SYN_WCF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SYO_A1JR1",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SYP_A1JR1",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SZJ_A1JRF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9SZN_A1JSJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "hydrogen_placement",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9SZY_A1JSM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T0G_F7E",
+   "stratum": "discrepant",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T0H_H9F",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T0W_A1JSV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T1O_5OG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T47_P6G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T48_4WZ",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T51_A1JTM",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T6B_A1JT1",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T7F_4PQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9T9E_A1JUQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAQ_A1JUW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAR_A1JUW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAS_A1JUW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAT_A1JUW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAU_A1JUV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAV_A1JUW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TAZ_YPP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "hydrogen_placement",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9TB5_A8S",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TBB_A8S",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TCB_DQV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TD3_A1JVD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TDQ_A1JVJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TEC_A1JVM",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TF9_9JI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TFD_A1JVQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9THJ_A1JV9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TK2_A1JWK",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TKT_A1JWN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TLX_DL4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TM1_A1JWP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TM5_35R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TME_A1JWS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C12H15N3O2S/1-8-11(3-4-16)18-7-15(8)6-10-5-13-9(2)14-12(10)17",
+    "out C12H17N3O2S/1-8-11(3-4-16)18-7-15(8)6-10-5-13-9(2)14-12(10)17"
+   ]
+  },
+  {
+   "id": "9TMQ_2V9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TN7_SRM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "metal_DD040",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9TP1_P6G",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TP9_A1JW8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TPG_A1H2Z",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C19H17F3N4O2/1-13(10-14-6-3-2-4-7-14)26-12-17(28-25-26)24-18(27)23-16-9-5-8-15(11-16)19(20,21)22",
+    "out C19H18F3N4O2/1-13(10-14-6-3-2-4-7-14)26-12-17(28-25-26)24-18(27)23-16-9-5-8-15(11-16)19(20,21)22"
+   ]
+  },
+  {
+   "id": "9TPH_A1JXR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TSM_8VI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TXD_A1JXU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9TZD_6NT",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C6H4N4O2/11-10(12)4-1-2-5-6(3-4)8-9-7-5",
+    "out C6H5N4O2/11-10(12)4-1-2-5-6(3-4)8-9-7-5"
+   ]
+  },
+  {
+   "id": "9U5V_LUM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9U7E_A1EOH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9U7G_A1EOH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9U7Z_A1EOD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UAD_A1EMZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/b: ref=None out='16-15-,24-17-'",
+    "/t: ref='25-,29+,32+' out='25-,29-,32-'",
+    "/m: ref='1' out='0'"
+   ]
+  },
+  {
+   "id": "9UAY_AE4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UBE_A1EOX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UC1_PX4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C36H72NO8P/1-6-8-10-12-14-16-18-20-22-24-26-28-35(38)42-32-34(33-44-46(40,41)43-31-30-37(3,4)5)45-36(39)29-27-25-23-21-19-17-15-13-11-9-7-2",
+    "out C36H73NO8P/1-6-8-10-12-14-16-18-20-22-24-26-28-35(38)42-32-34(33-44-46(40,41)43-31-30-37(3,4)5)45-36(39)29-27-25-23-21-19-17-15-13-11-9-7-2"
+   ]
+  },
+  {
+   "id": "9UG4_A1L84",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UJ1_A1EPD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "mismatch",
+   "O_reasons": [
+    "/b: ref=None out='15-7+'"
+   ]
+  },
+  {
+   "id": "9UJ5_A1L87",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ULE_DIF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ULF_A1EPN",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ULJ_A1EPV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UM2_A1EP1",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UOH_A1L9E",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UOJ_A1L9J",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C37H37F4N9O6/1-20-18-49(19-21(2)48(20)3)30-10-7-22(15-29(30)45-36(53)25-17-44-32(51)16-26(25)37(39,40)41)24-14-23(6-8-27(24)38)35(52)43-13-5-4-12-42-28-9-11-31(50(54)55)34-33(28)46-56-47-34",
+    "out C37H38F4N9O6/1-20-18-49(19-21(2)48(20)3)30-10-7-22(15-29(30)45-36(53)25-17-44-32(51)16-26(25)37(39,40)41)24-14-23(6-8-27(24)38)35(52)43-13-5-4-12-42-28-9-11-31(50(54)55)34-33(28)46-56-47-34"
+   ]
+  },
+  {
+   "id": "9UWC_A1EQG",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UYS_A1EQP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9UYZ_SRO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V0H_A1EQQ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C29H36N8O6/1-3-23(20-9-6-5-7-10-20)35-29(40)22-18-34-27(21-11-12-25(33-17-21)43-4-2)36-28(22)32-15-8-14-30-24(19-37(41)42)31-16-13-26(38)39",
+    "out C29H37N8O6/1-3-23(20-9-6-5-7-10-20)35-29(40)22-18-34-27(21-11-12-25(33-17-21)43-4-2)36-28(22)32-15-8-14-30-24(19-37(41)42)31-16-13-26(38)39"
+   ]
+  },
+  {
+   "id": "9V13_A1L9R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V3A_SRO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V5K_A1D6A",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V5U_A1L9Z",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V6D_A1EQY",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V6V_OVR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V90_LKV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9V9F_A1EQ7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VCM_UT3",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "stereo_inversion",
+   "D": "DIFF",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9VDF_A1ERX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VEP_D1D",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VEX_A1MAH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VF9_B1T",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VFD_A1ERW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VGO_A1MAI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VGT_A1ESV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VKK_FHR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VLC_A1ESK",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VLP_A1ESN",
+   "stratum": "discrepant",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VLV_EH9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VLX_A1ETM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VMB_A1ESX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VMC_A1ESS",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VMU_A1ESU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VNS_A1D7O",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VO8_A1EUJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VOB_A1EUL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VPQ_A1ES7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VQ3_A1ETB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VRF_A1ES9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VSI_A1ETG",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VSM_E9U",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VUU_OF9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VY4_YB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9VZQ_YUV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W0A_A1EUF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W11_ZHB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W28_AU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W2O_A1EYZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W3O_A1EYZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W3S_A1EYZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W5A_DUT",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "DIFF",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9W5T_UYM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WAV_A1EYZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WBP_2AM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WCG_A1EYZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WDD_A1MBG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WDF_A1MBG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WE9_6BX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WF1_A1EVZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WGK_A1MBP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WIC_IJZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WKU_9N6",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WM8_AXT",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "hydrogen_placement",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9WMB_ZER",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WMG_VJJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WNV_8PF",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WNY_C8X",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WOI_A1MBX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WP5_A1EYL",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WPB_A1MB7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WQ1_A1EX4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WQT_GVU",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WQX_A1L3W",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WQY_A1L3W",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WQZ_PDD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WRP_CAG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C18H23N6O16P3/1-8(9-4-2-3-5-10(9)24(28)29)38-42(32,33)40-43(34,35)39-41(30,31)36-6-11-13(25)14(26)17(37-11)23-7-20-12-15(23)21-18(19)22-16(12)27",
+    "out C18H24N6O16P3/1-8(9-4-2-3-5-10(9)24(28)29)38-42(32,33)40-43(34,35)39-41(30,31)36-6-11-13(25)14(26)17(37-11)23-7-20-12-15(23)21-18(19)22-16(12)27"
+   ]
+  },
+  {
+   "id": "9WU1_A1MB8",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WUQ_A1MCB",
+   "stratum": "discrepant",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WVQ_A1MB9",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WVT_A1BX4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WY0_A1MCC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WY9_F3S",
+   "stratum": "discrepant",
+   "post_fix": true,
+   "driver_status": "refused",
+   "status": "refused",
+   "why": "metal_DD040",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9WYC_A1JO3",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9WYH_A1JO3",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9X2H_A1EYX",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XDG_MNB",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C7H5NO4S/9-7(10)5-3-4(13)1-2-6(5)8(11)12",
+    "out C7H6NO4S/9-7(10)5-3-4(13)1-2-6(5)8(11)12"
+   ]
+  },
+  {
+   "id": "9XEG_A1EZO",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XF9_A1EZW",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XHP_8KI",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XIO_MMV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XMJ_A1MCM",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XPO_A1E05",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XRI_16V",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XUG_UB7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XUP_9BG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XWT_A1E1M",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9XZ8_A1CRG",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y0G_A1CRR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y35_FLV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y3K_RW2",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y4Q_A1CR9",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y60_A1CSP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y65_A1CTH",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y7Q_A1CTC",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y8K_A1CTR",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Y9N_A1CTV",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YBS_A1CT6",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YC0_A1CT4",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YCQ_ZNJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YDM_A1CU3",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YK2_A1CXJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YKI_A1CXP",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YMT_A1CYJ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YO2_A1CYO",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YO7_A1CYS",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YR9_A1CZY",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YSN_A1C0E",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YUB_A1CZ6",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YUF_P06",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9YUU_R7R",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z1L_A1CZZ",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z28_A1C0G",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z33_DGD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z35_DGD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z5L_A1C04",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z5T_A1C02",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9Z69_DGD",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "refused",
+   "status": "crashed",
+   "why": "receptor_parse",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9Z6D_A1C13",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZB2_A1C1W",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZFQ_AG7",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZG4_A1C14",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C21H19N3O2/1-13-21(14(2)26-24-13)16-8-9-18-17(10-16)19(11-20(25)23-18)22-12-15-6-4-3-5-7-15",
+    "out C21H20N3O2/1-13-21(14(2)26-24-13)16-8-9-18-17(10-16)19(11-20(25)23-18)22-12-15-6-4-3-5-7-15"
+   ]
+  },
+  {
+   "id": "9ZKG_A1C2O",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "formula or connectivity (/c) layer differs; canonical numbering not comparable",
+    "ref C14H13Cl2NO3S/1-2-3-4-17-13(19)11(21-14(17)20)7-8-5-9(15)12(18)10(16)6-8",
+    "out C14H15Cl2NO3S/1-2-3-4-17-13(19)11(21-14(17)20)7-8-5-9(15)12(18)10(16)6-8"
+   ]
+  },
+  {
+   "id": "9ZLJ_A1C20",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZME_A1C3A",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZO1_A1C3S",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZRW_A1C33",
+   "stratum": "consistent",
+   "post_fix": true,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZU3_A1C4C",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZUK_A1C4C",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  },
+  {
+   "id": "9ZUZ_A1C32",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "crashed",
+   "status": "crashed",
+   "why": "pose_reference_mismatch",
+   "D": "same",
+   "O": "undetermined",
+   "O_reasons": [
+    "output SDF not found"
+   ]
+  },
+  {
+   "id": "9ZXM_A1C4E",
+   "stratum": "consistent",
+   "post_fix": false,
+   "driver_status": "success",
+   "status": "success",
+   "why": null,
+   "D": "same",
+   "O": "match",
+   "O_reasons": []
+  }
+ ]
+}

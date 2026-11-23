@@ -1,0 +1,373 @@
+benchmark: Validation F (DD-213) Stage 1 Pilot Manifest
+generated_date: '2026-09-05'
+prng_seed: 20260905
+rng_algorithm: numpy.random.default_rng (PCG64)
+rejection_sampling_trials: 3448
+elapsed_seconds: 0.0368
+source_candidate_count: 512
+environment:
+  python_version: 3.12.13
+  numpy_version: 2.4.2
+  rdkit_version: 2025.09.5
+  dock2md_commit: 42c441b1bfa6d808a3541812fd4ef96733d79da3
+sampling_procedure:
+  step_1: Canonical population sort by (pdb_id, ccd_id)
+  step_2: Initialize numpy.random.default_rng(20260905)
+  step_3: Repeated rng.choice(N, size=20, replace=False)
+  step_4: Accept first sample satisfying all five preregistered quotas simultaneously
+stratum_quotas:
+  charged: '>= 3'
+  multi_stereo: '>= 3'
+  symmetric: '>= 3'
+  metal_proximal: '>= 3'
+  macrocyclic: '>= 2'
+stratum_achieved:
+  sample_size: 20
+  charged_count: 3
+  multi_stereo_count: 9
+  symmetric_count: 14
+  macrocycle_count: 2
+  metal_proximal_count: 6
+  astex_count: 7
+  posebusters_count: 13
+entries:
+- pdb_id: 8CI0
+  ccd_id: 8EL
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 1.999
+    metal_element: MG
+    metal_resname: MG
+- pdb_id: 7B0E
+  ccd_id: C2E
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: true
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 10
+    automorphism_count: 2
+    max_ring_size: 12
+    min_metal_dist_a: 5.757
+    metal_element: CA
+    metal_resname: CA
+- pdb_id: 7M6K
+  ccd_id: YRJ
+  dataset: posebusters
+  strata:
+    charged: true
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 1
+    stereocentre_count: 4
+    automorphism_count: 4
+    max_ring_size: 6
+    min_metal_dist_a: 37.679
+    metal_element: NA
+    metal_resname: NA
+- pdb_id: 1OF6
+  ccd_id: DTY
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 23.048
+    metal_element: MN
+    metal_resname: MN
+- pdb_id: 7NFB
+  ccd_id: GEN
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 22.91
+    metal_element: NA
+    metal_resname: NA
+- pdb_id: 1J3J
+  ccd_id: CP6
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 8BN6
+  ccd_id: R53
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 8.577
+    metal_element: CA
+    metal_resname: CA
+- pdb_id: 6YJA
+  ccd_id: 2BA
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: true
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 10
+    automorphism_count: 2
+    max_ring_size: 12
+    min_metal_dist_a: 12.008
+    metal_element: CA
+    metal_resname: CA
+- pdb_id: 7NF3
+  ccd_id: 4LU
+  dataset: posebusters
+  strata:
+    charged: true
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 1
+    stereocentre_count: 3
+    automorphism_count: 4
+    max_ring_size: 6
+    min_metal_dist_a: 2.141
+    metal_element: MN
+    metal_resname: MN
+- pdb_id: 7ELT
+  ccd_id: TYM
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 6XM9
+  ccd_id: V55
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 4.04
+    metal_element: CO
+    metal_resname: CO
+- pdb_id: 6ZK5
+  ccd_id: IMH
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 4
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 2.407
+    metal_element: CA
+    metal_resname: CA
+- pdb_id: 1W2G
+  ccd_id: THM
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 3
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 1P2Y
+  ccd_id: NCT
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 2.198
+    metal_element: FE
+    metal_resname: HEM
+- pdb_id: 1X8X
+  ccd_id: TYR
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 7AA0
+  ccd_id: R6B
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 8
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 1N2J
+  ccd_id: PAF
+  dataset: astex
+  strata:
+    charged: true
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: -1
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 0
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+- pdb_id: 7CNQ
+  ccd_id: G8X
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 2
+    automorphism_count: 1
+    max_ring_size: 5
+    min_metal_dist_a: 2.372
+    metal_element: FE
+    metal_resname: FES
+- pdb_id: 7UY4
+  ccd_id: SMI
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 9
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 2.192
+    metal_element: MG
+    metal_resname: MG
+- pdb_id: 1UML
+  ccd_id: FR4
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 3.994
+    metal_element: ZN
+    metal_resname: ZN

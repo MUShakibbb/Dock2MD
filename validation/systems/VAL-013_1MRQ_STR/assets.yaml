@@ -1,0 +1,158 @@
+# VAL-013 — Human 20α-hydroxysteroid dehydrogenase + progesterone (STR),
+# with an NADP(H) cofactor bound
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-013's bytes are; validation/corpus.yaml says
+# what VAL-013 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-013 is the COFACTOR system. Every earlier corpus entry contains
+# either nothing but its ligand and waters, or heteroatoms that are
+# decoys to be rejected (VAL-010's cryoprotectant, VAL-011's succinic
+# acid) or monatomic metals that DD-111 already teaches the filters to
+# keep. A 48-atom NADP(H) is neither: it is a polyatomic, chemically
+# complex, functionally REQUIRED part of the receptor that no rule in
+# the codebase currently distinguishes from a decoy.
+
+asset_schema_version: "1.1.0"
+system: VAL-013
+
+# The disambiguation a real user must supply. `detect_ligand_residue`
+# refuses this deposit — verified by running it, not inferred — listing
+# A:NAP:500 (48 heavy atoms) and A:STR:501 (23) as candidates. The
+# refusal is CORRECT: the cofactor is a larger, better-ordered
+# heteroatom group than the ligand, so any size or occupancy heuristic
+# would have picked the wrong one. This is the second system after
+# VAL-010 to exercise the override path, and the first where the
+# competing candidate is a legitimate receptor component rather than
+# a buffer artefact.
+ligand_selector: "A:STR:501"
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: STR
+    resnum: 501
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "c574b276378bf406b5d51fbdf137bca1c559b8b42d2e18c10ab3bb17f484af70"
+    location:
+      in_repo:
+        path: inputs/1MRQ.pdb
+        bytes: 283257
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1MRQ"
+      retrieved: "2026-08-05"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1MRQ.pdb https://files.rcsb.org/download/1MRQ.pdb"
+    notes: >
+      The deposit exactly as RCSB distributes it — no filter, no
+      reduction, no cleaning. At 283 KB it sits inside framework §18's
+      500 KB ceiling, so like VAL-011 and VAL-012 its chain of custody
+      is a single download and no derivation step stands between the
+      archive and the fixture.
+
+      A single chain, 2596 protein atoms, 1.59 Å, no LINK records and no
+      missing residues. That plainness is deliberate: the system is
+      admitted for ONE property, and a receptor that also carried
+      insertion codes or multiple biological units would confound which
+      axis a divergence came from. VAL-011 and VAL-012 already own the
+      metadata-stress and ligand-complexity roles.
+
+      Three heteroatom groups, and their asymmetry is the whole point:
+      NAP (48 atoms, the NADP(H) cofactor, catalytically required),
+      STR (23 atoms, progesterone, the ligand), and BME (4 atoms,
+      β-mercaptoethanol, a genuine buffer decoy). 321 waters. The
+      cofactor is DOUBLE the ligand's size, which is what makes any
+      largest-HETATM heuristic pick the wrong molecule here.
+
+      Two residues carry A/B alternate conformers (3 records each).
+      Recorded because it is true, not as a claim of altloc coverage —
+      that is VAL-012's secondary property and this is thinner still.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "558c172e64d61d234288b0974c1eb35d1be84f7fa41abc64994481aca6b9bc33"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 216270
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1MRQ protein + STR + NAP cofactor, waters and BME removed"
+      retrieved: "2026-08-05"
+      license: public-domain
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+        (substr($0,18,3)=="STR" || substr($0,18,3)=="NAP")) || /^END/'
+        inputs/1MRQ.pdb > inputs/complex_generic.pdb
+    notes: >
+      **The cofactor is KEPT, and the filter therefore differs from
+      every other system's on purpose.** VAL-002, VAL-011 and VAL-012
+      all filter to protein-plus-ligand; doing that here would delete
+      the NADP(H) and leave a file that no longer poses the question
+      the system was admitted to ask. VAL-011 taught this lesson in the
+      opposite direction — the plain filter silently dropped thrombin's
+      structural sodium and calcium, and O3 caught it — so the
+      heteroatom inventory was inspected before the filter was written
+      rather than after it failed.
+
+      What is removed: 321 waters and the β-mercaptoethanol. BME is a
+      real buffer component with no catalytic role, so it goes where a
+      cryoprotectant would; keeping it would add a third candidate to
+      an ambiguity that already has two, without testing anything the
+      two do not already test.
+
+      This is the shape a user brings to `prepare-complex` or
+      `md run --complex` when their system has a cofactor — which is
+      most of the oxidoreductase literature, and is exactly the input
+      Dock2MD has never been driven with.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "9c43a91b19f5ecafd16c73efa79134a58efe65a764b1671314fd5795425b869d"
+    location:
+      in_repo:
+        path: reference/STR_ideal.sdf
+        bytes: 3739
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "STR"
+      retrieved: "2026-08-05"
+      license: public-domain
+      regeneration_command: "curl -o reference/STR_ideal.sdf https://files.rcsb.org/ligands/download/STR_ideal.sdf"
+    notes: >
+      Authoritative bond orders, formal charges and stereo (framework
+      Part VII). C21H30O2, neutral, 23 heavy atoms of 53 total.
+
+      Progesterone is a fused STEROID: four rings sharing edges, six
+      tetrahedral stereocentres on those ring fusions, and no rotatable
+      bond worth the name. That is a genuinely different ring problem
+      from anything the corpus holds — JZ4 and donepezil decompose into
+      independent rings, VAL-012's rapamycin is a macrocycle with no
+      decomposition at all, and a cis/trans-fused steroid is the third
+      case: decomposable, but only if ring-fusion stereochemistry
+      survives the decomposition.
+
+      Deliberately free of stereogenic DOUBLE bonds, and this was
+      checked rather than assumed. VAL-012 is the corpus's open stereo
+      defect (DD-152); admitting a second system that trips the same
+      unrepaired defect would produce a second failing entry that
+      teaches nothing new. Verified directly: restoration through
+      `restore_ligand_chemistry_from_complex` reproduces the CCD's
+      canonical SMILES EXACTLY, all six centres included.
+
+      Only its GRAPH is authoritative. Its coordinates are idealized,
+      not the bound pose, so it is never the O2 reference.

@@ -1,0 +1,59 @@
+# =====================================================================
+# VAL-002 -- 3HTB (T4 lysozyme L99A/M102Q) + JZ4, THREE-REPLICA SET
+#
+# Why this run exists. The single-replica VAL-002/VAL-015 differential
+# landed on 2026-08-07 and its own documentation states the limit it
+# could not pass: the two arms' GLN102 occupancies differ by 96.0% vs
+# 98.0%, which is two frames out of 101 from one replica each, and
+# "quantifying any residual difference would need replicas, which
+# Protocol v1 does not run." This run is that quantification for the
+# original-refinement arm. Its sibling is
+# VAL-015_3HTB_REDO/md_v1_replicas.yaml.
+#
+# What it is NOT. This is NOT an extension of the archived single run.
+# That run drew its own velocity seed (no `protocol.seed` was set), so
+# it cannot be replica 1 of anything. This is an independent
+# three-replica study with a declared seed, and the archived run stays
+# what it is -- the Protocol v1 evidence member.
+#
+# Why the workspace is not `run_output_v1`. `archive_protocol_v1.py`
+# scans `experiments/*/run_output_v1` exactly and hard-refuses any such
+# directory that the manifest does not list. A replica set is not a
+# Protocol v1 archive member -- it varies replica count, which the
+# frozen protocol fixes at 1 -- so it deliberately writes somewhere the
+# gate does not scan. Nothing about the archive's 8 members changes.
+#
+# Every other key is byte-identical to md_v1.yaml, and to VAL-015's
+# replica config. The whole point is that only the refinement differs.
+# =====================================================================
+
+complex: complex_generic.pdb        # 3HTB chain A + JZ4, original wwPDB
+                                     # refinement. sha256 641d1a7d...
+
+ligand:
+  identifier: JZ4                   # resolves unaided despite PO4 and BME in
+                                     # the full deposit -- left unoverridden on
+                                     # purpose, as in the archived run
+  reference: JZ4_ideal.sdf          # sha256 0ca2e815..., byte-identical to
+                                     # VAL-015's copy
+
+force_field:
+  family: GAFF2                     # frozen v1 force field
+
+protocol:
+  temperature_k: 300.0              # frozen v1 temperature
+  production_length_ns: 1.0         # frozen v1 production length
+  seed: 20260807                    # integer only. Declared rather than drawn
+                                     # so replica k uses 20260807+k-1 and the
+                                     # whole set is reproducible from this file
+                                     # alone, not just from run_manifest.json.
+
+output:
+  workspace: run_output_v1_replicas  # deliberately NOT `run_output_v1` -- see
+                                     # the header note on the archive gate
+
+execution:
+  replicas: 3                       # JCIM's reporting minimum. Three 1 ns
+                                     # productions from one prepared system,
+                                     # differing only in initial velocities.
+  resume: true

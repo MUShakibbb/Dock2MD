@@ -1,0 +1,547 @@
+{
+  "targets": {
+    "chembl244_fxa": {
+      "compounds_rows": 200,
+      "matrix_rows": 179,
+      "features_count": 57,
+      "pharmacophore_points": 1588,
+      "summary_stage_counts": {
+        "failed:docking_execution:DockingRunnerError": 20,
+        "failed:reconstruction:CoordinateTransferError": 1,
+        "ok:ok:none": 179
+      },
+      "binary_and_quality_cells_checked": 20406,
+      "binary_and_quality_cells_exact": 20406,
+      "sklearn_train_acc_smoke": 0.8603,
+      "repeat_byte_identical_files": 7,
+      "dd503_custom_id_parity_ok": true,
+      "dd370_result": {
+        "spec": "DD-370",
+        "report": {
+          "excluded": {
+            "status failed / inactive": 15,
+            "status failed / active": 6
+          },
+          "n": 179,
+          "n_active": 94,
+          "n_inactive": 85,
+          "n_interaction_features": 57,
+          "n_scaffolds": 142
+        },
+        "scrambled_control": {
+          "auc": {
+            "I": [
+              0.6088063295493635,
+              0.30130278605528266,
+              0.9163098730434445,
+              0.3815190171522421
+            ],
+            "L": [
+              0.4761437908496732,
+              0.3079692537165477,
+              0.6443183279827986,
+              0.7137854718481113
+            ]
+          },
+          "pass": true
+        },
+        "arms_auc": {
+          "L": [
+            0.943967664258686,
+            0.8933809479417011,
+            0.9945543805756708,
+            1.6748209480316882e-15
+          ],
+          "I": [
+            0.7619256965944272,
+            0.680722822777873,
+            0.8431285704109814,
+            6.929064026764112e-07
+          ],
+          "LI": [
+            0.9473216374269007,
+            0.9016642541574316,
+            0.9929790206963698,
+            1.3959270387031531e-16
+          ],
+          "D": [
+            0.7077526659786721,
+            0.6362487541148736,
+            0.7792565778424707,
+            3.435908116929936e-06
+          ],
+          "H": [
+            0.7034330925352598,
+            0.6066843830252459,
+            0.8001818020452737,
+            0.00022263297463706382
+          ]
+        },
+        "contrasts_delta_auc": {
+          "LI-L": [
+            0.0033539731682146454,
+            -0.0085969744324332,
+            0.01530492076886249,
+            0.5678363188937555
+          ],
+          "I-L": [
+            -0.18204196766425867,
+            -0.2684815417411113,
+            -0.09560239358740605,
+            0.0002188035267103838
+          ],
+          "I-D": [
+            0.05417303061575509,
+            -0.04737603334740694,
+            0.15572209457891711,
+            0.28180804058541054
+          ],
+          "I-H": [
+            0.05849260405916752,
+            -0.048500516690745676,
+            0.16548572480908072,
+            0.27033691847475166
+          ],
+          "L-D": [
+            0.23621499828001377,
+            0.13762394340302608,
+            0.33480605315700146,
+            4.779966023683919e-05
+          ]
+        },
+        "primary": "LI-L",
+        "ceiling_reached": false,
+        "n_test_over_n_train": 0.25003419897786094,
+        "inputs": {
+          "compounds.csv": "311d306558fe2b5b313ac022d37fcad754e9274543fa9aaee35c7caf3fbf93da",
+          "features_binary.csv": "3b4ddd3b7c66ceef029eaf93b828f5534087d8d356c6905ad594f3c4c7055975"
+        },
+        "versions": {
+          "python": "3.12.13",
+          "numpy": "2.4.6",
+          "sklearn": "1.9.1",
+          "rdkit": "2026.03.6"
+        }
+      },
+      "md_runs": [
+        {
+          "identifier": "CHEMBL379397",
+          "vina_score": -11.897,
+          "rotatable_bonds": 5,
+          "scaffold": "O=C1c2c(cnn2-c2ccc3oncc3c2)CCN1c1ccc(-c2ccccc2CN2CCCC2)cc1",
+          "md_wall_s": 21057.07
+        }
+      ],
+      "md_occupancy_manifest": {
+        "decision": "DD-384",
+        "runs_file": {
+          "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/md_runs.csv",
+          "sha256": "3174e6264419534adc69b469bc9c688a50699dd3ecf217f1a870cb2039d3047e"
+        },
+        "simulated_compound_poses": 1,
+        "runs": [
+          {
+            "identifier": "CHEMBL379397",
+            "pose": 1,
+            "replica": 1,
+            "workspace": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl244_fxa/md/CHEMBL379397_ws",
+            "frames_analysed": 101,
+            "time_start_ps": 0.0,
+            "time_end_ps": 1000.0,
+            "identity_check": "matches",
+            "recorded_identifiers": [
+              "CHEMBL379397"
+            ],
+            "docked_vs_first_frame_jaccard": 0.3333,
+            "engine": {
+              "dock2md_version": "0.5.0",
+              "force_field_family": "GAFF2",
+              "gromacs_version": "2026.3",
+              "receptor_force_field": "amber14sb"
+            },
+            "sha256": {
+              "interaction_occupancy.csv": "fae9406d0fc750b8308451bba090371a164d92b1340e699f2cd3376c2fc16521",
+              "retention.csv": "fff927a59152003dc171cbe797c931e621b3cc43daf436d4c8a036172c977956",
+              "reference_frame_pdb": "7dc9f504bc4cf7ff14cc5c591be6eaec8d519df3af3c4bcb3b154b6f02814d75"
+            }
+          }
+        ],
+        "md_features_outside_schema": [
+          "B:GLU97:salt_bridge"
+        ],
+        "trajectory_length_ns": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "trajectories_per_pose": {
+          "min": 1,
+          "max": 1
+        },
+        "guidance": {
+          "min_trajectory_ns": 10.0,
+          "min_trajectories_per_pose": 3,
+          "below_guidance": true
+        },
+        "selection": null
+      },
+      "md_export_repeat_byte_identical_files": 9
+    },
+    "chembl2083_fabp4": {
+      "compounds_rows": 128,
+      "matrix_rows": 128,
+      "features_count": 57,
+      "pharmacophore_points": 1457,
+      "summary_stage_counts": {
+        "ok:ok:none": 128
+      },
+      "binary_and_quality_cells_checked": 14592,
+      "binary_and_quality_cells_exact": 14592,
+      "sklearn_train_acc_smoke": 0.9688,
+      "repeat_byte_identical_files": 7,
+      "dd503_custom_id_parity_ok": true,
+      "dd370_result": {
+        "spec": "DD-370",
+        "report": {
+          "excluded": {},
+          "n": 128,
+          "n_active": 64,
+          "n_inactive": 64,
+          "n_interaction_features": 57,
+          "n_scaffolds": 77
+        },
+        "scrambled_control": {
+          "auc": {
+            "I": [
+              0.6030166948436179,
+              0.318202266423056,
+              0.8878311232641798,
+              0.37208725202504456
+            ],
+            "L": [
+              0.5166690147459378,
+              0.29557334520427836,
+              0.7377646842875973,
+              0.8444238941840957
+            ]
+          },
+          "pass": true
+        },
+        "arms_auc": {
+          "L": [
+            0.9839053254437871,
+            0.9569626470813026,
+            1.0108480038062715,
+            1.0638602241171184e-22
+          ],
+          "I": [
+            0.8900986193293886,
+            0.7730322820345429,
+            1.0071649566242344,
+            4.1092128569641697e-07
+          ],
+          "LI": [
+            0.9828402366863905,
+            0.9553926261150023,
+            1.0102878472577788,
+            1.7367380931022963e-22
+          ],
+          "D": [
+            0.45210059171597633,
+            0.3807035028830389,
+            0.5234976805489138,
+            0.178900481252946
+          ],
+          "H": [
+            0.7349704142011834,
+            0.5360170292472355,
+            0.9339237991551312,
+            0.022570518410440072
+          ]
+        },
+        "contrasts_delta_auc": {
+          "LI-L": [
+            -0.0010650887573964373,
+            -0.005575435600407136,
+            0.0034452580856142606,
+            0.6304140429896046
+          ],
+          "I-L": [
+            -0.09380670611439841,
+            -0.2099056316175996,
+            0.02229221938880277,
+            0.10839114283631794
+          ],
+          "I-D": [
+            0.4379980276134123,
+            0.3198710919072667,
+            0.5561249633195579,
+            6.861041551337632e-08
+          ],
+          "I-H": [
+            0.15512820512820513,
+            -0.009141325665083883,
+            0.3193977359214941,
+            0.06307104331392663
+          ],
+          "L-D": [
+            0.5318047337278107,
+            0.4489791958290441,
+            0.6146302716265772,
+            1.5602151884616799e-12
+          ]
+        },
+        "primary": "LI-L",
+        "ceiling_reached": true,
+        "n_test_over_n_train": 0.2500285551113649,
+        "inputs": {
+          "compounds.csv": "c95518b2e04846489d1b3e3731248d397d59559fb00ce7874b7fdfccfc7c8846",
+          "features_binary.csv": "2ac8317fb6ced6cf9f043cb0ffa68e8606b382be9b076ec8b0039d975fd81fb4"
+        },
+        "versions": {
+          "python": "3.12.13",
+          "numpy": "2.4.6",
+          "sklearn": "1.9.1",
+          "rdkit": "2026.03.6"
+        }
+      }
+    }
+  },
+  "ache_md_reverify": {
+    "dock2md_version": "0.5.0",
+    "repeat_byte_identical_files": 9,
+    "file_sha256s": {
+      "DATASET_CARD.md": "fe6fd068171c5907f876923e8b6146e4276ff20570ddf39c388ba339fe1b56b6",
+      "compounds.csv": "1c4fb8c8736d93eea81ee81900c5872f507b93aeb5ae3b57b7dc87bde24ad1e7",
+      "dataset_manifest.json": "58af2c1a5afa6fa528d2e5280e18fe0dec41d407f837266e23661a1fee43b817",
+      "feature_schema.csv": "4bd7d37ceac1b31f308bcd253acd124947a9b2f6cab78c35eecb1a9c0efab135",
+      "features_binary.csv": "471a0559c4ce07c1ee55b4a80d51854d9f3afa74dbaa69206290aff35dcff78c",
+      "features_md_occupancy.csv": "b1d4e40eb3082c74691c63a4201c7267fbc3263eab9d2223731d7824d1627ae9",
+      "features_quality.csv": "59bdee80307ffc042a1a74cb0100adfa3984371c0f6d64a0f0bc8cf7521bcb54",
+      "md_occupancy.csv": "aaf14d7e4adbcdae4db0a0f04a13453194cbc3773c9ee7fa88f461305c8a8832",
+      "pharmacophore_points.csv": "badc600f742c82bdd6c1884bbb1e31d71b9b91509204e02d3fa284e1fe82a08d"
+    },
+    "md_occupancy": {
+      "decision": "DD-384",
+      "runs_file": {
+        "path": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/runs.csv",
+        "sha256": "f2f654f82a9e168cd74b2d6c1d8bed3f18aaa7a98964028b1562e7f1ef2abded"
+      },
+      "simulated_compound_poses": 3,
+      "runs": [
+        {
+          "identifier": "CHEMBL502",
+          "pose": 1,
+          "replica": 1,
+          "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL502_pose1",
+          "frames_analysed": 101,
+          "time_start_ps": 0.0,
+          "time_end_ps": 1000.0,
+          "identity_check": "matches",
+          "recorded_identifiers": [
+            "CHEMBL502"
+          ],
+          "docked_vs_first_frame_jaccard": 0.4,
+          "engine": {
+            "dock2md_version": "0.3.0",
+            "force_field_family": "GAFF2",
+            "gromacs_version": "2026.3-conda_forge",
+            "receptor_force_field": "amber14sb"
+          },
+          "sha256": {
+            "interaction_occupancy.csv": "b0b16554e4a5ba18268ed05c52c7b43c051a89693e176c8c87108aa1fade5a13",
+            "retention.csv": "b35cd22c9e59874c3e415d6bd8546e61ed23721e96b28dde97777f64c756d67a",
+            "reference_frame_pdb": "6f5ff165c0ceb9f568caa57dd4f54b7c3bd5fa9fe7c84daeaa8f88cfc7451931"
+          }
+        },
+        {
+          "identifier": "CHEMBL4210316",
+          "pose": 1,
+          "replica": 1,
+          "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL4210316_pose1",
+          "frames_analysed": 101,
+          "time_start_ps": 0.0,
+          "time_end_ps": 1000.0,
+          "identity_check": "matches",
+          "recorded_identifiers": [
+            "CHEMBL4210316"
+          ],
+          "docked_vs_first_frame_jaccard": 0.4,
+          "engine": {
+            "dock2md_version": "0.3.0",
+            "force_field_family": "GAFF2",
+            "gromacs_version": "2026.3-conda_forge",
+            "receptor_force_field": "amber14sb"
+          },
+          "sha256": {
+            "interaction_occupancy.csv": "ce024fc88ff677644584a1b647ca1bc95d969a290f6234a006981885c2ef9515",
+            "retention.csv": "21039cecdac9931b9b7f195660549559b16f8d131d08ba37985973879efe653c",
+            "reference_frame_pdb": "4ab75fe1de69e6fab53e557d3aebf69aa1d39d3296cc8cf1b70c6ed93fe840a4"
+          }
+        },
+        {
+          "identifier": "CHEMBL1179697",
+          "pose": 1,
+          "replica": 1,
+          "workspace": "/mnt/d/Research_works/Dock2MD/Claude/experiments/md_pharmacophore_live_2026-10-16/md_colab/CHEMBL1179697_pose1",
+          "frames_analysed": 101,
+          "time_start_ps": 0.0,
+          "time_end_ps": 1000.0,
+          "identity_check": "matches",
+          "recorded_identifiers": [
+            "CHEMBL1179697"
+          ],
+          "docked_vs_first_frame_jaccard": 0.5,
+          "engine": {
+            "dock2md_version": "0.3.0",
+            "force_field_family": "GAFF2",
+            "gromacs_version": "2026.3-conda_forge",
+            "receptor_force_field": "amber14sb"
+          },
+          "sha256": {
+            "interaction_occupancy.csv": "6078a709766c3a310a2c8ef5c97471e2f1c60db7b4a215fafa597b179f03e672",
+            "retention.csv": "84b037ebd52714db473b82b8889838d9999f116ee70662a745ffbdd262a5d738",
+            "reference_frame_pdb": "c18906585d173a4383c6d0f1a036c5835cbb465216e05e618cc6561c99fbc958"
+          }
+        }
+      ],
+      "md_features_outside_schema": [
+        "A:ARG296:hydrogen_bond",
+        "A:ARG296:hydrophobic",
+        "A:ASP74:hydrophobic",
+        "A:ASP74:salt_bridge",
+        "A:GLU202:hydrophobic",
+        "A:GLY126:hydrogen_bond",
+        "A:LEU289:hydrophobic",
+        "A:PHE295:hydrophobic",
+        "A:PHE297:hydrophobic",
+        "A:PHE297:pi_stacking",
+        "A:THR83:hydrophobic",
+        "A:TYR124:hydrophobic",
+        "A:TYR337:hydrogen_bond",
+        "A:VAL294:hydrophobic"
+      ],
+      "trajectory_length_ns": {
+        "min": 1.0,
+        "max": 1.0
+      },
+      "trajectories_per_pose": {
+        "min": 1,
+        "max": 1
+      },
+      "guidance": {
+        "min_trajectory_ns": 10.0,
+        "min_trajectories_per_pose": 3,
+        "below_guidance": true
+      },
+      "selection": null
+    }
+  },
+  "ache_ev_bench_265": {
+    "spec": "DD-370",
+    "report": {
+      "excluded": {
+        "status failed / active": 11,
+        "status failed / inactive": 6
+      },
+      "n": 399,
+      "n_active": 200,
+      "n_inactive": 199,
+      "n_interaction_features": 67,
+      "n_scaffolds": 271
+    },
+    "scrambled_control": {
+      "auc": {
+        "I": [
+          0.43636351612483804,
+          0.3459750996576904,
+          0.5267519325919856,
+          0.12229430387233235
+        ],
+        "L": [
+          0.4995473814231464,
+          0.4347413448300018,
+          0.564353418016291,
+          0.9854576950313108
+        ]
+      },
+      "pass": true
+    },
+    "arms_auc": {
+      "L": [
+        0.9041810897435897,
+        0.8444436261529124,
+        0.963918553334267,
+        5.101320852486176e-13
+      ],
+      "I": [
+        0.716815064102564,
+        0.6347999225344384,
+        0.7988302056706896,
+        1.3158496420822594e-05
+      ],
+      "LI": [
+        0.8976278846153847,
+        0.832663804652392,
+        0.9625919645783774,
+        4.283811224315724e-12
+      ],
+      "D": [
+        0.6440294871794872,
+        0.5375135034001202,
+        0.7505454709588542,
+        0.010144074344024909
+      ],
+      "H": [
+        0.7006115384615385,
+        0.6085830674115226,
+        0.7926400095115543,
+        0.00014846240004675327
+      ]
+    },
+    "contrasts_delta_auc": {
+      "LI-L": [
+        -0.006553205128205124,
+        -0.02569995824764996,
+        0.012593547991239715,
+        0.4867449387842278
+      ],
+      "I-L": [
+        -0.18736602564102564,
+        -0.25410830948106,
+        -0.12062374180099131,
+        5.666469205942042e-06
+      ],
+      "I-D": [
+        0.0727855769230769,
+        -0.05105596962620634,
+        0.19662712347236014,
+        0.23692750647686805
+      ],
+      "I-H": [
+        0.016203525641025607,
+        -0.06071142736850481,
+        0.09311847865055602,
+        0.6675940025231676
+      ],
+      "L-D": [
+        0.2601516025641025,
+        0.12046329915962337,
+        0.39983990596858165,
+        0.0007812758604966719
+      ]
+    },
+    "primary": "LI-L",
+    "ceiling_reached": false,
+    "n_test_over_n_train": 0.2500019592476489,
+    "inputs": {
+      "compounds.csv": "2cf2ac57110f0efd4ad1f59b0d392c0ba6106f4835704d384387582da414ecc0",
+      "features_binary.csv": "17ff12c6f5c44fa1372ed1d5c1abeb31a2117f620332f2ebc112633e466627fb"
+    },
+    "versions": {
+      "python": "3.12.13",
+      "numpy": "2.4.6",
+      "sklearn": "1.9.1",
+      "rdkit": "2026.03.6"
+    }
+  }
+}

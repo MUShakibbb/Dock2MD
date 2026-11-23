@@ -1,0 +1,143 @@
+# Reproducible, empirically-verified scientific environment for
+# Dock2MD. Top-level scientific packages are pinned to the exact
+# versions this codebase has actually been tested against (see the
+# packaging audit reports); Python itself is pinned to its minor
+# version only, matching pyproject.toml's `requires-python = ">=3.12"`
+# -- Python's own patch releases have shown no behavior sensitivity
+# here. Transitive dependencies (numpy, lxml, ...) are intentionally
+# left unpinned and resolved by conda-forge.
+#
+# DD-159: this remains the complete superset environment (all three
+# install profiles + every optional extra) for users who want
+# everything, unchanged and non-breaking. A user who only needs one
+# capability can instead use environment-core.yml plus exactly one of
+# environment-docking.yml / environment-md-gromacs.yml /
+# environment-md-openmm.yml, which install only that profile's
+# dependencies -- see docs/DESIGN_DECISIONS.md DD-159 for the
+# membership rationale.
+name: dock2md
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  # DD-245: PLIP and Open Babel come from conda ONLY -- no pip extra
+  # declares them (PLIP's pip metadata would pull PyPI openbabel over
+  # this conda one). Never `pip install plip`/`openbabel` in this env.
+  - plip=3.0.0
+  - openbabel=3.1.1
+  - pyyaml>=6.0
+  # DD-064A-R: ACPYPEBackend (the GAFF2 ParameterizationBackend
+  # conformer, and the default MD force-field family) wraps the real
+  # `acpype` CLI, which itself requires AmberTools (`antechamber`/
+  # `parmchk2`/`tleap`, invoked internally). A real, pre-existing gap
+  # found and fixed during the OpenFF packaging investigation
+  # (2026-07-19): neither package was ever added here, meaning a fresh
+  # `conda env create -f environment.yml` produced an environment where
+  # `dock2md md run` with the default GAFF2 family failed immediately
+  # on a missing `acpype` binary -- both were installed ad hoc into the
+  # `dock2md` env during DD-064A/DD-064A-R's own development but never
+  # backported into this file. Pinned to the exact versions this
+  # codebase has actually been tested against.
+  - acpype=2023.10.27
+  - ambertools=24.8
+  # DD-064B/DD-081: OpenFFBackend (the third ParameterizationBackend
+  # conformer, SMIRNOFF/OpenFF ecosystem) needs both packages.
+  # openff-interchange is pinned EXACTLY, not left to the solver, for a
+  # real, confirmed reason: conda-forge's default solve against this
+  # environment's other pins resolves openff-interchange to 0.4.10,
+  # which raises a hard `TypeError` inside `create_interchange()` on
+  # Python 3.12 (`unsupported operand type(s) for |:
+  # 'typing.TypeAliasType' and 'str'`) -- a real incompatibility in
+  # that release, not a Dock2MD bug, confirmed directly by reproducing
+  # it in this environment before pinning the fix. Forcing 0.5.3
+  # (matching DD-064B's own original research environment exactly)
+  # requires only a `numpy` downgrade (2.5.0 -> 2.4.6, well above the
+  # cgenff extra's own numpy>=2.2.6 floor); the full unit suite was
+  # re-run after the downgrade and confirmed unchanged (1557 passed, 2
+  # skipped -- zero regressions).
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  # Phase D milestone 2 (2026-07-21): OpenMMPreparationBackend/
+  # OpenMMSimulationBackend (openmm_backend.py) -- DD-079's second real
+  # SimulationBackend/PreparationBackend conformer. A real, pre-existing
+  # gap found the same way the acpype/ambertools one above was: openmm
+  # was already installed ad hoc in the real `dock2md` conda env
+  # (8.5.2) but never declared here. Pinned to the exact version this
+  # backend was actually developed and tested against.
+  - openmm=8.5.2
+  # DD-088/Phase D milestone 4 (2026-07-21): real, complex-mode (protein
+  # + ligand) OpenMM preparation via `openmmforcefields.generators.
+  # SystemGenerator`. Real, verified dry-run solve against this exact
+  # environment before installing (confirmed 2026-07-21): zero version
+  # conflicts or downgrades to openmm/openff-toolkit/openff-interchange
+  # -- only two small, standard transitive deps added (tinydb,
+  # validators). Requires openmm>=8.5.1 (already satisfied above).
+  - openmmforcefields=0.16.0
+  # DD-090 (2026-07-22): CHARMM-GUI-project CHARMM/CGenFF preparation
+  # (OpenMMPreparationBackend.prepare_charmm). Was already installed as
+  # a transitive dependency of openmmforcefields, but is now imported
+  # directly by openmm_backend.py (CharmmParameterSet ->
+  # OpenMMParameterSet ffxml conversion) -- a real, direct runtime
+  # dependency, not an implicit transitive one. Pinned to the exact
+  # version this path was developed and tested against.
+  - parmed=4.3.1
+  # DD-317: PyTorch comes from conda and must already satisfy the pip-installed
+  # admet-ai (torch>=2.8.0). Without this line a fresh conda solve lands on
+  # pytorch 2.5.1 (CPU), pip then installs torch 2.14.x from PyPI over it with
+  # about 3 GB of CUDA wheels, and the hosted nightly runs out of disk (DN-022).
+  # With it the solve gives the CPU build (2.10.0 on 2026-10-03), which the
+  # self-hosted dock2md-ci env happens to have, and pip leaves torch alone:
+  # a fresh build, the hosted nightly included, converges on that combination.
+  - pytorch>=2.8
+  - pip
+  # meeko is the LigandPreparer/DockingRunner layer's engine-native
+  # PDBQT preparation tool (DD-042) -- installed via pip since that is
+  # the empirically-verified working route (conda-forge has no meeko
+  # package); pinned to the exact version this codebase has been
+  # tested against. scipy and gemmi are meeko's REAL, empirically-
+  # confirmed runtime dependencies (meeko/receptor_pdbqt.py imports
+  # scipy.spatial; meeko/chemtempgen.py imports gemmi) but meeko's own
+  # PyPI metadata does not declare them as hard install_requires --
+  # confirmed by a real `pip install meeko` into a clean environment
+  # raising `ModuleNotFoundError` for both in turn. Declared explicitly
+  # here rather than assumed. openpyxl is LigandPreparer's real XLSX
+  # ligand-library reader (DD-044) -- not a meeko dependency at all,
+  # declared explicitly for the same reason.
+  - pip:
+      - meeko==0.7.1
+      - scipy==1.18.0
+      - gemmi==0.7.5
+      - openpyxl==3.1.5
+      # DD-068/DD-069: MDAnalysis backs every structural/trajectory
+      # analyzer in the MD module (structural_analysis.py,
+      # trajectory_interactions.py). Installed via pip here (not
+      # conda-forge's own `mdanalysis` package) because that is the
+      # exact route this codebase was actually installed and tested
+      # against this session -- same "empirically-verified working
+      # route" discipline as meeko above, not a speculative alternative.
+      - MDAnalysis==2.10.0
+      # DD-214: symmetry-corrected RMSD (validate-docking refuses without
+      # it; the fast suite exercises it). Same pin as pyproject's
+      # [docking]/[validation] extras. Missing here until 2026-09-28: CI
+      # passed only because the developer's hand-maintained env had it.
+      - spyrmsd>=0.9.0,<0.10
+      # 2026-09-30: the remaining optional extras whose tests skip in a
+      # clean env but run in the developer's hand-maintained one. Each
+      # specifier is the one pyproject.toml's matching extra uses, and
+      # each was `pip install --dry-run` against this env first: none
+      # replaces a conda-forge package (rdkit, numpy, scipy and pandas
+      # stay as they are; torch did not on a fresh solve, see DD-317).
+      #   jsonschema  -> [validation]: five validation/ test modules
+      #                  importorskip it.
+      #   pymol-open-source -> [figure]: `validate-docking --figure`
+      #                  (docking_figure.py imports pymol2).
+      #   admet-ai + chemprop -> [admet]: admet_backend.py; chemprop is
+      #                  capped below 2.3 by DD-258.
+      # posebusters (also in [validation]) is deliberately not added: no
+      # test skips on its absence, so declaring it would be untested.
+      - jsonschema>=4.18
+      - pymol-open-source
+      - admet-ai>=2.0.1,<2.1
+      - chemprop>=2.2.2,<2.3

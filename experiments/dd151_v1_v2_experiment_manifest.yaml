@@ -1,0 +1,156 @@
+# DD-151/DD-157 controlled v1-vs-v2 experiment -- FROZEN manifest.
+#
+# Source of truth for the 39 new runs authorized 2026-08-09. Matches
+# docs/DESIGN_DECISIONS.md's frozen-matrix addendum under DD-151/DD-157
+# exactly (commit 3ebecfe) -- this file is the machine-readable form of
+# that addendum, not a second, independently-authored plan.
+#
+# Do not edit during the campaign: system membership, replica count,
+# and seed assignments are frozen per the user's explicit instruction.
+# A run's status is tracked separately, in
+# dd151_v1_v2_experiment_status.yaml (written by the driver), so this
+# file itself never needs to change once the campaign starts.
+#
+# system_biology is descriptive only, not consumed by the driver.
+
+production_length_ns: 1.0
+temperature_k: 300.0
+force_field_family: GAFF2
+
+systems:
+  VAL-002:
+    system_biology: "3HTB, T4 lysozyme L99A + JZ4"
+    dir: VAL-002_3HTB_JZ4
+    complex: complex_generic.pdb
+    ligand_identifier: JZ4
+    ligand_resname: null
+    ligand_reference: JZ4_ideal.sdf
+    known_contact: "GLN102 hydrogen_bond"
+    v1_existing:
+      - {label: archived, seed: null, run_dir: run_output_v1, status: PRE_EXISTING}
+      - {label: replica_01, seed: 20260807, run_dir: run_output_v1_replicas/replica_01, status: PRE_EXISTING}
+      - {label: replica_02, seed: 20260808, run_dir: run_output_v1_replicas/replica_02, status: PRE_EXISTING}
+      - {label: replica_03, seed: 20260809, run_dir: run_output_v1_replicas/replica_03, status: PRE_EXISTING}
+    v1_new:
+      - {label: replica_04, seed: 50001}
+    v2_new:
+      - {label: replica_01, seed: 20260807}
+      - {label: replica_02, seed: 20260808}
+      - {label: replica_03, seed: 20260809}
+      - {label: replica_04, seed: 50001}
+      - {label: replica_05, seed: 50002}
+
+  VAL-013:
+    system_biology: "1MRQ, NADP-dependent steroid dehydrogenase + STR (NADP(H) cofactor silently stripped -- documented caveat, not fixed by this experiment)"
+    dir: VAL-013_1MRQ
+    complex: complex_generic.pdb
+    ligand_identifier: STR
+    ligand_resname: "A:STR:501"
+    ligand_reference: STR_ideal.sdf
+    known_contact: "HIS222 hydrogen_bond (highly variable across existing v1 replicas: 29.7/44.6/78.2/97.0%)"
+    v1_existing:
+      - {label: archived, seed: null, run_dir: run_output_v1, status: PRE_EXISTING}
+      - {label: replica_01, seed: 20260809, run_dir: run_output_v1_replicas/replica_01, status: PRE_EXISTING}
+      - {label: replica_02, seed: 20260810, run_dir: run_output_v1_replicas/replica_02, status: PRE_EXISTING}
+      - {label: replica_03, seed: 20260811, run_dir: run_output_v1_replicas/replica_03, status: PRE_EXISTING}
+    v1_new:
+      - {label: replica_04, seed: 50011}
+    v2_new:
+      - {label: replica_01, seed: 20260809}
+      - {label: replica_02, seed: 20260810}
+      - {label: replica_03, seed: 20260811}
+      - {label: replica_04, seed: 50011}
+      - {label: replica_05, seed: 50012}
+
+  VAL-004:
+    system_biology: "1RA2, E. coli DHFR + FOL"
+    dir: VAL-004_1RA2
+    complex: prepared_complex.pdb
+    ligand_identifier: FOL
+    ligand_resname: FOL
+    ligand_reference: FOL_ideal.sdf
+    known_contact: "ASP27 salt_bridge, 100% frames (archived v1)"
+    v1_existing:
+      - {label: archived, seed: null, run_dir: run_output_v1, status: PRE_EXISTING}
+    v1_new:
+      - {label: replica_02, seed: 50021}
+      - {label: replica_03, seed: 50022}
+      - {label: replica_04, seed: 50023}
+      - {label: replica_05, seed: 50024}
+    v2_new:
+      - {label: replica_01, seed: 50021}
+      - {label: replica_02, seed: 50022}
+      - {label: replica_03, seed: 50023}
+      - {label: replica_04, seed: 50024}
+      - {label: replica_05, seed: 50025}
+
+  VAL-005:
+    system_biology: "1CIL, human carbonic anhydrase II + ETS (catalytic Zn2+, DD-111)"
+    dir: VAL-005_1CIL
+    complex: prepared_complex.pdb
+    ligand_identifier: ETS
+    ligand_resname: null
+    ligand_reference: ETS_ideal.sdf
+    known_contact: "HIS94/HIS96/HIS119 metal_coordination triad"
+    v1_existing:
+      - {label: archived, seed: null, run_dir: run_output_v1, status: PRE_EXISTING}
+    v1_new:
+      - {label: replica_02, seed: 50031}
+      - {label: replica_03, seed: 50032}
+      - {label: replica_04, seed: 50033}
+      - {label: replica_05, seed: 50034}
+    v2_new:
+      - {label: replica_01, seed: 50031}
+      - {label: replica_02, seed: 50032}
+      - {label: replica_03, seed: 50033}
+      - {label: replica_04, seed: 50034}
+      - {label: replica_05, seed: 50035}
+
+  VAL-010:
+    system_biology: "4EY7, human acetylcholinesterase + donepezil (E20)"
+    dir: VAL-010_4EY7
+    complex: complex_generic.pdb
+    ligand_identifier: E20
+    ligand_resname: "A:E20:604"
+    ligand_reference: E20_ideal.sdf
+    known_contact: "PHE295 hydrogen_bond 100%, TYR337 hydrogen_bond 100% (VAL-010's own archived v1 run -- corrected 2026-08-09, commit 9fc9f74)"
+    v1_existing:
+      - {label: archived, seed: null, run_dir: run_output_v1, status: PRE_EXISTING}
+    v1_new:
+      - {label: replica_02, seed: 50041}
+      - {label: replica_03, seed: 50042}
+      - {label: replica_04, seed: 50043}
+      - {label: replica_05, seed: 50044}
+    v2_new:
+      - {label: replica_01, seed: 50041}
+      - {label: replica_02, seed: 50042}
+      - {label: replica_03, seed: 50043}
+      - {label: replica_04, seed: 50044}
+      - {label: replica_05, seed: 50045}
+
+# Totals (verified against docs/DESIGN_DECISIONS.md commit 3ebecfe):
+#   new_v1_runs = 1+1+4+4+4 = 14
+#   new_v2_runs = 5*5      = 25
+#   total_new_runs         = 39
+
+# Failure/retry policy (predefined here, before any run launches):
+#
+# 1. INFRASTRUCTURE failure (grompp/mdrun non-zero exit, subprocess
+#    timeout, OS-level error) -- eligible for exactly ONE automatic
+#    retry. The failed run's workspace is never deleted or overwritten;
+#    the retry writes to a new workspace with a `_retry1` suffix. If
+#    the retry also fails, the campaign STOPS at that run (does not
+#    auto-retry further, does not skip ahead) and reports to the user.
+#
+# 2. SCIENTIFIC/PROTOCOL failure (EM does not converge, or any failure
+#    whose message does not match the infrastructure pattern above) --
+#    NEVER auto-retried. The campaign STOPS immediately and reports,
+#    since silently retrying a scientific problem could mask a real
+#    defect in the protocol or the system.
+#
+# 3. Any exception that is not `dock2md.exceptions.SimulationError`
+#    (an unrecognized failure mode) -- STOPS immediately, no retry.
+#
+# 4. A stopped campaign is a human-review point, not an error state to
+#    route around. Diagnosis and any resumption is a separate, explicit
+#    decision -- never automatic.

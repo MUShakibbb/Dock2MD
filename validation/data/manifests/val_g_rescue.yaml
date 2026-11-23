@@ -1,0 +1,114 @@
+benchmark: Validation G Prospective Reference-Ligand Rescue Substudy
+version: 1.0.0
+generated_date: '2026-09-06'
+sample_size: 8
+source_population: wwPDB / RCSB PDB Primary Archive (2023-2025 contemporary deposits)
+design: 'Paired dual-arm (Path A: authoritative template vs Path B: coordinate perception)'
+endpoints:
+- 'Endpoint A: Chemical Preparation Fidelity'
+- 'Endpoint B: Downstream Docking Consequences'
+entries:
+- pdb_id: 10EE
+  ccd_id: SAH
+  resolution: 1.65
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 5
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 10JT
+  ccd_id: GDP
+  resolution: 1.489
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: CA
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 10NV
+  ccd_id: GDP
+  resolution: 1.52
+  properties:
+    heavy_atoms: 28
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: CA
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 24UW
+  ccd_id: SAH
+  resolution: 1.76
+  properties:
+    heavy_atoms: 26
+    formal_charge: 0
+    rotatable_bonds: 11
+    stereocentre_count: 5
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 26AE
+  ccd_id: SAM
+  resolution: 1.63
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 29RX
+  ccd_id: ADP
+  resolution: 1.8
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: true
+    metal_element: MG
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 37AP
+  ccd_id: ADP
+  resolution: 1.82
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 5
+    automorphism_count: 2
+    max_ring_size: 6
+    has_metal: false
+    metal_element: null
+  source: wwPDB (2023-2025 contemporary deposition)
+- pdb_id: 37BG
+  ccd_id: SAM
+  resolution: 1.93
+  properties:
+    heavy_atoms: 27
+    formal_charge: 0
+    rotatable_bonds: 12
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    has_metal: true
+    metal_element: ZN
+  source: wwPDB (2023-2025 contemporary deposition)

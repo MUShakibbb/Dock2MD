@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "purpose": "Read-only annotation-availability survey for a proposed follow-on study scoring poses against experimentally-established binding-site residues instead of the reference-ligand fingerprint. Does NOT design that study.",
+    "sources_queried": [
+      "RCSB polymer-entity API (data.rcsb.org/rest/v1/core/polymer_entity)",
+      "UniProt REST API (rest.uniprot.org/uniprotkb)",
+      "PDBe SIFTS UniProt mapping API (ebi.ac.uk/pdbe/api/mappings/uniprot)",
+      "WebSearch for Tier-3 literature and construct verification (2W3L chimera)"
+    ],
+    "tier_definitions": {
+      "tier_2": "UniProt BINDING/ACT_SITE/SITE features, or M-CSA catalytic residues, retrieved by accession -- independent of DEKOIS/reference ligand/Dock2MD output",
+      "tier_3": "Primary-literature mutagenesis/structural residue identification, cited, used only where Tier 2 is absent or targets the wrong pocket",
+      "excluded": "Residues within X A of the co-crystal ligand; anything derived from DEKOIS actives, poses, ranking output, or Dock2MD output"
+    },
+    "queried_from": "origin/main checkout (valB-phase1-multipose worktree) -- pure external API lookups, no dock2md code executed, no screen_out*/frozen dataset touched"
+  },
+  "targets": {
+    "thrombin": {
+      "pdb_id": "3RM2", "uniprot_accession": "P00734", "uniprot_ambiguity": false,
+      "class": "enzyme (serine protease)",
+      "tier": 2,
+      "feature_type": "Active site (charge relay system)",
+      "residues_uniprot_numbering": [406, 462, 568],
+      "residues_note": "Catalytic triad (His57/Asp102/Ser195 in classic chymotrypsin numbering)",
+      "sifts_mapping_available": "yes, but non-linear",
+      "sifts_detail": "unp 364-622 -> auth starting at 16 (chain H); a naive constant offset (348) predicts PDB 58/114/220, which does NOT match the known catalytic triad positions (57/102/195) -- confirms PDB numbering uses the non-linear chymotrypsin convention (insertion-code jumps) exactly as flagged. Full per-residue SIFTS table required, not a single offset.",
+      "usable": true,
+      "reason": "Tier-2 annotation exists at the correct (catalytic) site, but requires resolving the full per-residue SIFTS table rather than a linear offset before use.",
+      "notes": "Two-chain construct (light+heavy); only the heavy chain (entity 2, UniProt P00734 residues 364-622) carries the catalytic site."
+    },
+    "p38-alpha": {
+      "pdb_id": "1OUK", "uniprot_accession": "Q16539", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [30, 53, 168],
+      "sifts_mapping_available": "likely yes (unresolved anchor in this survey)",
+      "sifts_detail": "unp 1-360 covers essentially the full-length kinase domain construct (coverage 1.0); consistent with an offset at or near 0, but the coarse SIFTS query did not resolve an explicit author-numbering anchor -- full per-residue table recommended before use.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the ATP/catalytic pocket; numbering offset plausibly ~0 but not directly confirmed here."
+    },
+    "cox2": {
+      "pdb_id": "1CX2", "uniprot_accession": "Q05769", "uniprot_ambiguity": false,
+      "class": "enzyme (oxidoreductase, homodimer/tetramer in this entry)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor / cyclooxygenase); Binding site; Site",
+      "residues_uniprot_numbering": [106, 193, 341, 371, 374, 516, 592],
+      "sifts_mapping_available": "yes, simple constant offset",
+      "sifts_detail": "unp_start=18 -> auth_start=33 (offset 15, consistent with the well-known COX-2 signal-peptide numbering offset). Coverage 1.0 across all 4 chains.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the cyclooxygenase active site with a resolvable, small constant offset."
+    },
+    "alr2": {
+      "pdb_id": "1AH3", "uniprot_accession": "P80276", "uniprot_ambiguity": false,
+      "class": "enzyme (oxidoreductase)",
+      "tier": 2,
+      "feature_type": "Active site (proton donor); Binding site (NADP+, alpha-D-glucose 6-phosphate); Site",
+      "residues_uniprot_numbering": [20, 21, 22, 44, 49, 78, 160, 161, 211, 213, 215, 263, 264, 265, 266, 269, 272, 273, 299],
+      "sifts_mapping_available": "yes, clean",
+      "sifts_detail": "unp 2-316 -> auth 1-315, coverage 0.997 (near-total, offset ~1).",
+      "usable": true,
+      "reason": "Rich Tier-2 annotation (cofactor + substrate sites, the pocket aldose-reductase inhibitors occupy) with a clean, near-zero offset."
+    },
+    "bcl2": {
+      "pdb_id": "2W3L", "uniprot_accession": "P10415 (nominal; construct is a chimera, see notes)", "uniprot_ambiguity": true,
+      "class": "protein-protein-interaction groove (BH3-binding groove), no active site",
+      "tier": 3,
+      "feature_type": "none at Tier 2 (UniProt lists only a caspase-3 cleavage site, position 34/35, unrelated to the ligand groove)",
+      "residues_uniprot_numbering": [],
+      "tier3_note": "Bcl-2 BH3-binding-groove residues are well characterized in the primary literature (e.g. Petros et al., Protein Sci. 2001, NMR structure of Bcl-2; Oltersdorf et al., Nature 2005; Souers et al., Nat. Med. 2013, venetoclax co-crystal) -- residues commonly reported include Phe112, Asp111, Arg146, Tyr108, Asn143, Phe153, Glu136, among others. Not independently re-verified residue-by-residue in this survey; flagged as literature-derived, not machine-derived.",
+      "sifts_mapping_available": "uncertain",
+      "sifts_detail": "unp 9-206 -> auth 9-165 (chain A), coverage 0.603 -- the entry's own crystallized construct only covers part of the UniProt sequence.",
+      "usable": true,
+      "reason": "No Tier-2 annotation for the ligand groove; usable only via Tier-3 literature, and the construct itself is a confirmed Bcl-2/Bcl-xL chimera (see notes) which complicates numbering interpretation further.",
+      "notes": "2W3L's own PDB title is 'Crystal Structure of Chimaeric Bcl2-xL and Phenyl Tetrahydroisoquinoline Amide Complex' (confirmed via PDBe/RCSB/NCBI listings) -- RCSB's polymer-entity API nonetheless cross-references only P10415 (human BCL2) for both chains, which understates the construct's actual composition. Reported as an ambiguity, not resolved to a single clean accession."
+    },
+    "er-beta": {
+      "pdb_id": "3OLL", "uniprot_accession": "Q92731", "uniprot_ambiguity": false,
+      "class": "nuclear receptor ligand-binding domain, no active site",
+      "tier": 3,
+      "feature_type": "none at Tier 2 (zero Active site/Binding site/Site features on this UniProt entry)",
+      "residues_uniprot_numbering": [],
+      "tier3_note": "ERbeta LBD pocket residues are well characterized (e.g. Pike et al., Structure 2004, genistein co-crystal: phenolic-group contacts at Glu305 and Arg346, and His475 at the distal end of the cavity). Citation-backed, UniProt-consistent numbering per the source paper; not independently re-derived here.",
+      "sifts_mapping_available": "yes (unp 261-500 for the LBD construct, coverage 0.453), offset not confirmed to the residue in this survey",
+      "usable": true,
+      "reason": "No Tier-2 annotation exists; Tier-3 literature is available and specific."
+    },
+    "erbb2": {
+      "pdb_id": "3PP0", "uniprot_accession": "P04626", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [726, 753, 845],
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 703-1047 (kinase domain construct), coverage 0.273 of the full-length receptor -- expected for an isolated kinase-domain crystal form. Author-numbering anchor not resolved by the coarse SIFTS query; full per-residue table recommended.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site; numbering needs per-residue confirmation."
+    },
+    "gr": {
+      "pdb_id": "1NHZ", "uniprot_accession": "P04150", "uniprot_ambiguity": false,
+      "class": "nuclear receptor ligand-binding domain, no active site",
+      "tier": 3,
+      "feature_type": "none at Tier 2 (zero features on this UniProt entry)",
+      "residues_uniprot_numbering": [],
+      "tier3_note": "GR LBD pocket residues are well characterized (e.g. Bledsoe et al., Cell 2002, dexamethasone co-crystal: residues including Gln570, Arg611, Asn564, Gln642, Thr739 line the ligand pocket). Citation-backed; not independently re-derived here.",
+      "sifts_mapping_available": "yes (unp 500-777 for the LBD construct, coverage 0.358), offset not confirmed to the residue in this survey",
+      "usable": true,
+      "reason": "No Tier-2 annotation exists; Tier-3 literature is available and specific."
+    },
+    "hiv1pr": {
+      "pdb_id": "3NU3", "uniprot_accession": "P03366", "uniprot_ambiguity": false,
+      "class": "enzyme (aspartic protease, homodimer)",
+      "tier": 2,
+      "feature_type": "Active site (catalytic, shared with dimeric partner)",
+      "residues_uniprot_numbering": [525],
+      "residues_note": "Corresponds to the canonical catalytic Asp25 of the mature 99-residue protease",
+      "sifts_mapping_available": "yes, clean, VERIFIED",
+      "sifts_detail": "P03366 is the full Gag-Pol polyprotein precursor (1447 aa); the mature protease is a cleavage product. SIFTS gives chain A: unp 501-599 -> auth 1-99 (offset exactly 500), chain B: unp 501-599 -> auth 101-199 (offset 400, i.e. same UniProt range mapped onto the second copy's continued author numbering). 525 - 500 = 25, exactly matching the well-known catalytic Asp25. Offset independently verified via known biology, not assumed.",
+      "usable": true,
+      "reason": "Numbering trap resolved: a large-looking UniProt/PDB numbering gap, but the offset is constant, simple, and independently verifiable."
+    },
+    "hmgr": {
+      "pdb_id": "1HW8", "uniprot_accession": "P04035", "uniprot_ambiguity": false,
+      "class": "enzyme (oxidoreductase)",
+      "tier": 2,
+      "feature_type": "Active site (charge relay + proton donor); Binding site",
+      "residues_uniprot_numbering": [559, 565, 626, 653, 691, 720, 767, 865, 866, 870],
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 426-888 (catalytic-domain-only construct), coverage 0.521. Author-numbering anchor not resolved by the coarse SIFTS query.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the catalytic domain; numbering needs per-residue confirmation."
+    },
+    "igf1r": {
+      "pdb_id": "3NW7", "uniprot_accession": "P08069", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [1005, 1033, 1135],
+      "sifts_mapping_available": "partially resolved",
+      "sifts_detail": "unp 982-1286 -> auth ending at 1256 for unp_end 1286 (offset ~30 at that anchor). Active site 1135 - 30 = ~1105 in PDB numbering, plausible but not independently corroborated the way hiv1pr's offset was.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site; offset partially resolved, recommend full per-residue confirmation."
+    },
+    "itk": {
+      "pdb_id": "3MJ1", "uniprot_accession": "Q08881", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [121, 132, 133, 143, 369, 391, 482],
+      "sifts_mapping_available": "yes, clean, offset = 0",
+      "sifts_detail": "unp_start=357 = auth_start=357, exact match.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site with a directly verified zero offset."
+    },
+    "jnk2": {
+      "pdb_id": "3NPC", "uniprot_accession": "P45984", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [32, 55, 151],
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 1-364 covers most of the sequence (coverage 0.858), consistent with offset ~0, but not directly confirmed by this survey.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the canonical ATP-site; caveat -- the DEKOIS reference (BIRB796) is a DFG-out back-pocket binder, so the biologically relevant residues for THIS reference/pose may not be identical to the canonical ATP-site annotation (see notes).",
+      "notes": "Flag from the task brief: BIRB796 occupies an allosteric back pocket adjacent to, but distinct from, the classic ATP site: a residue-set choice keyed only to the canonical active site may not represent the correct pocket for this specific reference compound."
+    },
+    "mdm2": {
+      "pdb_id": "3LBK", "uniprot_accession": "Q00987", "uniprot_ambiguity": false,
+      "class": "protein-protein-interaction groove (p53-binding cleft), no active site",
+      "tier": "2 (present but wrong site) / 3 (for the relevant site)",
+      "feature_type": "Binding site (Zn2+) -- NOT the p53-binding groove used by small-molecule MDM2 inhibitors",
+      "residues_uniprot_numbering": [305, 308, 319, 322],
+      "residues_note": "These four UniProt Binding-site residues coordinate a structural Zn2+ ion elsewhere in the protein, not the N-terminal p53-binding cleft the DEKOIS ligands occupy.",
+      "tier3_note": "The relevant p53-binding cleft is one of the most extensively characterized PPI pockets in structural biology (Kussie et al., Science 1996): residues commonly reported include Leu54, Leu57, Gly58, Ile61, Met62, Tyr67, Gln72, His73, Val93, His96, Ile99, Tyr100, in numbering consistent with full-length MDM2 (matches Q00987).",
+      "sifts_mapping_available": "yes",
+      "sifts_detail": "unp 18-111 for the crystallized N-terminal p53-binding domain, coverage 0.191 of the full-length protein (expected -- only this domain is resolved). Small or zero offset plausible given the domain-matched construct, not independently confirmed here.",
+      "usable": true,
+      "reason": "A real trap: Tier-2 annotation technically exists but targets a different pocket (Zn2+ site) than the one relevant to the study. The actually-relevant pocket requires Tier-3 literature, which is extensive and specific for this well-studied target."
+    },
+    "parp-1": {
+      "pdb_id": "3L3M", "uniprot_accession": "P09874", "uniprot_ambiguity": false,
+      "class": "enzyme (transferase)",
+      "tier": 2,
+      "feature_type": "Active site (catalytic); Binding site",
+      "residues_uniprot_numbering": [862, 871, 878, 904, 988],
+      "residues_note": "UniProt lists binding sites spanning BOTH the DNA-binding zinc-finger domains (21-321) and the catalytic domain (862-988); only the catalytic-domain subset (862, 871, 878, 904, 988) is relevant to a small-molecule PARP inhibitor's binding pocket -- the zinc-finger sites are a different, DNA-binding function and must be excluded by domain, not used wholesale.",
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 662-1011 for the catalytic-domain-only construct, coverage 0.345 of the full-length protein.",
+      "usable": true,
+      "reason": "Tier-2 annotation exists at the catalytic pocket, but the full UniProt feature list spans two unrelated domains and must be filtered to the catalytic subset by hand, not used automatically."
+    },
+    "pde5": {
+      "pdb_id": "1XP0", "uniprot_accession": "O76074", "uniprot_ambiguity": false,
+      "class": "enzyme (hydrolase)",
+      "tier": 2,
+      "feature_type": "Active site (proton donor); Binding site",
+      "residues_uniprot_numbering": [613, 617, 653, 654, 764, 817],
+      "sifts_mapping_available": "yes, clean, near-zero offset",
+      "sifts_detail": "unp 534-677 -> auth 534-676 (offset 0-1); second segment unp 678-875 continues at auth 678.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the catalytic pocket with a directly confirmed near-zero offset."
+    },
+    "pnp": {
+      "pdb_id": "1B8O", "uniprot_accession": "P55859", "uniprot_ambiguity": false,
+      "class": "enzyme (glycosyltransferase)",
+      "tier": 2,
+      "feature_type": "Binding site (substrate/phosphate sites); Site",
+      "residues_uniprot_numbering": [33, 64, 84, 88, 116, 201, 219, 220, 243, 257],
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 1-284 covers nearly the full sequence (coverage 0.983), consistent with offset ~0, not directly confirmed by this survey.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the substrate pocket; numbering needs per-residue confirmation."
+    },
+    "prkcq": {
+      "pdb_id": "1XJD", "uniprot_accession": "Q04759", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [386, 409, 504],
+      "sifts_mapping_available": "likely yes (unresolved anchor)",
+      "sifts_detail": "unp 362-706 (kinase domain construct), coverage 0.489. Author-numbering anchor not resolved by the coarse SIFTS query.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site; numbering needs per-residue confirmation."
+    },
+    "pygl-out": {
+      "pdb_id": "3DDS", "uniprot_accession": "P06737", "uniprot_ambiguity": false,
+      "class": "enzyme, ALLOSTERIC site (not the catalytic PLP site)",
+      "tier": 2,
+      "feature_type": "Binding site, explicitly ligand=AMP (the allosteric activator site)",
+      "residues_uniprot_numbering": [43, 44, 45, 76, 310],
+      "residues_note": "UniProt also lists Site 156 'may be involved in allosteric control' -- corroborating evidence this is the correct functional region.",
+      "sifts_mapping_available": "yes, clean, near-total coverage",
+      "sifts_detail": "unp 2-847 -> essentially the full 847-residue sequence, coverage 0.999, offset ~0-1.",
+      "usable": true,
+      "reason": "TRAP CORRECTLY RESOLVED: independent Tier-2 annotation exists and is explicitly keyed to the AMP allosteric site (not the catalytic PLP site), matching the reference ligand's actual (allosteric) pocket. A rule that checked only ACT_SITE/catalytic-residue annotation would have wrongly excluded this target -- checking BINDING-site ligand identity specifically was necessary and sufficient."
+    },
+    "rock-1": {
+      "pdb_id": "3V8S", "uniprot_accession": "Q13464", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [82, 105, 198],
+      "sifts_mapping_available": "yes, clean, offset = 0 (confirmed for chains B/D)",
+      "sifts_detail": "unp_start=6 = auth_start=6 for chains B and D.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site with a directly verified zero offset."
+    },
+    "vegfr1": {
+      "pdb_id": "3HNG", "uniprot_accession": "P17948", "uniprot_ambiguity": false,
+      "class": "enzyme (kinase)",
+      "tier": 2,
+      "feature_type": "Active site (proton acceptor); Binding site",
+      "residues_uniprot_numbering": [833, 861, 1022],
+      "sifts_mapping_available": "yes, clean, offset = 0 (confirmed at the C-terminal anchor)",
+      "sifts_detail": "unp_end=1158 = auth_end=1158.",
+      "usable": true,
+      "reason": "Tier-2 annotation at the kinase active site with a directly verified zero offset (at least at one anchor point)."
+    }
+  }
+}

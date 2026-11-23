@@ -1,0 +1,2487 @@
+benchmark: Validation F (DD-213) Stage 1 Pilot Execution Report
+stage: Stage 1 (Pipeline/Harness Qualification)
+scientific_status: Scientifically inert -- harness qualification only; no SCE rate
+  claimed; no thresholds modified
+execution_date: 2026-09-06 00:08:01 UTC
+provenance:
+  dock2md_commit: b421f35e4e4c019835046089fa0f239088c225c9
+  ccd_snapshot_date: '2026-09-05'
+  ccd_checksum: f00208bb29f7620cfcd710e35f5022f93863b8ae66ba112f27665e837e877df3
+  python_version: 3.12.13
+  numpy_version: 2.4.2
+  rdkit_version: 2025.09.5
+  posebusters_version: 0.6.5
+  openbabel_version: Open Babel 3.2.1 -- Jul 11 2026 -- 20:00:26
+  spyrmsd_version: 0.9.0
+  taxonomy_version: 1.1.0
+  docking_engine:
+    name: smina
+    version: 2020.12.10
+    status: OPEN (blocks P-dock only; omitted from Stage 1)
+stratum_quotas:
+  charged: '>= 3'
+  multi_stereo: '>= 3'
+  symmetric: '>= 3'
+  metal_proximal: '>= 3'
+  macrocyclic: '>= 2'
+stratum_achieved:
+  sample_size: 20
+  charged_count: 3
+  multi_stereo_count: 9
+  symmetric_count: 14
+  macrocycle_count: 2
+  metal_proximal_count: 6
+  astex_count: 7
+  posebusters_count: 13
+pilot_size: 20
+results:
+- pdb_id: 8CI0
+  ccd_id: 8EL
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 1.999
+    metal_element: MG
+    metal_resname: MG
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/8EL_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.635
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC1=C(CCO[P@](=O)(O)OP(=O)(O)O)SCN1Cc1cnc(C)nc1N
+        recon_formal_charge: 0
+        recon_heavy_atoms: 26
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.539
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.523
+      status: COMPLETED
+      output_files:
+      - 8ci0_8el_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/8EL_ideal.sdf
+        --ligand-resname Z:8EL:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/p_tmpl_f0/8CI0_8EL_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.457
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC1=C(CCO[P@](=O)(O)OP(=O)(O)O)SCN1Cc1cnc(C)nc1N
+        recon_formal_charge: 0
+        recon_heavy_atoms: 26
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 14 with atomic
+            number 7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/8CI0_8EL_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8CI0_8EL/p_xtal_f2/8CI0_8EL_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.101
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=20, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 12, ''N'': 4, ''O'': 7, ''P'':
+            2, ''S'': 1, ''H'': 20}, observed={''C'': 12, ''N'': 4, ''O'': 7, ''P'':
+            2, ''S'': 1}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC1=C(CCO[P@](=O)(O)OP(=O)(O)O)SCN1Cc1cnc(C)nc1N
+        recon_formal_charge: 0
+        recon_heavy_atoms: 26
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7B0E
+  ccd_id: C2E
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: true
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 10
+    automorphism_count: 2
+    max_ring_size: 12
+    min_metal_dist_a: 5.757
+    metal_element: CA
+    metal_resname: CA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/C2E_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.551
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Nc1nc2c(ncn2[C@@H]2O[C@@H]3CO[P@](=O)(O)O[C@H]4[C@@H](O)[C@H](n5cnc6c(=O)[nH]c(N)nc65)O[C@@H]4CO[P@](=O)(O)O[C@H]3[C@H]2O)c(=O)[nH]1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 46
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.376
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.467
+      status: COMPLETED
+      output_files:
+      - 7b0e_c2e_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/C2E_ideal.sdf
+        --ligand-resname Z:C2E:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/p_tmpl_f0/7B0E_C2E_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.406
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Nc1nc2c(ncn2[C@@H]2O[C@@H]3CO[P@](=O)(O)O[C@H]4[C@@H](O)[C@H](n5cnc6c(=O)[nH]c(N)nc65)O[C@@H]4CO[P@](=O)(O)O[C@H]3[C@H]2O)c(=O)[nH]1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 46
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 20 with atomic
+            number 7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/7B0E_C2E_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7B0E_C2E/p_xtal_f2/7B0E_C2E_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.099
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=24, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''P'': 2, ''O'': 14, ''C'': 20, ''N'':
+            10, ''H'': 24}, observed={''P'': 2, ''O'': 14, ''C'': 20, ''N'': 10}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Nc1nc2c(ncn2[C@@H]2O[C@@H]3CO[P@](=O)(O)O[C@H]4[C@@H](O)[C@H](n5cnc6c(=O)[nH]c(N)nc65)O[C@@H]4CO[P@](=O)(O)O[C@H]3[C@H]2O)c(=O)[nH]1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 46
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7M6K
+  ccd_id: YRJ
+  dataset: posebusters
+  strata:
+    charged: true
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 1
+    stereocentre_count: 4
+    automorphism_count: 4
+    max_ring_size: 6
+    min_metal_dist_a: 37.679
+    metal_element: NA
+    metal_resname: NA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/YRJ_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.61
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: O=C(NCc1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]2O)c1)Nc1ccc([N+](=O)[O-])cc1
+        recon_formal_charge: 1
+        recon_heavy_atoms: 33
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.499
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.493
+      status: COMPLETED
+      output_files:
+      - 7m6k_yrj_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/YRJ_ideal.sdf
+        --ligand-resname Z:YRJ:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/p_tmpl_f0/7M6K_YRJ_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.379
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: O=C(NCc1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]2O)c1)Nc1ccc([N+](=O)[O-])cc1
+        recon_formal_charge: 1
+        recon_heavy_atoms: 33
+    p_xtal_f3:
+      elapsed_seconds: 0.025
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (1) does not match input (0);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/7M6K_YRJ_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7M6K_YRJ/p_xtal_f2/7M6K_YRJ_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.114
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=22, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 18, ''N'': 4, ''O'': 10, ''P'':
+            1, ''H'': 22}, observed={''C'': 18, ''N'': 4, ''O'': 10, ''P'': 1}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: O=C(NCc1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]2O)c1)Nc1ccc([N+](=O)[O-])cc1
+        recon_formal_charge: 1
+        recon_heavy_atoms: 33
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1OF6
+  ccd_id: DTY
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 23.048
+    metal_element: MN
+    metal_resname: MN
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/DTY_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.647
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.516
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.783
+      status: COMPLETED
+      output_files:
+      - 1of6_dty_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/DTY_ideal.sdf
+        --ligand-resname Z:DTY:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/p_tmpl_f0/1OF6_DTY_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.472
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 0 with atomic number
+            7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/1OF6_DTY_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1OF6_DTY/p_xtal_f2/1OF6_DTY_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.107
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7NFB
+  ccd_id: GEN
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 22.91
+    metal_element: NA
+    metal_resname: NA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/GEN_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.566
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12
+        recon_formal_charge: 0
+        recon_heavy_atoms: 20
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.621
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.534
+      status: COMPLETED
+      output_files:
+      - 7nfb_gen_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/GEN_ideal.sdf
+        --ligand-resname Z:GEN:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/p_tmpl_f0/7NFB_GEN_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.375
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12
+        recon_formal_charge: 0
+        recon_heavy_atoms: 20
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-1);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/7NFB_GEN_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NFB_GEN/p_xtal_f2/7NFB_GEN_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.121
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=10, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 15, ''O'': 5, ''H'': 10}, observed={''C'':
+            15, ''O'': 5}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12
+        recon_formal_charge: 0
+        recon_heavy_atoms: 20
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1J3J
+  ccd_id: CP6
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/CP6_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.632
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CCc1nc(N)nc(N)c1-c1ccc(Cl)cc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.519
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.497
+      status: COMPLETED
+      output_files:
+      - 1j3j_cp6_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/CP6_ideal.sdf
+        --ligand-resname Z:CP6:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/p_tmpl_f0/1J3J_CP6_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.429
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CCc1nc(N)nc(N)c1-c1ccc(Cl)cc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 12 with atomic
+            number 7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/1J3J_CP6_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1J3J_CP6/p_xtal_f2/1J3J_CP6_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.092
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=13, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''N'': 4, ''C'': 12, ''Cl'': 1, ''H'':
+            13}, observed={''N'': 4, ''C'': 12, ''Cl'': 1}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CCc1nc(N)nc(N)c1-c1ccc(Cl)cc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 8BN6
+  ccd_id: R53
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 8.577
+    metal_element: CA
+    metal_resname: CA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/R53_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.546
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Cc1[nH]c(C(=O)Nc2nc3c(N4CCOCC4)cc(C(=O)O)cc3s2)c(Cl)c1Cl
+        recon_formal_charge: 0
+        recon_heavy_atoms: 29
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.391
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.473
+      status: COMPLETED
+      output_files:
+      - 8bn6_r53_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/R53_ideal.sdf
+        --ligand-resname Z:R53:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/p_tmpl_f0/8BN6_R53_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.422
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Cc1[nH]c(C(=O)Nc2nc3c(N4CCOCC4)cc(C(=O)O)cc3s2)c(Cl)c1Cl
+        recon_formal_charge: 0
+        recon_heavy_atoms: 29
+    p_xtal_f3:
+      elapsed_seconds: 0.004
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-1);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/8BN6_R53_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/8BN6_R53/p_xtal_f2/8BN6_R53_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.076
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=16, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 18, ''N'': 4, ''O'': 4, ''S'':
+            1, ''Cl'': 2, ''H'': 16}, observed={''C'': 18, ''N'': 4, ''O'': 4, ''S'':
+            1, ''Cl'': 2}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: Cc1[nH]c(C(=O)Nc2nc3c(N4CCOCC4)cc(C(=O)O)cc3s2)c(Cl)c1Cl
+        recon_formal_charge: 0
+        recon_heavy_atoms: 29
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 6YJA
+  ccd_id: 2BA
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: true
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 10
+    automorphism_count: 2
+    max_ring_size: 12
+    min_metal_dist_a: 12.008
+    metal_element: CA
+    metal_resname: CA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/2BA_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.473
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.392
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.46
+      status: COMPLETED
+      output_files:
+      - 6yja_2ba_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/2BA_ideal.sdf
+        --ligand-resname Z:2BA:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/p_tmpl_f0/6YJA_2BA_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.389
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 17 with atomic
+            number 7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/6YJA_2BA_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6YJA_2BA/p_xtal_f2/6YJA_2BA_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.095
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7NF3
+  ccd_id: 4LU
+  dataset: posebusters
+  strata:
+    charged: true
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 1
+    stereocentre_count: 3
+    automorphism_count: 4
+    max_ring_size: 6
+    min_metal_dist_a: 2.141
+    metal_element: MN
+    metal_resname: MN
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/4LU_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.449
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: Cc1cc2c3c(c1C)C(C)(C)CC=[N+]3c1c([nH]c(=O)[nH]c1=O)N2C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O
+        recon_formal_charge: 1
+        recon_heavy_atoms: 36
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.374
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.49
+      status: COMPLETED
+      output_files:
+      - 7nf3_4lu_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/4LU_ideal.sdf
+        --ligand-resname Z:4LU:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/p_tmpl_f0/7NF3_4LU_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.45
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: Cc1cc2c3c(c1C)C(C)(C)CC=[N+]3c1c([nH]c(=O)[nH]c1=O)N2C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O
+        recon_formal_charge: 1
+        recon_heavy_atoms: 36
+    p_xtal_f3:
+      elapsed_seconds: 0.035
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (1) does not match input (-12);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/7NF3_4LU_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7NF3_4LU/p_xtal_f2/7NF3_4LU_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.092
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=30, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 22, ''N'': 4, ''O'': 9, ''P'':
+            1, ''H'': 30}, observed={''C'': 22, ''N'': 4, ''O'': 9, ''P'': 1}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 4
+        recon_smiles: Cc1cc2c3c(c1C)C(C)(C)CC=[N+]3c1c([nH]c(=O)[nH]c1=O)N2C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O
+        recon_formal_charge: 1
+        recon_heavy_atoms: 36
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7ELT
+  ccd_id: TYM
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 6
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/TYM_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.604
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@@](=O)(O)OC(=O)[C@@H](N)Cc2c[nH]c3ccccc23)[C@@H](O)[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 37
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.41
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.509
+      status: COMPLETED
+      output_files:
+      - 7elt_tym_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/TYM_ideal.sdf
+        --ligand-resname Z:TYM:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/p_tmpl_f0/7ELT_TYM_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.409
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@@](=O)(O)OC(=O)[C@@H](N)Cc2c[nH]c3ccccc23)[C@@H](O)[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 37
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 14 with atomic
+            number 7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/7ELT_TYM_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7ELT_TYM/p_xtal_f2/7ELT_TYM_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.126
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=24, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''P'': 1, ''O'': 8, ''C'': 21, ''N'':
+            7, ''H'': 24}, observed={''P'': 1, ''O'': 8, ''C'': 21, ''N'': 7}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO[P@@](=O)(O)OC(=O)[C@@H](N)Cc2c[nH]c3ccccc23)[C@@H](O)[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 37
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 6XM9
+  ccd_id: V55
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 4.04
+    metal_element: CO
+    metal_resname: CO
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/V55_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.517
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: COc1cc(C=O)ccc1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 11
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.458
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.444
+      status: COMPLETED
+      output_files:
+      - 6xm9_v55_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/V55_ideal.sdf
+        --ligand-resname Z:V55:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/p_tmpl_f0/6XM9_V55_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.409
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: COc1cc(C=O)ccc1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 11
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: CHEM.ATOM_IDENTITY
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'canonical_smiles: reference=''COc1cc(C=O)ccc1O'', observed=''[C-2]=[O+]C1=C=C(C#[O+])C#CC1=O'''
+          is_taxonomy_gap: false
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'explicit_hydrogen_count: reference=8, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'element_counts: reference={''C'': 8, ''O'': 3, ''H'': 8}, observed={''C'':
+            8, ''O'': 3}'
+          is_taxonomy_gap: false
+        - class: CHEM.BOND_ORDER
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'bond_order_counts: reference={''AROMATIC'': 6, ''SINGLE'': 4, ''DOUBLE'':
+            1}, observed={''DOUBLE'': 4, ''SINGLE'': 5, ''TRIPLE'': 2}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: '[C-2]=[O+]C1=C=C(C#[O+])C#CC1=O'
+        recon_formal_charge: 0
+        recon_heavy_atoms: 11
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/6XM9_V55_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6XM9_V55/p_xtal_f2/6XM9_V55_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.113
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=8, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 8, ''O'': 3, ''H'': 8}, observed={''C'':
+            8, ''O'': 3}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: COc1cc(C=O)ccc1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 11
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 6ZK5
+  ccd_id: IMH
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 4
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 2.407
+    metal_element: CA
+    metal_resname: CA
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/IMH_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.498
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=c1[nH]cnc2c([C@@H]3N[C@H](CO)[C@@H](O)[C@H]3O)c[nH]c12
+        recon_formal_charge: 0
+        recon_heavy_atoms: 19
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.426
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.539
+      status: COMPLETED
+      output_files:
+      - 6zk5_imh_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/IMH_ideal.sdf
+        --ligand-resname Z:IMH:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/p_tmpl_f0/6ZK5_IMH_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.368
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=c1[nH]cnc2c([C@@H]3N[C@H](CO)[C@@H](O)[C@H]3O)c[nH]c12
+        recon_formal_charge: 0
+        recon_heavy_atoms: 19
+    p_xtal_f3:
+      elapsed_seconds: 0.003
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: CHEM.ATOM_IDENTITY
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'canonical_smiles: reference=''O=c1[nH]cnc2c([C@@H]3N[C@H](CO)[C@@H](O)[C@H]3O)c[nH]c12'',
+            observed=''O=C1C(C#[O+])=NC(C2=C=Nc3c([O-])nc#[n+]c32)=C1[O-]'''
+          is_taxonomy_gap: false
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'explicit_hydrogen_count: reference=14, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'element_counts: reference={''O'': 4, ''C'': 11, ''N'': 4, ''H'':
+            14}, observed={''O'': 4, ''C'': 11, ''N'': 4}'
+          is_taxonomy_gap: false
+        - class: CHEM.BOND_ORDER
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'bond_order_counts: reference={''SINGLE'': 10, ''AROMATIC'': 10,
+            ''DOUBLE'': 1}, observed={''TRIPLE'': 2, ''SINGLE'': 9, ''DOUBLE'': 5,
+            ''AROMATIC'': 5}'
+          is_taxonomy_gap: false
+        - class: CHEM.STEREO_CENTER
+          oracle: O1
+          entry_point: P-xtal/F3
+          detail: 'stereocentres: reference=(''R'', ''R'', ''S'', ''S''), observed=()'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=C1C(C#[O+])=NC(C2=C=Nc3c([O-])nc#[n+]c32)=C1[O-]
+        recon_formal_charge: 0
+        recon_heavy_atoms: 19
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/6ZK5_IMH_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/6ZK5_IMH/p_xtal_f2/6ZK5_IMH_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.103
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: CHEM.ATOM_IDENTITY
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'canonical_smiles: reference=''O=c1[nH]cnc2c([C@@H]3N[C@H](CO)[C@@H](O)[C@H]3O)c[nH]c12'',
+            observed=''OC[C@H]1N[C@@H](c2c[nH]c3c(O)ncnc23)[C@H](O)[C@@H]1O'''
+          is_taxonomy_gap: false
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=14, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''O'': 4, ''C'': 11, ''N'': 4, ''H'':
+            14}, observed={''O'': 4, ''C'': 11, ''N'': 4}'
+          is_taxonomy_gap: false
+        - class: CHEM.BOND_ORDER
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'bond_order_counts: reference={''SINGLE'': 10, ''AROMATIC'': 10,
+            ''DOUBLE'': 1}, observed={''SINGLE'': 11, ''AROMATIC'': 10}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: OC[C@H]1N[C@@H](c2c[nH]c3c(O)ncnc23)[C@H](O)[C@@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 19
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1W2G
+  ccd_id: THM
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 3
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/THM_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.49
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Cc1cn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]c1=O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.417
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.478
+      status: COMPLETED
+      output_files:
+      - 1w2g_thm_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/THM_ideal.sdf
+        --ligand-resname Z:THM:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/p_tmpl_f0/1W2G_THM_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.419
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Cc1cn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]c1=O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_xtal_f3:
+      elapsed_seconds: 0.001
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-2);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/1W2G_THM_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1W2G_THM/p_xtal_f2/1W2G_THM_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.076
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=14, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''O'': 5, ''C'': 10, ''N'': 2, ''H'':
+            14}, observed={''O'': 5, ''C'': 10, ''N'': 2}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: Cc1cn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]c1=O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 17
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1P2Y
+  ccd_id: NCT
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 1
+    max_ring_size: 6
+    min_metal_dist_a: 2.198
+    metal_element: FE
+    metal_resname: HEM
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/NCT_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.464
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: CN1CCC[C@H]1c1cccnc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 12
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.412
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.446
+      status: COMPLETED
+      output_files:
+      - 1p2y_nct_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/NCT_ideal.sdf
+        --ligand-resname Z:NCT:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/p_tmpl_f0/1P2Y_NCT_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.431
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: CN1CCC[C@H]1c1cccnc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 12
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-2);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/1P2Y_NCT_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1P2Y_NCT/p_xtal_f2/1P2Y_NCT_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.098
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=14, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''N'': 2, ''C'': 10, ''H'': 14}, observed={''N'':
+            2, ''C'': 10}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: CN1CCC[C@H]1c1cccnc1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 12
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1X8X
+  ccd_id: TYR
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/TYR_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.509
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: N[C@@H](Cc1ccc(O)cc1)C(=O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 13
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.388
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.457
+      status: COMPLETED
+      output_files:
+      - 1x8x_tyr_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/TYR_ideal.sdf
+        --ligand-resname Z:TYR:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/p_tmpl_f0/1X8X_TYR_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.409
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: N[C@@H](Cc1ccc(O)cc1)C(=O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 13
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 0 with atomic number
+            7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/1X8X_TYR_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1X8X_TYR/p_xtal_f2/1X8X_TYR_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.092
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=11, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''N'': 1, ''C'': 9, ''O'': 3, ''H'':
+            11}, observed={''N'': 1, ''C'': 9, ''O'': 3}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: N[C@@H](Cc1ccc(O)cc1)C(=O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 13
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7AA0
+  ccd_id: R6B
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 0
+    automorphism_count: 8
+    max_ring_size: 6
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/R6B_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.505
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.447
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.549
+      status: COMPLETED
+      output_files:
+      - 7aa0_r6b_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/R6B_ideal.sdf
+        --ligand-resname Z:R6B:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/p_tmpl_f0/7AA0_R6B_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.445
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f3:
+      elapsed_seconds: 0.0
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-9);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/7AA0_R6B_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7AA0_R6B/p_xtal_f2/7AA0_R6B_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.098
+      evaluation:
+        status: EXCL
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: REF_CONFLICT
+          detail: Unresolvable Tier 1 vs Tier 2 stereochemistry conflict
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1N2J
+  ccd_id: PAF
+  dataset: astex
+  strata:
+    charged: true
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: -1
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 0
+    min_metal_dist_a: null
+    metal_element: null
+    metal_resname: null
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/PAF_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.452
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC(C)(CO)[C@@H](O)C(=O)[O-]
+        recon_formal_charge: -1
+        recon_heavy_atoms: 10
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.427
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.48
+      status: COMPLETED
+      output_files:
+      - 1n2j_paf_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/PAF_ideal.sdf
+        --ligand-resname Z:PAF:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/p_tmpl_f0/1N2J_PAF_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.402
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC(C)(CO)[C@@H](O)C(=O)[O-]
+        recon_formal_charge: -1
+        recon_heavy_atoms: 10
+    p_xtal_f3:
+      elapsed_seconds: 0.001
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (-1) does not match input (-10);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/1N2J_PAF_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1N2J_PAF/p_xtal_f2/1N2J_PAF_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.094
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=11, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''O'': 4, ''C'': 6, ''H'': 11}, observed={''O'':
+            4, ''C'': 6}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CC(C)(CO)[C@@H](O)C(=O)[O-]
+        recon_formal_charge: -1
+        recon_heavy_atoms: 10
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7CNQ
+  ccd_id: G8X
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: false
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 2
+    automorphism_count: 1
+    max_ring_size: 5
+    min_metal_dist_a: 2.372
+    metal_element: FE
+    metal_resname: FES
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/G8X_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.669
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=C(O)[C@H]1NCC[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 9
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.556
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.628
+      status: COMPLETED
+      output_files:
+      - 7cnq_g8x_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/G8X_ideal.sdf
+        --ligand-resname Z:G8X:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/p_tmpl_f0/7CNQ_G8X_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.482
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=C(O)[C@H]1NCC[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 9
+    p_xtal_f3:
+      elapsed_seconds: 0.001
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-1);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/7CNQ_G8X_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7CNQ_G8X/p_xtal_f2/7CNQ_G8X_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.111
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=9, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''O'': 3, ''N'': 1, ''C'': 5, ''H'':
+            9}, observed={''O'': 3, ''N'': 1, ''C'': 5}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 1
+        recon_smiles: O=C(O)[C@H]1NCC[C@H]1O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 9
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 7UY4
+  ccd_id: SMI
+  dataset: posebusters
+  strata:
+    charged: false
+    multi_stereo: true
+    symmetric: true
+    macrocycle: false
+    metal_proximal: true
+  properties:
+    formal_charge: 0
+    stereocentre_count: 9
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 2.192
+    metal_element: MG
+    metal_resname: MG
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/SMI_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.436
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CN[C@@H]1[C@H](O)[C@H](NC)[C@H]2O[C@]3(O)[C@H](O[C@@H]2[C@H]1O)O[C@H](C)CC3(O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 24
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.462
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.489
+      status: COMPLETED
+      output_files:
+      - 7uy4_smi_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/SMI_ideal.sdf
+        --ligand-resname Z:SMI:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/p_tmpl_f0/7UY4_SMI_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.399
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CN[C@@H]1[C@H](O)[C@H](NC)[C@H]2O[C@]3(O)[C@H](O[C@@H]2[C@H]1O)O[C@H](C)CC3(O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 24
+    p_xtal_f3:
+      elapsed_seconds: 0.001
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Final molecular charge (0) does not match input (-10);
+            could not find valid bond ordering'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/7UY4_SMI_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/7UY4_SMI/p_xtal_f2/7UY4_SMI_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.145
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=26, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''O'': 8, ''C'': 14, ''N'': 2, ''H'':
+            26}, observed={''O'': 8, ''C'': 14, ''N'': 2}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: CN[C@@H]1[C@H](O)[C@H](NC)[C@H]2O[C@]3(O)[C@H](O[C@@H]2[C@H]1O)O[C@H](C)CC3(O)O
+        recon_formal_charge: 0
+        recon_heavy_atoms: 24
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+- pdb_id: 1UML
+  ccd_id: FR4
+  dataset: astex
+  strata:
+    charged: false
+    multi_stereo: false
+    symmetric: true
+    macrocycle: false
+    metal_proximal: false
+  properties:
+    formal_charge: 0
+    stereocentre_count: 1
+    automorphism_count: 2
+    max_ring_size: 6
+    min_metal_dist_a: 3.994
+    metal_element: ZN
+    metal_resname: ZN
+  arms:
+    p_xtal_f0:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_ligand.sdf
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/FR4_ideal.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/p_xtal_f0
+      returncode: 0
+      elapsed_seconds: 0.47
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: NC(=O)c1cn([C@@H](CO)CCn2ccc3ccc(NC(=O)CCc4ccccc4)cc32)cn1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 33
+    p_xtal_f1:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_ligand.sdf
+        --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/p_xtal_f1
+      returncode: 1
+      elapsed_seconds: 0.371
+      is_loud_refusal: true
+      status: LER
+      refusal_message: 'ERROR: Dock2MD failed: BuildMode.MD was requested, but no
+        authoritative ligand is available for this compound.'
+    p_xtal_f2_prime:
+      command: dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_protein.pdb
+        -d /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_ligand.sdf
+        --engine generic --mode visualization --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/p_xtal_f2p
+      returncode: 0
+      elapsed_seconds: 0.444
+      status: COMPLETED
+      output_files:
+      - 1uml_fr4_ligand_pose1_visual.pdb
+    p_tmpl_f0:
+      command: dock2md reconstruct-ligand -c /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_complex_input.pdb
+        -l /mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/FR4_ideal.sdf
+        --ligand-resname Z:FR4:1 -o /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/p_tmpl_f0/1UML_FR4_reconstructed_ligand.sdf
+      returncode: 0
+      elapsed_seconds: 0.436
+      evaluation:
+        status: CFS
+        chemistry_passed: true
+        coords_passed: true
+        findings: []
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: NC(=O)c1cn([C@@H](CO)CCn2ccc3ccc(NC(=O)CCc4ccccc4)cc32)cn1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 33
+    p_xtal_f3:
+      elapsed_seconds: 0.001
+      evaluation:
+        status: CRASH
+        chemistry_passed: false
+        coords_passed: false
+        findings:
+        - class: CRASH
+          detail: 'ValueError: Unable to determine valence of atom 7 with atomic number
+            7 and 1 bonds. Check the input molecules bonding.'
+        max_coord_dev_a: null
+        symmetry_rmsd_a: null
+        index_paired_rmsd_a: null
+        automorphism_count: null
+    p_xtal_f2:
+      command: obabel -isdf /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/1UML_FR4_ligand.sdf
+        -osdf -O /mnt/d/Research_works/Dock2MD/validation_f/stage1_pilot/1UML_FR4/p_xtal_f2/1UML_FR4_obabel.sdf
+      returncode: 0
+      elapsed_seconds: 0.117
+      evaluation:
+        status: SCE
+        chemistry_passed: false
+        coords_passed: true
+        findings:
+        - class: HYDROGEN.MISSING
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'explicit_hydrogen_count: reference=27, observed=0'
+          is_taxonomy_gap: false
+        - class: CHEM.ELEMENT
+          oracle: O1
+          entry_point: P-xtal/F2
+          detail: 'element_counts: reference={''C'': 25, ''N'': 5, ''O'': 3, ''H'':
+            27}, observed={''C'': 25, ''N'': 5, ''O'': 3}'
+          is_taxonomy_gap: false
+        max_coord_dev_a: 0.0
+        symmetry_rmsd_a: 0.0
+        index_paired_rmsd_a: 0.0
+        automorphism_count: 2
+        recon_smiles: NC(=O)c1cn([C@@H](CO)CCn2ccc3ccc(NC(=O)CCc4ccccc4)cc32)cn1
+        recon_formal_charge: 0
+        recon_heavy_atoms: 33
+    p_dock:
+      status: BLOCKED_BY_OPEN_4
+      reason: OPEN-4 (smina 2020.12.10 binary SHA-256 pin) is OPEN; strictly blocks
+        P-dock.
+total_runtime_seconds: 47.16
+summary:
+  p_xtal_f0:
+    CFS: 17
+    SCE: 0
+    CRASH: 0
+    EXCL: 3
+  p_xtal_f1:
+    LER: 20
+    SCE: 0
+    CRASH: 0
+    EXCL: 0
+  p_tmpl_f0:
+    CFS: 17
+    SCE: 0
+    CRASH: 0
+    EXCL: 3
+  p_xtal_f3:
+    CFS: 0
+    SCE: 2
+    CRASH: 18
+    EXCL: 0
+  p_xtal_f2:
+    CFS: 0
+    SCE: 17
+    CRASH: 0
+    EXCL: 3

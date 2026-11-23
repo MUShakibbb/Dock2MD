@@ -1,0 +1,275 @@
+# Dock2MD CHARMM36/CGenFF MD workflow -- every input shape that route
+# supports, split out of md_standard.yaml so this one force field's own
+# route doesn't complicate the general-purpose template (DD-174).
+#   dock2md md run md_charmm.yaml
+# GAFF2/OpenFF instead? md_standard.yaml (the standard MD workflow).
+# Protein-only? md_apo.yaml -- the same apo mode, in a dedicated file.
+# Full option reference: docs/USAGE.md §8c. Rationale: docs/DESIGN_DECISIONS.md.
+#
+# `enabled: true/false` marks the real on/off switches. Exactly one input
+# mode and exactly one force field must be enabled.
+# Optional settings are shown as commented examples -- uncomment one only
+# when you want to override the default.
+# One receptor + ligand per invocation; there is no batch form of `md run`.
+
+
+# =====================================================================
+# ENGINE
+# =====================================================================
+engine: gromacs                     # gromacs | openmm
+
+# To switch to openmm you must ALSO delete `sasa` and `thermodynamics`
+# from the ANALYSIS list below -- they shell out to real GROMACS, so the
+# run is REFUSED at config load, not skipped silently. openmm additionally
+# ignores execution.gmx_bin/nt, and has its own OPENMM section at the
+# bottom. Nothing else changes.
+
+
+# =====================================================================
+# FORCE FIELD -- this template only ships CHARMM36/CGenFF (DD-174).
+# GAFF2/OpenFF live in md_standard.yaml instead.
+# =====================================================================
+force_field:
+
+  charmm36:
+# CHARMM36 / CGenFF. Supported engines: gromacs; also openmm via the
+# charmm_gui input mode, which brings its own parameters.
+# Pairs with input mode complex_cgenff, receptor_and_pose_cgenff,
+# charmm_gui or charmm_gui_split.
+# Needs three separate downloads -- docs/MD_CHARMM36_CGENFF_WORKFLOW.md §6.
+    enabled: true
+    ff_dir: charmm36-feb2026_cgenff-5.0.ff
+                                    # local CHARMM36+CGenFF port directory. Required
+                                    # on gromacs, refused on openmm. A real name, not
+                                    # a wildcard; relative to THIS file's directory.
+    ligand_name: LIG                # the name Dock2MD gives your ligand. Any 1-4
+                                    # alphanumeric name; need not match the .str/.mol2
+                                    # Options 2-3 only: set it to null for
+                                    # charmm_gui/charmm_gui_split, whose job names
+                                    # its own ligand.
+    # CGenFF -> GROMACS converter; REQUIRED for CHARMM36 on gromacs, on every
+    # input mode including charmm_gui/charmm_gui_split. Refused on openmm.
+    # A separate download -- source: Lemkul-Lab/cgenff_charmm2gmx
+    # Give the .py file or the directory holding it; ~ and $VARS work.
+    cgenff_charmm2gmx_script: null  # null searches PATH
+    err_path: null                  # optional: CGenFF's .err for YOUR .str; refused
+                                    # with charmm_gui/charmm_gui_split (no .str of yours)
+
+
+# =====================================================================
+# INPUT -- exactly ONE mode below may be enabled. Every mode here pairs
+# with CHARMM36/CGenFF only -- the GAFF2/OpenFF-only complex/
+# receptor_and_pose modes live in md_standard.yaml instead (DD-174).
+# =====================================================================
+input:
+
+  # ---- Option 1 --------------------------------------------------------
+  charmm_gui:
+# A CHARMM-GUI job directory, which supplies BOTH structures and ligand parameters.
+# Supported force field and engines: charmm36 (gromacs, openmm)
+    enabled: false
+    directory: ./charmm-gui-job/    # the downloaded job, unmodified. Must contain
+                                    # step1_pdbreader.pdb, toppar/ and a ligand
+                                    # subdirectory.
+    ligand_resname: null            # null auto-detects; a bare name ONLY (it names
+                                    # a subdirectory, so A:JZ4:601 will not work)
+
+  # ---- Option 2 --------------------------------------------------------
+  complex_cgenff:
+# Receptor + docked pose in ONE pdb, plus your CGenFF parameter files.
+    enabled: true
+    file: complex.pdb               # any receptor+ligand pdb; supplies the POSE,
+                                    # which the .mol2's own conformer does not
+    reference: reference_ligand.sdf # the chemistry source you designate.
+                                    # .sdf | .mol | .mol2 -- so this may simply be
+                                    # your ligand.mol2 below, named here on purpose.
+                                    # Required: Dock2MD never picks a chemistry
+                                    # source for you (DD-171).
+    str: ligand.str                 # CGenFF-format .str, from the CGenFF web
+    mol2: ligand.mol2               # service or a CHARMM-GUI job
+
+  # ---- Option 3 --------------------------------------------------------
+  receptor_and_pose_cgenff:
+# Receptor and docked pose as SEPARATE files, plus your CGenFF parameter files.
+# Supported force field and engine: charmm36 (gromacs)
+    enabled: false
+    receptor: receptor.pdb
+    pose: pose.pdb
+    reference: reference_ligand.sdf # required; .sdf | .mol | .mol2
+    str: ligand.str
+    mol2: ligand.mol2
+
+  # ---- Option 4 --------------------------------------------------------
+  charmm_gui_split:
+# TWO INDEPENDENT CHARMM-GUI jobs -- a receptor-only "PDB Reader &
+# Manipulator" run and a separate "Ligand Reader & Modeler" run, never
+# submitted together (DD-174). Neither job carries the ligand's position
+# relative to the receptor, so a real docked/built complex pose is a
+# required separate input, same as receptor_and_pose_cgenff above.
+# Supported force field and engines: charmm36 (gromacs, openmm)
+    enabled: false
+    receptor_directory: ./charmm-gui-receptor-job/  # the "PDB Reader" job,
+                                    # unmodified. Must contain
+                                    # step1_pdbreader.pdb and toppar/.
+    ligand_directory: ./charmm-gui-ligand-job/  # the "Ligand Reader &
+                                    # Modeler" job, unmodified. Must
+                                    # contain a ligand subdirectory with
+                                    # its own .rtf/.prm.
+    pose: pose.pdb                  # .pdb or .pdbqt, receptor + ligand
+                                    # already positioned together. A raw
+                                    # docking-engine .pdbqt (single- or
+                                    # multi-pose) is also accepted --
+                                    # the first pose is used, same as
+                                    # `dock2md build --pose 1` -- but
+                                    # only on engine: gromacs (DD-174).
+                                    # .pdb (already a built complex)
+                                    # works on either engine.
+    reference: null                 # null auto-detects a .sdf inside
+                                    # ligand_directory, falling back to
+                                    # the same file as ligand_mol2 below
+                                    # if none exists -- override with
+                                    # .sdf | .mol | .mol2 only if
+                                    # auto-detection reports more than
+                                    # one real candidate (DD-171)
+    ligand_mol2: null               # null auto-detects the ligand's own
+                                    # real .mol2 inside ligand_directory;
+                                    # override only if auto-detection
+                                    # reports more than one real candidate
+    ligand_resname: null            # null auto-detects the ligand's
+                                    # subdirectory inside ligand_directory;
+                                    # a bare name ONLY
+
+# Protein-only (apo) input: see md_apo.yaml.
+
+
+# =====================================================================
+# SOLVATION  -- optional
+# =====================================================================
+solvation:
+  box:
+    type: cubic                     # cubic | dodecahedron | octahedron | triclinic (triclinic: GROMACS only)
+    distance_nm: 1.2                # solute-to-box-edge margin, nm (editconf -d; OpenMM padding = 2x this)
+  ions:
+    concentration_m: 0.0            # salt molarity on top of neutralization (both engines)
+    positive: NA                    # `gmx genion -pname`; engine: openmm accepts NA/SOD, K/POT
+    negative: CL                    # `gmx genion -nname`; engine: openmm accepts CL/CLA
+  # The water model is force-field-owned, not configurable.
+
+
+# =====================================================================
+# PROTOCOL  -- optional; every value below is the real default
+# =====================================================================
+protocol:
+  # ---- Energy minimization
+  em_nsteps: 50000                  # steepest-descent ceiling; stops early on Fmax
+
+  # ---- Integrator
+  timestep_fs: 2.0                  # integration timestep, fs
+  constraints: h-bonds              # beyond 2.0 fs requires all-bonds
+
+  # ---- Thermostat / barostat
+  temperature_k: 300.0              # reference temperature, K
+  tcoupl: v-rescale                 # thermostat
+  pressure_bar: 1.0                 # reference pressure, bar; NPT/production only
+  pcoupl: c-rescale                 # barostat; NPT/production only
+  pcoupltype: isotropic             # effectively the only supported value
+
+  # ---- Stage lengths and trajectory output
+  nvt_length_ps: 100.0              # NVT equilibration, ps
+  npt_length_ps: 100.0              # NPT equilibration, ps
+  production_length_ns: 10.0        # production MD, ns
+  trajectory_interval_ps: 10.0      # `nstxout-compressed` frame interval, ps
+
+  # seed: 42                        # optional; fixes the initial velocities only (ld-seed stays -1), so it does not make a run reproducible; use replicas
+
+  # ---- Advanced -- shown at the values already in use, so uncommenting
+  # one unchanged does nothing. For matching a published protocol.
+  advanced:
+    # tau_t_ps: 0.1                 # thermostat coupling constant, ps
+    # tau_p_ps: 2.0                 # barostat coupling constant, ps
+    # compressibility_bar: 4.5e-5   # water's value at 1 atm / 300 K
+    # emtol_kj_mol_nm: 1000.0       # EM convergence target
+    # energy_output_interval_ps: 10.0     # .edr/.log cadence; no default
+    # cutoff_nm: 1.2                # force-field-owned by default (charmm36 1.2,
+    #                                # gaff2 1.2, openff 0.9). See DD-136.
+
+  # ---- Protocol version. THIS is what selects the protocol. v2 is an
+  # alternative restrained-equilibration pathway, not an upgrade -- read
+  # docs/USAGE.md section 8c (`protocol.version:`) before choosing it.
+  version: v1                       # v1 (default) | v2
+
+  v2:                               # read ONLY when version: v2 above
+# Inert under v1: editing these changes nothing until `version` changes.
+# Values are the tested defaults, so switching to v2 alone is safe.
+    opening_force_constant_kj_mol_nm2: 4000.0   # restraint strength, stages 0-3
+    restraint_release_ks: [2000.0, 1000.0, 0.0] # release ladder; must decrease
+    rmsd_tolerance_nm: [0.2, 0.3]               # [min, max] progression gate
+    stage_sequence: 6stage_canonical            # the only sequence run (DN-012)
+    solvent_relax_length_ps: 250.0              # stage 1
+    thermalize_length_ps: 250.0                 # stage 2
+    density_relax_length_ps: 500.0              # stage 3 (restrained NPT)
+    restraint_release_window_ps: 200.0          # each release window
+
+
+# =====================================================================
+# ANALYSIS  -- optional; the list below IS the default
+# =====================================================================
+analysis:
+  capabilities:
+    - rmsd                          # positional deviation vs. the starting structure
+    - rmsf                          # per-residue fluctuation
+    - radius_of_gyration            # LIGAND compactness on a complex run, not the protein's
+    - sasa                          # solvent-accessible surface area (gromacs only)
+    - interaction_persistence       # PLIP contact occupancy over the trajectory
+    - thermodynamics                # T/P/energy series from the .edr (gromacs only)
+    - pca                           # principal component analysis
+    - covariance                    # positional covariance matrix
+    - dccm                          # dynamic cross-correlation map
+    - ligand_com                    # ligand centre-of-mass drift
+    - ligand_rmsd                   # ligand pose drift, after receptor superposition
+    - dssp                          # secondary-structure timeline
+    # - clustering                  # optional; off by default (no universal RMSD cutoff)
+  # sasa/interaction_persistence/ligand_com/ligand_rmsd need a ligand. `mmpbsa` is
+  # recognized but still refuses (DD-068). clustering's rmsd_cutoff and
+  # linkage are not YAML-configurable.
+
+
+# =====================================================================
+# OUTPUT  -- required
+# =====================================================================
+output:
+  workspace: run_output             # param/ prep/ sim/ analysis/, the MD ledger and
+                                    # run_manifest.json all land here. The only output
+                                    # key -- artifacts are always written.
+
+
+# =====================================================================
+# EXECUTION  -- optional; affects how the run is carried out, not the science
+# =====================================================================
+execution:
+  resume: false                     # true continues from the ledger's completed
+                                    # stages, reusing whatever is already in
+                                    # `workspace` -- after changing an input, use a
+                                    # new workspace rather than resuming
+  replicas: 1                       # >1 reuses the topology/box/ions with fresh
+                                    # velocities, into replica_01/, replica_02/, ...
+  gmx_bin: null                     # binary override; null searches PATH
+  nt: null                          # mdrun's own -nt; null lets mdrun choose
+
+
+# =====================================================================
+# OPENMM  -- optional; used only when engine: openmm
+# =====================================================================
+# Only settings with no GROMACS equivalent live here. Keep the whole
+# section commented unless you set at least one key: a bare `openmm:`
+# heading with nothing under it is a config error.
+# openmm:
+#   platform: CPU                   # CPU | CUDA | OpenCL | HIP; unset lets OpenMM pick
+#   friction_per_ps: 1.0            # Langevin collision frequency (1/ps)
+#   checkpoint_interval_steps: 5000 # checkpoint cadence during a stage
+#   state_report_interval_steps: 500     # StateDataReporter cadence
+#   small_molecule_forcefield:      # per-family override of the derived value
+#     OpenFF: openff-2.1.0
+#   protein_forcefield_files:       # defaults shown -- receptor + solvent XMLs
+#     - amber14-all.xml
+#     - amber14/tip3p.xml

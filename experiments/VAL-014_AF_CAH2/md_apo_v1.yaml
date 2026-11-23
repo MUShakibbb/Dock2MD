@@ -1,0 +1,57 @@
+# =====================================================================
+# VAL-014 -- human carbonic anhydrase 2, AlphaFold model (AF-P00918-F1)
+#
+# The corpus's only APO system, and its only PREDICTED structure. Every
+# other member is an experimental deposit with a bound ligand; this one
+# has neither. That is the point of it.
+#
+# What makes this run worth the wall time is what the validation driver
+# CANNOT do with this system. All three provenance oracles are
+# differential -- O1 and O2 read a reference ligand and pose, O3 diffs
+# against a reference topology -- so VAL-014 declares no
+# `canonical_reference`, every oracle skips with a recorded reason, and
+# the driver's verdict is `skipped`. That is correct behaviour, not a
+# gap, but it means provenance validation asserts nothing here. MD is
+# the only evidence this system can produce, which is why an apo run is
+# not a nice-to-have for VAL-014 -- it is the whole of its coverage.
+#
+# Protocol keys follow the frozen v1 set where they overlap the complex
+# systems (GAFF2, 300 K, 1 ns) so this run stays comparable to the
+# archive rather than becoming its own protocol. `mode: apo` and the
+# absence of any `ligand:` block are the only structural differences,
+# and they are forced by the system having no ligand at all.
+#
+# Two things this run deliberately does NOT claim. It is not a test of
+# AlphaFold's accuracy -- Dock2MD has no opinion on the model's
+# correctness and must simply handle a predicted structure like any
+# other. And it is not evidence about carbonic anhydrase's catalytic
+# zinc: the AlphaFold model carries no metal, unlike VAL-005's
+# experimental 1CIL, so the Zn coordination that DD-111 validated is
+# absent here by construction.
+#
+# See md_apo.yaml for the full explanation of every key.
+# =====================================================================
+
+system:
+  mode: apo                         # no ligand exists; this is not a stripped
+                                     # complex but a genuinely ligand-free receptor
+  identifier: VAL-014_AF_CAH2
+
+receptor: receptor.pdb              # AF-P00918-F1-model_v6.pdb, 260 residues,
+                                     # unmodified as distributed by AlphaFold DB
+
+force_field:
+  family: GAFF2                     # matches the archive's frozen v1 family
+
+protocol:
+  temperature_k: 300.0              # frozen v1 temperature
+  production_length_ns: 1.0         # frozen v1 length -- NOT md_apo.yaml's 10 ns
+                                     # default. Held at 1 ns so throughput and
+                                     # stability are comparable to the eight
+                                     # archived complex runs.
+
+output:
+  workspace: run_output_v1
+
+execution:
+  resume: true

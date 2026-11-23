@@ -1,0 +1,24 @@
+; Dock2MD-generated: {stage_label}
+integrator              = md
+dt                      = {dt_ps}
+nsteps                  = {nsteps}
+nstlist                 = 20
+constraints             = {constraints}
+constraint-algorithm    = LINCS
+cutoff-scheme           = Verlet
+vdwtype                 = Cut-off
+vdw-modifier            = {vdw_modifier}
+rvdw                    = {cutoff_nm}
+coulombtype             = PME
+rcoulomb                = {cutoff_nm}
+DispCorr                = {dispersion_correction}
+pbc                     = xyz
+tcoupl                  = {tcoupl}
+tc-grps                 = {tc_grps}
+tau-t                   = {tau_t}
+ref-t                   = {ref_t}
+{pressure_block}{trajectory_block}{energy_output_block}gen-vel                 = {gen_vel}
+gen-seed                = {gen_seed}
+gen-temp                = {temperature_k}
+continuation            = {continuation}
+{rvdw_switch_line}

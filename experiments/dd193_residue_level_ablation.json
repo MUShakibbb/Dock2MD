@@ -1,0 +1,1338 @@
+{
+  "per_target": {
+    "thrombin": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 10,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.7534,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": -1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.7534,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.8055,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": -1,
+          "T_optimistic": -1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.999,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.9786,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -1,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.9698,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.4943,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "p38-alpha": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 7,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9993,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.2557,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.2557,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.4385,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.1259,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.5464,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 8,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.8457,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 8.0,
+          "per_target_p_value_optimistic": 0.1208,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "cox2": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 7,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": -1,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.994,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.3079,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.3079,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.8701,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": -1,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9939,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.9554,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -1,
+          "T_optimistic": -1,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9939,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 8.0,
+          "per_target_p_value_optimistic": 0.9995,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "alr2": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 8,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9112,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.002,
+          "outside_band_optimistic": true
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 4,
+          "T_optimistic": 6,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0007,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.0177,
+          "outside_band_optimistic": true
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9345,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.0053,
+          "outside_band_optimistic": true
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 6,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.1521,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.0008,
+          "outside_band_optimistic": true
+        }
+      }
+    },
+    "bcl2": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 7,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 5,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.1044,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 8,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 13.0,
+          "per_target_p_value_optimistic": 0.9816,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "er-beta": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 7,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 3,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.224,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 5,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.4174,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 2,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0028,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.4972,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0713,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.6069,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "erbb2": {
+      "n_compounds": 399,
+      "n_actives": 13,
+      "ref_total_residues": 12,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": -2,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9707,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.5353,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": -1,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9998,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.7799,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.4755,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.2414,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "gr": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 9,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.993,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.937,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.3359,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0925,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.2819,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.3927,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.1879,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "hiv1pr": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 13,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.0323,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 0.0,
+          "per_target_p_value_optimistic": 0.968,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.7882,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.0744,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9451,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.9819,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -2,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.9985,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.8556,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "hmgr": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 8,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.2957,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -1,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9234,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.0281,
+          "outside_band_optimistic": true
+        }
+      }
+    },
+    "igf1r": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 9,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.9631,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.9206,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.9269,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.3376,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "itk": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 6,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.9062,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.13,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.8806,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.8806,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.8585,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "jnk2": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 12,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.8009,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.7077,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9368,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.9616,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.8544,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.9318,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "mdm2": {
+      "n_compounds": 399,
+      "n_actives": 13,
+      "ref_total_residues": 5,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.4696,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -1,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.886,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.4809,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.6395,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 5,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.6835,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.1105,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "parp-1": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 6,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.1338,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 3,
+          "T_optimistic": -1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0002,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.7706,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.2122,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": -2,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9947,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.6346,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "pde5": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 6,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9364,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.1248,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.1249,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.6087,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.8815,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.0134,
+          "outside_band_optimistic": true
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 3,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0193,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.1489,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "pnp": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 7,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0681,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.0561,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0529,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.0543,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 2,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0033,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.7858,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 3,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0123,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 5.0,
+          "per_target_p_value_optimistic": 0.3576,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "prkcq": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 8,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.2369,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.6067,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.3302,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.1,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 0.0011,
+          "outside_band_optimistic": true
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 4,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0005,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.0196,
+          "outside_band_optimistic": true
+        }
+      }
+    },
+    "pygl-out": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 13,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 0.9088,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.9991,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.8175,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.9196,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.7999,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 1,
+          "T_optimistic": 1,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.6284,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.8918,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "rock-1": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 9,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 3.0,
+          "per_target_p_value_optimistic": 0.2868,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 1,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0972,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.0356,
+          "outside_band_optimistic": true
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 2.0,
+          "per_target_p_value_pessimistic": 0.0653,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.1184,
+          "outside_band_optimistic": false
+        }
+      }
+    },
+    "vegfr1": {
+      "n_compounds": 400,
+      "n_actives": 13,
+      "ref_total_residues": 9,
+      "slots": {
+        "0.01": 4,
+        "0.05": 20
+      },
+      "arms": {
+        "max_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 0,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 2.0,
+          "per_target_p_value_optimistic": 1.0,
+          "outside_band_optimistic": false
+        },
+        "max_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 0,
+          "T_optimistic": -2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 1.0,
+          "per_target_p_value_optimistic": 0.9508,
+          "outside_band_optimistic": false
+        },
+        "union_0.01": {
+          "K_slots": 4,
+          "T_pessimistic": 0,
+          "T_optimistic": 4,
+          "null_95th_percentile_pessimistic": 0.0,
+          "per_target_p_value_pessimistic": 1.0,
+          "outside_band_pessimistic": false,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.1547,
+          "outside_band_optimistic": false
+        },
+        "union_0.05": {
+          "K_slots": 20,
+          "T_pessimistic": 2,
+          "T_optimistic": 2,
+          "null_95th_percentile_pessimistic": 1.0,
+          "per_target_p_value_pessimistic": 0.0152,
+          "outside_band_pessimistic": true,
+          "null_95th_percentile_optimistic": 4.0,
+          "per_target_p_value_optimistic": 0.4974,
+          "outside_band_optimistic": false
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "max_0.01": {
+      "T_pooled_pessimistic": 4.0,
+      "T_pooled_optimistic": 13.0,
+      "pooled_null_95th_percentile_pessimistic": 2.0,
+      "pooled_p_value_pessimistic": 0.004,
+      "significant_pessimistic_bonferroni": true,
+      "pooled_null_95th_percentile_optimistic": 15.0,
+      "pooled_p_value_optimistic": 0.1539,
+      "significant_optimistic_bonferroni": false
+    },
+    "max_0.05": {
+      "T_pooled_pessimistic": 16.0,
+      "T_pooled_optimistic": 32.0,
+      "pooled_null_95th_percentile_pessimistic": 8.0,
+      "pooled_p_value_pessimistic": 0.0002,
+      "significant_pessimistic_bonferroni": true,
+      "pooled_null_95th_percentile_optimistic": 31.0,
+      "pooled_p_value_optimistic": 0.0332,
+      "significant_optimistic_bonferroni": false
+    },
+    "union_0.01": {
+      "T_pooled_pessimistic": 6.0,
+      "T_pooled_optimistic": 30.0,
+      "pooled_null_95th_percentile_pessimistic": 4.0,
+      "pooled_p_value_pessimistic": 0.0061,
+      "significant_pessimistic_bonferroni": true,
+      "pooled_null_95th_percentile_optimistic": 30.0,
+      "pooled_p_value_optimistic": 0.0658,
+      "significant_optimistic_bonferroni": false
+    },
+    "union_0.05": {
+      "T_pooled_pessimistic": 13.0,
+      "T_pooled_optimistic": 61.0,
+      "pooled_null_95th_percentile_pessimistic": 11.0,
+      "pooled_p_value_pessimistic": 0.0143,
+      "significant_pessimistic_bonferroni": false,
+      "pooled_null_95th_percentile_optimistic": 58.0,
+      "pooled_p_value_optimistic": 0.0228,
+      "significant_optimistic_bonferroni": false
+    }
+  },
+  "tie_rate_diagnostic": {
+    "thrombin": {
+      "ref_total_residues": 10,
+      "distinct_k1_scores": 9,
+      "largest_tie_group_k1": 111,
+      "n_compounds": 400
+    },
+    "p38-alpha": {
+      "ref_total_residues": 7,
+      "distinct_k1_scores": 7,
+      "largest_tie_group_k1": 127,
+      "n_compounds": 400
+    },
+    "cox2": {
+      "ref_total_residues": 7,
+      "distinct_k1_scores": 8,
+      "largest_tie_group_k1": 103,
+      "n_compounds": 400
+    },
+    "alr2": {
+      "ref_total_residues": 8,
+      "distinct_k1_scores": 7,
+      "largest_tie_group_k1": 134,
+      "n_compounds": 400
+    },
+    "bcl2": {
+      "ref_total_residues": 7,
+      "distinct_k1_scores": 8,
+      "largest_tie_group_k1": 111,
+      "n_compounds": 400
+    },
+    "er-beta": {
+      "ref_total_residues": 7,
+      "distinct_k1_scores": 6,
+      "largest_tie_group_k1": 133,
+      "n_compounds": 400
+    },
+    "erbb2": {
+      "ref_total_residues": 12,
+      "distinct_k1_scores": 11,
+      "largest_tie_group_k1": 84,
+      "n_compounds": 399
+    },
+    "gr": {
+      "ref_total_residues": 9,
+      "distinct_k1_scores": 9,
+      "largest_tie_group_k1": 124,
+      "n_compounds": 400
+    },
+    "hiv1pr": {
+      "ref_total_residues": 13,
+      "distinct_k1_scores": 11,
+      "largest_tie_group_k1": 91,
+      "n_compounds": 400
+    },
+    "hmgr": {
+      "ref_total_residues": 8,
+      "distinct_k1_scores": 9,
+      "largest_tie_group_k1": 99,
+      "n_compounds": 400
+    },
+    "igf1r": {
+      "ref_total_residues": 9,
+      "distinct_k1_scores": 7,
+      "largest_tie_group_k1": 113,
+      "n_compounds": 400
+    },
+    "itk": {
+      "ref_total_residues": 6,
+      "distinct_k1_scores": 6,
+      "largest_tie_group_k1": 175,
+      "n_compounds": 400
+    },
+    "jnk2": {
+      "ref_total_residues": 12,
+      "distinct_k1_scores": 11,
+      "largest_tie_group_k1": 89,
+      "n_compounds": 400
+    },
+    "mdm2": {
+      "ref_total_residues": 5,
+      "distinct_k1_scores": 5,
+      "largest_tie_group_k1": 155,
+      "n_compounds": 399
+    },
+    "parp-1": {
+      "ref_total_residues": 6,
+      "distinct_k1_scores": 6,
+      "largest_tie_group_k1": 163,
+      "n_compounds": 400
+    },
+    "pde5": {
+      "ref_total_residues": 6,
+      "distinct_k1_scores": 7,
+      "largest_tie_group_k1": 130,
+      "n_compounds": 400
+    },
+    "pnp": {
+      "ref_total_residues": 7,
+      "distinct_k1_scores": 8,
+      "largest_tie_group_k1": 125,
+      "n_compounds": 400
+    },
+    "prkcq": {
+      "ref_total_residues": 8,
+      "distinct_k1_scores": 7,
+      "largest_tie_group_k1": 157,
+      "n_compounds": 400
+    },
+    "pygl-out": {
+      "ref_total_residues": 13,
+      "distinct_k1_scores": 9,
+      "largest_tie_group_k1": 103,
+      "n_compounds": 400
+    },
+    "rock-1": {
+      "ref_total_residues": 9,
+      "distinct_k1_scores": 8,
+      "largest_tie_group_k1": 102,
+      "n_compounds": 400
+    },
+    "vegfr1": {
+      "ref_total_residues": 9,
+      "distinct_k1_scores": 8,
+      "largest_tie_group_k1": 111,
+      "n_compounds": 400
+    }
+  },
+  "n_perms": 10000,
+  "seed": 20260826,
+  "family_wise_correction": {
+    "method": "bonferroni",
+    "n_tests": 4,
+    "alpha": 0.05,
+    "alpha_corrected": 0.0125
+  },
+  "tie_robust_pairs_both_brackets": []
+}

@@ -1,0 +1,79 @@
+id,route,status,detail
+1G9V_RQ3,D,match,inchi layers formula/c/h equal; defined stereo equal
+1G9V_RQ3,B,match,inchi layers formula/c/h equal; defined stereo equal
+1G9V_RQ3,S,match,inchi layers formula/c/h equal; defined stereo equal
+1IG3_VIB,D,match,inchi layers formula/c/h equal; defined stereo equal
+1IG3_VIB,B,mismatch,"differs: ['formula', 'h', 'graph(RDKit)']"
+1IG3_VIB,S,match,inchi layers formula/c/h equal; defined stereo equal
+1JD0_AZM,D,match,inchi layers formula/c/h equal; defined stereo equal
+1JD0_AZM,B,match,inchi layers formula/c/h equal; defined stereo equal
+1JD0_AZM,S,match,inchi layers formula/c/h equal; defined stereo equal
+1K3U_IAD,D,no output,
+1K3U_IAD,B,no output,
+1K3U_IAD,S,no output,
+1KZK_JE2,D,no output,
+1KZK_JE2,B,no output,
+1KZK_JE2,S,no output,
+1L7F_BCZ,D,match,inchi layers formula/c/h equal; defined stereo equal
+1L7F_BCZ,B,mismatch,differs: ['graph(RDKit)']
+1L7F_BCZ,S,match,inchi layers formula/c/h equal; defined stereo equal
+1LPZ_CMB,D,match,inchi layers formula/c/h equal; defined stereo equal
+1LPZ_CMB,B,match,inchi layers formula/c/h equal; defined stereo equal
+1LPZ_CMB,S,match,inchi layers formula/c/h equal; defined stereo equal
+1M2Z_DEX,D,no output,
+1M2Z_DEX,B,no output,
+1M2Z_DEX,S,no output,
+1N2V_BDI,D,match,inchi layers formula/c/h equal; defined stereo equal
+1N2V_BDI,B,mismatch,"differs: ['formula', 'h', 'graph(RDKit)']"
+1N2V_BDI,S,match,inchi layers formula/c/h equal; defined stereo equal
+1OPK_P16,D,match,inchi layers formula/c/h equal; defined stereo equal
+1OPK_P16,B,no output,
+1OPK_P16,S,match,inchi layers formula/c/h equal; defined stereo equal
+1OQ5_CEL,D,no output,
+1OQ5_CEL,B,no output,
+1OQ5_CEL,S,no output,
+1OWE_675,D,no output,
+1OWE_675,B,no output,
+1OWE_675,S,no output,
+1P2Y_NCT,D,match,inchi layers formula/c/h equal; defined stereo equal
+1P2Y_NCT,B,match,inchi layers formula/c/h equal; defined stereo equal
+1P2Y_NCT,S,match,inchi layers formula/c/h equal; defined stereo equal
+1R55_097,D,no output,
+1R55_097,B,no output,
+1R55_097,S,no output,
+1R58_AO5,D,match,inchi layers formula/c/h equal; defined stereo equal
+1R58_AO5,B,match,inchi layers formula/c/h equal; defined stereo equal
+1R58_AO5,S,match,inchi layers formula/c/h equal; defined stereo equal
+1S19_MC9,D,match,inchi layers formula/c/h equal; defined stereo equal
+1S19_MC9,B,no output,
+1S19_MC9,S,match,inchi layers formula/c/h equal; defined stereo equal
+1S3V_TQD,D,match,inchi layers formula/c/h equal; defined stereo equal
+1S3V_TQD,B,mismatch,"differs: ['formula', 'h', 'graph(RDKit)']"
+1S3V_TQD,S,match,inchi layers formula/c/h equal; defined stereo equal
+1SG0_STL,D,match,inchi layers formula/c/h equal; defined stereo equal
+1SG0_STL,B,match,inchi layers formula/c/h equal; defined stereo equal
+1SG0_STL,S,match,inchi layers formula/c/h equal; defined stereo equal
+1T40_ID5,D,match,inchi layers formula/c/h equal; defined stereo equal
+1T40_ID5,B,match,inchi layers formula/c/h equal; defined stereo equal
+1T40_ID5,S,match,inchi layers formula/c/h equal; defined stereo equal
+1TOW_CRZ,D,match,inchi layers formula/c/h equal; defined stereo equal
+1TOW_CRZ,B,match,inchi layers formula/c/h equal; defined stereo equal
+1TOW_CRZ,S,match,inchi layers formula/c/h equal; defined stereo equal
+1TT1_KAI,D,match,inchi layers formula/c/h equal; defined stereo equal
+1TT1_KAI,B,match,inchi layers formula/c/h equal; defined stereo equal
+1TT1_KAI,S,match,inchi layers formula/c/h equal; defined stereo equal
+1TZ8_DES,D,no output,
+1TZ8_DES,B,no output,
+1TZ8_DES,S,no output,
+1UML_FR4,D,match,inchi layers formula/c/h equal; defined stereo equal
+1UML_FR4,B,match,inchi layers formula/c/h equal; defined stereo equal
+1UML_FR4,S,match,inchi layers formula/c/h equal; defined stereo equal
+1V4S_MRK,D,match,inchi layers formula/c/h equal; defined stereo equal
+1V4S_MRK,B,match,inchi layers formula/c/h equal; defined stereo equal
+1V4S_MRK,S,match,inchi layers formula/c/h equal; defined stereo equal
+1VCJ_IBA,D,match,inchi layers formula/c/h equal; defined stereo equal
+1VCJ_IBA,B,match,inchi layers formula/c/h equal; defined stereo equal
+1VCJ_IBA,S,match,inchi layers formula/c/h equal; defined stereo equal
+1X8X_TYR,D,match,inchi layers formula/c/h equal; defined stereo equal
+1X8X_TYR,B,match,inchi layers formula/c/h equal; defined stereo equal
+1X8X_TYR,S,match,inchi layers formula/c/h equal; defined stereo equal

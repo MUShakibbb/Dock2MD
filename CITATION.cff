@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. Runs also write a CITATION.txt that lists the external software they used; cite those tools as well."
+title: "Dock2MD"
+abstract: >-
+  Dock2MD is a modular, auditable workflow for structure-based computer-aided
+  drug design. From one configuration it carries a docking study through
+  compound acquisition and triage, docking, complex reconstruction,
+  interaction analysis with explainable ranking, and molecular dynamics,
+  using established tools. At the hand-off from docking, ligand coordinates
+  come from the docked pose and ligand chemistry (bond orders, formal
+  charges, stereochemistry) from an authoritative reference supplied by the
+  user; the two are never conflated, and a contradiction between them is
+  refused with an actionable error instead of being repaired silently. Each
+  run records its resolved configuration and the software it used.
+type: software
+authors:
+  - family-names: "Shakib"
+    given-names: "Md Misbah Uddin"
+    orcid: "https://orcid.org/0009-0007-6921-2211"
+    affiliation: "Department of Biochemistry and Molecular Biology, Mawlana Bhashani Science and Technology University"
+    email: "misbahuddinshakib3@gmail.com"
+version: 0.5.0
+date-released: 2026-11-23
+license: MIT
+repository-code: "https://github.com/MUShakibbb/Dock2MD"
+url: "https://github.com/MUShakibbb/Dock2MD"
+# Add after the archive is minted (Zenodo gives a version DOI and a concept DOI):
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.0000000"
+#     description: "Archived release"
+keywords:
+  - molecular docking
+  - molecular dynamics
+  - protein-ligand interactions
+  - ligand chemistry
+  - stereochemistry
+  - cheminformatics
+  - structural bioinformatics
+  - provenance
+  - computer-aided drug design
+  - auditable workflows

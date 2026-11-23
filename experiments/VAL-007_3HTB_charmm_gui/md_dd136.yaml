@@ -1,0 +1,38 @@
+# DD-136 re-validation run. Byte-identical to md_charmm_gui.yaml except for
+# `output.workspace`, which is redirected so the already-validated
+# pre-DD-136 outputs are preserved for the before/after comparison
+# rather than overwritten. Same shipped-template-derived protocol,
+# same inputs, same production length -- the ONLY differences in the
+# resulting run come from DD-136 itself (solute/solvent temperature
+# coupling; force-field-specific non-bonded cutoff).
+
+# =====================================================================
+# Dock2MD MD workflow -- VAL-007 (3HTB + JZ4), CHARMM-GUI export
+# provenance/workflow role.
+#
+# Real, unmodified CHARMM-GUI "PDB Reader & Manipulator" + "Ligand
+# Reader & Modeler" job (charmm-gui-8539542692, acquired 2026-07-30)
+# for the same public 3HTB+JZ4 system already backing VAL-002. This
+# role validates that Dock2MD's DD-099 normalization path correctly
+# ingests a standard, currently-live CHARMM-GUI export, not just the
+# one historical fixture DD-090 was originally tested against.
+# =====================================================================
+
+engine: gromacs
+
+system:
+  identifier: JZ4
+
+force_field:
+  family: CHARMM
+  ff_dir: ../../charmm36-feb2026_cgenff-5.0.ff
+
+charmm_gui:
+  directory: ../../3HTB_charmm-gui/charmm-gui-8539542692
+
+protocol:
+  temperature_k: 300.0
+  production_length_ns: 1.0
+
+output:
+  workspace: /mnt/d/Research_works/Dock2MD/Claude/experiments/VAL-007_3HTB_charmm_gui/run_output_dd136

@@ -1,0 +1,30 @@
+Dock2MD Docking Validation
+==========================
+
+Engine:            vina
+Docking ligand:    /tmp/dock2md_validate_complex_a258lerv/crystal_ligand_from_complex.sdf
+Crystal ligand:    /tmp/dock2md_validate_complex_a258lerv/crystal_ligand_from_complex.sdf
+Receptor:          receptor.pdbqt
+Autobox:           center=(20.868, 13.230, 15.340) size=(17.341, 19.113, 18.441)
+Number of poses:   9
+
+Top-scored pose:   1 (score=-8.2780, RMSD=2.20 A)
+Lowest RMSD:       pose 1 (RMSD=2.20 A) -- informational best-case only, not the validation-status driver
+Validation status: FAIL (poor)
+
+Pose    Score      RMSD
+1       -8.28      2.20 A
+2       -7.90      5.24 A
+3       -7.76      5.27 A
+4       -7.74      8.85 A
+5       -7.62      9.51 A
+6       -7.53      6.34 A
+7       -7.51      9.94 A
+8       -7.46      9.81 A
+9       -7.43      4.68 A
+
+Generated files:
+  docking_results.sdf
+  complex_all_poses.pdb
+  validation_report.txt
+  validation_report.json

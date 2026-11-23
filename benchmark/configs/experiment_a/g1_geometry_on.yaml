@@ -1,0 +1,53 @@
+# DEKOIS ranking benchmark — ARM 3: interaction similarity, geometry-weighted
+#
+# The DD-179 design under test. Identical to G0 in every respect except
+# that shared interactions are weighted by how good their geometry is,
+# rather than counted as present-or-absent.
+#
+# G0 -> G1 is THE Geometry contrast, and the diff between those two
+# files is one key. If this file differs from G0 in any other way, the
+# comparison is not measuring Geometry.
+
+engine: vina                                    # [1]
+
+ranking:
+  strategy: single                              # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    interaction_similarity:
+      geometry:                                 # [4]
+        enabled: true                           # [5]
+  reference_compound:
+    pose: REPLACE_ME/crystal_ligand.sdf         # [6]
+    compound_id: REFLIG                         # [7]
+
+# ---------------------------------------------------------------------
+# [1] [2] [3] Identical to G0, deliberately and without
+#     exception. Every line these files share must stay shared.
+# [4] Geometry lives INSIDE the metric it modifies, not at ranking level —
+#     it is a property of how this metric scores, and nesting it means a
+#     disabled metric carries its geometry settings inertly rather than
+#     leaking them.
+# [5] The ONLY substantive difference from G0. Off by default
+#     everywhere else in the project, and stays off: enabling it here
+#     changes nothing about Dock2MD's shipped defaults, which is the point
+#     of running the benchmark before deciding them.
+#
+#     What it does: a shared contact is weighted by its geometric quality
+#     instead of counted as 1. Per-type treatment is DD-182's — hydrogen
+#     bond, salt bridge, pi-cation, halogen bond and metal complex are
+#     distance-graded over their own literature ranges; hydrophobic
+#     contacts are presence-only because grading them was measured to be
+#     unjustifiable; pi-stacking and water bridges are ungraded.
+#
+#     NO parameter is tuned against this benchmark. The sigma and range
+#     constants are frozen before the campaign starts, and if a result
+#     looks poor the response is to investigate the responsible
+#     interaction class, never to adjust a constant until the aggregate
+#     number improves. That distinction is the difference between
+#     validating and fitting.
+# [6] MUST be byte-identical to G0's reference. Same file, same path.
+# [7] DD-190. Same identifier as G0's -- see that file's [7] for why this
+#     is needed at all (the pose file's own name is not the campaign's
+#     compound identifier for it).
+# ---------------------------------------------------------------------

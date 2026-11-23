@@ -1,0 +1,307 @@
+# Dock2MD standard workflow -- every stable capability in one file.
+#   dock2md run --config workflow.yaml
+# Docking only? workflow_minimal.yaml. Already have docking output? workflow_existing_docking.yaml.
+# Full reference: docs/USAGE.md / docs/DESIGN_DECISIONS.md.
+#
+# Conventions:
+#   `enabled:` sections are real on/off switches. A line tagged OFF below
+#   is working YAML, commented out -- delete the leading "# " to turn it on.
+#   Inline comments are ONE line; longer explanations are in NOTES [n] at the end.
+
+meta:
+  schema_version: 2   # set by Dock2MD -- leave it alone
+
+receptor: receptor/receptor.pdb    # PDB or PDBQT
+ligands: ligands/library.sdf       # SDF/MOL2/SMILES/.smi/CSV/TSV/XLSX, or a directory
+# [OFF] ligand_reference: reference.sdf   # bond orders/stereochemistry a bare PDBQT lacks
+
+
+# =====================================================================
+# LIGAND PREPARATION  (library -> dockable 3D ligands)  [7]
+# =====================================================================
+ligand_preparation:
+  enabled: false
+  smiles_column: SMILES         # CSV/TSV/XLSX only; auto-detected otherwise
+  id_column: Name               # CSV/TSV/XLSX only; auto-detected otherwise
+  sheet: Sheet1                 # XLSX only; first sheet otherwise
+  allow_salts: false            # true keeps only the largest fragment
+  undefined_stereo: warn        # warn (embed + flag) | refuse (reject unspecified stereo before 3D, DD-500)
+  optimize_existing_3d: false   # true re-optimizes an input conformer (MMFF94/UFF)
+  n_conformers: 15              # ETKDGv3 conformers for inputs without 3D
+  embedding_seed: 42            # fixes the stochastic embedding
+
+# Pre-docking property/ADMET/druglikeness/structural-alert filtering
+# lives in its own file (DD-160/DD-163):
+#   dock2md run --config workflow.yaml --filter-config filtering.yaml
+
+
+# =====================================================================
+# DOCKING  (required)
+# =====================================================================
+docking:
+  engine: vina                    # vina | smina | gnina | autodock4 | rdock
+  exhaustiveness: 8               # search effort; vina/smina/gnina
+  num_modes: 9                    # max poses per ligand; vina/smina/gnina
+  # [OFF] seed: 42                 # vina/smina/gnina random seed; omitted = the engine picks its own, so a run is not repeatable (DD-413)
+
+  # ---- Search box -- exactly ONE mode below may be enabled -- [8] ----
+  box:
+    center:                       # 1. explicit coordinates (Angstrom)
+      enabled: true
+      coordinates: [10.0, 12.5, -4.0]
+      size: [22.0, 22.0, 22.0]
+
+    autobox_ligand:                # 2. a separate reference-ligand file
+      enabled: false
+      file: reference_ligand.sdf
+
+    autobox_receptor:               # 3. the receptor's own bound ligand
+      enabled: false
+      ligand: A:E20:604              # optional, only if several candidates exist
+
+    autobox_residues:                # 4. named binding-site residues
+      enabled: false
+      residues: [A:HIS41, A:CYS145, A:GLU166]
+
+    padding: 4.0                  # modes 2-4 only; ignored by mode 1
+  # Residues: "A:41", "A:HIS41", or "HIS41" if it matches exactly one; a bare "41" is rejected.
+
+  # ---- Engine-specific tuning (all optional; illegal for other engines) --
+  # [OFF] gnina_score: cnnscore   # gnina: cnnscore | cnnaffinity | minimizedaffinity -- score used by docking_score/score_gate
+  # [OFF] cnn_scoring: rescore    # gnina, passed through to --cnn_scoring verbatim
+  # [OFF] ga_run: 10              # autodock4, in place of exhaustiveness
+  # [OFF] ga_num_evals: 250000    # autodock4
+  # [OFF] n_runs: 5               # rdock, in place of exhaustiveness
+  # [OFF] timeout: 600            # seconds/compound, any engine
+  # [OFF] vina_bin: /opt/vina/bin/vina   # binary override; one key per engine also exists:
+  # smina_bin/gnina_bin/autodock4_bin/autogrid4_bin/mk_prepare_receptor_bin/rbcavity_bin/rbdock_bin/obabel_bin
+
+flexible_docking:                 # vina/smina/gnina only
+  enabled: false
+  residues:
+    - ARG132
+    - A:PRO146
+
+
+# =====================================================================
+# COMPLEX GENERATION  (runs whenever interactions.enabled: true)  [9]
+# =====================================================================
+complex_generation:
+  enabled: true
+  poses_per_compound: 1          # 1 = representative pose only; raising it grows
+                                  # output ~linearly -- score/rank use the representative pose
+  score_gate:                    # drop weak poses before any complex is built
+    enabled: false
+    threshold: -7.0               # EXAMPLE -- the SIGN must match the engine; see [10]
+    # [OFF] threshold: 0.5        # gnina/CNNscore: higher is better -- the other half of [10]
+  reconstruction:                 # build + validate the complex; defaults shown
+    include_hetatm: false          # true keeps waters/metals/cofactors (needed
+                                    # for water_bridge/metal_complex interactions)
+    validate: true                 # false lets an otherwise-rejected complex through
+
+
+# =====================================================================
+# INTERACTION ANALYSIS  (PLIP -- on by default)
+# =====================================================================
+# Detects every contact in each built complex -> interactions.csv (requirements
+# and ranking below read from it). enabled: false is a DOCK-ONLY run (no
+# reconstruction, no PLIP; ranking on docking_score only) -- set output.keep_raw_docking_output: true if used.
+interactions:
+  enabled: true
+
+# ---- Complex requirements -- two forms of the SAME mechanism -- [5] --
+binding_requirements:              # simple form: a flat list, every entry must hold
+  enabled: false
+  mode: filter                    # filter (excludes) | penalize (ranks anyway)
+  essential_residues:
+    - residue: A:ASP123
+      interaction: hydrogen_bond
+    - residue: A:HIS57
+
+complex_requirements:               # advanced form: AND/OR nesting. As written:
+  enabled: false                     # must hydrogen-bond ASP123 AND (salt-bridge
+  mandatory:                          # GLU166 OR contact HIS57).
+    all_of:
+      - residue: A:ASP123
+        interaction: hydrogen_bond
+      - any_of:
+          - residue: A:GLU166
+            interaction: salt_bridge
+          - residue: A:HIS57
+
+
+# =====================================================================
+# RANKING  (optional)
+# =====================================================================
+# Named metrics combined by a named strategy -- never one opaque score. Only
+# orders compounds that survived every step above (exception: binding_requirements
+# with mode: penalize).
+ranking:
+  enabled: true
+  strategy: weighted_rank_sum     # single | lexicographic | rank_sum | weighted_rank_sum [5]
+  primary_metric: docking_score   # score-based only; last 3 are gnina-only -- [1]
+
+  # ---- Metrics -- listing a metric turns it ON; enabled: false keeps one
+  # configured but out, its weight/settings survive, and any `***` inside it
+  # stops blocking the run. Weights are RELATIVE -- see note [4]. ----------
+  metrics:
+    docking_score:                # engine-native affinity estimate
+      weight: 0.40
+
+    docking_score_per_heavy_atom:  # score divided by heavy atoms (ligand-efficiency style)
+      enabled: false
+      weight: 0.15
+
+    hydrogen_bonds:                # how many hydrogen bonds this pose forms
+      weight: 0.20                # a crude signal alone -- these weights are an EXAMPLE
+
+    # -- The next three rank by something Dock2MD cannot guess -- your
+    # target's biology, or a known binder -- so they ship switched OFF.
+    important_residue_coverage:   # fraction of `residues` satisfied -- [2]
+      enabled: false
+      weight: 0.20
+      residues:                   # chain:resname:number, e.g. A:GLU166
+        - A:***                   # replace with real residue(s); weight: 2.0 counts one double
+        - A:***
+      geometry:                   # on: grade contacts by distance, not just presence -- [2]
+        enabled: false
+
+    binding_site_coverage:        # fraction of the pocket below engaged
+      enabled: false
+      weight: 0.20
+      residues:                   # the residues lining YOUR pocket -- unweighted by definition
+        - A:***
+        - A:***
+
+    interaction_similarity:       # contact overlap with a known binder -- [3]
+      enabled: false
+      weight: 0.20
+      reference_compound:
+        pose: reference/known_binder.pdb  # the known binder's pose -- [3]
+        # [OFF] ligand_reference: reference/ligand.sdf  # bond orders/H a bare pose lacks
+        # [OFF] reference_compound:
+        #   profile_csv: reference/interaction_profile.csv  # DD-205: curated profile -- declare the interactions a candidate SHOULD form (no receptor/PLIP needed); see templates/interaction_profile.csv
+      geometry:                   # on: grade by reference distance, not just presence -- [3]
+        enabled: false
+
+    # Also available, add with a weight: cnn_score/cnn_affinity/minimized_affinity
+    # (gnina only); essential_residue_satisfaction (needs binding_requirements.mode: penalize).
+    # important_residue_coverage = key_contact_satisfaction; interaction_similarity
+    # = fingerprint_similarity -- aliases, not extra metrics (DD-074A).
+
+
+# =====================================================================
+# OUTPUT  (required)
+# =====================================================================
+# interactions_csv/final_ranking_csv/run_manifest are always written or
+# conditionally required, never independently optional. The keep_* options
+# ARE real true/false/path switches.
+output:
+  interactions_csv: output/interactions.csv     # every candidate's outcome, always written
+  final_ranking_csv: output/final_ranking.csv   # required exactly when ranking is enabled
+  run_manifest: output/run_manifest.json        # reproducibility record, always written
+  # One folder per KIND of file, every compound's files side by side
+  # (true -> a folder next to the results; or give a path). All off by default.
+  keep_complexes: false           # true/false/path -- complexes/   <id>_pose<N>_complex.pdb
+  keep_raw_docking_output: false  # true/false/path -- poses/       <id>_out.pdbqt
+  keep_prepared_inputs: false     # true/false/path -- docking_inputs/ <id>.pdbqt (+ receptor/)
+  # [OFF] keep_ligand_structures: false   # ligands/ <id>.sdf. Default: ON whenever poses or complexes are
+  #                                       # kept (a pose cannot be re-analysed without it); false turns it off
+  retention_layout: flat          # flat | sharded (each folder split into NNNN/ buckets, for >10k compounds)
+
+# Next step: fingerprint analysis (a separate command, never re-runs docking/PLIP) -- [6]
+#   dock2md fingerprint -i output/interactions.csv -s output/interactions.summary.csv -o fingerprints.csv
+
+
+# =====================================================================
+# EXECUTION  (optional -- affects speed, not results)
+# =====================================================================
+execution:
+  workers: 1                      # compounds docked in parallel
+  resume: auto                    # auto | always | never -- see docs/USAGE.md
+
+
+# =====================================================================
+# NOTES
+# =====================================================================
+# [1] ranking.primary_metric -- must be score-based (an interaction-derived
+#     metric would need PLIP on every pose before one is chosen). Also picks
+#     the ONE pose per compound that gets reconstructed/reported, and breaks
+#     ranking ties -- independent of `metrics` above, it may name a metric
+#     you do not rank by. docking_score / docking_score_per_heavy_atom are
+#     universal; cnn_score / cnn_affinity / minimized_affinity are gnina-only.
+#     GNINA is the only engine with a real CHOICE of score: GOLD's fitness is
+#     auto-discovered per file; Glide prefers r_i_docking_score with
+#     r_i_glide_gscore only as fallback; AutoDock4's other terms land in
+#     output.keep_raw_docking_output, never read by ranking.
+#
+# [2] ranking.metrics.important_residue_coverage.geometry -- off: a contact
+#     counts or it doesn't. On: each contact is also scored 0-1 on HOW WELL
+#     it is formed (a 2.8 A hydrogen bond scores full marks, 4.0 A much less,
+#     past the detection distance scores zero). Each interaction type is
+#     judged against its own literature geometry; closer is NOT automatically
+#     better -- the score peaks over the ideal range, not at zero distance.
+#
+# [3] ranking.metrics.interaction_similarity -- reference_compound.pose is one
+#     file: the known binder's pose (co-crystal, docked, whatever you have),
+#     analysed against the receptor at the top of this file with the same
+#     reconstruction+PLIP as every candidate, so both sides compare the same
+#     way. A whole co-crystal PDB is fine (ligand detected, protein ignored);
+#     a multi-pose file contributes its first pose. Used AS SUPPLIED -- Dock2MD
+#     does not superpose it; align it to your receptor first if it came from
+#     elsewhere. ligand_reference is only needed when the pose file can't say
+#     what the molecule IS (.pdb/.pdbqt lack a bond table/H; usually not
+#     needed for a real .sdf/.mol2).
+#
+#     .geometry (on either metric): same idea as [2], anchored to the
+#     reference instead of the literature -- a shared contact counts fully
+#     when its distance reproduces the reference's own, less as it deviates;
+#     contacts the reference doesn't make are unaffected. The tolerance is
+#     wide on purpose: docked poses typically sit 1.5-3.0 A from the crystal
+#     geometry, about as large as the "good" ranges themselves, so a sharper
+#     score would rank docking error rather than chemistry. Full rationale:
+#     DD-179 in docs/DESIGN_DECISIONS.md.
+#
+# [4] weights are RELATIVE -- each is divided by the total of the ENABLED
+#     ones, so switching a metric off spreads its share over what remains
+#     instead of failing. Only the ratios matter: 0.40/0.20 and 40/20 mean
+#     the same thing, and weights that already sum to 1.0 are unchanged. The
+#     effective values are recorded in output.run_manifest.json, and a CLI
+#     warning is printed when they differ from what was written.
+#
+# [5] strategy `single` takes exactly ONE enabled metric; the other three
+#     take two or more. At most one of binding_requirements/complex_requirements
+#     may be `enabled: true` at once -- both may ship visible like this.
+#
+# [6] From the fingerprint command: --matrix (dense feature matrix),
+#     --comparison/--pairwise (similarity vs. a reference / all-vs-all),
+#     --screening/--retention-detail (exact-feature/residue/per-interaction-
+#     type reference retention), --feature-schema-output/-input (a stable,
+#     reusable feature vocabulary), --summary-bundle (a descriptive analysis
+#     bundle). Full reference: dock2md fingerprint --help.
+#
+# [7] ligand_preparation is version-controlled here, not just on the command
+#     line, because it changes the SCIENCE of a run (which molecules/
+#     geometries get docked). n_conformers/embedding_seed make 3D embedding
+#     reproducible.
+#
+# [8] box -- exactly one of center/autobox_ligand/autobox_receptor/
+#     autobox_residues may be `enabled: true`. padding applies to modes 2-4
+#     (ignored by mode 1, which already names an exact box).
+#
+# [9] complex_generation always runs while interactions.enabled: true above
+#     -- it has no independent on/off state of its own. poses_per_compound: N
+#     rebuilds N poses per compound (~linear cost in output size); ranking
+#     still uses the representative pose (chosen by the ranking's primary_metric) of the N.
+#
+# [10] complex_generation.score_gate.threshold -- its SIGN must match the score
+#     docking.engine produces, so it is re-read whenever that engine changes:
+#     Dock2MD resolves the comparison direction at run time and warns when the
+#     sign is wrong for the engine's native direction (never about magnitude).
+#     vina/smina/autodock4/glide/rdock are kcal/mol, LOWER is better (-7.0
+#     fits); gold is HIGHER; gnina depends on gnina_score -- the default
+#     CNNscore is a 0-1 confidence where HIGHER is better, so -7.0 would admit
+#     every ligand and the gate would silently do nothing (the [OFF] line shows
+#     that shape), while gnina_score: minimizedaffinity returns to kcal/mol.
+#     Magnitude is yours to choose; a template example cannot know your target.
+#     A mismatch is checked by tests/unit/test_template_engine_shape.py.

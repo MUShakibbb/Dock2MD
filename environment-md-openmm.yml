@@ -1,0 +1,40 @@
+# DD-159 `md-openmm` profile: OpenMM simulation plus the SAME
+# engine-agnostic MDAnalysis/PLIP analysis stack the `md-gromacs`
+# profile uses (md_run_orchestrator.py calls the identical
+# AnalysisEngine for both engines -- DD-159). Excludes GROMACS itself
+# and Meeko/OpenPyXL/gemmi (docking-only). Note: scipy is also required
+# by clustering in MD profiles (see pyproject md-gromacs/md-openmm extras).
+#
+# ACPYPE/AmberTools and OpenFF-Toolkit/OpenFF-Interchange are included
+# here per DD-159's 2026-08-11 amendment: GAFF2 parameterization is
+# selected by `force_field_family`, independent of simulation engine,
+# and openmm_backend.py's own docstring confirms GAFF2/OpenFF ligands
+# go through `ACPYPEBackend`/`OpenFFBackend` on the OpenMM complex-prep
+# path too. CGenFF tooling is NOT included -- CGenFF ligands are
+# refused outright on the OpenMM path (openmm_backend.py: CGenFF's
+# native `.str`/`.mol2` format is not `SystemGenerator`-consumable),
+# confirmed during the same amendment.
+#
+# Then install Dock2MD with: pip install -e ".[md-openmm]"
+name: dock2md-md-openmm
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  - pyyaml>=6.0
+  # DD-245: PLIP and Open Babel come from conda ONLY -- no pip extra
+  # declares them, so the pip install above never replaces these.
+  - plip=3.0.0
+  - openbabel=3.1.1
+  - acpype=2023.10.27
+  - ambertools=24.8
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - openmm=8.5.2
+  - openmmforcefields=0.16.0
+  - parmed=4.3.1
+  - pip
+  - pip:
+      - MDAnalysis==2.10.0

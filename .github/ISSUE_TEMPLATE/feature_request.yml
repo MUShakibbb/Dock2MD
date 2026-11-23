@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a new capability or a change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dock2MD has an explicit standing policy against feature-chasing
+        competitors -- "tool X
+        has this" is not, by itself, sufficient justification. Requests
+        grounded in a concrete use case are much more likely to be
+        picked up.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: >-
+        What are you trying to do that Dock2MD doesn't currently
+        support, or doesn't support well?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: >-
+        If you have one in mind. Not required -- "here's the problem,
+        I don't know the right design" is a fine submission too.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you've already tried
+      description: How are you handling this today without the feature?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Docking (engine adapters, ranking, filtering)
+        - Complex generation / chemistry reconstruction
+        - MD (parameterization, preparation, execution, analysis)
+        - Reporting
+        - CLI / YAML / configuration
+        - Documentation
+        - Other
+    validations:
+      required: true

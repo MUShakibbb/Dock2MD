@@ -1,0 +1,315 @@
+{
+ "builds": {
+  "dn014-bdecl": {
+   "OBReleaseVersion": "3.1.0",
+   "plip": "3.0.0",
+   "python": "3.12.14",
+   "prefix": "/home/mushakibbb/miniconda3/envs/dn014-bdecl"
+  },
+  "dn014-bcand": {
+   "OBReleaseVersion": "3.2.1",
+   "plip": "3.0.0",
+   "python": "3.12.14",
+   "prefix": "/home/mushakibbb/miniconda3/envs/dn014-bcand"
+  }
+ },
+ "status": {
+  "dn014-bdecl": {
+   "ok": 917
+  },
+  "dn014-bcand": {
+   "ok": 917
+  }
+ },
+ "criterion_3": {
+  "n": 8,
+  "identical": 8,
+  "known_interaction_flips": 0,
+  "pass": true
+ },
+ "C3a": {
+  "VAL-002_3HTB_JZ4": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    9,
+    9
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known_flips": []
+  },
+  "VAL-004_1RA2_FOL": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    10,
+    10
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known": [
+    {
+     "contact": "ASP27 salt_bridge",
+     "dn014-bdecl": true,
+     "dn014-bcand": true
+    }
+   ],
+   "known_flips": []
+  },
+  "VAL-005_1CIL_ETS": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known_flips": []
+  },
+  "VAL-006_1HXW_RIT": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    14,
+    14
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known": [
+    {
+     "contact": "A:ASP25 hydrogen_bond",
+     "dn014-bdecl": false,
+     "dn014-bcand": false
+    },
+    {
+     "contact": "A:ASP29 hydrogen_bond",
+     "dn014-bdecl": true,
+     "dn014-bcand": true
+    }
+   ],
+   "known_flips": []
+  },
+  "VAL-010_4EY7_E20": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    11,
+    11
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known": [
+    {
+     "contact": "PHE295 hydrogen_bond",
+     "dn014-bdecl": true,
+     "dn014-bcand": true
+    },
+    {
+     "contact": "TYR337 pi_cation",
+     "dn014-bdecl": false,
+     "dn014-bcand": false
+    }
+   ],
+   "known_flips": []
+  },
+  "VAL-012_1FKB_RAP": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    13,
+    13
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known_flips": []
+  },
+  "VAL-013_1MRQ_STR": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    8,
+    8
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known_flips": []
+  },
+  "VAL-015_3HTB_REDO": {
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "n": [
+    10,
+    10
+   ],
+   "identical": true,
+   "only_decl": [],
+   "only_cand": [],
+   "known_flips": []
+  }
+ },
+ "criterion_4": {
+  "max_occupancy_diff": 0.12871287128712872,
+  "pass": false,
+  "second_clause": "not evaluable -- corpus.yaml defines no presence threshold (amendment 866659a)"
+ },
+ "C3b": {
+  "VAL-002_3HTB_JZ4": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 101,
+   "non_ok": [],
+   "n_contacts": 15,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  },
+  "VAL-003_1IEP": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 96,
+   "non_ok": [],
+   "n_contacts": 25,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  },
+  "VAL-004_1RA2": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 100,
+   "non_ok": [],
+   "n_contacts": 21,
+   "max_occupancy_diff": 0.009900990099009903,
+   "over_0.02": []
+  },
+  "VAL-005_1CIL": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 81,
+   "non_ok": [],
+   "n_contacts": 13,
+   "max_occupancy_diff": 0.12871287128712872,
+   "over_0.02": [
+    {
+     "contact": [
+      "X",
+      "HIS",
+      96,
+      "hydrogen_bond"
+     ],
+     "dn014-bdecl": 0.1287,
+     "dn014-bcand": 0.0
+    },
+    {
+     "contact": [
+      "X",
+      "HIS",
+      119,
+      "hydrogen_bond"
+     ],
+     "dn014-bdecl": 0.0693,
+     "dn014-bcand": 0.0
+    },
+    {
+     "contact": [
+      "X",
+      "HIS",
+      94,
+      "hydrogen_bond"
+     ],
+     "dn014-bdecl": 0.0297,
+     "dn014-bcand": 0.0
+    }
+   ]
+  },
+  "VAL-006_1HXW": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 91,
+   "non_ok": [],
+   "n_contacts": 20,
+   "max_occupancy_diff": 0.06930693069306926,
+   "over_0.02": [
+    {
+     "contact": [
+      "X",
+      "ASP",
+      29,
+      "hydrogen_bond"
+     ],
+     "dn014-bdecl": 0.8119,
+     "dn014-bcand": 0.8812
+    },
+    {
+     "contact": [
+      "X",
+      "ASP",
+      30,
+      "hydrogen_bond"
+     ],
+     "dn014-bdecl": 0.9505,
+     "dn014-bcand": 0.9802
+    }
+   ]
+  },
+  "VAL-010_4EY7": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 101,
+   "non_ok": [],
+   "n_contacts": 12,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  },
+  "VAL-012_1FKB": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 101,
+   "non_ok": [],
+   "n_contacts": 18,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  },
+  "VAL-013_1MRQ": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 101,
+   "non_ok": [],
+   "n_contacts": 14,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  },
+  "VAL-015_3HTB_REDO": {
+   "frames": 101,
+   "frames_ok_both": 101,
+   "frames_identical_sets": 101,
+   "non_ok": [],
+   "n_contacts": 15,
+   "max_occupancy_diff": 0.0,
+   "over_0.02": []
+  }
+ }
+}

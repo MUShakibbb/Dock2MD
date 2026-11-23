@@ -1,0 +1,109 @@
+# ChEMBL acquisition/curation configuration.
+#   dock2md chembl retrieve chembl.yaml
+# Unknown target? dock2md chembl resolve-target --uniprot <accession>
+# Full rationale: docs/DESIGN_DECISIONS.md DD-161/DD-162/DD-164.
+
+meta:
+  version: 1
+
+target:
+  # `***` is a placeholder -- a run refuses until you replace it, rather
+  # than silently retrieving a real, unrelated target's bioactivity data.
+  # Don't know the ID? dock2md chembl resolve-target --uniprot <accession>
+  chembl_id: CHEMBL***   # e.g. CHEMBL220 (acetylcholinesterase)
+  organism: Homo sapiens
+  target_type: SINGLE PROTEIN
+
+activity:
+  enabled: true
+
+  types:
+    - IC50
+    - Ki
+
+  relation:
+    allowed:
+      # "=" is an EXACT measurement (IC50 = 500 nM), and it is the most
+      # common relation in ChEMBL. Omitting it silently drops every
+      # exactly-measured record -- a real active-set loses data with no
+      # warning and no funnel entry, because the record was never
+      # considered evidence in the first place. ">"/">=" are a lower
+      # bound and are rejected outright: they cannot establish
+      # "at or below the threshold". (DD-161 vocabulary; see
+      # chembl_config.SUPPORTED_RELATIONS.)
+      - "="
+      - "<"
+      - "<="
+
+  threshold:              # upper-bound potency cutoff
+    value: 1000
+    unit: nM              # pM, nM, uM, mM, M
+
+  # pchembl:               # ChEMBL's own pChEMBL cutoff
+  #   minimum: 6.0
+  # Heavily studied target (tens of thousands of activities, e.g.
+  # CHEMBL220)? Set pchembl.minimum: it is also sent to ChEMBL as a
+  # server-side pre-filter, cutting a many-minute download (DD-259).
+  # ChEMBL computes pChEMBL only for "=" values, so that pre-filter drops
+  # every "<"/"<=" record on ChEMBL's side, uncounted. Dock2MD therefore
+  # refuses pchembl.minimum together with "<" or "<=" in relation.allowed:
+  # either leave pchembl out, or allow only "=" above (F-28, DD-291).
+
+quality:
+  enabled: false
+
+  exclude_invalid: true
+  exclude_potential_duplicates: true
+  require_standard_flag: true
+
+assay:
+  enabled: false
+
+  # types:
+  #   - B
+  # confidence_score_min: 7
+
+inactivity:
+  enabled: false        # true: also retrieve MEASURED inactives (DD-288)
+
+  # Virtual-screening validation needs compounds tested and found inactive,
+  # not only decoys. A second, unfiltered query is made, so expect a much
+  # larger download on a heavily studied target. Written beside the
+  # actives: <target>_chembl_inactives*.{sdf,csv} and _discordant.csv (the
+  # compounds that are both active and inactive-qualifying).
+  relation:
+    allowed:            # ">"/">=": known only to be above; "=": exact value
+      - ">"
+      - ">="
+      - "="
+  threshold:            # inactive when the value is AT OR ABOVE this cutoff;
+    value: 10000        # must not be below activity.threshold. Values in
+    unit: nM            # between are neither active nor inactive.
+  # A compound with BOTH a potent record and an inactive-qualifying one:
+  #   exclude_from_inactives  keep it as an active, leave it out of the inactives
+  #   exclude_from_both       drop it from both sets (usual curation practice for
+  #                           conflicting labels)
+  discordant: exclude_from_inactives
+
+  # Optional: the inactive set's own output format. Omit to inherit
+  # `output.format` below. Inactives are often wanted only as labels
+  # (validation, enrichment) while the actives need an SDF for docking; with
+  # `[csv]` here the inactives skip 3D preparation, which on a heavily
+  # studied target is the difference between minutes and tens of minutes.
+  # output:
+  #   format:
+  #     - csv
+
+structure:
+  require_structure: true
+  allow_salts: false   # true: keep a salt's largest fragment (DD-045) instead of rejecting it
+  undefined_stereo: warn   # warn | refuse (DD-500: reject unspecified stereo before 3D embedding)
+
+output:
+  directory: ./chembl_output
+  # sdf RDKit-prepares and 3D-embeds EVERY retained molecule -- minutes of
+  # CPU and disk on a large target. Use [csv] alone when you only need the
+  # activity table: 3D preparation is then skipped entirely (DD-287).
+  format:
+    - sdf
+    - csv

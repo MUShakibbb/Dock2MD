@@ -1,0 +1,61 @@
+# =====================================================================
+# VAL-015 -- T4 lysozyme L99A/M102Q + JZ4, PDB-REDO re-refinement
+#
+# The differential system. Same deposit as VAL-002 (3HTB), re-refined by
+# PDB-REDO from the original structure factors: same crystal, same
+# experiment, same molecule, a different refinement of it. JZ4's ten
+# heavy atoms move by 0.138 A on average and 0.181 A at most.
+#
+# This run's purpose is the pair, not the system. VAL-002 has no
+# Protocol v1 MD evidence yet, so VAL-015 alone cannot complete the
+# differential -- but the archive's value is that the two can be
+# compared under an identical protocol whenever the partner run exists.
+# Everything below is therefore held deliberately identical to what
+# VAL-002 would use: same force field, same temperature, same length,
+# same thread count. A protocol difference would make any later
+# divergence unattributable.
+#
+# Ligand detection is deliberately NOT overridden. `detect_ligand_residue`
+# resolves this file unaided to ('JZ4', 'A', 167), as it does on the
+# original deposit, and that the detector behaves identically on the
+# re-refined file is part of what this system asserts. Compare VAL-013,
+# which needs an explicit override because its cofactor is larger than
+# its ligand.
+#
+# Protocol v1 frozen run. See md_basic.yaml for the full explanation of
+# every key; md_advanced.yaml for the complete schema reference.
+# =====================================================================
+
+complex: complex_generic.pdb        # PDB-REDO 3HTB protein + JZ4; waters, PO4 and BME
+                                     # removed by the same filter VAL-002's complex uses.
+                                     # The derivation is identical on purpose: if the two
+                                     # complexes were built differently, a divergence
+                                     # could be blamed on the derivation rather than on
+                                     # the refinement.
+
+ligand:
+  identifier: JZ4                   # corpus ligand resname (propylphenol)
+                                     # No `resname:` override -- see header. The detector
+                                     # picks JZ4 unaided despite PO4 and BME in the full
+                                     # deposit.
+  reference: JZ4_ideal.sdf          # wwPDB CCD ideal SDF, byte-identical to VAL-002's
+                                     # copy. The chemistry reference is a property of the
+                                     # MOLECULE, not of any one refinement, so both halves
+                                     # of the pair compare against the same graph.
+                                     # C9H12O, neutral, 10 heavy atoms, no stereocentre --
+                                     # which keeps DD-152's open stereo defect out of
+                                     # this comparison.
+
+force_field:
+  family: GAFF2                     # GAFF2/ACPYPE -- fully automated, no external files
+
+protocol:
+  temperature_k: 300.0              # simulation temperature, Kelvin
+  production_length_ns: 1.0         # Protocol v1 standard: 1 ns production
+
+output:
+  workspace: run_output_v1           # frozen Protocol v1 evidence
+
+execution:
+  resume: true                      # production MD is long enough that an interruption
+                                     # is a normal event; this makes the run survive one

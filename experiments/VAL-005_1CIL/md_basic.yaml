@@ -1,0 +1,37 @@
+# =====================================================================
+# Dock2MD minimal MD workflow -- VAL-005 (1CIL, human carbonic
+# anhydrase II + ETS), metalloprotein role.
+#
+# DD-111: the catalytic Zn2+ (coordinated by His94/His96/His119 + the
+# inhibitor's own sulfonamide N) is now preserved through
+# `prepare-complex`'s complex derivation and modeled as a real,
+# first-class nonbonded ion residue via amber14sb.ff's own bundled
+# [ ZN ] entry -- no custom topology work needed. This is the
+# simplest scientifically defensible metal model (classical nonbonded
+# point charge, the same first-cut approach widely published for
+# zinc-metalloenzyme MD); a bonded/cationic-dummy-atom coordination
+# model remains a possible future refinement if this run shows the
+# ion drifting out of its coordination geometry.
+# =====================================================================
+
+complex: prepared_complex.pdb       # real dock2md prepare-complex output: 1CIL
+                                     # chain A (human carbonic anhydrase II) +
+                                     # real crystal-pose ETS, chemistry restored
+                                     # from ETS_ideal.sdf, catalytic Zn2+
+                                     # preserved (DD-111).
+
+ligand:
+  identifier: ETS                   # dorzolamide-class sulfonamide inhibitor
+  reference: ETS_ideal.sdf          # RCSB CCD ideal SDF for ETS
+
+force_field:
+  family: GAFF2                     # ligand parameterization; the receptor
+                                     # (including the Zn2+ ion) uses amber14sb,
+                                     # Dock2MD's own default protein force field.
+
+protocol:
+  temperature_k: 300.0
+  production_length_ns: 1.0
+
+output:
+  workspace: run_output

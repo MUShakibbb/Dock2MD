@@ -1,0 +1,658 @@
+{
+ "9GS6_A1IPD": {
+  "ok": true,
+  "smiles": "O=C1CCC(C(=O)Nc2ccc(=O)n(Cc3ccc(Cl)c(Cl)c3)c2)N1",
+  "coords_sha": "bf15e0aaa69b992ef2acdf9d1917665a595b5d228ae8f9d1dff46b97f598af8c",
+  "receptor_sha": "8921ace9d44b26357c69a5aff49b572935a4b6bbea1172fbb4d71c2ff3b3b2c6"
+ },
+ "9GJQ_A1IMN": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1IMN from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9I3Y_A1IZ6": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1IZ6 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9EK5_A1BLD": {
+  "ok": true,
+  "smiles": "CCOc1cc(Cl)ccc1-n1c(CN2CCNCC2)nc2ccc(F)cc2c1=O",
+  "coords_sha": "462c352fb120350c7583500b5b210c1258961d8286183750bedb779908af8d67",
+  "receptor_sha": "6da31f228a9f2ae7fb409ff1631e89066b43d36c17fe10faeabee9b319bbb897"
+ },
+ "13FA_A1DH2": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DH2 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "13LX_A1DG5": {
+  "ok": true,
+  "smiles": "O=C1CC(c2cccc(O)c2)c2cnn(C3CCCC3)c2N1",
+  "coords_sha": "1eae36a99d9990e681fb550ce88b774bd4e7a28229e64035e2f6756029f57fbd",
+  "receptor_sha": "7ac99455097f46c3a12c0ab3b9f557735aaa0608898d1b56e67db0d03d69b01f"
+ },
+ "13OO_A1CVP": {
+  "ok": true,
+  "smiles": "CC(=O)Nc1c(F)cc(F)cc1C#N",
+  "coords_sha": "49e6f24f5dbd762197897c8ebe81d0cb1c79a709a4d40835128da21ade41fe77",
+  "receptor_sha": "9c3093090f8699bd522eecb3e5bf85d395b9471eee48aa53410816a0b71167e8"
+ },
+ "9L13_A1EH0": {
+  "ok": true,
+  "smiles": "O=C(c1cncc2ccccc12)N1CCC2(CC1)OCc1ccc(Cl)cc12",
+  "coords_sha": "138c9ac99a7dd07dbf595601bbb047424174b156d655e34970b775e88399757a",
+  "receptor_sha": "785e8e2c299dcee03795a6d6bbacd91b5427215ded0d911aec1788fe006faa24"
+ },
+ "9HVX_A1IYF": {
+  "ok": true,
+  "smiles": "O=C1NC(=O)C(c2cnc3ccccn23)=C1c1cn2c3c(cc(F)cc13)CN(C(=O)N1CCCCC1)CC2",
+  "coords_sha": "2eaf93d0c38be2069ade43c4ccfc65d6d3e10a3ddc731ef45ec273306dcf1509",
+  "receptor_sha": "0048891bbb3bb3ed64019712833d00643cd6f55a5a129998521931a60787d89f"
+ },
+ "21LE_I4E": {
+  "ok": true,
+  "smiles": "O=NN(CCCl)C(=O)NCCCl",
+  "coords_sha": "e04831be6aa187f04580994268af49deed9ff10601f1204ae5062366fc963818",
+  "receptor_sha": "ff09047298982213f7456b259650916928d8f4976743a78804a37e022f2f2219"
+ },
+ "8APT_NN9": {
+  "ok": true,
+  "smiles": "NCc1cccc(CNc2ccc(C(N)=O)cn2)c1",
+  "coords_sha": "36c01117fabcfef23bf366df929f61c5cf3f27d04b9cb1849a49bc1e6ed4954e",
+  "receptor_sha": "63f47c04c9b89b15c8f1bba787d332a4ebfc5bbb660c16db111d659f0c83f865"
+ },
+ "9JVS_A1EDA": {
+  "ok": true,
+  "smiles": "CNC(=O)c1ccc(C=O)cc1",
+  "coords_sha": "beb233f357e837d9996f629df8f93009fa58c867b40b2155f3253b342b721b57",
+  "receptor_sha": "794dd3772a3a872d29bdc5056a22bdd784f72d0cbd842ba5a9da3e5596ae9cae"
+ },
+ "31HP_A1J95": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1J95 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "32SC_A1IGX": {
+  "ok": true,
+  "smiles": "Cc1nnc2ccc(NCCc3ccccc3)nn12",
+  "coords_sha": "10a79ca311d278bd93df8476ccfab351a30e225b1c36203b0e32f7fc94b8fbd0",
+  "receptor_sha": "9b9e6a52193d85d94793a7d6548bf5ac6866f2a2a69256a3174887cb824874df"
+ },
+ "36JC_A1DLN": {
+  "ok": true,
+  "smiles": "N#Cc1ccc2c(-c3ccnc(N)c3)c(-c3ccc(F)cc3)nn2c1",
+  "coords_sha": "9245dba5ff965c0bbe8e5e5a621f3daa9c2af84de22145fd118ef5ea2036c76f",
+  "receptor_sha": "6df5531d65b902810ab36eb6e442458210f99f84c7c7604f281fcea23710d19f"
+ },
+ "7I88_A1B0J": {
+  "ok": true,
+  "smiles": "NC(=O)c1ccc2c(c1)nc(NCCNC=O)c1ccncc12",
+  "coords_sha": "5da4b6343f1641a685daff654d76c9d54b71848cc5d9082d58fccc18d0b11a16",
+  "receptor_sha": "c43301a703b919b5b27f4b3c999b379c772d0c40fb1bdc9c328311ac3d3290b4"
+ },
+ "8APU_NMV": {
+  "ok": true,
+  "smiles": "NCc1ccc(CNc2ccc(C(N)=O)cn2)cc1",
+  "coords_sha": "b9ad30ee664fa37611d9cab914e12395cf457604220203ba0a5e909e30f8186d",
+  "receptor_sha": "32f0163f576cdaf74557b22383d54787e8d00efd64792273575424682d592ae8"
+ },
+ "29LY_A1J28": {
+  "ok": true,
+  "smiles": "CCCCOC(=O)C=Cc1ccccc1",
+  "coords_sha": "57035ba500274190282889b8cffe490953efabf51cf6bc5225e4246d4c84ac3d",
+  "receptor_sha": "dd576781aab2fea53d3e3400c58f13d53c445da2e5f315e9345ad9c1c2efd8b4"
+ },
+ "10HY_A1C5F": {
+  "ok": true,
+  "smiles": "Cc1c2c(nn1C1CCOCC1)OCCC(C)Nc1nc(ncc1Cl)N2",
+  "coords_sha": "b6c173eb26bb27be85b9b86b9881269bea958d0003fbdf17b44f72a46b1ad5bf",
+  "receptor_sha": "56fc8a7f633ba857b081a1bf80af935899d11cdba33c7ce26c56b2488fdc52e1"
+ },
+ "13QZ_A1CW7": {
+  "ok": true,
+  "smiles": "O=C1NCCCc2occc21",
+  "coords_sha": "64e56653aa8be6f0cfb26064f7c21e87af731ec8ec058036204a65b469dd68c2",
+  "receptor_sha": "c156e6b999f1347279ed55bb75484b3b8f62d750dff50422f950c401fd3bd54f"
+ },
+ "9LTF_A1ELY": {
+  "ok": true,
+  "smiles": "c1ccc(Nc2nnc(OCc3ccncc3)c3occc23)cc1",
+  "coords_sha": "af2e3b2c223136f5dfbeeef0a8e2128122572b2cb7305420f7353b05dcb42a33",
+  "receptor_sha": "502a278a49e7374150f4c8887c9532dfaf617b640a5222dc3fc6dc8c983f32e4"
+ },
+ "12ZL_A1DEY": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DEY from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9H0J_A1IRN": {
+  "ok": true,
+  "smiles": "Cc1ccc(S(=O)(=O)NCc2ccc(C#N)c(C3CC3)c2)cc1",
+  "coords_sha": "50d21acdf15b74792004a0c5eb75665d86010de8a0e842391918430f18a383b6",
+  "receptor_sha": "ec768b563d9f3d1e3d2218f1736c044a7a4c8d5724544c3827202724f2273c24"
+ },
+ "9H0I_A1IRN": {
+  "ok": true,
+  "smiles": "Cc1ccc(S(=O)(=O)NCc2ccc(C#N)c(C3CC3)c2)cc1",
+  "coords_sha": "ef5aca3d6fbc74220dce36c659909225f28f3083eae9342d118fe99eb7ad8f31",
+  "receptor_sha": "726aa03436ace4828e9b2103ede9c4250fbbe51d5bf96657d8db684bad918150"
+ },
+ "9I9C_A1I1C": {
+  "ok": true,
+  "smiles": "O=C(c1ccc2nc(-c3cnccc3C3CCCC3)oc2c1)N1CC2(CC(n3cnc(C4CC4)n3)C2)C1",
+  "coords_sha": "64de411ddd8dcd92b7751a74efb5374f141186f1abf85aeac532f7853a3d16f5",
+  "receptor_sha": "1522b2c56888d045db67327a825c38a136ae8e483eb67f893dda25d57ece4ab7"
+ },
+ "9D8T_A1A20": {
+  "ok": true,
+  "smiles": "O=c1cc(CP(=O)(O)O)c2ccc(Br)cc2n1CC1CCCC1",
+  "coords_sha": "e26c8ef92b4b5c58353ccff59ce972bbbae19d0e3c24ea294388bd51ca8bfb1b",
+  "receptor_sha": "c127a832f4936198a8674ce8b560fac7d20bdd00545ec2551f0f3518741c55a3"
+ },
+ "9DTJ_A1A3B": {
+  "ok": true,
+  "smiles": "Cn1c(=O)cc(CP(=O)(O)O)c2cc(F)c(N3CCCC3)cc21",
+  "coords_sha": "bf519dfd2078f3211a62a364b25405e40f0f69c87d1d086040de65d7f3e8df61",
+  "receptor_sha": "5db57ca0a7d97c26b61d8782f0c5898097ec908a505b10cb8fe78c190bd9d35d"
+ },
+ "9I0C_A1IZE": {
+  "ok": true,
+  "smiles": "CC1CC(c2cccc(-n3cc(C(F)(F)F)ccc3=O)c2)(c2nncn2C)C1",
+  "coords_sha": "cb97b1e77a7d446ead152682099bfb973c02e25d27f6301b100411012851d19f",
+  "receptor_sha": "f5f91b35a59c8be5c3d1a96e92bccc78197eb2d5789bbd38a831222001830ebd"
+ },
+ "9I56_A1IZY": {
+  "ok": true,
+  "smiles": "O=C(c1ccc2nc(-c3cnccc3C3CCCC3)oc2c1)N1CCN(c2nc3nc(Cl)ccc3o2)CC1",
+  "coords_sha": "17113067cb0329f01ced7e0eb8b2e973f2de9f19a471552cb83d916979d66b3f",
+  "receptor_sha": "c6124bd5ad05f5ee4379e1da77b00472f7300f215840c5a1635f05cd3adace83"
+ },
+ "12WC_A1DCQ": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DCQ from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "22TN_A1E4Q": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1E4Q from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "13BW_A1DE9": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DE9 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "31WB_A1KCQ": {
+  "ok": true,
+  "smiles": "Cc1c(-c2cncc3c2ncn3C)nc2c(C(N)=O)cc(-c3ccc(N4CCOCC4)cc3)cn12",
+  "coords_sha": "30dce5dd48ef0e40840741a283237d8417e6d3ec17a342bb845b539d3d0c7308",
+  "receptor_sha": "d07fd1c73011143fc9ca3de91477006c35f27075b0798b46461bfb30e1aaab82"
+ },
+ "12QH_A1DCQ": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DCQ from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9EED_12C": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for 12C from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9D54_A1A22": {
+  "ok": true,
+  "smiles": "Cn1c(=O)cc(CP(=O)(O)O)c2cc(F)c(C3CC3)cc21",
+  "coords_sha": "c70b97df60b34825bc4c04ceb0cf64d533d3c78058d8f87ae8b33dd15a285101",
+  "receptor_sha": "65425f7edb566c327d14cc83335109fa515fe42043440b0b829e0ca5aaf3866c"
+ },
+ "9LYS_308": {
+  "ok": true,
+  "smiles": "NC12CC3CC(CC(C3)C1)C2",
+  "coords_sha": "aeebe928b2daeb619bce3aa277a1ae132b3850633cfac2d91dface0d68224a07",
+  "receptor_sha": "06eed04d1e669dfb53cfaaaa216a75140cd491bde644617beb7542e36fe7287d"
+ },
+ "9H5H_A1ISF": {
+  "ok": true,
+  "smiles": "OC1(C#Cc2ccccc2)CCCCC1",
+  "coords_sha": "a27b0ba0a5686e3e9c45264cd6ee558f87181185776359f3c191fcc55b058e50",
+  "receptor_sha": "1da7f8689677f2a677af366428f59994bd9577aa8110cd21a188a2244b5276fc"
+ },
+ "12ZG_A1DEX": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DEX from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9D0S_A1A1R": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1A1R from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "28RL_A1JZ9": {
+  "ok": true,
+  "smiles": "COc1ccc(OC2OC(CO)C(O)C(OCc3ccccc3)C2O)cc1",
+  "coords_sha": "b936cc9e212c877a0ba48c338b3489e4c80dce7800709065a00fbcae52095727",
+  "receptor_sha": "c3d5ae6e65b87b101911a46e7184f61021e03bec0281131f9e0dac5662e65a3b"
+ },
+ "32QN_A1KEF": {
+  "ok": true,
+  "smiles": "CSc1cc(F)ccc1-c1ccc(C(=O)N(C)CC2CCCCC2O)c(S(C)(=O)=O)c1",
+  "coords_sha": "c293ae6e382897062ebaceb1c94dde534407be83e3deea3300a0574db51bc42b",
+  "receptor_sha": "976adb54c0ed7a8cf28d1c78146cffc793c7444f977332ea8a30a9a99c686b63"
+ },
+ "28SA_A1J0D": {
+  "ok": true,
+  "smiles": "COc1ccc(OC2OC(CO)C(O)C(OS(=O)(=O)c3ccc(C)cc3)C2O)cc1",
+  "coords_sha": "dbadbe42fe9e09fb0bf7a92e6113678181aaaf067a0803ea86f5d40929228358",
+  "receptor_sha": "c9bc2484a3d5be3813f3557801211dd04054c25225edf81ef433588d48318bb8"
+ },
+ "9I64_A1I0H": {
+  "ok": true,
+  "smiles": "CS(=O)(=O)c1ccc(C2CC(F)C(F)c3cc(F)cc(C#N)c32)c2c1C(O)C(F)C2",
+  "coords_sha": "7bd349c1222af177409d9ef8c81c022b810a27a731779a1aefee608092a0c65a",
+  "receptor_sha": "154fa799ae6fc61d6dc3bfe2dadefdb66d0971490a1eb8944f656425d200dbe0"
+ },
+ "8D0U_GDP": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for GDP from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "37EO_AMP": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+  "coords_sha": "6beb5ad8dee513a6c1cd558a4d51f5ede980f5a5c394332645ba9f28a453a908",
+  "receptor_sha": "38d127b7a3f10f783bc3f764083d425f856e1164925836f2c38018826b631544"
+ },
+ "8GZV_GDP": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for GDP from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "29MD_A1J26": {
+  "ok": true,
+  "smiles": "CC1CCC(C(C)(C)O)C(O)C1",
+  "coords_sha": "800ab6a85ab50edf1efa84cd4c60952ad0746fcede5f57ad7b67e056a20f2490",
+  "receptor_sha": "55e50308b0e8feeede0f02f47a0670499a88644f38c1d4c34e3d7d47a3b5f98a"
+ },
+ "9HOG_U5P": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for U5P from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "8VQ3_A1AC4": {
+  "ok": true,
+  "smiles": "CC(OCC1CCCCC1)C(NC(=O)C1CN(C(=O)c2cncs2)CC12CN(C(=O)C1CC1(C)C)C2)C(=O)N1CCOCC1",
+  "coords_sha": "30aabbf3e9cbf966fe963fc3ec84c34945c697ea4bd20693bd955b432a0cfea1",
+  "receptor_sha": "626853ebe414995bf9690f3fd34972b5029a80cf63d71f4942ed906fb6c0eb16"
+ },
+ "9GTL_A1IO9": {
+  "ok": true,
+  "smiles": "OCC1(CCCc2ccccc2)NCC(O)C(O)C1O",
+  "coords_sha": "255f40aceeddf77698ce36597e28b2a8c44fb493bec9930a8d012a2ced54f34c",
+  "receptor_sha": "b10866ab4015b3db02cd138ec7e36d78f3e9cafb93ef3e190d7b26cf4a5e8cc6"
+ },
+ "8HOD_ADP": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+  "coords_sha": "5eb6fdab8524b2fee452f3e6f1d7eea447d4151174fb2a1eaa5dfedd2fd8fccf",
+  "receptor_sha": "13bfeedc5247f0327f110b1434471f711174c426d5553adfceca2275a3c98d3c"
+ },
+ "28WF_A1J0V": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1CNCC(CO)O1",
+  "coords_sha": "ae7983a741789a86e9bfb74842a484794e324be40e5f09fb3df2238248c8267a",
+  "receptor_sha": "1b983003593e18ef7227f47ce2d3d8f4a840781a53fcdda422d4bf4f73ff5d66"
+ },
+ "9JAD_5GP": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for 5GP from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9JWT_ALL": {
+  "ok": true,
+  "smiles": "OCC1OC(O)C(O)C(O)C1O",
+  "coords_sha": "0dcba0b4bddd435e45c97f0770f4ec8d0d7fe4888c76653ff6dee95a5a789d67",
+  "receptor_sha": "892a74063d576e647d711586019e47dbe293de1ab9f7f4040b365c36af24c285"
+ },
+ "9LXQ_MTA": {
+  "ok": true,
+  "smiles": "CSCC1OC(n2cnc3c(N)ncnc32)C(O)C1O",
+  "coords_sha": "49a9bc2990e158c75a8759f73190f1c580bc2ff7ae2d81642163fb17df93b7a4",
+  "receptor_sha": "8f654d1b335b8133d8782b0446c66ebf2f6dbdbe9976ce570c368a36dab89cb2"
+ },
+ "8GFF_ZHE": {
+  "ok": true,
+  "smiles": "CC(=O)NC1C(OCC2CCCCC2)OC(CO)C(O)C1O",
+  "coords_sha": "971fb5b1cd97d2197d8f716e880d0ccb84d4f1d0fda6813c082fe429774843e2",
+  "receptor_sha": "b6d9ab00dae9c9910866cdf6a0acc5093295c354844644215d0a9b718293da29"
+ },
+ "8Z51_34G": {
+  "ok": true,
+  "smiles": "CCC1CN2CCc3cc(OC)c(OC)cc3C2CC1CC1NCCc2cc(OC)c(OC)cc21",
+  "coords_sha": "72eb65b02712703ef5925990f43d96a2abb4aaa3e7159ab159b0bc636332fbff",
+  "receptor_sha": "a815c5aa40c402469ad4ef9bc917672570afcf50f7dfdc6476546de2f770febe"
+ },
+ "9GTN_A1IPA": {
+  "ok": true,
+  "smiles": "OCCC1(CO)NCC(O)C(O)C1O",
+  "coords_sha": "bd18e734482bf08afdb0f5277ed4c9f48a84441f5358059247282b9dbe4264a8",
+  "receptor_sha": "03f40af1d4bdd8bbc9bab9663eebd68d4e88bbc47943e0be76538ac8fd4b33ee"
+ },
+ "9J4A_BGC": {
+  "ok": true,
+  "smiles": "OCC1OC(O)C(O)C(O)C1O",
+  "coords_sha": "cdeecc18a8b6a265ea7b6144d1b3dbbc72142963ff90da48e87b5db1d751afa3",
+  "receptor_sha": "4a657053a18349c33e45e16e04b2501c94fb7b3d63045f791475b12c42dbd544"
+ },
+ "37EL_SAH": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1OC(CSCCC(N)C(=O)O)C(O)C1O",
+  "coords_sha": "3bdbeb98918a645ada35eedd8b6f7c0583494c5b36be25e7cb1c8c0221d4f5ca",
+  "receptor_sha": "c1943e098c86709be6b44ac45195db8fb7972820306404538fc3e179297df2a0"
+ },
+ "9I8W_HHT": {
+  "ok": true,
+  "smiles": "COc1cc(Br)ccc1CC(=O)O",
+  "coords_sha": "310714d1df4785c29e0837e484603face05cbb1e5cfbd3ad1791add76b4efcb9",
+  "receptor_sha": "ba7936c6e65562deb62bc4152a9945d053888a9ac1f7a3d0d8f6417cefdcfabd"
+ },
+ "9KHP_SAH": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1OC(CSCCC(N)C(=O)O)C(O)C1O",
+  "coords_sha": "9c119e4ce6b8bfb66028cdbca700d466ba0bdd8e87066a0d72078fd9169aed36",
+  "receptor_sha": "ceb077ed9f7519b0fc5ef8604b33ae126d8715fc559fa92fd7900a9aa104af01"
+ },
+ "9JVI_A1EDG": {
+  "ok": true,
+  "smiles": "Nc1c([N+](=O)[O-])ccc(Oc2ccc3c(c2)OCO3)c1Cl",
+  "coords_sha": "5ad7325bdfa0a762be4a7d3bfb5896f697afe9c1e86b3ff7f4ba71e7876b9da3",
+  "receptor_sha": "cf7daa7411b4dde8566d73f1bacb075629452858ba55d60f8d27a6fc0219856c"
+ },
+ "9GWM_A1IP6": {
+  "ok": true,
+  "smiles": "N#Cc1ccc2c(-c3ccc(C(=O)O)cc3OCc3ccccc3)nn(C(=O)c3c(Cl)cccc3C(F)(F)F)c2c1",
+  "coords_sha": "50861d4f12e69f120f1a606aebcd6fb5d9f0a3802eb2aa2e5be27371ca58c772",
+  "receptor_sha": "abeb82308bb777f3532cd7067afcc3a3e79a22905b35aee5a0cc01595426e661"
+ },
+ "9JR6_A1L38": {
+  "ok": true,
+  "smiles": "Nc1c([N+](=O)[O-])ccc(Oc2ccccc2)c1Cl",
+  "coords_sha": "04bddfb0156e2f7c363fd1ce7832e84f6d0b1780c65bd6a64ef23913eb5c7b7f",
+  "receptor_sha": "e34ff293e002cf1e470a0368183f4dc74f205620346fe5155fc4bf720c70f020"
+ },
+ "9GWY_A1IQD": {
+  "ok": true,
+  "smiles": "O=C(O)c1ccc(-c2nn(S(=O)(=O)c3ccccc3C(F)(F)F)c3ccc(Cl)cc23)c(OCc2ccccc2)c1",
+  "coords_sha": "a9a368b74b7e4700124416d086e6826c702e7223cc440f4cdca65888bcfd39a6",
+  "receptor_sha": "40d0ef26013d416e71f302f27b68adb75c3319b00b0cd6f252cdf4be93650a74"
+ },
+ "30HE_A1J6G": {
+  "ok": true,
+  "smiles": "CCC1CN(Cc2cc(C(CC(=O)O)c3ccc4c(nnn4CC)c3C)ccc2C)S(=O)(=O)c2cccnc2O1",
+  "coords_sha": "2dd0e8e21eded98bd6748bef1dea890f6264d63222ca530f16457104052ccf0e",
+  "receptor_sha": "505a1466dc3bfdbcb99055afa3698d90b024e5bb09239ed14192527d753abf8d"
+ },
+ "8HGE_12H": {
+  "ok": true,
+  "smiles": "O=C(O)CCCCCCCCCCCO",
+  "coords_sha": "427333da37ee04070efa60138c53a05290e0906da1825abc78974bcfbe721311",
+  "receptor_sha": "c74ab4c16aa8e675647a931e093edb9b2580a43f404f66bfa75975cc393a080f"
+ },
+ "9I84_A1I06": {
+  "ok": true,
+  "smiles": "CCc1sc2ncnc(NC(Cc3ccccc3OC)C(=O)O)c2c1-c1cccc(Cl)c1C",
+  "coords_sha": "81cb6bba3222971e6e0ccc66fe40ff51f3875910085d9b0ed688e0bb628753c2",
+  "receptor_sha": "17464e59fe94782290be88e8f7fd4b146a5c016d2cb8b32bf4c542def0858f77"
+ },
+ "9DYC_EGM": {
+  "ok": true,
+  "smiles": "CCc1ccc(C(=O)O)cc1",
+  "coords_sha": "65bc5cd410933275298dd72be75b4991da820620b997acf891ec2ee1d713b30c",
+  "receptor_sha": "d5cdf79827f0c0077f9fad351e9d252c37c2f8fc6c1451f145eb0511a42ad18b"
+ },
+ "7I8M_A1B0B": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1B0B from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "22RB_A1E4N": {
+  "ok": true,
+  "smiles": "O=C(O)c1ccc(-c2ccc(Cl)cc2)cc1NS(=O)(=O)c1ccc(C2=CCOCC2)cc1",
+  "coords_sha": "b19bf1afc6c49444864f7c55cde3523eb79281a5e186716364cc1a534c1effcb",
+  "receptor_sha": "2387b95554ba4ce873baee56f75d269ccf83d827fb5d6776cd41c550fb3f8370"
+ },
+ "9HWT_A1IX4": {
+  "ok": true,
+  "smiles": "Cc1cc2c(cc1C(CC(=O)O)c1ccc3ccc(OCC(=O)NC4CCCCCC4)cc3c1)OCO2",
+  "coords_sha": "0346dd1d6d5ee380bae8dc09dd03b340c1df1077ef5e1370a3de6ee3f1cc9754",
+  "receptor_sha": "7494b5d65ad42b844157e5806d916e0eedeca523346fbf6ab9193ed66b026a49"
+ },
+ "26TB_ISJ": {
+  "ok": true,
+  "smiles": "C=C(OC1C=C(C(=O)O)C=CC1O)C(=O)O",
+  "coords_sha": "73ff5d21663f8b5818050013ee59263b75981f51e83eca5b47930c14c6ffb90e",
+  "receptor_sha": "ba054d9bb9387a56b2867747c96314c90becdd71243f395381aa6c50974fe4f3"
+ },
+ "9LHP_A1LYG": {
+  "ok": true,
+  "smiles": "COc1cc(O)c(C)cc1CC1CC1C(=O)O",
+  "coords_sha": "82a5898666b25489152f73340f314fb9c5009774e3d601b9b98e50d5b1f383e6",
+  "receptor_sha": "c885ad970b4371d31f03e33997d97915f202f112cd48bf66f692578bb3061473"
+ },
+ "9KJP_A1L50": {
+  "ok": true,
+  "smiles": "O=C(Nc1ccc(C(=O)Nc2ccc3c(O)cc(S(=O)(=O)O)cc3c2)cc1)c1ccccc1",
+  "coords_sha": "a5f4dc9992aa0d3b15792afece86dee7564f5cb8b960bc8ca94bb15fbbc9d77c",
+  "receptor_sha": "b860ced978ecbfeb0b60607c97cb20493b02f0c33d6738c5149024dc4fba7681"
+ },
+ "8GFP_DAN": {
+  "ok": true,
+  "smiles": "CC(=O)NC1C(O)C=C(C(=O)O)OC1C(O)C(O)CO",
+  "coords_sha": "ec860ba9baab5b2b7e6eac5b6dc058749d407177262724c376ca354b03d2f6fb",
+  "receptor_sha": "c83633671e2ff36ad60a8294ebd2d6e6df6a38442d61e313e21221f802767eef"
+ },
+ "9JW4_A1EDH": {
+  "ok": true,
+  "smiles": "Nc1c([N+](=O)[O-])ccc(Oc2ccc3c(c2)OC(F)(F)O3)c1Cl",
+  "coords_sha": "1ef9bab70d2871482b576da4c214a594f801d53d71428fc484c0bcc14015ac13",
+  "receptor_sha": "5d1c35f723f28b8fab2165eaaa8375200e71f68ead9c344e1bfeb813a32de27e"
+ },
+ "9KJG_A1L5X": {
+  "ok": true,
+  "smiles": "O=S(=O)(O)c1cc(O)c2ccc(Nc3ccc4c(O)cc(S(=O)(=O)O)cc4c3)cc2c1",
+  "coords_sha": "3563e448cc1197970bc4165df692dcd2627da6a2c337ba98ee9c3b2020c6ab02",
+  "receptor_sha": "5c785241fe0672ad3a831f915f194ee8dc48a77b38718079dd8da61a211d4ec4"
+ },
+ "9LF9_1GP": {
+  "ok": true,
+  "smiles": "O=P(O)(O)OCC(O)CO",
+  "coords_sha": "a3eda316b33069189eed50ade1c4375e5c34609ea8f8ae5f97cd85998788b8f3",
+  "receptor_sha": "438a644d82f74fdf6f090f2b148618f2740c9ee5bde20bc7070740f4c24ed168"
+ },
+ "9CY2_JD5": {
+  "ok": true,
+  "smiles": "O=P(O)(O)C(Nc1cncc(-c2ccc(OC3CC3)cc2)c1)P(=O)(O)O",
+  "coords_sha": "ec974236bcd40470d7c3f78d63770bdee05420d0adb25211dd32e8760f4f7a9f",
+  "receptor_sha": "a242098d543c84641389ac7b4a799fbf7f722deb0c5b055bd642abcc48162cbf"
+ },
+ "8BJT_8X7": {
+  "ok": true,
+  "smiles": "C=CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)cc3)nc2n1-c1cccc(C(C)(C)O)n1",
+  "coords_sha": "d82e5aa4bd0cf5c311279f8c9e197051dcb87ee750cfa128083dd55958fb7432",
+  "receptor_sha": "52f85baf9a882eb72f4d23ff73180445b773eb8675cef528a0f95786649f3bb7"
+ },
+ "9LWY_A1EMB": {
+  "ok": true,
+  "smiles": "Cc1cnc(-c2cc(Cc3cn(C)c(N)n3)cc(-c3ccc(F)nc3C)n2)s1",
+  "coords_sha": "06277b694028061da3be3ef147c796ec54afcdb321e701a4d20ba59d651d669d",
+  "receptor_sha": "7877e5cdedfb027ff4e6d47c59a8562b17fb000ce7a6d4e850411f77e29a579d"
+ },
+ "30JI_A1J6V": {
+  "ok": true,
+  "smiles": "Cc1cc(-c2cnc3c(c2)OCCO3)cc(C)c1-c1nc(C)c(C(C)(C)O)s1",
+  "coords_sha": "d0bbd7423bccd6d4929fb4374ce47d835c8f86d7e790082938f9de2c5525bf39",
+  "receptor_sha": "4f5d31190b697ec19283df5e97e873f09b7eb5c39a1f8a130addf1acb4933acd"
+ },
+ "9GU8_YG7": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for YG7 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "31WA_A1KCT": {
+  "ok": true,
+  "smiles": "COc1nc2c(-c3ccc(N4CCOCC4)cc3)cnc(N)c2cc1-c1cncc2c1ncn2C",
+  "coords_sha": "3ee965e00515c2243e9af45d72be361d80b3fcbdd015724b1b6b8d535d4aaec8",
+  "receptor_sha": "cd7435c95169add12f2268a0db42cb0d93aeefc2e231c740756510d8b58f9a2a"
+ },
+ "8BO3_QV3": {
+  "ok": false,
+  "reason": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/8BO3.cif.gz (QV3): chain name too long for the PDB format: AAA"
+ },
+ "7H0V_A1ANL": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1ANL from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "7GZX_A1AK5": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1AK5 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "29TM_A1J4O": {
+  "ok": false,
+  "reason": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/29TM.cif (A1J4O): chain name too long for the PDB format: AAA"
+ },
+ "9HQZ_FAR": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for FAR from mmCIF: Transferred coordinates leave 1 declared stereo element(s) geometrically ambiguous (near-planar centre, |v_norm| < 0.10, or a double bond twisted 60-120 degrees): C1=C2.\n\nExpected:\n  unambiguous geometry at every declared stereo element\nFound:\n  1 ambiguous declared stereo element(s)\nSuggestion:\n  Inspect the pose's coordinate quality at these atoms."
+ },
+ "9C1R_A1ATS": {
+  "ok": true,
+  "smiles": "Cn1ccc(C2CC(N(c3cc(F)c(NC(=O)c4ccnn(-c5ccc(F)cn5)c4=O)cc3F)c3nccn4nccc34)C2)n1",
+  "coords_sha": "c611fab82d1de9cb3af04d0fa5f296e1dfbfb020651afc81f7257ed8c8c846b7",
+  "receptor_sha": "3df0151d1d1db20fb70c584e0cfa90bf4256fb5972bbd65c1746940f86c9e363"
+ },
+ "29TN_A1J4N": {
+  "ok": true,
+  "smiles": "CCOc1ccc(C(C)C)cc1S(=O)(=O)NC(=O)c1cc2ccc(N(C)C)cc2o1",
+  "coords_sha": "3f218b47e8e171c4defa1ab12add7dd8c93185e1e7c22deb25e6fdde8c5e1e73",
+  "receptor_sha": "5b06165dd1eee53e5133b8e31721cfe1ade2e334bfc22fe39f09613ecdfefe8c"
+ },
+ "9D5Q_A1A13": {
+  "ok": true,
+  "smiles": "O=c1cc(CP(=O)(O)O)c2ccc(Br)cc2n1C=CCc1ccccc1",
+  "coords_sha": "4fbd77bd64bb9ed29890e301b47e7efb8d52a290be9c758e72daf0b571b8dc6d",
+  "receptor_sha": "b6fbce35d58522f8831307427e5e76bbd4c1918c1242f702ee4f07218d289d0a"
+ },
+ "7I89_A1B0E": {
+  "ok": true,
+  "smiles": "NC(=O)c1ccc2c(c1)nc(NCCOCCCCNCc1cccc(Cl)c1)c1ccncc12",
+  "coords_sha": "25ee248e1c34268240acd6ceb957880b8ffb70ee90f224c293d7db8c33f6cc64",
+  "receptor_sha": "8c31f68b6d75c30de01c18f0ca9bb705842643ce95c679791874075bff60b1c4"
+ },
+ "8S93_9AJ": {
+  "ok": true,
+  "smiles": "CC1CN(C2COC2)CCN1c1ccc(Nc2cc(-c3ccnc(N4CCn5c(cc6c5CC(C)(C)C6)C4=O)c3CO)cn(C)c2=O)nc1",
+  "coords_sha": "1a227717f11a028dcfe75395348c94f589f9588e09f0f0f734d609abb8f44dd5",
+  "receptor_sha": "650ea848b0e50a12e25c5880e1c61ec015c58c68d86667cdab077a96f7ce4d4b"
+ },
+ "8S14_B49": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for B49 from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "12CV_A1DBX": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1DBX from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9FOE_A1IEF": {
+  "ok": true,
+  "smiles": "CCN(Cc1ccncc1)c1cc(C)nc(N2CCCC2CNC(N)=O)n1",
+  "coords_sha": "1fe55c67efb621aa801452ab164cce5ac78cdfacb90267af4d44f8165ae0262d",
+  "receptor_sha": "0b09d266e7017c7ef417bb506901bdd26473dc32acbab0a479fb921773e345b5"
+ },
+ "9H0W_A1IRU": {
+  "ok": true,
+  "smiles": "CC(C)c1cccc(=O)c(O)c1",
+  "coords_sha": "1830b91c825145083df260f1f28392e336df8c04e1452f64263852384ec35d9e",
+  "receptor_sha": "d6ebc56d52e6af419c924c42d3c7c291f0652c28a6cdc078bc6ca3d26365341d"
+ },
+ "8GSU_ADP": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+  "coords_sha": "03a257bf78f4a28cffaafe48de3a4562227a55cc1172a3ca0eebb3f1f516d94c",
+  "receptor_sha": "4d2a765d6f7fbea2167f17c9e52dd5f499963968cd0044405040c03e35e662b5"
+ },
+ "29AK_A1J1V": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1J1V from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "8VZG_AZM": {
+  "ok": true,
+  "smiles": "CC(=O)Nc1nnc(S(N)(=O)=O)s1",
+  "coords_sha": "dd80d09213a6ab032897e9d3de301ad2e0edbf29a8766291753dfc45ac797d59",
+  "receptor_sha": "2b9be4d152a9ab3d79dd47dd27b521328ffc104991d5552cf95e8d15d4cf9786"
+ },
+ "8HXN_5I6": {
+  "ok": true,
+  "smiles": "C=CCCOc1ccc(Cc2sc(N)nc2C(=O)O)cc1",
+  "coords_sha": "7ef6391cb99524b10fe0f0babf4d6861dc5b3b4423b6649ac6d5e84c5069a38b",
+  "receptor_sha": "e2fbbbd894ad9389fe35aa68bc31f0439762cbcc199e047dd57ad50db755867a"
+ },
+ "29AH_A1J1T": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for A1J1T from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "30XX_A1J8Y": {
+  "ok": true,
+  "smiles": "COc1cc2c(cc1OC)C(c1ccc(F)cc1)N(S(N)(=O)=O)CC2",
+  "coords_sha": "fc85ae8dffe07a65290f5e4ddd7faf2c177ecdf2d30b3f31e82142b2ba47e147",
+  "receptor_sha": "cba6ece79a0382ac43dd4556bb2a7fb391d35fe1f79f355ebc690bb6cf738a77"
+ },
+ "9FRY_A1IFU": {
+  "ok": true,
+  "smiles": "CC(C)CC(C(=O)Nc1ccc(-c2ccc(Cl)cc2)cc1)P(=O)(O)O",
+  "coords_sha": "1b6bb4ddf2c7b9c6125a77b1899844f42151e878299904cc0d12c6e76939e2bc",
+  "receptor_sha": "9be3d03b9d6ace81ba42c078fee6f26e3b42ad109d71d14f29aef0af3d67e340"
+ },
+ "9HNX_A1IWH": {
+  "ok": false,
+  "reason": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9HNX.cif.gz (A1IWH): chain name too long for the PDB format: AAA"
+ },
+ "9E35_SPV": {
+  "ok": true,
+  "smiles": "O=C(O)C(=O)CS(=O)(=O)O",
+  "coords_sha": "1e4679140e650e05eccc8f3ff8ff99cbfe0234ee700800465be0593d9ed63f83",
+  "receptor_sha": "b27329b0250f4b9b96aee6cff42b6439a3f157e6e1c398a88002c9317cf21aa7"
+ },
+ "9I29_A1IZC": {
+  "ok": false,
+  "reason": "Extraction failed for /home/mushakibbb/Gromacs/claude/.claude/worktrees/fix-val-g-stage3-altloc/validation/data/pdb_cache/9I29.cif.gz (A1IZC): chain name too long for the PDB format: AAA"
+ },
+ "24AP_U5P": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for U5P from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "9GZ5_A1IRB": {
+  "ok": true,
+  "smiles": "CCCCCCC=CCCCC(=O)O",
+  "coords_sha": "fd3a5aaf6bca7ead0df53f9f796add98f40cf351f5df1c57811237a9c0980c12",
+  "receptor_sha": "1f684932b6efba74b7659fc657619e5a63f458c3ec833b5c3ebaffd8e1f08770"
+ },
+ "9HWF_IP1": {
+  "ok": true,
+  "smiles": "CC1(C)SC2C(NC(=O)CCCC(N)C(=O)O)C(=O)N2C1C(=O)O",
+  "coords_sha": "0c4608689e5d2ace5f8bbc894905cdb64a7da41f3115d64cba85af21f60fcbc7",
+  "receptor_sha": "9595732628c874033003e8fc3b2463b07511bf8870ce7aeb79aa354dfb099ef3"
+ },
+ "8K5J_AVJ": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for AVJ from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "24BU_DGP": {
+  "ok": false,
+  "reason": "Chemical correspondence mapping failed for DGP from mmCIF: RDKit failed to sanitize ligand topology."
+ },
+ "24BS_D5M": {
+  "ok": true,
+  "smiles": "Nc1ncnc2c1ncn2C1CC(O)C(COP(=O)(O)O)O1",
+  "coords_sha": "330184c11c0b3be17b5944287786af03194b5eb0e06f85dffc811dfb96a2d048",
+  "receptor_sha": "2d5b998f81a07f0162105420c6f29baf3382224da0d31f44a0bef0071407682e"
+ },
+ "24AQ_C5P": {
+  "ok": true,
+  "smiles": "Nc1ccn(C2OC(COP(=O)(O)O)C(O)C2O)c(=O)n1",
+  "coords_sha": "14073005adb22799d711eb64365690f4514d7d34e40225b52e90a168520c24c4",
+  "receptor_sha": "796be8a6b42f8a065493ae3fb34338f85d5b5a2d4241bb90aa1b546be669a095"
+ },
+ "9GM4_A1IM0": {
+  "ok": true,
+  "smiles": "CC(C)CC(C(=O)NO)C(=O)NC1CCN(c2ccccc2)C1=O",
+  "coords_sha": "5e6b009b5b7edd729cf0bb00ed836155964d145c54af408cbbf2022faaf40b18",
+  "receptor_sha": "7686f246a0f5912888b674cd04af1d8ef33a25c9292dec140687a76f77dc0cb5"
+ },
+ "9DE3_A1A4C": {
+  "ok": true,
+  "smiles": "Cc1c(CP(=O)(O)O)c2ccc(N3CCCC3)cc2n(CC2CCCC2)c1=O",
+  "coords_sha": "e186db32c43f9fee0d4638e911a18e2314c29bc144e23d26d693a69297de4afb",
+  "receptor_sha": "6b24052fa2a61cf8a815c359cf8e54b31e65b59583d826a382ce2404546e4e8c"
+ }
+}

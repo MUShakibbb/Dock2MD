@@ -1,0 +1,1646 @@
+{
+ "freeze": "docs/validation/VAL_G_STAGE3_RERUN_FREEZE.md",
+ "manifest_sha256": "87740c5f5c9c8dc3a94f17fc63a30161f4b0160540796c5666d894db800fd830",
+ "rerun": {
+  "all_120_primary": {
+   "n": 120,
+   "outcome_breakdown": {
+    "arm1": {
+     "PARAM_CORRUPT": 56,
+     "PARAM_FAIL": 3,
+     "TOOL_LIMIT": 12,
+     "VALID": 49
+    },
+    "arm2": {
+     "PARAM_CORRUPT": 1,
+     "PARAM_FAIL": 4,
+     "TOOL_LIMIT": 12,
+     "VALID": 103
+    },
+    "arm3": {
+     "PARAM_CORRUPT": 55,
+     "PARAM_FAIL": 3,
+     "TOOL_LIMIT": 12,
+     "VALID": 50
+    }
+   },
+   "summary": {
+    "n_evaluable": 120,
+    "primary_endpoint_md_validity": {
+     "definition": "P_MD = T1 and T2 (Force-Field Parameterization Feasibility and CCD Chemical Fidelity)",
+     "arm1_conventional_rate": 0.4083,
+     "arm2_ccd_authoritative_rate": 0.8583,
+     "arm3_coordinate_control_rate": 0.4167,
+     "mcnemar_test_arm2_vs_arm1": {
+      "n_total": 120,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 0,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 17
+      },
+      "mcnemar_chi2": 52.0185,
+      "p_value": 5.497966755051709e-13,
+      "significant": true,
+      "odds_ratio": "inf",
+      "odds_ratio_95ci": [
+       14.1443,
+       "inf"
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     },
+     "mcnemar_test_arm2_vs_arm3": {
+      "n_total": 120,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 1,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 16
+      },
+      "mcnemar_chi2": 49.1636,
+      "p_value": 2.3547569682742944e-12,
+      "significant": true,
+      "odds_ratio": 54.0,
+      "odds_ratio_95ci": [
+       9.289,
+       2171.884
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "supplementary_endpoint_md_energy_minimization": {
+     "definition": "P_MD+EM = T1 and T2 and T3 (Confirmatory Simulation Energy Minimization Gate)",
+     "arm1_conventional_rate": 0.4083,
+     "arm2_ccd_authoritative_rate": 0.8583,
+     "arm3_coordinate_control_rate": 0.4167,
+     "mcnemar_test_arm2_vs_arm1": {
+      "n_total": 120,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 0,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 17
+      },
+      "mcnemar_chi2": 52.0185,
+      "p_value": 5.497966755051709e-13,
+      "significant": true,
+      "odds_ratio": "inf",
+      "odds_ratio_95ci": [
+       14.1443,
+       "inf"
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     },
+     "mcnemar_test_arm2_vs_arm3": {
+      "n_total": 120,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 1,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 16
+      },
+      "mcnemar_chi2": 49.1636,
+      "p_value": 2.3547569682742944e-12,
+      "significant": true,
+      "odds_ratio": 54.0,
+      "odds_ratio_95ci": [
+       9.289,
+       2171.884
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "secondary_endpoint_docking_pose_recovery": {
+     "sampling_recovery_rate": {
+      "arm1": 0.6583,
+      "arm2": 0.6167,
+      "arm3": 0.6417,
+      "mcnemar_arm2_vs_arm1": {
+       "n_total": 120,
+       "contingency_table": {
+        "both_valid_n11": 69,
+        "arm_a_only_n10": 10,
+        "arm_b_only_n01": 5,
+        "both_invalid_n00": 36
+       },
+       "mcnemar_chi2": 1.0667,
+       "p_value": 0.30169958247834494,
+       "significant": false,
+       "odds_ratio": 0.5,
+       "odds_ratio_95ci": [
+        0.1341,
+        1.6055
+       ],
+       "odds_ratio_method": "exact_conditional_clopper_pearson"
+      }
+     },
+     "ranking_recovery_rate": {
+      "arm1": 0.4917,
+      "arm2": 0.4333,
+      "arm3": 0.4917,
+      "mcnemar_arm2_vs_arm1": {
+       "n_total": 120,
+       "contingency_table": {
+        "both_valid_n11": 51,
+        "arm_a_only_n10": 8,
+        "arm_b_only_n01": 1,
+        "both_invalid_n00": 60
+       },
+       "mcnemar_chi2": 4.0,
+       "p_value": 0.04550026389635857,
+       "significant": true,
+       "odds_ratio": 0.125,
+       "odds_ratio_95ci": [
+        0.0028,
+        0.9324
+       ],
+       "odds_ratio_method": "exact_conditional_clopper_pearson"
+      }
+     },
+     "continuous_rmsd_shifts_arm1_vs_arm2": {
+      "delta_rmsd_best": {
+       "n_pairwise_complete": 108,
+       "mean_delta": -0.1933,
+       "median_delta": 0.0,
+       "hodges_lehmann_median": -0.0075,
+       "hodges_lehmann_95ci": [
+        -0.0411,
+        0.0052
+       ],
+       "ci_method": "BCa",
+       "wilcoxon_stat": 1806.5,
+       "p_value": 0.2568183010533793,
+       "significant": false
+      },
+      "delta_rmsd_top": {
+       "n_pairwise_complete": 108,
+       "mean_delta": -0.3517,
+       "median_delta": -0.0003,
+       "hodges_lehmann_median": -0.0076,
+       "hodges_lehmann_95ci": [
+        -0.0368,
+        0.0
+       ],
+       "ci_method": "BCa",
+       "wilcoxon_stat": 1567.0,
+       "p_value": 0.0373544642313194,
+       "significant": true
+      }
+     }
+    },
+    "stratum_breakdowns": {
+     "S1_baseline": {
+      "n": 20,
+      "arm1_valid_rate": 0.8,
+      "arm2_valid_rate": 1.0,
+      "arm3_valid_rate": 0.8,
+      "arm1_md_em_rate": 0.8,
+      "arm2_md_em_rate": 1.0,
+      "arm3_md_em_rate": 0.8,
+      "arm1_rank_success_rate": 0.6,
+      "arm2_rank_success_rate": 0.5,
+      "arm3_rank_success_rate": 0.6
+     },
+     "S2_symmetry": {
+      "n": 20,
+      "arm1_valid_rate": 0.65,
+      "arm2_valid_rate": 1.0,
+      "arm3_valid_rate": 0.65,
+      "arm1_md_em_rate": 0.65,
+      "arm2_md_em_rate": 1.0,
+      "arm3_md_em_rate": 0.65,
+      "arm1_rank_success_rate": 0.7,
+      "arm2_rank_success_rate": 0.55,
+      "arm3_rank_success_rate": 0.7
+     },
+     "S3_stereochemistry": {
+      "n": 20,
+      "arm1_valid_rate": 0.35,
+      "arm2_valid_rate": 0.7,
+      "arm3_valid_rate": 0.35,
+      "arm1_md_em_rate": 0.35,
+      "arm2_md_em_rate": 0.7,
+      "arm3_md_em_rate": 0.35,
+      "arm1_rank_success_rate": 0.5,
+      "arm2_rank_success_rate": 0.5,
+      "arm3_rank_success_rate": 0.5
+     },
+     "S4_charged": {
+      "n": 20,
+      "arm1_valid_rate": 0.15,
+      "arm2_valid_rate": 0.9,
+      "arm3_valid_rate": 0.15,
+      "arm1_md_em_rate": 0.15,
+      "arm2_md_em_rate": 0.9,
+      "arm3_md_em_rate": 0.15,
+      "arm1_rank_success_rate": 0.4,
+      "arm2_rank_success_rate": 0.35,
+      "arm3_rank_success_rate": 0.35
+     },
+     "S5_flexible": {
+      "n": 20,
+      "arm1_valid_rate": 0.35,
+      "arm2_valid_rate": 0.75,
+      "arm3_valid_rate": 0.4,
+      "arm1_md_em_rate": 0.35,
+      "arm2_md_em_rate": 0.75,
+      "arm3_md_em_rate": 0.4,
+      "arm1_rank_success_rate": 0.55,
+      "arm2_rank_success_rate": 0.5,
+      "arm3_rank_success_rate": 0.55
+     },
+     "S6_metal_proximal": {
+      "n": 20,
+      "arm1_valid_rate": 0.15,
+      "arm2_valid_rate": 0.8,
+      "arm3_valid_rate": 0.15,
+      "arm1_md_em_rate": 0.15,
+      "arm2_md_em_rate": 0.8,
+      "arm3_md_em_rate": 0.15,
+      "arm1_rank_success_rate": 0.2,
+      "arm2_rank_success_rate": 0.2,
+      "arm3_rank_success_rate": 0.25
+     }
+    }
+   }
+  },
+  "E_companion": {
+   "n": 108,
+   "outcome_breakdown": {
+    "arm1": {
+     "PARAM_CORRUPT": 56,
+     "PARAM_FAIL": 3,
+     "VALID": 49
+    },
+    "arm2": {
+     "PARAM_CORRUPT": 1,
+     "PARAM_FAIL": 4,
+     "VALID": 103
+    },
+    "arm3": {
+     "PARAM_CORRUPT": 55,
+     "PARAM_FAIL": 3,
+     "VALID": 50
+    }
+   },
+   "summary": {
+    "n_evaluable": 108,
+    "primary_endpoint_md_validity": {
+     "definition": "P_MD = T1 and T2 (Force-Field Parameterization Feasibility and CCD Chemical Fidelity)",
+     "arm1_conventional_rate": 0.4537,
+     "arm2_ccd_authoritative_rate": 0.9537,
+     "arm3_coordinate_control_rate": 0.463,
+     "mcnemar_test_arm2_vs_arm1": {
+      "n_total": 108,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 0,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 5
+      },
+      "mcnemar_chi2": 52.0185,
+      "p_value": 5.497966755051709e-13,
+      "significant": true,
+      "odds_ratio": "inf",
+      "odds_ratio_95ci": [
+       14.1443,
+       "inf"
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     },
+     "mcnemar_test_arm2_vs_arm3": {
+      "n_total": 108,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 1,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 4
+      },
+      "mcnemar_chi2": 49.1636,
+      "p_value": 2.3547569682742944e-12,
+      "significant": true,
+      "odds_ratio": 54.0,
+      "odds_ratio_95ci": [
+       9.289,
+       2171.884
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "supplementary_endpoint_md_energy_minimization": {
+     "definition": "P_MD+EM = T1 and T2 and T3 (Confirmatory Simulation Energy Minimization Gate)",
+     "arm1_conventional_rate": 0.4537,
+     "arm2_ccd_authoritative_rate": 0.9537,
+     "arm3_coordinate_control_rate": 0.463,
+     "mcnemar_test_arm2_vs_arm1": {
+      "n_total": 108,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 0,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 5
+      },
+      "mcnemar_chi2": 52.0185,
+      "p_value": 5.497966755051709e-13,
+      "significant": true,
+      "odds_ratio": "inf",
+      "odds_ratio_95ci": [
+       14.1443,
+       "inf"
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     },
+     "mcnemar_test_arm2_vs_arm3": {
+      "n_total": 108,
+      "contingency_table": {
+       "both_valid_n11": 49,
+       "arm_a_only_n10": 1,
+       "arm_b_only_n01": 54,
+       "both_invalid_n00": 4
+      },
+      "mcnemar_chi2": 49.1636,
+      "p_value": 2.3547569682742944e-12,
+      "significant": true,
+      "odds_ratio": 54.0,
+      "odds_ratio_95ci": [
+       9.289,
+       2171.884
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "secondary_endpoint_docking_pose_recovery": {
+     "sampling_recovery_rate": {
+      "arm1": 0.7315,
+      "arm2": 0.6852,
+      "arm3": 0.713,
+      "mcnemar_arm2_vs_arm1": {
+       "n_total": 108,
+       "contingency_table": {
+        "both_valid_n11": 69,
+        "arm_a_only_n10": 10,
+        "arm_b_only_n01": 5,
+        "both_invalid_n00": 24
+       },
+       "mcnemar_chi2": 1.0667,
+       "p_value": 0.30169958247834494,
+       "significant": false,
+       "odds_ratio": 0.5,
+       "odds_ratio_95ci": [
+        0.1341,
+        1.6055
+       ],
+       "odds_ratio_method": "exact_conditional_clopper_pearson"
+      }
+     },
+     "ranking_recovery_rate": {
+      "arm1": 0.5463,
+      "arm2": 0.4815,
+      "arm3": 0.5463,
+      "mcnemar_arm2_vs_arm1": {
+       "n_total": 108,
+       "contingency_table": {
+        "both_valid_n11": 51,
+        "arm_a_only_n10": 8,
+        "arm_b_only_n01": 1,
+        "both_invalid_n00": 48
+       },
+       "mcnemar_chi2": 4.0,
+       "p_value": 0.04550026389635857,
+       "significant": true,
+       "odds_ratio": 0.125,
+       "odds_ratio_95ci": [
+        0.0028,
+        0.9324
+       ],
+       "odds_ratio_method": "exact_conditional_clopper_pearson"
+      }
+     },
+     "continuous_rmsd_shifts_arm1_vs_arm2": {
+      "delta_rmsd_best": {
+       "n_pairwise_complete": 108,
+       "mean_delta": -0.1933,
+       "median_delta": 0.0,
+       "hodges_lehmann_median": -0.0075,
+       "hodges_lehmann_95ci": [
+        -0.0411,
+        0.0052
+       ],
+       "ci_method": "BCa",
+       "wilcoxon_stat": 1806.5,
+       "p_value": 0.2568183010533793,
+       "significant": false
+      },
+      "delta_rmsd_top": {
+       "n_pairwise_complete": 108,
+       "mean_delta": -0.3517,
+       "median_delta": -0.0003,
+       "hodges_lehmann_median": -0.0076,
+       "hodges_lehmann_95ci": [
+        -0.0368,
+        0.0
+       ],
+       "ci_method": "BCa",
+       "wilcoxon_stat": 1567.0,
+       "p_value": 0.0373544642313194,
+       "significant": true
+      }
+     }
+    },
+    "stratum_breakdowns": {
+     "S1_baseline": {
+      "n": 20,
+      "arm1_valid_rate": 0.8,
+      "arm2_valid_rate": 1.0,
+      "arm3_valid_rate": 0.8,
+      "arm1_md_em_rate": 0.8,
+      "arm2_md_em_rate": 1.0,
+      "arm3_md_em_rate": 0.8,
+      "arm1_rank_success_rate": 0.6,
+      "arm2_rank_success_rate": 0.5,
+      "arm3_rank_success_rate": 0.6
+     },
+     "S2_symmetry": {
+      "n": 20,
+      "arm1_valid_rate": 0.65,
+      "arm2_valid_rate": 1.0,
+      "arm3_valid_rate": 0.65,
+      "arm1_md_em_rate": 0.65,
+      "arm2_md_em_rate": 1.0,
+      "arm3_md_em_rate": 0.65,
+      "arm1_rank_success_rate": 0.7,
+      "arm2_rank_success_rate": 0.55,
+      "arm3_rank_success_rate": 0.7
+     },
+     "S3_stereochemistry": {
+      "n": 16,
+      "arm1_valid_rate": 0.4375,
+      "arm2_valid_rate": 0.875,
+      "arm3_valid_rate": 0.4375,
+      "arm1_md_em_rate": 0.4375,
+      "arm2_md_em_rate": 0.875,
+      "arm3_md_em_rate": 0.4375,
+      "arm1_rank_success_rate": 0.625,
+      "arm2_rank_success_rate": 0.625,
+      "arm3_rank_success_rate": 0.625
+     },
+     "S4_charged": {
+      "n": 18,
+      "arm1_valid_rate": 0.1667,
+      "arm2_valid_rate": 1.0,
+      "arm3_valid_rate": 0.1667,
+      "arm1_md_em_rate": 0.1667,
+      "arm2_md_em_rate": 1.0,
+      "arm3_md_em_rate": 0.1667,
+      "arm1_rank_success_rate": 0.4444,
+      "arm2_rank_success_rate": 0.3889,
+      "arm3_rank_success_rate": 0.3889
+     },
+     "S5_flexible": {
+      "n": 17,
+      "arm1_valid_rate": 0.4118,
+      "arm2_valid_rate": 0.8824,
+      "arm3_valid_rate": 0.4706,
+      "arm1_md_em_rate": 0.4118,
+      "arm2_md_em_rate": 0.8824,
+      "arm3_md_em_rate": 0.4706,
+      "arm1_rank_success_rate": 0.6471,
+      "arm2_rank_success_rate": 0.5882,
+      "arm3_rank_success_rate": 0.6471
+     },
+     "S6_metal_proximal": {
+      "n": 17,
+      "arm1_valid_rate": 0.1765,
+      "arm2_valid_rate": 0.9412,
+      "arm3_valid_rate": 0.1765,
+      "arm1_md_em_rate": 0.1765,
+      "arm2_md_em_rate": 0.9412,
+      "arm3_md_em_rate": 0.1765,
+      "arm1_rank_success_rate": 0.2353,
+      "arm2_rank_success_rate": 0.2353,
+      "arm3_rank_success_rate": 0.2941
+     }
+    }
+   }
+  },
+  "E_size": 108,
+  "E_size_predicted": 109,
+  "excluded": [
+   {
+    "system": "32QN_A1KEF",
+    "stratum": "S3_stereochemistry",
+    "cause": "TEMPLATE_MATCH",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | LYS        heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess=set() / NLYS       heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={4} / CLYS       heavy_miss=5 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={1} / LYN        heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess=set() / NLYN       heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={4} / CLYN       heavy_miss=5 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={1} / matched with excess inter-residue bond(s): A:455 / - Template matching failed for: ['A:304', 'A:374', 'A:385', 'A:387', 'A:455'] Ignored due to allow_bad_res."
+   },
+   {
+    "system": "29MD_A1J26",
+    "stratum": "S3_stereochemistry",
+    "cause": "ALTLOC_PER_RESIDUE",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | Details: / - Requested altlocs not found for: ['A:20']. / Recommendations: / 1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues / that do not match templates, and --default_altloc to set / a default altloc variant. Use these at your own risk. / 2. (processing individual structure) Inspecting and fixing the input structure is recommended. / Use --wanted_altloc to set variants for specific residues."
+   },
+   {
+    "system": "9HOG_U5P",
+    "stratum": "S3_stereochemistry",
+    "cause": "HIS_TAUTOMER_TIE",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | polymer = cls( / ^^^^ / File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\", line 910, in __init__ / self.monomers, self.log = self._get_monomers( / ^^^^^^^^^^^^^^^^^^^ / File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\", line 1656, in _get_monomers / raise RuntimeError(m) / RuntimeError: for residue_key='A:237', 3 have passed: ['HIE', 'HID', 'HIP'] and tied for fewest missing and excess H: HIE HID"
+   },
+   {
+    "system": "8Z51_34G",
+    "stratum": "S3_stereochemistry",
+    "cause": "ALTLOC_PER_RESIDUE",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | Details: / - Requested altlocs not found for: ['A:19']. / Recommendations: / 1. (for batch processing) Use -a/--allow_bad_res to automatically remove residues / that do not match templates, and --default_altloc to set / a default altloc variant. Use these at your own risk. / 2. (processing individual structure) Inspecting and fixing the input structure is recommended. / Use --wanted_altloc to set variants for specific residues."
+   },
+   {
+    "system": "9I8W_HHT",
+    "stratum": "S4_charged",
+    "cause": "UNKNOWN_RESIDUE",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | Generation of chemical templates with modified backbones, which involves guessing of linker positions and types, are not currently supported. / Recommendations: / 1. (to parameterize the residues) Use --add_templates to pass the additional templates with valid linker_labels, / 2. (to skip the residues) Use --delete_residues to ignore them. Residues will be deleted from the prepared receptor. / /home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py:856: RuntimeWarning: Input residues {'B:13': 'DPR'} not in residue_templates / warnings.warn(err, RuntimeWarning) / /home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py:857: RuntimeWarning: Trying to resolve unknown residues by building chemical templates... / warnings.warn(\"Trying to resolve unknown residues by building chemical templates... \", RuntimeWarning)"
+   },
+   {
+    "system": "30HE_A1J6G",
+    "stratum": "S4_charged",
+    "cause": "HIS_TAUTOMER_TIE",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | polymer = cls( / ^^^^ / File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\", line 910, in __init__ / self.monomers, self.log = self._get_monomers( / ^^^^^^^^^^^^^^^^^^^ / File \"/home/mushakibbb/miniconda3/envs/dock2md/lib/python3.12/site-packages/meeko/polymer.py\", line 1656, in _get_monomers / raise RuntimeError(m) / RuntimeError: for residue_key='A:424', 3 have passed: ['HIE', 'HID', 'HIP'] and tied for fewest missing and excess H: HIE HID"
+   },
+   {
+    "system": "8BO3_QV3",
+    "stratum": "S5_flexible",
+    "cause": "LIGAND_EXTRACTION",
+    "recorded_output": "Failed to extract crystallographic ligand QV3 from mmCIF"
+   },
+   {
+    "system": "29TM_A1J4O",
+    "stratum": "S5_flexible",
+    "cause": "LIGAND_EXTRACTION",
+    "recorded_output": "Failed to extract crystallographic ligand A1J4O from mmCIF"
+   },
+   {
+    "system": "9HQZ_FAR",
+    "stratum": "S5_flexible",
+    "cause": "LIGAND_EXTRACTION",
+    "recorded_output": "Failed to extract crystallographic ligand FAR from mmCIF"
+   },
+   {
+    "system": "8GSU_ADP",
+    "stratum": "S6_metal_proximal",
+    "cause": "TEMPLATE_MATCH",
+    "recorded_output": "Receptor preparation failed: Meeko (mk_prepare_receptor) exited with status 1 | LYS        heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess=set() / NLYS       heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={4} / CLYS       heavy_miss=5 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={1} / LYN        heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess=set() / NLYN       heavy_miss=4 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={4} / CLYN       heavy_miss=5 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={1} / matched with excess inter-residue bond(s): B:142 / - Template matching failed for: ['A:50', 'A:51', 'A:68', 'B:37', 'B:54', 'B:60', 'B:142'] Ignored due to allow_bad_res."
+   },
+   {
+    "system": "9HNX_A1IWH",
+    "stratum": "S6_metal_proximal",
+    "cause": "LIGAND_EXTRACTION",
+    "recorded_output": "Failed to extract crystallographic ligand A1IWH from mmCIF"
+   },
+   {
+    "system": "9I29_A1IZC",
+    "stratum": "S6_metal_proximal",
+    "cause": "LIGAND_EXTRACTION",
+    "recorded_output": "Failed to extract crystallographic ligand A1IZC from mmCIF"
+   }
+  ],
+  "excluded_by_cause": {
+   "ALTLOC_PER_RESIDUE": 2,
+   "HIS_TAUTOMER_TIE": 2,
+   "LIGAND_EXTRACTION": 5,
+   "TEMPLATE_MATCH": 2,
+   "UNKNOWN_RESIDUE": 1
+  }
+ },
+ "sensitivity_original_run_restricted_to_its_E": {
+  "label": "original run, defective receptor step (DD-244); 40/120 reached the comparison",
+  "n": 40,
+  "outcome_breakdown": {
+   "arm1": {
+    "PARAM_CORRUPT": 21,
+    "PARAM_FAIL": 4,
+    "VALID": 15
+   },
+   "arm2": {
+    "PARAM_CORRUPT": 1,
+    "PARAM_FAIL": 2,
+    "VALID": 37
+   },
+   "arm3": {
+    "PARAM_CORRUPT": 22,
+    "PARAM_FAIL": 3,
+    "VALID": 15
+   }
+  },
+  "summary": {
+   "n_evaluable": 40,
+   "primary_endpoint_md_validity": {
+    "definition": "P_MD = T1 and T2 (Force-Field Parameterization Feasibility and CCD Chemical Fidelity)",
+    "arm1_conventional_rate": 0.375,
+    "arm2_ccd_authoritative_rate": 0.925,
+    "arm3_coordinate_control_rate": 0.375,
+    "mcnemar_test_arm2_vs_arm1": {
+     "n_total": 40,
+     "contingency_table": {
+      "both_valid_n11": 15,
+      "arm_a_only_n10": 0,
+      "arm_b_only_n01": 22,
+      "both_invalid_n00": 3
+     },
+     "mcnemar_chi2": 20.0455,
+     "p_value": 7.562306614504704e-06,
+     "significant": true,
+     "odds_ratio": "inf",
+     "odds_ratio_95ci": [
+      5.4778,
+      "inf"
+     ],
+     "odds_ratio_method": "exact_conditional_clopper_pearson"
+    },
+    "mcnemar_test_arm2_vs_arm3": {
+     "n_total": 40,
+     "contingency_table": {
+      "both_valid_n11": 15,
+      "arm_a_only_n10": 0,
+      "arm_b_only_n01": 22,
+      "both_invalid_n00": 3
+     },
+     "mcnemar_chi2": 20.0455,
+     "p_value": 7.562306614504704e-06,
+     "significant": true,
+     "odds_ratio": "inf",
+     "odds_ratio_95ci": [
+      5.4778,
+      "inf"
+     ],
+     "odds_ratio_method": "exact_conditional_clopper_pearson"
+    }
+   },
+   "supplementary_endpoint_md_energy_minimization": {
+    "definition": "P_MD+EM = T1 and T2 and T3 (Confirmatory Simulation Energy Minimization Gate)",
+    "arm1_conventional_rate": 0.375,
+    "arm2_ccd_authoritative_rate": 0.925,
+    "arm3_coordinate_control_rate": 0.375,
+    "mcnemar_test_arm2_vs_arm1": {
+     "n_total": 40,
+     "contingency_table": {
+      "both_valid_n11": 15,
+      "arm_a_only_n10": 0,
+      "arm_b_only_n01": 22,
+      "both_invalid_n00": 3
+     },
+     "mcnemar_chi2": 20.0455,
+     "p_value": 7.562306614504704e-06,
+     "significant": true,
+     "odds_ratio": "inf",
+     "odds_ratio_95ci": [
+      5.4778,
+      "inf"
+     ],
+     "odds_ratio_method": "exact_conditional_clopper_pearson"
+    },
+    "mcnemar_test_arm2_vs_arm3": {
+     "n_total": 40,
+     "contingency_table": {
+      "both_valid_n11": 15,
+      "arm_a_only_n10": 0,
+      "arm_b_only_n01": 22,
+      "both_invalid_n00": 3
+     },
+     "mcnemar_chi2": 20.0455,
+     "p_value": 7.562306614504704e-06,
+     "significant": true,
+     "odds_ratio": "inf",
+     "odds_ratio_95ci": [
+      5.4778,
+      "inf"
+     ],
+     "odds_ratio_method": "exact_conditional_clopper_pearson"
+    }
+   },
+   "secondary_endpoint_docking_pose_recovery": {
+    "sampling_recovery_rate": {
+     "arm1": 0.625,
+     "arm2": 0.6,
+     "arm3": 0.6,
+     "mcnemar_arm2_vs_arm1": {
+      "n_total": 40,
+      "contingency_table": {
+       "both_valid_n11": 21,
+       "arm_a_only_n10": 4,
+       "arm_b_only_n01": 3,
+       "both_invalid_n00": 12
+      },
+      "mcnemar_chi2": 0.0,
+      "p_value": 1.0,
+      "significant": false,
+      "odds_ratio": 0.75,
+      "odds_ratio_95ci": [
+       0.1099,
+       4.4333
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "ranking_recovery_rate": {
+     "arm1": 0.525,
+     "arm2": 0.375,
+     "arm3": 0.5,
+     "mcnemar_arm2_vs_arm1": {
+      "n_total": 40,
+      "contingency_table": {
+       "both_valid_n11": 15,
+       "arm_a_only_n10": 6,
+       "arm_b_only_n01": 0,
+       "both_invalid_n00": 19
+      },
+      "mcnemar_chi2": 4.1667,
+      "p_value": 0.041226833337163815,
+      "significant": true,
+      "odds_ratio": 0.0,
+      "odds_ratio_95ci": [
+       0.0,
+       0.8493
+      ],
+      "odds_ratio_method": "exact_conditional_clopper_pearson"
+     }
+    },
+    "continuous_rmsd_shifts_arm1_vs_arm2": {
+     "delta_rmsd_best": {
+      "n_pairwise_complete": 40,
+      "mean_delta": -0.1263,
+      "median_delta": -0.0012,
+      "hodges_lehmann_median": -0.0137,
+      "hodges_lehmann_95ci": [
+       -0.0941,
+       0.0264
+      ],
+      "ci_method": "BCa",
+      "wilcoxon_stat": 259.5,
+      "p_value": 0.3633196810960386,
+      "significant": false
+     },
+     "delta_rmsd_top": {
+      "n_pairwise_complete": 40,
+      "mean_delta": -0.7561,
+      "median_delta": -0.0011,
+      "hodges_lehmann_median": -0.0162,
+      "hodges_lehmann_95ci": [
+       -0.6016,
+       0.0
+      ],
+      "ci_method": "BCa",
+      "wilcoxon_stat": 202.5,
+      "p_value": 0.0653750910481777,
+      "significant": false
+     }
+    }
+   },
+   "stratum_breakdowns": {
+    "S1_baseline": {
+     "n": 10,
+     "arm1_valid_rate": 0.7,
+     "arm2_valid_rate": 1.0,
+     "arm3_valid_rate": 0.7,
+     "arm1_md_em_rate": 0.7,
+     "arm2_md_em_rate": 1.0,
+     "arm3_md_em_rate": 0.7,
+     "arm1_rank_success_rate": 0.6,
+     "arm2_rank_success_rate": 0.4,
+     "arm3_rank_success_rate": 0.6
+    },
+    "S2_symmetry": {
+     "n": 6,
+     "arm1_valid_rate": 0.1667,
+     "arm2_valid_rate": 1.0,
+     "arm3_valid_rate": 0.3333,
+     "arm1_md_em_rate": 0.1667,
+     "arm2_md_em_rate": 1.0,
+     "arm3_md_em_rate": 0.3333,
+     "arm1_rank_success_rate": 0.3333,
+     "arm2_rank_success_rate": 0.1667,
+     "arm3_rank_success_rate": 0.3333
+    },
+    "S3_stereochemistry": {
+     "n": 5,
+     "arm1_valid_rate": 0.6,
+     "arm2_valid_rate": 0.8,
+     "arm3_valid_rate": 0.4,
+     "arm1_md_em_rate": 0.6,
+     "arm2_md_em_rate": 0.8,
+     "arm3_md_em_rate": 0.4,
+     "arm1_rank_success_rate": 0.8,
+     "arm2_rank_success_rate": 0.6,
+     "arm3_rank_success_rate": 0.8
+    },
+    "S4_charged": {
+     "n": 9,
+     "arm1_valid_rate": 0.3333,
+     "arm2_valid_rate": 1.0,
+     "arm3_valid_rate": 0.3333,
+     "arm1_md_em_rate": 0.3333,
+     "arm2_md_em_rate": 1.0,
+     "arm3_md_em_rate": 0.3333,
+     "arm1_rank_success_rate": 0.6667,
+     "arm2_rank_success_rate": 0.5556,
+     "arm3_rank_success_rate": 0.5556
+    },
+    "S5_flexible": {
+     "n": 4,
+     "arm1_valid_rate": 0.25,
+     "arm2_valid_rate": 0.75,
+     "arm3_valid_rate": 0.25,
+     "arm1_md_em_rate": 0.25,
+     "arm2_md_em_rate": 0.75,
+     "arm3_md_em_rate": 0.25,
+     "arm1_rank_success_rate": 0.5,
+     "arm2_rank_success_rate": 0.25,
+     "arm3_rank_success_rate": 0.5
+    },
+    "S6_metal_proximal": {
+     "n": 6,
+     "arm1_valid_rate": 0.0,
+     "arm2_valid_rate": 0.8333,
+     "arm3_valid_rate": 0.0,
+     "arm1_md_em_rate": 0.0,
+     "arm2_md_em_rate": 0.8333,
+     "arm3_md_em_rate": 0.0,
+     "arm1_rank_success_rate": 0.1667,
+     "arm2_rank_success_rate": 0.1667,
+     "arm3_rank_success_rate": 0.1667
+    }
+   }
+  }
+ },
+ "reproducibility_5_1": {
+  "n_common_systems": 39,
+  "n_systems_with_any_difference": 7,
+  "differences_by_arm_field": {
+   "arm1.best_rmsd": 1,
+   "arm1.param_status": 4,
+   "arm1.top_rmsd": 1,
+   "arm1.valid": 3,
+   "arm2.best_rmsd": 1,
+   "arm2.param_status": 2,
+   "arm2.top_rmsd": 1,
+   "arm2.valid": 2,
+   "arm3.best_rmsd": 1,
+   "arm3.param_status": 1,
+   "arm3.top_rmsd": 1,
+   "arm3.valid": 1
+  },
+  "differences": [
+   {
+    "system": "13LX_A1DG5",
+    "arm": "arm3",
+    "field": "param_status",
+    "original": "PARAM_FAIL",
+    "rerun": "VALID"
+   },
+   {
+    "system": "13LX_A1DG5",
+    "arm": "arm3",
+    "field": "valid",
+    "original": false,
+    "rerun": true
+   },
+   {
+    "system": "29AH_A1J1T",
+    "arm": "arm2",
+    "field": "param_status",
+    "original": "PARAM_FAIL",
+    "rerun": "VALID"
+   },
+   {
+    "system": "29AH_A1J1T",
+    "arm": "arm2",
+    "field": "valid",
+    "original": false,
+    "rerun": true
+   },
+   {
+    "system": "8VQ3_A1AC4",
+    "arm": "arm1",
+    "field": "param_status",
+    "original": "VALID",
+    "rerun": "PARAM_FAIL"
+   },
+   {
+    "system": "8VQ3_A1AC4",
+    "arm": "arm1",
+    "field": "valid",
+    "original": true,
+    "rerun": false
+   },
+   {
+    "system": "8VQ3_A1AC4",
+    "arm": "arm2",
+    "field": "param_status",
+    "original": "VALID",
+    "rerun": "PARAM_FAIL"
+   },
+   {
+    "system": "8VQ3_A1AC4",
+    "arm": "arm2",
+    "field": "valid",
+    "original": true,
+    "rerun": false
+   },
+   {
+    "system": "9EK5_A1BLD",
+    "arm": "arm1",
+    "field": "param_status",
+    "original": "PARAM_FAIL",
+    "rerun": "PARAM_CORRUPT"
+   },
+   {
+    "system": "9GS6_A1IPD",
+    "arm": "arm1",
+    "field": "param_status",
+    "original": "PARAM_FAIL",
+    "rerun": "VALID"
+   },
+   {
+    "system": "9GS6_A1IPD",
+    "arm": "arm1",
+    "field": "valid",
+    "original": false,
+    "rerun": true
+   },
+   {
+    "system": "9H0I_A1IRN",
+    "arm": "arm1",
+    "field": "param_status",
+    "original": "PARAM_FAIL",
+    "rerun": "VALID"
+   },
+   {
+    "system": "9H0I_A1IRN",
+    "arm": "arm1",
+    "field": "valid",
+    "original": false,
+    "rerun": true
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm1",
+    "field": "best_rmsd",
+    "original": 11.0696,
+    "rerun": 11.0356
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm1",
+    "field": "top_rmsd",
+    "original": 11.0958,
+    "rerun": 11.0356
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm2",
+    "field": "best_rmsd",
+    "original": 2.0134,
+    "rerun": 1.8819
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm2",
+    "field": "top_rmsd",
+    "original": 11.1021,
+    "rerun": 11.0435
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm3",
+    "field": "best_rmsd",
+    "original": 11.0696,
+    "rerun": 11.0356
+   },
+   {
+    "system": "9LYS_308",
+    "arm": "arm3",
+    "field": "top_rmsd",
+    "original": 11.0958,
+    "rerun": 11.0356
+   }
+  ]
+ },
+ "arm1_ligand_identity_5_2": {
+  "as_frozen_body": {
+   "n_compared": 39,
+   "identical": 0,
+   "different": [
+    "10HY_A1C5F",
+    "13LX_A1DG5",
+    "13OO_A1CVP",
+    "13QZ_A1CW7",
+    "22TN_A1E4Q",
+    "24AP_U5P",
+    "24AQ_C5P",
+    "24BS_D5M",
+    "24BU_DGP",
+    "29AH_A1J1T",
+    "36JC_A1DLN",
+    "8BJT_8X7",
+    "8GFF_ZHE",
+    "8GZV_GDP",
+    "8HOD_ADP",
+    "8VQ3_A1AC4",
+    "9CY2_JD5",
+    "9D0S_A1A1R",
+    "9DE3_A1A4C",
+    "9EED_12C",
+    "9EK5_A1BLD",
+    "9GS6_A1IPD",
+    "9GWM_A1IP6",
+    "9GWY_A1IQD",
+    "9H0I_A1IRN",
+    "9HVX_A1IYF",
+    "9I0C_A1IZE",
+    "9I84_A1I06",
+    "9JR6_A1L38",
+    "9JVI_A1EDG",
+    "9JVS_A1EDA",
+    "9JW4_A1EDH",
+    "9JWT_ALL",
+    "9KHP_SAH",
+    "9KJG_A1L5X",
+    "9KJP_A1L50",
+    "9L13_A1EH0",
+    "9LF9_1GP",
+    "9LYS_308"
+   ]
+  },
+  "supplementary_connection_table_only": {
+   "label": "atoms and bonds only; added post hoc because the frozen comparison is confounded by an input difference (the original crystal_ligand.pdb carries a COMPND record that Open Babel copies into an SDF property)",
+   "n_compared": 39,
+   "identical": 39,
+   "different": []
+  },
+  "missing": []
+ },
+ "execution_time_reconstructed": {
+  "label": "RECONSTRUCTED from artifact modification times, not harness-measured (issue #201)",
+  "method": "Arms run sequentially (common -> arm1 -> arm2 -> arm3, stage3_dispatchers\n    execute_system). An arm's reconstructed time is the gap between the last\n    artifact written by the preceding stage and its own last artifact. That\n    includes harness overhead between stages and cannot see time spent before\n    the preceding stage's last write, so it is an approximation, not a\n    measurement.",
+  "per_arm": {
+   "arm1": {
+    "n": 108,
+    "median_s": 66.0,
+    "mean_s": 130.6,
+    "max_s": 1250.0,
+    "total_h": 3.92
+   },
+   "arm2": {
+    "n": 107,
+    "median_s": 67.0,
+    "mean_s": 108.8,
+    "max_s": 862.2,
+    "total_h": 3.23
+   },
+   "arm3": {
+    "n": 108,
+    "median_s": 58.5,
+    "mean_s": 114.5,
+    "max_s": 1373.0,
+    "total_h": 3.44
+   }
+  },
+  "per_system": {
+   "9GS6_A1IPD": {
+    "arm1": 66.0,
+    "arm2": 80.0,
+    "arm3": 73.0
+   },
+   "9GJQ_A1IMN": {
+    "arm1": 11.0,
+    "arm2": 8.2,
+    "arm3": 7.4
+   },
+   "9I3Y_A1IZ6": {
+    "arm1": 294.6,
+    "arm2": 149.2,
+    "arm3": 156.4
+   },
+   "9EK5_A1BLD": {
+    "arm1": 98.0,
+    "arm2": 78.0,
+    "arm3": 102.0
+   },
+   "13FA_A1DH2": {
+    "arm1": 99.5,
+    "arm2": 49.5,
+    "arm3": 49.3
+   },
+   "13LX_A1DG5": {
+    "arm1": 109.0,
+    "arm2": 48.0,
+    "arm3": 94.0
+   },
+   "13OO_A1CVP": {
+    "arm1": 10.0,
+    "arm2": 7.0,
+    "arm3": 9.0
+   },
+   "9L13_A1EH0": {
+    "arm1": 99.0,
+    "arm2": 110.0,
+    "arm3": 146.0
+   },
+   "9HVX_A1IYF": {
+    "arm1": 196.0,
+    "arm2": 114.0,
+    "arm3": 95.0
+   },
+   "21LE_I4E": {
+    "arm1": 7.0,
+    "arm2": 8.0,
+    "arm3": 7.0
+   },
+   "8APT_NN9": {
+    "arm1": 46.0,
+    "arm2": 28.0,
+    "arm3": 45.0
+   },
+   "9JVS_A1EDA": {
+    "arm1": 8.0,
+    "arm2": 9.0,
+    "arm3": 8.0
+   },
+   "31HP_A1J95": {
+    "arm1": 20.3,
+    "arm2": 22.3,
+    "arm3": 13.6
+   },
+   "32SC_A1IGX": {
+    "arm1": 18.0,
+    "arm2": 16.0,
+    "arm3": 30.0
+   },
+   "36JC_A1DLN": {
+    "arm1": 36.0,
+    "arm2": 31.0,
+    "arm3": 38.0
+   },
+   "7I88_A1B0J": {
+    "arm1": 55.0,
+    "arm2": 34.0,
+    "arm3": 58.0
+   },
+   "8APU_NMV": {
+    "arm1": 46.0,
+    "arm2": 57.0,
+    "arm3": 54.0
+   },
+   "29LY_A1J28": {
+    "arm1": 28.0,
+    "arm2": 35.0,
+    "arm3": 35.0
+   },
+   "10HY_A1C5F": {
+    "arm1": 71.0,
+    "arm2": 80.0,
+    "arm3": 100.0
+   },
+   "13QZ_A1CW7": {
+    "arm1": 10.0,
+    "arm2": 8.0,
+    "arm3": 9.0
+   },
+   "9LTF_A1ELY": {
+    "arm1": 115.0,
+    "arm2": 194.0,
+    "arm3": 130.0
+   },
+   "12ZL_A1DEY": {
+    "arm1": 112.4,
+    "arm2": 216.3,
+    "arm3": 115.7
+   },
+   "9H0J_A1IRN": {
+    "arm1": 116.0,
+    "arm2": 89.0,
+    "arm3": 100.0
+   },
+   "9H0I_A1IRN": {
+    "arm1": 97.0,
+    "arm2": 136.0,
+    "arm3": 110.0
+   },
+   "9I9C_A1I1C": {
+    "arm1": 415.0,
+    "arm2": 193.0,
+    "arm3": 407.0
+   },
+   "9D8T_A1A20": {
+    "arm1": 42.0,
+    "arm2": 57.0,
+    "arm3": 19.0
+   },
+   "9DTJ_A1A3B": {
+    "arm1": 34.0,
+    "arm2": 47.0,
+    "arm3": 20.0
+   },
+   "9I0C_A1IZE": {
+    "arm1": 34.0,
+    "arm2": 34.0,
+    "arm3": 34.0
+   },
+   "9I56_A1IZY": {
+    "arm1": 177.0,
+    "arm2": 199.0,
+    "arm3": 194.0
+   },
+   "12WC_A1DCQ": {
+    "arm1": 42.0,
+    "arm2": 49.6,
+    "arm3": 44.4
+   },
+   "22TN_A1E4Q": {
+    "arm1": 80.3,
+    "arm2": 67.4,
+    "arm3": 72.4
+   },
+   "13BW_A1DE9": {
+    "arm1": 80.3,
+    "arm2": 71.1,
+    "arm3": 153.5
+   },
+   "31WB_A1KCQ": {
+    "arm1": 53.0,
+    "arm2": 57.0,
+    "arm3": 54.0
+   },
+   "12QH_A1DCQ": {
+    "arm1": 45.0,
+    "arm2": 43.5,
+    "arm3": 30.0
+   },
+   "9EED_12C": {
+    "arm1": 118.4,
+    "arm2": 121.7,
+    "arm3": 67.2
+   },
+   "9D54_A1A22": {
+    "arm1": 26.0,
+    "arm2": 17.0,
+    "arm3": 26.0
+   },
+   "9LYS_308": {
+    "arm1": 4.0,
+    "arm2": 4.0,
+    "arm3": 4.0
+   },
+   "9H5H_A1ISF": {
+    "arm1": 40.0,
+    "arm2": 30.0,
+    "arm3": 22.0
+   },
+   "12ZG_A1DEX": {
+    "arm1": 132.2,
+    "arm2": 308.6,
+    "arm3": 121.3
+   },
+   "9D0S_A1A1R": {
+    "arm1": 231.5,
+    "arm2": 92.7,
+    "arm3": 111.8
+   },
+   "28RL_A1JZ9": {
+    "arm1": 87.0,
+    "arm2": 64.0,
+    "arm3": 46.0
+   },
+   "28SA_A1J0D": {
+    "arm1": 154.0,
+    "arm2": 67.0,
+    "arm3": 65.0
+   },
+   "9I64_A1I0H": {
+    "arm1": 76.0,
+    "arm2": 36.0,
+    "arm3": 35.0
+   },
+   "8D0U_GDP": {
+    "arm1": 61.8,
+    "arm2": 139.7,
+    "arm3": 61.1
+   },
+   "37EO_AMP": {
+    "arm1": 31.0,
+    "arm2": 25.0,
+    "arm3": 30.0
+   },
+   "8GZV_GDP": {
+    "arm1": 122.6,
+    "arm2": 109.7,
+    "arm3": 49.1
+   },
+   "8VQ3_A1AC4": {
+    "arm1": 1250.0,
+    "arm2": 316.0,
+    "arm3": 1373.0
+   },
+   "9GTL_A1IO9": {
+    "arm1": 62.0,
+    "arm2": 46.0,
+    "arm3": 59.0
+   },
+   "8HOD_ADP": {
+    "arm1": 60.0,
+    "arm2": 159.0,
+    "arm3": 62.0
+   },
+   "28WF_A1J0V": {
+    "arm1": 26.0,
+    "arm2": 31.0,
+    "arm3": 37.0
+   },
+   "9JAD_5GP": {
+    "arm1": 35.9,
+    "arm2": 38.0,
+    "arm3": 35.2
+   },
+   "9JWT_ALL": {
+    "arm1": 13.0,
+    "arm2": 13.0,
+    "arm3": 15.0
+   },
+   "9LXQ_MTA": {
+    "arm1": 156.0,
+    "arm2": 49.0,
+    "arm3": 54.0
+   },
+   "8GFF_ZHE": {
+    "arm1": 63.0,
+    "arm2": 63.0,
+    "arm3": 31.0
+   },
+   "9GTN_A1IPA": {
+    "arm1": 10.0,
+    "arm2": 9.0,
+    "arm3": 9.0
+   },
+   "9J4A_BGC": {
+    "arm1": 7.0,
+    "arm2": 6.0,
+    "arm3": 6.0
+   },
+   "37EL_SAH": {
+    "arm1": 133.0,
+    "arm2": 162.0,
+    "arm3": 147.0
+   },
+   "9KHP_SAH": {
+    "arm1": 66.0,
+    "arm2": 188.0,
+    "arm3": 53.0
+   },
+   "9JVI_A1EDG": {
+    "arm1": 75.0,
+    "arm2": 63.0,
+    "arm3": 35.0
+   },
+   "9GWM_A1IP6": {
+    "arm1": 270.0,
+    "arm2": 134.0,
+    "arm3": 121.0
+   },
+   "9JR6_A1L38": {
+    "arm1": 22.0,
+    "arm2": 28.0,
+    "arm3": 14.0
+   },
+   "9GWY_A1IQD": {
+    "arm1": 155.0,
+    "arm2": 108.0,
+    "arm3": 133.0
+   },
+   "8HGE_12H": {
+    "arm1": 15.0,
+    "arm2": 23.0,
+    "arm3": 25.0
+   },
+   "9I84_A1I06": {
+    "arm1": 122.0,
+    "arm2": 107.0,
+    "arm3": 122.0
+   },
+   "9DYC_EGM": {
+    "arm1": 6.0,
+    "arm2": 8.0,
+    "arm3": 6.0
+   },
+   "7I8M_A1B0B": {
+    "arm1": 149.2,
+    "arm2": 571.0,
+    "arm3": 148.7
+   },
+   "22RB_A1E4N": {
+    "arm1": 165.0,
+    "arm2": 65.0,
+    "arm3": 80.0
+   },
+   "9HWT_A1IX4": {
+    "arm1": 251.0,
+    "arm2": 384.0,
+    "arm3": 587.0
+   },
+   "26TB_ISJ": {
+    "arm1": 28.0,
+    "arm2": 24.0,
+    "arm3": 35.0
+   },
+   "9LHP_A1LYG": {
+    "arm1": 26.0,
+    "arm2": 30.0,
+    "arm3": 26.0
+   },
+   "9KJP_A1L50": {
+    "arm1": 142.0,
+    "arm2": 105.0,
+    "arm3": 108.0
+   },
+   "8GFP_DAN": {
+    "arm1": 47.0,
+    "arm2": 32.0,
+    "arm3": 29.0
+   },
+   "9JW4_A1EDH": {
+    "arm1": 43.0,
+    "arm2": 48.0,
+    "arm3": 43.0
+   },
+   "9KJG_A1L5X": {
+    "arm1": 135.0,
+    "arm2": 141.0,
+    "arm3": 82.0
+   },
+   "9LF9_1GP": {
+    "arm1": 5.0,
+    "arm2": 6.0,
+    "arm3": 5.0
+   },
+   "9CY2_JD5": {
+    "arm1": 1215.0,
+    "arm2": null,
+    "arm3": 1361.0
+   },
+   "8BJT_8X7": {
+    "arm1": 335.0,
+    "arm2": 697.0,
+    "arm3": 218.0
+   },
+   "9LWY_A1EMB": {
+    "arm1": 99.0,
+    "arm2": 228.0,
+    "arm3": 116.0
+   },
+   "30JI_A1J6V": {
+    "arm1": 96.0,
+    "arm2": 153.0,
+    "arm3": 138.0
+   },
+   "9GU8_YG7": {
+    "arm1": 145.7,
+    "arm2": 469.9,
+    "arm3": 148.4
+   },
+   "31WA_A1KCT": {
+    "arm1": 95.0,
+    "arm2": 144.0,
+    "arm3": 106.0
+   },
+   "7H0V_A1ANL": {
+    "arm1": 541.7,
+    "arm2": 192.5,
+    "arm3": 266.0
+   },
+   "7GZX_A1AK5": {
+    "arm1": 111.1,
+    "arm2": 105.1,
+    "arm3": 112.0
+   },
+   "9C1R_A1ATS": {
+    "arm1": 1250.0,
+    "arm2": 117.0,
+    "arm3": 373.0
+   },
+   "29TN_A1J4N": {
+    "arm1": 117.0,
+    "arm2": 105.0,
+    "arm3": 257.0
+   },
+   "9D5Q_A1A13": {
+    "arm1": 47.0,
+    "arm2": 53.0,
+    "arm3": 83.0
+   },
+   "7I89_A1B0E": {
+    "arm1": 134.0,
+    "arm2": 201.0,
+    "arm3": 146.0
+   },
+   "8S93_9AJ": {
+    "arm1": 425.0,
+    "arm2": 404.0,
+    "arm3": 389.0
+   },
+   "8S14_B49": {
+    "arm1": 152.7,
+    "arm2": 93.0,
+    "arm3": 159.4
+   },
+   "12CV_A1DBX": {
+    "arm1": 114.5,
+    "arm2": 114.0,
+    "arm3": 114.6
+   },
+   "9FOE_A1IEF": {
+    "arm1": 46.0,
+    "arm2": 80.0,
+    "arm3": 91.0
+   },
+   "9H0W_A1IRU": {
+    "arm1": 8.0,
+    "arm2": 6.0,
+    "arm3": 7.0
+   },
+   "29AK_A1J1V": {
+    "arm1": 566.8,
+    "arm2": 862.2,
+    "arm3": 593.8
+   },
+   "8VZG_AZM": {
+    "arm1": 8.0,
+    "arm2": 9.0,
+    "arm3": 9.0
+   },
+   "8HXN_5I6": {
+    "arm1": 83.0,
+    "arm2": 73.0,
+    "arm3": 79.0
+   },
+   "29AH_A1J1T": {
+    "arm1": 567.7,
+    "arm2": 349.2,
+    "arm3": 206.6
+   },
+   "30XX_A1J8Y": {
+    "arm1": 33.0,
+    "arm2": 29.0,
+    "arm3": 33.0
+   },
+   "9FRY_A1IFU": {
+    "arm1": 72.0,
+    "arm2": 93.0,
+    "arm3": 58.0
+   },
+   "9E35_SPV": {
+    "arm1": 5.0,
+    "arm2": 5.0,
+    "arm3": 5.0
+   },
+   "24AP_U5P": {
+    "arm1": 23.4,
+    "arm2": 36.5,
+    "arm3": 22.8
+   },
+   "9GZ5_A1IRB": {
+    "arm1": 29.0,
+    "arm2": 29.0,
+    "arm3": 19.0
+   },
+   "9HWF_IP1": {
+    "arm1": 53.0,
+    "arm2": 163.0,
+    "arm3": 141.0
+   },
+   "8K5J_AVJ": {
+    "arm1": 9.8,
+    "arm2": 9.0,
+    "arm3": 8.3
+   },
+   "24BU_DGP": {
+    "arm1": 25.9,
+    "arm2": 33.2,
+    "arm3": 41.1
+   },
+   "24BS_D5M": {
+    "arm1": 43.0,
+    "arm2": 88.0,
+    "arm3": 41.0
+   },
+   "24AQ_C5P": {
+    "arm1": 59.0,
+    "arm2": 76.0,
+    "arm3": 52.0
+   },
+   "9GM4_A1IM0": {
+    "arm1": 138.0,
+    "arm2": 155.0,
+    "arm3": 122.0
+   },
+   "9DE3_A1A4C": {
+    "arm1": 64.0,
+    "arm2": 75.0,
+    "arm3": 118.0
+   }
+  }
+ }
+}

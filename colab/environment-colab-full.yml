@@ -1,0 +1,62 @@
+# Dock2MD -- full Colab environment (MD + docking/ranking layers).
+#
+# Mirrors this repo's own environment.yml exactly for every package it
+# already pins, plus one Colab-specific addition: a CUDA-enabled
+# GROMACS build (environment.yml itself pins no GROMACS at all -- the
+# project's own dev machine uses a separate, non-conda, CPU-only
+# build; Colab needs a real conda-forge GROMACS, and specifically a
+# GPU-capable one, which is the whole point of running here).
+#
+# Install with ONE command, after cloning this repo (condacolab must
+# already be installed -- see colab/dock2md.ipynb §1-§2):
+#   mamba env update -n base -f Dock2MD/colab/environment-colab-full.yml
+#
+# GROMACS/CUDA note (updated 2026-09-26, real T4 runtime: driver 580 / CUDA 13.0,
+# Python 3.13): GROMACS 2026.3 -- the version Dock2MD's CI and production use
+# (EVIDENCE_LEDGER EV-LIMIT-053) -- has a conda-forge `nompi_cuda` build against
+# CUDA 12.9, which the CUDA 13 driver runs. The old `gromacs=2024*` +
+# `cudatoolkit>=11.8,<12` pins became unsolvable (2024 builds now pull
+# cuda-version 12.x via libhwloc). No separate CUDA pin: the build brings its own.
+# We pin the `nompi_cuda` (thread-MPI) build because the `mpi_openmpi_cuda` builds
+# install `gmx_mpi`, not the `gmx` binary Dock2MD resolves from PATH. If the solve
+# fails later, check current build strings at https://anaconda.org/conda-forge/gromacs.
+# 'base' on purpose: this file is applied with `mamba env update -n base -f <this>`
+# on Colab. A non-'base' name here can win over `-n base` in some conda/mamba
+# versions and silently build a SEPARATE env, leaving the notebook's own (base)
+# env without GROMACS/rdkit/etc. -- a real first-run finding. Keep this as base.
+name: base
+channels:
+  - conda-forge
+  - nvidia
+  - nodefaults
+dependencies:
+  - python>=3.10        # NOT pinned to 3.12: condacolab base pins its own python (e.g. 3.10); a hard 3.12 makes `mamba env update -n base` unsolvable
+  - rdkit>=2023.09          # floor, NOT exact: Colab base pins python=3.12 + older icu/krb5; rdkit 2025.09.5 needs icu>=78 & krb5>=1.21.3 -> unsolvable there. Let mamba pick a base-compatible build.
+  - plip=3.0.0                     # = the conda pin in the package's environment*.yml (DD-245: plip is conda-only, no pip extra lists it)
+  - openbabel>=3.1          # floor too: openbabel -> libxml2 -> icu, same base-compat reason as rdkit
+  - pyyaml>=6.0
+  - acpype=2023.10.27
+  - ambertools=24.8
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - pytorch>=2.8                   # ADMET-AI needs torch>=2.8: from conda, so pip does not add its own torch + ~3 GB of CUDA wheels (MD tiers: over the 2.5.1 openff would pull)
+  - "gromacs=2026.3=nompi_cuda*"
+  # Needed even for GROMACS runs: `md run` imports the OpenMM backend unconditionally,
+  # and it imports openmmforcefields at load time (FINDINGS F-14). openmm itself
+  # already comes in with openff-toolkit.
+  - openmmforcefields>=0.12.0
+  - bottleneck>=1.5       # pandas warns at import (UserWarning on every §6) when an older bottleneck is on the path; 1.6.0 resolves cleanly for Python 3.13 (Colab test 2026-10-28)
+  - pip
+  # pip specs use lower-bound floors, not exact ==, on purpose: applied with
+  # `mamba env update -n base` onto Colab's existing base, exact pins resolve
+  # against a moving target. scipy==1.18.0 in particular declares
+  # Requires-Python >=3.12 and fails outright on any base not already 3.12
+  # (a real, reproduced Colab failure). Floors keep "at least this version";
+  # meeko stays pinned (LigandPreparer depends on its current API).
+  - pip:
+      - meeko==0.7.1
+      - scipy>=1.11
+      - gemmi>=0.6.5
+      - openpyxl>=3.1
+      - spyrmsd>=0.9.0,<0.10          # = pyproject [docking]; validate-docking refuses without it (DD-214)
+      - MDAnalysis==2.10.0            # = pyproject [md-*] pin; DSSP analysis needs >=2.8

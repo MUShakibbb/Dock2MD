@@ -1,0 +1,17 @@
+# DD-159: minimal core environment -- CLI/YAML/workflow only, no
+# docking or MD capability. Not independently useful for most users;
+# provided for completeness and as the common base the three profile
+# files (environment-docking.yml, environment-md-gromacs.yml,
+# environment-md-openmm.yml) each restate explicitly rather than
+# `include:`, since conda's `environment.yml` has no native include/
+# inheritance mechanism -- each profile file is self-contained and
+# installable on its own.
+name: dock2md-core
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  - pyyaml>=6.0
+  - pip

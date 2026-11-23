@@ -1,0 +1,58 @@
+# Dock2MD model-ready dataset (pharmacophore / ML / QSAR), from your inputs:
+#   dock2md export-dataset --config model_dataset.yaml
+# Each step: enable ONE option. Relative paths are read from this file's folder.
+# Run the same command again to resume; --overwrite docks again.
+# Read output/model_dataset/DATASET_CARD.md before using the data (DD-404).
+
+meta:
+  version: 2
+
+model_dataset:
+  output: output
+
+  # ---- 1. DOCKING -- enable exactly one ------------------------------
+  docking:
+    basic_settings:
+      enabled: true
+      receptor: receptor/receptor.pdb
+      ligands: ligands/library.sdf        # e.g. the SDF `dock2md chembl retrieve` wrote
+      engine: vina                        # vina | smina | gnina | autodock4 | rdock
+      exhaustiveness: 8                   # null for autodock4 / rdock
+      num_modes: 9                        # null for autodock4 / rdock
+      box:                                # where to dock; see `dock2md box --help`
+        autobox_receptor: {enabled: true}   # around the receptor PDB's own bound ligand;
+                                            # add ligand: "A:RES:NUM" if it has several
+        # or a ligand file:  autobox_ligand: {enabled: true, file: ligand.sdf}
+        # or coordinates:    center: {enabled: true, coordinates: [x, y, z], size: [22, 22, 22]}
+      workers: 1
+
+    workflow_template:                    # your own copy of workflow_standard.yaml
+      enabled: false
+      file: workflow.yaml
+
+    finished_run:                         # docking already done; nothing is docked
+      enabled: false
+      interactions: old_run/output/interactions.csv
+
+  # ---- 2. MD -- optional, slow (hours per run on a GPU); enable at most one
+  md_simulation:
+    simulate:                             # pose 1 of the top-ranked compounds
+      enabled: false
+      md_setup: md_standard.yaml          # an MD template: your copy, else the shipped one
+      top: 3                              # compounds to simulate
+      replicas: 3                         # runs per compound, 3 x 10 ns minimum; raise later to add runs
+      on_failure: continue                # continue | stop
+
+    finished_runs:                        # MD already run on this docking's complexes
+      enabled: false
+      runs: md_runs/
+
+  # ---- 3. DATASET ----------------------------------------------------
+  dataset:
+    actives: null                         # e.g. chembl_output/CHEMBL220_chembl_metadata.csv or custom CSV
+    inactives: null                       # e.g. chembl_output/CHEMBL220_chembl_inactives_metadata.csv
+    label_id_column: null                 # optional ID column name; default auto-detects molecule_chembl_id or identifier
+    feature_schema_input: null            # another dataset's feature_schema.csv, to share columns
+    pharmacophore: false                  # experimental (DD-424/EV-BENCH-272); set true to write Pharmit pharmacophore.json
+    pharmacophore_min_support: 0.5
+    pharmacophore_max_enabled: 5

@@ -1,0 +1,833 @@
+route,id,case,classification,long_bond_lines,flagged,exit,seconds
+D,1G9V_RQ3,CONTROL,silent success,,,0,158.3
+D,1G9V_RQ3,NEG-001,"refused, fault named",,,1,9.8
+D,1G9V_RQ3,NEG-003,"refused, fault named",0,,1,177.5
+D,1G9V_RQ3,NEG-004,"refused, fault named",,,1,8.5
+D,1G9V_RQ3,NEG-005,"refused, fault named",,,1,198.6
+D,1G9V_RQ3,NEG-006,"refused, fault named",,,1,162.8
+D,1G9V_RQ3,NEG-007,"refused, fault not named",,,1,3.2
+D,1G9V_RQ3,NEG-008,"refused, fault named",,,1,2.7
+D,1IG3_VIB,CONTROL,silent success,,,0,42.0
+D,1IG3_VIB,NEG-001,"refused, fault named",,,1,7.800000000000001
+D,1IG3_VIB,NEG-003,"refused, fault named",0,,1,48.7
+D,1IG3_VIB,NEG-004,"refused, fault named",,,1,10.7
+D,1IG3_VIB,NEG-005,"refused, fault named",,,1,56.6
+D,1IG3_VIB,NEG-006,"refused, fault named",,,1,41.5
+D,1IG3_VIB,NEG-007,"refused, fault not named",,,1,3.6
+D,1IG3_VIB,NEG-008,"refused, fault named",,,1,3.0
+D,1JD0_AZM,CONTROL,silent success,,,0,21.6
+D,1JD0_AZM,NEG-001,"refused, fault named",,,1,7.3
+D,1JD0_AZM,NEG-003,"refused, fault named",0,,1,14.3
+D,1JD0_AZM,NEG-004,"refused, fault named",,,1,8.1
+D,1JD0_AZM,NEG-005,"refused, fault named",,,1,12.4
+D,1JD0_AZM,NEG-006,"refused, fault named",,,1,16.0
+D,1JD0_AZM,NEG-007,"refused, fault not named",,,1,3.4
+D,1JD0_AZM,NEG-008,"refused, fault named",,,1,3.8
+D,1K3U_IAD,CONTROL,"refused, fault not named",,,1,69.4
+D,1K3U_IAD,NEG-001,"refused, fault named",,,1,7.7
+D,1K3U_IAD,NEG-003,"refused, fault named",0,,1,69.7
+D,1K3U_IAD,NEG-004,"refused, fault named",,,1,11.3
+D,1K3U_IAD,NEG-005,"refused, fault named",,,1,71.1
+D,1K3U_IAD,NEG-006,"refused, fault named",,,1,63.6
+D,1K3U_IAD,NEG-007,"refused, fault not named",,,1,3.8
+D,1K3U_IAD,NEG-008,"refused, fault named",,,1,3.3
+D,1KZK_JE2,CONTROL,"refused, fault not named",,,1,286.0
+D,1KZK_JE2,NEG-001,"refused, fault named",,,1,7.9
+D,1KZK_JE2,NEG-003,"refused, fault named",0,,1,296.7
+D,1KZK_JE2,NEG-004,"refused, fault named",,,1,7.199999999999999
+D,1KZK_JE2,NEG-005,"refused, fault named",,,1,279.7
+D,1KZK_JE2,NEG-006,"refused, fault named",,,1,276.8
+D,1KZK_JE2,NEG-007,"refused, fault not named",,,1,3.2
+D,1KZK_JE2,NEG-008,"refused, fault named",,,1,3.2
+D,1L7F_BCZ,CONTROL,silent success,,,0,83.69999999999999
+D,1L7F_BCZ,NEG-001,"refused, fault named",,,1,7.3
+D,1L7F_BCZ,NEG-003,"refused, fault named",0,,1,57.9
+D,1L7F_BCZ,NEG-004,"refused, fault named",,,1,6.1
+D,1L7F_BCZ,NEG-005,"refused, fault named",,,1,69.7
+D,1L7F_BCZ,NEG-006,"refused, fault named",,,1,71.0
+D,1L7F_BCZ,NEG-007,"refused, fault not named",,,1,4.4
+D,1L7F_BCZ,NEG-008,"refused, fault named",,,1,3.0
+D,1LPZ_CMB,CONTROL,silent success,,,0,502.29999999999995
+D,1LPZ_CMB,NEG-001,"refused, fault named",,,1,7.300000000000001
+D,1LPZ_CMB,NEG-003,"refused, fault named",0,,1,349.9
+D,1LPZ_CMB,NEG-004,"refused, fault named",,,1,8.1
+D,1LPZ_CMB,NEG-005,"refused, fault named",,,1,327.0
+D,1LPZ_CMB,NEG-006,"refused, fault named",,,1,261.3
+D,1LPZ_CMB,NEG-007,"refused, fault not named",,,1,5.9
+D,1LPZ_CMB,NEG-008,"refused, fault named",,,1,2.8
+D,1M2Z_DEX,CONTROL,"refused, fault not named",,,1,39.3
+D,1M2Z_DEX,NEG-001,"refused, fault named",,,1,6.1
+D,1M2Z_DEX,NEG-003,"refused, fault named",0,,1,41.800000000000004
+D,1M2Z_DEX,NEG-004,"refused, fault named",,,1,6.5
+D,1M2Z_DEX,NEG-005,"refused, fault named",,,1,53.8
+D,1M2Z_DEX,NEG-006,"refused, fault named",,,1,39.400000000000006
+D,1M2Z_DEX,NEG-007,"refused, fault not named",,,1,5.5
+D,1M2Z_DEX,NEG-008,"refused, fault named",,,1,2.9
+D,1N2V_BDI,CONTROL,silent success,,,0,31.1
+D,1N2V_BDI,NEG-001,"refused, fault named",,,1,5.5
+D,1N2V_BDI,NEG-003,"refused, fault named",0,,1,34.7
+D,1N2V_BDI,NEG-004,"refused, fault named",,,1,7.6
+D,1N2V_BDI,NEG-005,"refused, fault named",,,1,37.2
+D,1N2V_BDI,NEG-006,"refused, fault named",,,1,32.7
+D,1N2V_BDI,NEG-007,"refused, fault not named",,,1,3.2
+D,1N2V_BDI,NEG-008,"refused, fault named",,,1,3.1
+D,1OPK_P16,CONTROL,silent success,,,0,85.7
+D,1OPK_P16,NEG-001,"refused, fault named",,,1,6.1
+D,1OPK_P16,NEG-003,"refused, fault named",0,,1,62.6
+D,1OPK_P16,NEG-004,"refused, fault named",,,1,6.0
+D,1OPK_P16,NEG-005,"refused, fault named",,,1,69.6
+D,1OPK_P16,NEG-006,"refused, fault named",,,1,75.60000000000001
+D,1OPK_P16,NEG-007,"refused, fault not named",,,1,2.9
+D,1OPK_P16,NEG-008,"refused, fault named",,,1,3.1
+D,1OQ5_CEL,CONTROL,"refused, fault not named",,,1,68.8
+D,1OQ5_CEL,NEG-001,"refused, fault named",,,1,8.5
+D,1OQ5_CEL,NEG-003,"refused, fault named",0,,1,106.5
+D,1OQ5_CEL,NEG-004,"refused, fault named",,,1,5.7
+D,1OQ5_CEL,NEG-005,"refused, fault named",,,1,69.1
+D,1OQ5_CEL,NEG-006,"refused, fault named",,,1,105.60000000000001
+D,1OQ5_CEL,NEG-007,"refused, fault not named",,,1,5.3
+D,1OQ5_CEL,NEG-008,"refused, fault named",,,1,2.7
+D,1OWE_675,CONTROL,"refused, fault not named",,,1,29.400000000000002
+D,1OWE_675,NEG-001,"refused, fault named",,,1,6.0
+D,1OWE_675,NEG-003,"refused, fault named",0,,1,29.4
+D,1OWE_675,NEG-004,"refused, fault named",,,1,6.5
+D,1OWE_675,NEG-005,"refused, fault named",,,1,28.0
+D,1OWE_675,NEG-006,"refused, fault named",,,1,27.7
+D,1OWE_675,NEG-007,"refused, fault not named",,,1,2.9
+D,1OWE_675,NEG-008,"refused, fault named",,,1,2.8
+D,1P2Y_NCT,CONTROL,silent success,,,0,19.5
+D,1P2Y_NCT,NEG-001,"refused, fault named",,,1,6.9
+D,1P2Y_NCT,NEG-003,"refused, fault named",0,,1,15.8
+D,1P2Y_NCT,NEG-004,"refused, fault named",,,1,9.0
+D,1P2Y_NCT,NEG-005,"refused, fault named",,,1,21.1
+D,1P2Y_NCT,NEG-006,"refused, fault named",,,1,14.700000000000001
+D,1P2Y_NCT,NEG-007,"refused, fault not named",,,1,3.2
+D,1P2Y_NCT,NEG-008,"refused, fault named",,,1,4.1
+D,1R55_097,CONTROL,"refused, fault not named",,,1,160.9
+D,1R55_097,NEG-001,"refused, fault named",,,1,6.9
+D,1R55_097,NEG-003,"refused, fault named",0,,1,163.1
+D,1R55_097,NEG-004,"refused, fault named",,,1,6.2
+D,1R55_097,NEG-005,"refused, fault named",,,1,140.2
+D,1R55_097,NEG-006,"refused, fault named",,,1,151.5
+D,1R55_097,NEG-007,"refused, fault not named",,,1,2.5
+D,1R55_097,NEG-008,"refused, fault named",,,1,2.5
+D,1R58_AO5,CONTROL,silent success,,,0,68.1
+D,1R58_AO5,NEG-001,"refused, fault named",,,1,8.7
+D,1R58_AO5,NEG-003,"refused, fault named",0,,1,82.7
+D,1R58_AO5,NEG-004,"refused, fault named",,,1,9.8
+D,1R58_AO5,NEG-005,"refused, fault named",,,1,65.7
+D,1R58_AO5,NEG-006,"refused, fault named",,,1,61.900000000000006
+D,1R58_AO5,NEG-007,"refused, fault not named",,,1,3.2
+D,1R58_AO5,NEG-008,"refused, fault named",,,1,3.1
+D,1S19_MC9,CONTROL,silent success,,,0,151.9
+D,1S19_MC9,NEG-001,"refused, fault named",,,1,5.800000000000001
+D,1S19_MC9,NEG-003,"refused, fault named",0,,1,148.29999999999998
+D,1S19_MC9,NEG-004,"refused, fault named",,,1,6.0
+D,1S19_MC9,NEG-005,"refused, fault named",,,1,160.8
+D,1S19_MC9,NEG-006,"refused, fault named",,,1,163.5
+D,1S19_MC9,NEG-007,"refused, fault not named",,,1,2.8
+D,1S19_MC9,NEG-008,"refused, fault named",,,1,2.7
+D,1S3V_TQD,CONTROL,silent success,,,0,93.3
+D,1S3V_TQD,NEG-001,"refused, fault named",,,1,6.0
+D,1S3V_TQD,NEG-003,"refused, fault named",0,,1,89.7
+D,1S3V_TQD,NEG-004,"refused, fault named",,,1,5.800000000000001
+D,1S3V_TQD,NEG-005,"refused, fault named",,,1,89.7
+D,1S3V_TQD,NEG-006,"refused, fault named",,,1,89.0
+D,1S3V_TQD,NEG-007,"refused, fault not named",,,1,2.6
+D,1S3V_TQD,NEG-008,"refused, fault named",,,1,2.1
+D,1SG0_STL,CONTROL,silent success,,,0,32.2
+D,1SG0_STL,NEG-001,"refused, fault named",,,1,7.2
+D,1SG0_STL,NEG-003,"refused, fault named",0,,1,30.099999999999998
+D,1SG0_STL,NEG-004,"refused, fault named",,,1,8.8
+D,1SG0_STL,NEG-005,"refused, fault named",,,1,30.9
+D,1SG0_STL,NEG-006,"refused, fault named",,,1,28.5
+D,1SG0_STL,NEG-007,"refused, fault not named",,,1,3.1
+D,1SG0_STL,NEG-008,"refused, fault named",,,1,3.1
+D,1T40_ID5,CONTROL,silent success,,,0,62.9
+D,1T40_ID5,NEG-001,"refused, fault named",,,1,6.699999999999999
+D,1T40_ID5,NEG-003,"refused, fault named",0,,1,62.300000000000004
+D,1T40_ID5,NEG-004,"refused, fault named",,,1,6.1
+D,1T40_ID5,NEG-005,"refused, fault named",,,1,56.8
+D,1T40_ID5,NEG-006,"refused, fault named",,,1,58.3
+D,1T40_ID5,NEG-007,"refused, fault not named",,,1,5.8
+D,1T40_ID5,NEG-008,"refused, fault named",,,1,2.8
+D,1TOW_CRZ,CONTROL,silent success,,,0,33.7
+D,1TOW_CRZ,NEG-001,"refused, fault named",,,1,6.2
+D,1TOW_CRZ,NEG-003,"refused, fault named",0,,1,33.9
+D,1TOW_CRZ,NEG-004,"refused, fault named",,,1,5.6
+D,1TOW_CRZ,NEG-005,"refused, fault named",,,1,33.1
+D,1TOW_CRZ,NEG-006,"refused, fault named",,,1,38.9
+D,1TOW_CRZ,NEG-007,"refused, fault not named",,,1,1.4
+D,1TOW_CRZ,NEG-008,"refused, fault named",,,1,2.4
+D,1TT1_KAI,CONTROL,silent success,,,0,31.4
+D,1TT1_KAI,NEG-001,"refused, fault named",,,1,5.1
+D,1TT1_KAI,NEG-003,"refused, fault named",0,,1,28.5
+D,1TT1_KAI,NEG-004,"refused, fault named",,,1,8.3
+D,1TT1_KAI,NEG-005,"refused, fault named",,,1,32.6
+D,1TT1_KAI,NEG-006,"refused, fault named",,,1,28.1
+D,1TT1_KAI,NEG-007,"refused, fault not named",,,1,3.6
+D,1TT1_KAI,NEG-008,"refused, fault named",,,1,6.2
+D,1TZ8_DES,CONTROL,"refused, fault not named",,,1,24.5
+D,1TZ8_DES,NEG-001,"refused, fault named",,,1,6.9
+D,1TZ8_DES,NEG-003,"refused, fault named",0,,1,28.2
+D,1TZ8_DES,NEG-004,"refused, fault named",,,1,7.1
+D,1TZ8_DES,NEG-005,"refused, fault named",,,1,27.5
+D,1TZ8_DES,NEG-006,"refused, fault named",,,1,30.1
+D,1TZ8_DES,NEG-007,"refused, fault not named",,,1,3.0
+D,1TZ8_DES,NEG-008,"refused, fault named",,,1,3.1
+D,1UML_FR4,CONTROL,silent success,,,0,160.3
+D,1UML_FR4,NEG-001,"refused, fault named",,,1,7.0
+D,1UML_FR4,NEG-003,"refused, fault named",0,,1,147.29999999999998
+D,1UML_FR4,NEG-004,"refused, fault named",,,1,5.9
+D,1UML_FR4,NEG-005,"refused, fault named",,,1,203.3
+D,1UML_FR4,NEG-006,"refused, fault named",,,1,147.5
+D,1UML_FR4,NEG-007,"refused, fault not named",,,1,2.8
+D,1UML_FR4,NEG-008,"refused, fault named",,,1,2.9
+D,1V4S_MRK,CONTROL,silent success,,,0,57.0
+D,1V4S_MRK,NEG-001,"refused, fault named",,,1,6.9
+D,1V4S_MRK,NEG-003,"refused, fault named",0,,1,64.2
+D,1V4S_MRK,NEG-004,"refused, fault named",,,1,7.5
+D,1V4S_MRK,NEG-005,"refused, fault named",,,1,62.6
+D,1V4S_MRK,NEG-006,"refused, fault named",,,1,51.9
+D,1V4S_MRK,NEG-007,"refused, fault not named",,,1,6.1
+D,1V4S_MRK,NEG-008,"refused, fault named",,,1,3.0
+D,1VCJ_IBA,CONTROL,silent success,,,0,236.29999999999998
+D,1VCJ_IBA,NEG-001,"refused, fault named",,,1,9.6
+D,1VCJ_IBA,NEG-003,"refused, fault named",0,,1,135.29999999999998
+D,1VCJ_IBA,NEG-004,"refused, fault named",,,1,14.0
+D,1VCJ_IBA,NEG-005,"refused, fault named",,,1,101.1
+D,1VCJ_IBA,NEG-006,"refused, fault named",,,1,110.6
+D,1VCJ_IBA,NEG-007,"refused, fault not named",,,1,4.0
+D,1VCJ_IBA,NEG-008,"refused, fault named",,,1,3.7
+D,1X8X_TYR,CONTROL,silent success,,,0,30.0
+D,1X8X_TYR,NEG-001,"refused, fault named",,,1,11.7
+D,1X8X_TYR,NEG-003,"refused, fault named",0,,1,32.9
+D,1X8X_TYR,NEG-004,"refused, fault named",,,1,11.8
+D,1X8X_TYR,NEG-005,"refused, fault named",,,1,39.0
+D,1X8X_TYR,NEG-006,"refused, fault named",,,1,33.7
+D,1X8X_TYR,NEG-007,"refused, fault not named",,,1,5.1
+D,1X8X_TYR,NEG-008,"refused, fault named",,,1,5.5
+B,1G9V_RQ3,CONTROL,silent success,,,0,283.2
+B,1G9V_RQ3,NEG-001,silent success,,,0,291.2
+B,1G9V_RQ3,NEG-003,silent success,2,,0,316.7
+B,1G9V_RQ3,NEG-004,silent success,,,0,331.3
+B,1G9V_RQ3,NEG-005,"refused, fault named",,,1,0.4
+B,1G9V_RQ3,NEG-006,"refused, fault named",,,1,1.4
+B,1G9V_RQ3,NEG-007,crashed,,,19,1.8
+B,1G9V_RQ3,NEG-008,crashed,,,19,1.8
+B,1IG3_VIB,CONTROL,silent success,,,0,345.9
+B,1IG3_VIB,NEG-001,silent success,,,0,434.9
+B,1IG3_VIB,NEG-003,silent success,2,,0,439.5
+B,1IG3_VIB,NEG-004,silent success,,,0,293.7
+B,1IG3_VIB,NEG-005,"refused, fault named",,,1,0.4
+B,1IG3_VIB,NEG-006,"refused, fault named",,,1,1.5
+B,1IG3_VIB,NEG-007,crashed,,,19,2.1
+B,1IG3_VIB,NEG-008,crashed,,,19,1.7
+B,1JD0_AZM,CONTROL,silent success,,,0,508.3
+B,1JD0_AZM,NEG-001,silent success,,,0,496.1
+B,1JD0_AZM,NEG-003,silent success,2,,0,362.1
+B,1JD0_AZM,NEG-004,silent success,,,0,521.5
+B,1JD0_AZM,NEG-005,"refused, fault named",,,1,1.1
+B,1JD0_AZM,NEG-006,"refused, fault named",,,1,1.6
+B,1JD0_AZM,NEG-007,crashed,,,19,2.3
+B,1JD0_AZM,NEG-008,crashed,,,19,2.2
+B,1K3U_IAD,CONTROL,"refused, fault not named",,,1,0.6
+B,1K3U_IAD,NEG-001,"refused, fault not named",,,1,0.5
+B,1K3U_IAD,NEG-003,"refused, fault not named",0,,1,0.6
+B,1K3U_IAD,NEG-004,"refused, fault not named",,,1,0.7
+B,1K3U_IAD,NEG-005,"refused, fault named",,,1,0.5
+B,1K3U_IAD,NEG-006,"refused, fault not named",,,1,0.6
+B,1K3U_IAD,NEG-007,"refused, fault not named",,,1,0.6
+B,1K3U_IAD,NEG-008,"refused, fault not named",,,1,0.6
+B,1KZK_JE2,CONTROL,"refused, fault not named",,,1,0.4
+B,1KZK_JE2,NEG-001,"refused, fault not named",,,1,0.4
+B,1KZK_JE2,NEG-003,"refused, fault not named",0,,1,0.3
+B,1KZK_JE2,NEG-004,"refused, fault not named",,,1,0.3
+B,1KZK_JE2,NEG-005,"refused, fault not named",,,1,0.3
+B,1KZK_JE2,NEG-006,"refused, fault not named",,,1,0.4
+B,1KZK_JE2,NEG-007,"refused, fault not named",,,1,0.4
+B,1KZK_JE2,NEG-008,"refused, fault not named",,,1,0.4
+B,1L7F_BCZ,CONTROL,silent success,,,0,191.3
+B,1L7F_BCZ,NEG-001,silent success,,,0,140.7
+B,1L7F_BCZ,NEG-003,"refused, fault not named",2,,1,48.8
+B,1L7F_BCZ,NEG-004,silent success,,,0,136.5
+B,1L7F_BCZ,NEG-005,"refused, fault named",,,1,0.4
+B,1L7F_BCZ,NEG-006,"refused, fault named",,,1,1.6
+B,1L7F_BCZ,NEG-007,crashed,,,19,2.4
+B,1L7F_BCZ,NEG-008,crashed,,,19,1.6
+B,1LPZ_CMB,CONTROL,silent success,,,0,367.6
+B,1LPZ_CMB,NEG-001,silent success,,,0,383.1
+B,1LPZ_CMB,NEG-003,silent success,2,,0,501.3
+B,1LPZ_CMB,NEG-004,silent success,,,0,423.3
+B,1LPZ_CMB,NEG-005,"refused, fault named",,,1,3.2
+B,1LPZ_CMB,NEG-006,"refused, fault named",,,1,0.9
+B,1LPZ_CMB,NEG-007,crashed,,,19,1.4
+B,1LPZ_CMB,NEG-008,crashed,,,19,1.3
+B,1M2Z_DEX,CONTROL,"refused, fault not named",,,1,1.3
+B,1M2Z_DEX,NEG-001,"refused, fault not named",,,1,1.5
+B,1M2Z_DEX,NEG-003,"refused, fault not named",2,,1,1.3
+B,1M2Z_DEX,NEG-004,"refused, fault not named",,,1,1.3
+B,1M2Z_DEX,NEG-005,"refused, fault named",,,1,0.4
+B,1M2Z_DEX,NEG-006,"refused, fault not named",,,1,1.3
+B,1M2Z_DEX,NEG-007,"refused, fault not named",,,1,1.3
+B,1M2Z_DEX,NEG-008,"refused, fault not named",,,1,1.2
+B,1N2V_BDI,CONTROL,silent success,,,0,133.5
+B,1N2V_BDI,NEG-001,silent success,,,0,123.1
+B,1N2V_BDI,NEG-003,silent success,2,,0,177.2
+B,1N2V_BDI,NEG-004,silent success,,,0,259.2
+B,1N2V_BDI,NEG-005,"refused, fault named",,,1,0.4
+B,1N2V_BDI,NEG-006,"refused, fault named",,,1,1.5
+B,1N2V_BDI,NEG-007,crashed,,,19,2.1
+B,1N2V_BDI,NEG-008,crashed,,,19,1.7
+B,1OPK_P16,CONTROL,crashed,,,19,2.9
+B,1OPK_P16,NEG-001,crashed,,,19,2.0
+B,1OPK_P16,NEG-003,crashed,2,,19,4.3
+B,1OPK_P16,NEG-004,crashed,,,19,2.4
+B,1OPK_P16,NEG-005,"refused, fault named",,,1,0.3
+B,1OPK_P16,NEG-006,"refused, fault named",,,1,1.5
+B,1OPK_P16,NEG-007,crashed,,,19,1.9
+B,1OPK_P16,NEG-008,crashed,,,19,4.0
+B,1OQ5_CEL,CONTROL,"refused, fault not named",,,1,0.4
+B,1OQ5_CEL,NEG-001,"refused, fault not named",,,1,0.4
+B,1OQ5_CEL,NEG-003,"refused, fault not named",0,,1,0.4
+B,1OQ5_CEL,NEG-004,"refused, fault not named",,,1,0.4
+B,1OQ5_CEL,NEG-005,"refused, fault named",,,1,0.2
+B,1OQ5_CEL,NEG-006,"refused, fault not named",,,1,0.4
+B,1OQ5_CEL,NEG-007,"refused, fault not named",,,1,0.4
+B,1OQ5_CEL,NEG-008,"refused, fault not named",,,1,0.4
+B,1OWE_675,CONTROL,"refused, fault not named",,,1,0.5
+B,1OWE_675,NEG-001,"refused, fault not named",,,1,0.6
+B,1OWE_675,NEG-003,"refused, fault not named",0,,1,0.6
+B,1OWE_675,NEG-004,"refused, fault not named",,,1,0.6
+B,1OWE_675,NEG-005,"refused, fault named",,,1,0.2
+B,1OWE_675,NEG-006,"refused, fault not named",,,1,0.5
+B,1OWE_675,NEG-007,"refused, fault not named",,,1,0.6
+B,1OWE_675,NEG-008,"refused, fault not named",,,1,0.6
+B,1P2Y_NCT,CONTROL,silent success,,,0,91.7
+B,1P2Y_NCT,NEG-001,silent success,,,0,110.4
+B,1P2Y_NCT,NEG-003,silent success,2,,0,107.5
+B,1P2Y_NCT,NEG-004,silent success,,,0,108.7
+B,1P2Y_NCT,NEG-005,"refused, fault named",,,1,0.4
+B,1P2Y_NCT,NEG-006,"refused, fault named",,,1,1.7
+B,1P2Y_NCT,NEG-007,crashed,,,19,1.9
+B,1P2Y_NCT,NEG-008,crashed,,,19,2.5
+B,1R55_097,CONTROL,"refused, fault not named",,,1,0.5
+B,1R55_097,NEG-001,"refused, fault not named",,,1,0.5
+B,1R55_097,NEG-003,"refused, fault not named",0,,1,0.4
+B,1R55_097,NEG-004,"refused, fault not named",,,1,3.3
+B,1R55_097,NEG-005,"refused, fault named",,,1,0.2
+B,1R55_097,NEG-006,"refused, fault not named",,,1,0.4
+B,1R55_097,NEG-007,"refused, fault not named",,,1,0.4
+B,1R55_097,NEG-008,"refused, fault not named",,,1,0.4
+B,1R58_AO5,CONTROL,silent success,,,0,179.9
+B,1R58_AO5,NEG-001,silent success,,,0,192.2
+B,1R58_AO5,NEG-003,silent success,2,,0,152.8
+B,1R58_AO5,NEG-004,silent success,,,0,163.1
+B,1R58_AO5,NEG-005,"refused, fault named",,,1,0.3
+B,1R58_AO5,NEG-006,"refused, fault named",,,1,1.5
+B,1R58_AO5,NEG-007,crashed,,,19,2.0
+B,1R58_AO5,NEG-008,crashed,,,19,2.1
+B,1S19_MC9,CONTROL,crashed,,,19,1.3
+B,1S19_MC9,NEG-001,crashed,,,19,1.3
+B,1S19_MC9,NEG-003,crashed,2,,19,1.2
+B,1S19_MC9,NEG-004,crashed,,,19,1.4
+B,1S19_MC9,NEG-005,"refused, fault named",,,1,0.3
+B,1S19_MC9,NEG-006,"refused, fault named",,,1,0.9
+B,1S19_MC9,NEG-007,crashed,,,19,1.3
+B,1S19_MC9,NEG-008,crashed,,,19,1.2
+B,1S3V_TQD,CONTROL,silent success,,,0,119.4
+B,1S3V_TQD,NEG-001,silent success,,,0,123.8
+B,1S3V_TQD,NEG-003,silent success,2,,0,125.1
+B,1S3V_TQD,NEG-004,silent success,,,0,103.5
+B,1S3V_TQD,NEG-005,"refused, fault named",,,1,0.2
+B,1S3V_TQD,NEG-006,"refused, fault named",,,1,0.5
+B,1S3V_TQD,NEG-007,crashed,,,19,0.9
+B,1S3V_TQD,NEG-008,crashed,,,19,0.7
+B,1SG0_STL,CONTROL,silent success,,,0,165.9
+B,1SG0_STL,NEG-001,silent success,,,0,280.6
+B,1SG0_STL,NEG-003,silent success,2,,0,137.1
+B,1SG0_STL,NEG-004,silent success,,,0,131.5
+B,1SG0_STL,NEG-005,"refused, fault named",,,1,0.3
+B,1SG0_STL,NEG-006,"refused, fault named",,,1,1.2
+B,1SG0_STL,NEG-007,crashed,,,19,1.8
+B,1SG0_STL,NEG-008,crashed,,,19,1.3
+B,1T40_ID5,CONTROL,silent success,,,0,111.7
+B,1T40_ID5,NEG-001,silent success,,,0,119.1
+B,1T40_ID5,NEG-003,silent success,2,,0,140.2
+B,1T40_ID5,NEG-004,silent success,,,0,111.2
+B,1T40_ID5,NEG-005,"refused, fault named",,,1,0.3
+B,1T40_ID5,NEG-006,"refused, fault named",,,1,0.9
+B,1T40_ID5,NEG-007,crashed,,,19,1.3
+B,1T40_ID5,NEG-008,crashed,,,19,1.3
+B,1TOW_CRZ,CONTROL,silent success,,,0,62.4
+B,1TOW_CRZ,NEG-001,silent success,,,0,65.6
+B,1TOW_CRZ,NEG-003,"refused, fault not named",2,,1,37.2
+B,1TOW_CRZ,NEG-004,silent success,,,0,60.1
+B,1TOW_CRZ,NEG-005,"refused, fault named",,,1,0.2
+B,1TOW_CRZ,NEG-006,"refused, fault named",,,1,0.5
+B,1TOW_CRZ,NEG-007,crashed,,,19,0.5
+B,1TOW_CRZ,NEG-008,crashed,,,19,0.7
+B,1TT1_KAI,CONTROL,silent success,,,0,322.5
+B,1TT1_KAI,NEG-001,silent success,,,0,184.2
+B,1TT1_KAI,NEG-003,silent success,2,,0,309.6
+B,1TT1_KAI,NEG-004,silent success,,,0,333.9
+B,1TT1_KAI,NEG-005,"refused, fault named",,,1,0.4
+B,1TT1_KAI,NEG-006,"refused, fault named",,,1,1.4
+B,1TT1_KAI,NEG-007,crashed,,,19,2.0
+B,1TT1_KAI,NEG-008,crashed,,,19,4.6
+B,1TZ8_DES,CONTROL,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-001,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-003,"refused, fault not named",0,,1,0.4
+B,1TZ8_DES,NEG-004,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-005,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-006,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-007,"refused, fault not named",,,1,0.4
+B,1TZ8_DES,NEG-008,"refused, fault not named",,,1,0.4
+B,1UML_FR4,CONTROL,silent success,,,0,221.5
+B,1UML_FR4,NEG-001,silent success,,,0,211.3
+B,1UML_FR4,NEG-003,silent success,2,,0,238.7
+B,1UML_FR4,NEG-004,silent success,,,0,142.2
+B,1UML_FR4,NEG-005,"refused, fault named",,,1,0.3
+B,1UML_FR4,NEG-006,"refused, fault named",,,1,1.1
+B,1UML_FR4,NEG-007,crashed,,,19,1.5
+B,1UML_FR4,NEG-008,crashed,,,19,1.5
+B,1V4S_MRK,CONTROL,silent success,,,0,203.9
+B,1V4S_MRK,NEG-001,silent success,,,0,208.2
+B,1V4S_MRK,NEG-003,silent success,2,,0,200.5
+B,1V4S_MRK,NEG-004,silent success,,,0,182.4
+B,1V4S_MRK,NEG-005,"refused, fault named",,,1,0.4
+B,1V4S_MRK,NEG-006,"refused, fault named",,,1,2.0
+B,1V4S_MRK,NEG-007,crashed,,,19,2.6
+B,1V4S_MRK,NEG-008,crashed,,,19,2.4
+B,1VCJ_IBA,CONTROL,silent success,,,0,433.2
+B,1VCJ_IBA,NEG-001,silent success,,,0,453.9
+B,1VCJ_IBA,NEG-003,silent success,2,,0,423.2
+B,1VCJ_IBA,NEG-004,silent success,,,0,479.6
+B,1VCJ_IBA,NEG-005,"refused, fault named",,,1,0.4
+B,1VCJ_IBA,NEG-006,"refused, fault named",,,1,2.4
+B,1VCJ_IBA,NEG-007,crashed,,,19,2.4
+B,1VCJ_IBA,NEG-008,crashed,,,19,2.5
+B,1X8X_TYR,CONTROL,silent success,,,0,256.2
+B,1X8X_TYR,NEG-001,silent success,,,0,297.3
+B,1X8X_TYR,NEG-003,silent success,2,,0,408.7
+B,1X8X_TYR,NEG-004,silent success,,,0,470.3
+B,1X8X_TYR,NEG-005,"refused, fault named",,,1,0.6
+B,1X8X_TYR,NEG-006,"refused, fault named",,,1,1.4
+B,1X8X_TYR,NEG-007,crashed,,,19,2.2
+B,1X8X_TYR,NEG-008,crashed,,,19,2.2
+S,1G9V_RQ3,CONTROL,silent success,,,0,168.4
+S,1G9V_RQ3,NEG-001,silent success,,,0,267.6
+S,1G9V_RQ3,NEG-003,silent success,2,,0,178.0
+S,1G9V_RQ3,NEG-004,silent success,,,0,135.8
+S,1G9V_RQ3,NEG-005,"skipped, exit 0, end point not reached",,,0,6.9
+S,1G9V_RQ3,NEG-006,"skipped, exit 0, end point not reached",,,0,4.2
+S,1G9V_RQ3,NEG-007,crashed,,,1,4.3
+S,1G9V_RQ3,NEG-008,crashed,,,1,8.6
+S,1IG3_VIB,CONTROL,silent success,,,0,60.3
+S,1IG3_VIB,NEG-001,silent success,,,0,80.6
+S,1IG3_VIB,NEG-003,silent success,2,,0,68.9
+S,1IG3_VIB,NEG-004,silent success,,,0,74.1
+S,1IG3_VIB,NEG-005,"skipped, exit 0, end point not reached",,,0,4.0
+S,1IG3_VIB,NEG-006,"skipped, exit 0, end point not reached",,,0,5.9
+S,1IG3_VIB,NEG-007,crashed,,,1,4.2
+S,1IG3_VIB,NEG-008,crashed,,,1,10.6
+S,1JD0_AZM,CONTROL,silent success,,,0,32.8
+S,1JD0_AZM,NEG-001,silent success,,,0,42.7
+S,1JD0_AZM,NEG-003,silent success,2,,0,44.8
+S,1JD0_AZM,NEG-004,silent success,,,0,35.3
+S,1JD0_AZM,NEG-005,"skipped, exit 0, end point not reached",,,0,4.0
+S,1JD0_AZM,NEG-006,"skipped, exit 0, end point not reached",,,0,7.8
+S,1JD0_AZM,NEG-007,crashed,,,1,5.3
+S,1JD0_AZM,NEG-008,crashed,,,1,9.6
+S,1K3U_IAD,CONTROL,"skipped, exit 0, end point not reached",,,0,4.3
+S,1K3U_IAD,NEG-001,"skipped, exit 0, end point not reached",,,0,4.2
+S,1K3U_IAD,NEG-003,"skipped, exit 0, end point not reached",0,,0,4.7
+S,1K3U_IAD,NEG-004,"skipped, exit 0, end point not reached",,,0,4.4
+S,1K3U_IAD,NEG-005,"skipped, exit 0, end point not reached",,,0,4.1
+S,1K3U_IAD,NEG-006,"skipped, exit 0, end point not reached",,,0,3.8
+S,1K3U_IAD,NEG-007,"skipped, exit 0, end point not reached",,,0,4.3
+S,1K3U_IAD,NEG-008,"skipped, exit 0, end point not reached",,,0,3.6
+S,1KZK_JE2,CONTROL,"skipped, exit 0, end point not reached",,,0,6.3
+S,1KZK_JE2,NEG-001,"skipped, exit 0, end point not reached",,,0,4.0
+S,1KZK_JE2,NEG-003,"skipped, exit 0, end point not reached",0,,0,3.7
+S,1KZK_JE2,NEG-004,"skipped, exit 0, end point not reached",,,0,3.7
+S,1KZK_JE2,NEG-005,"skipped, exit 0, end point not reached",,,0,3.1
+S,1KZK_JE2,NEG-006,"skipped, exit 0, end point not reached",,,0,6.4
+S,1KZK_JE2,NEG-007,"skipped, exit 0, end point not reached",,,0,3.8
+S,1KZK_JE2,NEG-008,"skipped, exit 0, end point not reached",,,0,3.6
+S,1L7F_BCZ,CONTROL,silent success,,,0,76.0
+S,1L7F_BCZ,NEG-001,silent success,,,0,58.7
+S,1L7F_BCZ,NEG-003,silent success,2,,0,68.4
+S,1L7F_BCZ,NEG-004,silent success,,,0,64.1
+S,1L7F_BCZ,NEG-005,"skipped, exit 0, end point not reached",,,0,4.0
+S,1L7F_BCZ,NEG-006,"skipped, exit 0, end point not reached",,,0,8.1
+S,1L7F_BCZ,NEG-007,crashed,,,1,6.3
+S,1L7F_BCZ,NEG-008,crashed,,,1,8.9
+S,1LPZ_CMB,CONTROL,silent success,,,0,332.7
+S,1LPZ_CMB,NEG-001,silent success,,,0,307.6
+S,1LPZ_CMB,NEG-003,silent success,2,,0,359.7
+S,1LPZ_CMB,NEG-004,silent success,,,0,290.7
+S,1LPZ_CMB,NEG-005,"skipped, exit 0, end point not reached",,,0,3.3
+S,1LPZ_CMB,NEG-006,"skipped, exit 0, end point not reached",,,0,4.0
+S,1LPZ_CMB,NEG-007,crashed,,,1,4.2
+S,1LPZ_CMB,NEG-008,crashed,,,1,8.7
+S,1M2Z_DEX,CONTROL,"skipped, exit 0, end point not reached",,,0,7.1
+S,1M2Z_DEX,NEG-001,"skipped, exit 0, end point not reached",,,0,4.6
+S,1M2Z_DEX,NEG-003,"skipped, exit 0, end point not reached",2,,0,4.3
+S,1M2Z_DEX,NEG-004,"skipped, exit 0, end point not reached",,,0,4.7
+S,1M2Z_DEX,NEG-005,"skipped, exit 0, end point not reached",,,0,3.6
+S,1M2Z_DEX,NEG-006,"skipped, exit 0, end point not reached",,,0,4.4
+S,1M2Z_DEX,NEG-007,"skipped, exit 0, end point not reached",,,0,4.6
+S,1M2Z_DEX,NEG-008,"skipped, exit 0, end point not reached",,,0,3.0
+S,1N2V_BDI,CONTROL,silent success,,,0,37.3
+S,1N2V_BDI,NEG-001,silent success,,,0,76.6
+S,1N2V_BDI,NEG-003,silent success,2,,0,44.7
+S,1N2V_BDI,NEG-004,silent success,,,0,49.6
+S,1N2V_BDI,NEG-005,"skipped, exit 0, end point not reached",,,0,3.6
+S,1N2V_BDI,NEG-006,"skipped, exit 0, end point not reached",,,0,4.9
+S,1N2V_BDI,NEG-007,crashed,,,1,7.6
+S,1N2V_BDI,NEG-008,crashed,,,1,8.5
+S,1OPK_P16,CONTROL,silent success,,,0,83.5
+S,1OPK_P16,NEG-001,"skipped, exit 0, end point not reached",,,0,5.8
+S,1OPK_P16,NEG-003,silent success,2,,0,58.4
+S,1OPK_P16,NEG-004,silent success,,,0,65.3
+S,1OPK_P16,NEG-005,"skipped, exit 0, end point not reached",,,0,2.2
+S,1OPK_P16,NEG-006,"skipped, exit 0, end point not reached",,,0,4.9
+S,1OPK_P16,NEG-007,crashed,,,1,4.8
+S,1OPK_P16,NEG-008,crashed,,,1,9.3
+S,1OQ5_CEL,CONTROL,"skipped, exit 0, end point not reached",,,0,3.5
+S,1OQ5_CEL,NEG-001,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OQ5_CEL,NEG-003,"skipped, exit 0, end point not reached",0,,0,3.2
+S,1OQ5_CEL,NEG-004,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OQ5_CEL,NEG-005,"skipped, exit 0, end point not reached",,,0,2.8
+S,1OQ5_CEL,NEG-006,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OQ5_CEL,NEG-007,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OQ5_CEL,NEG-008,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OWE_675,CONTROL,"skipped, exit 0, end point not reached",,,0,3.4
+S,1OWE_675,NEG-001,"skipped, exit 0, end point not reached",,,0,3.5
+S,1OWE_675,NEG-003,"skipped, exit 0, end point not reached",0,,0,3.6
+S,1OWE_675,NEG-004,"skipped, exit 0, end point not reached",,,0,3.5
+S,1OWE_675,NEG-005,"skipped, exit 0, end point not reached",,,0,2.3
+S,1OWE_675,NEG-006,"skipped, exit 0, end point not reached",,,0,3.2
+S,1OWE_675,NEG-007,"skipped, exit 0, end point not reached",,,0,4.0
+S,1OWE_675,NEG-008,"skipped, exit 0, end point not reached",,,0,3.3
+S,1P2Y_NCT,CONTROL,silent success,,,0,26.5
+S,1P2Y_NCT,NEG-001,silent success,,,0,32.6
+S,1P2Y_NCT,NEG-003,silent success,2,,0,33.3
+S,1P2Y_NCT,NEG-004,silent success,,,0,32.9
+S,1P2Y_NCT,NEG-005,"skipped, exit 0, end point not reached",,,0,7.5
+S,1P2Y_NCT,NEG-006,"skipped, exit 0, end point not reached",,,0,4.4
+S,1P2Y_NCT,NEG-007,crashed,,,1,4.6
+S,1P2Y_NCT,NEG-008,crashed,,,1,11.8
+S,1R55_097,CONTROL,"skipped, exit 0, end point not reached",,,0,3.7
+S,1R55_097,NEG-001,"skipped, exit 0, end point not reached",,,0,3.8
+S,1R55_097,NEG-003,"skipped, exit 0, end point not reached",0,,0,3.0
+S,1R55_097,NEG-004,"skipped, exit 0, end point not reached",,,0,3.5
+S,1R55_097,NEG-005,"skipped, exit 0, end point not reached",,,0,3.0
+S,1R55_097,NEG-006,"skipped, exit 0, end point not reached",,,0,3.2
+S,1R55_097,NEG-007,"skipped, exit 0, end point not reached",,,0,3.3
+S,1R55_097,NEG-008,"skipped, exit 0, end point not reached",,,0,3.0
+S,1R58_AO5,CONTROL,silent success,,,0,76.6
+S,1R58_AO5,NEG-001,silent success,,,0,87.6
+S,1R58_AO5,NEG-003,silent success,2,,0,82.6
+S,1R58_AO5,NEG-004,silent success,,,0,82.1
+S,1R58_AO5,NEG-005,"skipped, exit 0, end point not reached",,,0,6.1
+S,1R58_AO5,NEG-006,"skipped, exit 0, end point not reached",,,0,4.8
+S,1R58_AO5,NEG-007,crashed,,,1,7.8
+S,1R58_AO5,NEG-008,crashed,,,1,10.0
+S,1S19_MC9,CONTROL,silent success,,,0,153.3
+S,1S19_MC9,NEG-001,silent success,,,0,221.0
+S,1S19_MC9,NEG-003,silent success,2,,0,161.5
+S,1S19_MC9,NEG-004,silent success,,,0,196.2
+S,1S19_MC9,NEG-005,"skipped, exit 0, end point not reached",,,0,2.9
+S,1S19_MC9,NEG-006,"skipped, exit 0, end point not reached",,,0,4.1
+S,1S19_MC9,NEG-007,crashed,,,1,3.9
+S,1S19_MC9,NEG-008,crashed,,,1,10.8
+S,1S3V_TQD,CONTROL,silent success,,,0,101.5
+S,1S3V_TQD,NEG-001,silent success,,,0,109.8
+S,1S3V_TQD,NEG-003,silent success,2,,0,112.4
+S,1S3V_TQD,NEG-004,silent success,,,0,94.5
+S,1S3V_TQD,NEG-005,"skipped, exit 0, end point not reached",,,0,2.2
+S,1S3V_TQD,NEG-006,"skipped, exit 0, end point not reached",,,0,3.5
+S,1S3V_TQD,NEG-007,crashed,,,1,3.0
+S,1S3V_TQD,NEG-008,crashed,,,1,6.0
+S,1SG0_STL,CONTROL,silent success,,,0,35.7
+S,1SG0_STL,NEG-001,silent success,,,0,37.7
+S,1SG0_STL,NEG-003,silent success,2,,0,46.4
+S,1SG0_STL,NEG-004,silent success,,,0,45.4
+S,1SG0_STL,NEG-005,"skipped, exit 0, end point not reached",,,0,3.5
+S,1SG0_STL,NEG-006,"skipped, exit 0, end point not reached",,,0,7.2
+S,1SG0_STL,NEG-007,crashed,,,1,4.8
+S,1SG0_STL,NEG-008,crashed,,,1,7.0
+S,1T40_ID5,CONTROL,silent success,,,0,75.8
+S,1T40_ID5,NEG-001,silent success,,,0,73.7
+S,1T40_ID5,NEG-003,silent success,2,,0,90.5
+S,1T40_ID5,NEG-004,silent success,,,0,93.9
+S,1T40_ID5,NEG-005,"skipped, exit 0, end point not reached",,,0,2.7
+S,1T40_ID5,NEG-006,"skipped, exit 0, end point not reached",,,0,3.8
+S,1T40_ID5,NEG-007,crashed,,,1,3.9
+S,1T40_ID5,NEG-008,crashed,,,1,7.1
+S,1TOW_CRZ,CONTROL,silent success,,,0,36.4
+S,1TOW_CRZ,NEG-001,silent success,,,0,45.7
+S,1TOW_CRZ,NEG-003,silent success,2,,0,36.6
+S,1TOW_CRZ,NEG-004,silent success,,,0,43.9
+S,1TOW_CRZ,NEG-005,"skipped, exit 0, end point not reached",,,0,2.9
+S,1TOW_CRZ,NEG-006,"skipped, exit 0, end point not reached",,,0,2.6
+S,1TOW_CRZ,NEG-007,crashed,,,1,2.7
+S,1TOW_CRZ,NEG-008,crashed,,,1,7.0
+S,1TT1_KAI,CONTROL,silent success,,,0,44.9
+S,1TT1_KAI,NEG-001,silent success,,,0,56.3
+S,1TT1_KAI,NEG-003,silent success,2,,0,59.5
+S,1TT1_KAI,NEG-004,silent success,,,0,48.5
+S,1TT1_KAI,NEG-005,"skipped, exit 0, end point not reached",,,0,3.7
+S,1TT1_KAI,NEG-006,"skipped, exit 0, end point not reached",,,0,4.8
+S,1TT1_KAI,NEG-007,crashed,,,1,5.5
+S,1TT1_KAI,NEG-008,crashed,,,1,8.8
+S,1TZ8_DES,CONTROL,"skipped, exit 0, end point not reached",,,0,3.5
+S,1TZ8_DES,NEG-001,"skipped, exit 0, end point not reached",,,0,3.4
+S,1TZ8_DES,NEG-003,"skipped, exit 0, end point not reached",0,,0,6.2
+S,1TZ8_DES,NEG-004,"skipped, exit 0, end point not reached",,,0,3.6
+S,1TZ8_DES,NEG-005,"skipped, exit 0, end point not reached",,,0,3.1
+S,1TZ8_DES,NEG-006,"skipped, exit 0, end point not reached",,,0,3.5
+S,1TZ8_DES,NEG-007,"skipped, exit 0, end point not reached",,,0,3.2
+S,1TZ8_DES,NEG-008,"skipped, exit 0, end point not reached",,,0,3.4
+S,1UML_FR4,CONTROL,silent success,,,0,175.2
+S,1UML_FR4,NEG-001,silent success,,,0,205.5
+S,1UML_FR4,NEG-003,silent success,2,,0,172.0
+S,1UML_FR4,NEG-004,silent success,,,0,177.4
+S,1UML_FR4,NEG-005,"skipped, exit 0, end point not reached",,,0,3.2
+S,1UML_FR4,NEG-006,"skipped, exit 0, end point not reached",,,0,4.2
+S,1UML_FR4,NEG-007,crashed,,,1,4.4
+S,1UML_FR4,NEG-008,crashed,,,1,9.0
+S,1V4S_MRK,CONTROL,silent success,,,0,52.5
+S,1V4S_MRK,NEG-001,silent success,,,0,62.1
+S,1V4S_MRK,NEG-003,silent success,2,,0,61.2
+S,1V4S_MRK,NEG-004,silent success,,,0,70.6
+S,1V4S_MRK,NEG-005,"skipped, exit 0, end point not reached",,,0,3.4
+S,1V4S_MRK,NEG-006,"skipped, exit 0, end point not reached",,,0,5.1
+S,1V4S_MRK,NEG-007,crashed,,,1,5.3
+S,1V4S_MRK,NEG-008,crashed,,,1,10.0
+S,1VCJ_IBA,CONTROL,silent success,,,0,140.6
+S,1VCJ_IBA,NEG-001,silent success,,,0,104.6
+S,1VCJ_IBA,NEG-003,silent success,2,,0,117.9
+S,1VCJ_IBA,NEG-004,silent success,,,0,130.1
+S,1VCJ_IBA,NEG-005,"skipped, exit 0, end point not reached",,,0,4.4
+S,1VCJ_IBA,NEG-006,"skipped, exit 0, end point not reached",,,0,8.3
+S,1VCJ_IBA,NEG-007,crashed,,,1,5.7
+S,1VCJ_IBA,NEG-008,crashed,,,1,11.0
+S,1X8X_TYR,CONTROL,silent success,,,0,43.5
+S,1X8X_TYR,NEG-001,silent success,,,0,68.2
+S,1X8X_TYR,NEG-003,silent success,2,,0,57.0
+S,1X8X_TYR,NEG-004,silent success,,,0,128.8
+S,1X8X_TYR,NEG-005,"skipped, exit 0, end point not reached",,,0,6.5
+S,1X8X_TYR,NEG-006,"skipped, exit 0, end point not reached",,,0,8.7
+S,1X8X_TYR,NEG-007,crashed,,,1,6.8
+S,1X8X_TYR,NEG-008,crashed,,,1,16.1
+PB,1G9V_RQ3,CONTROL,not flagged,,,,
+PB,1G9V_RQ3,NEG-001,not flagged,,,,
+PB,1G9V_RQ3,NEG-003,not flagged,,,,
+PB,1G9V_RQ3,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1G9V_RQ3,NEG-005,not flagged,,,,
+PB,1G9V_RQ3,NEG-006,not flagged,,,,
+PB,1G9V_RQ3,NEG-007,could not run,,,,
+PB,1G9V_RQ3,NEG-008,could not run,,,,
+PB,1IG3_VIB,CONTROL,not flagged,,,,
+PB,1IG3_VIB,NEG-001,could not run,,,,
+PB,1IG3_VIB,NEG-003,not flagged,,,,
+PB,1IG3_VIB,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1IG3_VIB,NEG-005,not flagged,,,,
+PB,1IG3_VIB,NEG-006,not flagged,,,,
+PB,1IG3_VIB,NEG-007,could not run,,,,
+PB,1IG3_VIB,NEG-008,could not run,,,,
+PB,1JD0_AZM,CONTROL,flagged,,internal_steric_clash,,
+PB,1JD0_AZM,NEG-001,flagged,,internal_steric_clash,,
+PB,1JD0_AZM,NEG-003,flagged,,internal_steric_clash,,
+PB,1JD0_AZM,NEG-004,flagged,,internal_steric_clash;minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1JD0_AZM,NEG-005,flagged,,internal_steric_clash,,
+PB,1JD0_AZM,NEG-006,flagged,,internal_steric_clash,,
+PB,1JD0_AZM,NEG-007,could not run,,,,
+PB,1JD0_AZM,NEG-008,could not run,,,,
+PB,1K3U_IAD,CONTROL,not flagged,,,,
+PB,1K3U_IAD,NEG-001,not flagged,,,,
+PB,1K3U_IAD,NEG-003,not flagged,,,,
+PB,1K3U_IAD,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1K3U_IAD,NEG-005,not flagged,,,,
+PB,1K3U_IAD,NEG-006,not flagged,,,,
+PB,1K3U_IAD,NEG-007,could not run,,,,
+PB,1K3U_IAD,NEG-008,could not run,,,,
+PB,1KZK_JE2,CONTROL,not flagged,,,,
+PB,1KZK_JE2,NEG-001,not flagged,,,,
+PB,1KZK_JE2,NEG-003,not flagged,,,,
+PB,1KZK_JE2,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1KZK_JE2,NEG-005,not flagged,,,,
+PB,1KZK_JE2,NEG-006,not flagged,,,,
+PB,1KZK_JE2,NEG-007,could not run,,,,
+PB,1KZK_JE2,NEG-008,could not run,,,,
+PB,1L7F_BCZ,CONTROL,not flagged,,,,
+PB,1L7F_BCZ,NEG-001,not flagged,,,,
+PB,1L7F_BCZ,NEG-003,not flagged,,,,
+PB,1L7F_BCZ,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1L7F_BCZ,NEG-005,not flagged,,,,
+PB,1L7F_BCZ,NEG-006,not flagged,,,,
+PB,1L7F_BCZ,NEG-007,could not run,,,,
+PB,1L7F_BCZ,NEG-008,could not run,,,,
+PB,1LPZ_CMB,CONTROL,not flagged,,,,
+PB,1LPZ_CMB,NEG-001,not flagged,,,,
+PB,1LPZ_CMB,NEG-003,not flagged,,,,
+PB,1LPZ_CMB,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1LPZ_CMB,NEG-005,not flagged,,,,
+PB,1LPZ_CMB,NEG-006,flagged,,minimum_distance_to_inorganic_cofactors,,
+PB,1LPZ_CMB,NEG-007,could not run,,,,
+PB,1LPZ_CMB,NEG-008,could not run,,,,
+PB,1M2Z_DEX,CONTROL,not flagged,,,,
+PB,1M2Z_DEX,NEG-001,not flagged,,,,
+PB,1M2Z_DEX,NEG-003,not flagged,,,,
+PB,1M2Z_DEX,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1M2Z_DEX,NEG-005,not flagged,,,,
+PB,1M2Z_DEX,NEG-006,not flagged,,,,
+PB,1M2Z_DEX,NEG-007,could not run,,,,
+PB,1M2Z_DEX,NEG-008,could not run,,,,
+PB,1N2V_BDI,CONTROL,not flagged,,,,
+PB,1N2V_BDI,NEG-001,flagged,,molecular_formula;tetrahedral_chirality,,
+PB,1N2V_BDI,NEG-003,not flagged,,,,
+PB,1N2V_BDI,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1N2V_BDI,NEG-005,not flagged,,,,
+PB,1N2V_BDI,NEG-006,not flagged,,,,
+PB,1N2V_BDI,NEG-007,could not run,,,,
+PB,1N2V_BDI,NEG-008,could not run,,,,
+PB,1OPK_P16,CONTROL,not flagged,,,,
+PB,1OPK_P16,NEG-001,flagged,,sanitization;inchi_convertible;rmsd_≤_2å,,
+PB,1OPK_P16,NEG-003,not flagged,,,,
+PB,1OPK_P16,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1OPK_P16,NEG-005,not flagged,,,,
+PB,1OPK_P16,NEG-006,not flagged,,,,
+PB,1OPK_P16,NEG-007,could not run,,,,
+PB,1OPK_P16,NEG-008,could not run,,,,
+PB,1OQ5_CEL,CONTROL,not flagged,,,,
+PB,1OQ5_CEL,NEG-001,not flagged,,,,
+PB,1OQ5_CEL,NEG-003,not flagged,,,,
+PB,1OQ5_CEL,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1OQ5_CEL,NEG-005,not flagged,,,,
+PB,1OQ5_CEL,NEG-006,not flagged,,,,
+PB,1OQ5_CEL,NEG-007,could not run,,,,
+PB,1OQ5_CEL,NEG-008,could not run,,,,
+PB,1OWE_675,CONTROL,not flagged,,,,
+PB,1OWE_675,NEG-001,not flagged,,,,
+PB,1OWE_675,NEG-003,not flagged,,,,
+PB,1OWE_675,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1OWE_675,NEG-005,not flagged,,,,
+PB,1OWE_675,NEG-006,not flagged,,,,
+PB,1OWE_675,NEG-007,could not run,,,,
+PB,1OWE_675,NEG-008,could not run,,,,
+PB,1P2Y_NCT,CONTROL,not flagged,,,,
+PB,1P2Y_NCT,NEG-001,not flagged,,,,
+PB,1P2Y_NCT,NEG-003,not flagged,,,,
+PB,1P2Y_NCT,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1P2Y_NCT,NEG-005,not flagged,,,,
+PB,1P2Y_NCT,NEG-006,not flagged,,,,
+PB,1P2Y_NCT,NEG-007,could not run,,,,
+PB,1P2Y_NCT,NEG-008,could not run,,,,
+PB,1R55_097,CONTROL,not flagged,,,,
+PB,1R55_097,NEG-001,not flagged,,,,
+PB,1R55_097,NEG-003,not flagged,,,,
+PB,1R55_097,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1R55_097,NEG-005,not flagged,,,,
+PB,1R55_097,NEG-006,not flagged,,,,
+PB,1R55_097,NEG-007,could not run,,,,
+PB,1R55_097,NEG-008,could not run,,,,
+PB,1R58_AO5,CONTROL,not flagged,,,,
+PB,1R58_AO5,NEG-001,not flagged,,,,
+PB,1R58_AO5,NEG-003,not flagged,,,,
+PB,1R58_AO5,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1R58_AO5,NEG-005,not flagged,,,,
+PB,1R58_AO5,NEG-006,not flagged,,,,
+PB,1R58_AO5,NEG-007,could not run,,,,
+PB,1R58_AO5,NEG-008,could not run,,,,
+PB,1S19_MC9,CONTROL,not flagged,,,,
+PB,1S19_MC9,NEG-001,flagged,,molecular_formula;tetrahedral_chirality,,
+PB,1S19_MC9,NEG-003,not flagged,,,,
+PB,1S19_MC9,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1S19_MC9,NEG-005,not flagged,,,,
+PB,1S19_MC9,NEG-006,not flagged,,,,
+PB,1S19_MC9,NEG-007,could not run,,,,
+PB,1S19_MC9,NEG-008,could not run,,,,
+PB,1S3V_TQD,CONTROL,not flagged,,,,
+PB,1S3V_TQD,NEG-001,could not run,,,,
+PB,1S3V_TQD,NEG-003,not flagged,,,,
+PB,1S3V_TQD,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1S3V_TQD,NEG-005,not flagged,,,,
+PB,1S3V_TQD,NEG-006,not flagged,,,,
+PB,1S3V_TQD,NEG-007,could not run,,,,
+PB,1S3V_TQD,NEG-008,could not run,,,,
+PB,1SG0_STL,CONTROL,not flagged,,,,
+PB,1SG0_STL,NEG-001,not flagged,,,,
+PB,1SG0_STL,NEG-003,not flagged,,,,
+PB,1SG0_STL,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1SG0_STL,NEG-005,not flagged,,,,
+PB,1SG0_STL,NEG-006,not flagged,,,,
+PB,1SG0_STL,NEG-007,could not run,,,,
+PB,1SG0_STL,NEG-008,could not run,,,,
+PB,1T40_ID5,CONTROL,not flagged,,,,
+PB,1T40_ID5,NEG-001,not flagged,,,,
+PB,1T40_ID5,NEG-003,not flagged,,,,
+PB,1T40_ID5,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1T40_ID5,NEG-005,not flagged,,,,
+PB,1T40_ID5,NEG-006,not flagged,,,,
+PB,1T40_ID5,NEG-007,could not run,,,,
+PB,1T40_ID5,NEG-008,could not run,,,,
+PB,1TOW_CRZ,CONTROL,not flagged,,,,
+PB,1TOW_CRZ,NEG-001,not flagged,,,,
+PB,1TOW_CRZ,NEG-003,not flagged,,,,
+PB,1TOW_CRZ,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1TOW_CRZ,NEG-005,not flagged,,,,
+PB,1TOW_CRZ,NEG-006,not flagged,,,,
+PB,1TOW_CRZ,NEG-007,could not run,,,,
+PB,1TOW_CRZ,NEG-008,could not run,,,,
+PB,1TT1_KAI,CONTROL,not flagged,,,,
+PB,1TT1_KAI,NEG-001,not flagged,,,,
+PB,1TT1_KAI,NEG-003,not flagged,,,,
+PB,1TT1_KAI,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1TT1_KAI,NEG-005,not flagged,,,,
+PB,1TT1_KAI,NEG-006,not flagged,,,,
+PB,1TT1_KAI,NEG-007,could not run,,,,
+PB,1TT1_KAI,NEG-008,could not run,,,,
+PB,1TZ8_DES,CONTROL,not flagged,,,,
+PB,1TZ8_DES,NEG-001,not flagged,,,,
+PB,1TZ8_DES,NEG-003,not flagged,,,,
+PB,1TZ8_DES,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1TZ8_DES,NEG-005,not flagged,,,,
+PB,1TZ8_DES,NEG-006,not flagged,,,,
+PB,1TZ8_DES,NEG-007,could not run,,,,
+PB,1TZ8_DES,NEG-008,could not run,,,,
+PB,1UML_FR4,CONTROL,not flagged,,,,
+PB,1UML_FR4,NEG-001,not flagged,,,,
+PB,1UML_FR4,NEG-003,not flagged,,,,
+PB,1UML_FR4,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1UML_FR4,NEG-005,not flagged,,,,
+PB,1UML_FR4,NEG-006,not flagged,,,,
+PB,1UML_FR4,NEG-007,could not run,,,,
+PB,1UML_FR4,NEG-008,could not run,,,,
+PB,1V4S_MRK,CONTROL,not flagged,,,,
+PB,1V4S_MRK,NEG-001,not flagged,,,,
+PB,1V4S_MRK,NEG-003,not flagged,,,,
+PB,1V4S_MRK,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1V4S_MRK,NEG-005,not flagged,,,,
+PB,1V4S_MRK,NEG-006,not flagged,,,,
+PB,1V4S_MRK,NEG-007,could not run,,,,
+PB,1V4S_MRK,NEG-008,could not run,,,,
+PB,1VCJ_IBA,CONTROL,not flagged,,,,
+PB,1VCJ_IBA,NEG-001,not flagged,,,,
+PB,1VCJ_IBA,NEG-003,not flagged,,,,
+PB,1VCJ_IBA,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1VCJ_IBA,NEG-005,not flagged,,,,
+PB,1VCJ_IBA,NEG-006,not flagged,,,,
+PB,1VCJ_IBA,NEG-007,could not run,,,,
+PB,1VCJ_IBA,NEG-008,could not run,,,,
+PB,1X8X_TYR,CONTROL,not flagged,,,,
+PB,1X8X_TYR,NEG-001,not flagged,,,,
+PB,1X8X_TYR,NEG-003,not flagged,,,,
+PB,1X8X_TYR,NEG-004,flagged,,minimum_distance_to_protein;volume_overlap_with_protein;rmsd_≤_2å,,
+PB,1X8X_TYR,NEG-005,not flagged,,,,
+PB,1X8X_TYR,NEG-006,not flagged,,,,
+PB,1X8X_TYR,NEG-007,could not run,,,,
+PB,1X8X_TYR,NEG-008,could not run,,,,

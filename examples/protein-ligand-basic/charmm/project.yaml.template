@@ -1,0 +1,51 @@
+# Dock2MD MD workflow example (CHARMM/CGenFF variant) -- T4 lysozyme
+# L99A/M102Q (PDB 3HTB) + JZ4 (2-propylphenol).
+#
+# This is a TEMPLATE, not a runnable file as-is: force_field.str_path/
+# mol2_path/ff_dir/cgenff_charmm2gmx_script below are placeholders --
+# see ../README.md for how to obtain the real files, then copy this to
+# project.yaml with real paths filled in.
+#
+# Run with:
+#   dock2md md run examples/protein-ligand-basic/charmm/project.yaml
+
+receptor: ../receptor.pdb
+
+ligand:
+  identifier: JZ4
+  docked_complex: ../docked_complex.pdb
+  reference: ../reference_ligand.sdf
+  chemistry_basis: reference_chemistry
+  ligand_source: docked
+
+force_field:
+  family: CGenFF
+  str_path: /path/to/your/jz4.str          # from app.cgenff.com
+  mol2_path: /path/to/your/jz4.mol2        # your original submission
+  resname: JZ4
+  ff_dir: /path/to/charmm36-*-cgenff-*.ff  # the GROMACS force-field port
+  cgenff_charmm2gmx_script: /path/to/cgenff_charmm2gmx.py
+  # ^ optional -- omit entirely to search PATH instead (DD-073)
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false

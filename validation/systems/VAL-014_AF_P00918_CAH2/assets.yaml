@@ -1,0 +1,18 @@
+asset_schema_version: "1.1.0"
+system: VAL-014
+assets:
+  - id: receptor_model
+    role: receptor
+    format: pdb
+    sha256: "b8b736bf9d72c8357054523386e2f8e30d526ba074e135760981510cfda90d53"
+    location:
+      in_repo:
+        path: inputs/AF-P00918-F1-model_v6.pdb
+        bytes: 173420
+    entry_points: [EP-1, EP-6]
+    provenance:
+      source: AlphaFoldDB
+      identifier: "AF-P00918-F1-model_v6"
+      retrieved: "2026-08-05"
+      license: CC-BY-4.0
+      regeneration_command: "curl -o inputs/AF-P00918-F1-model_v6.pdb https://alphafold.ebi.ac.uk/files/AF-P00918-F1-model_v6.pdb"

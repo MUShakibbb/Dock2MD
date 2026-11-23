@@ -1,0 +1,66 @@
+# EXPERIMENT A (Geometry ablation) — ARM G0: geometry OFF
+#
+# The control arm. Today's shipped behaviour: ranks by how much of the
+# reference compound's interaction pattern each pose reproduces, scoring
+# every shared contact as present-or-absent with no geometric weighting.
+#
+# Experiment A asks ONE question: does the Geometry layer add information
+# beyond interaction similarity? G0 -> G1 is that comparison, and G1
+# differs from this file by exactly one key.
+#
+# Docking score is deliberately absent. Experiment A is an ablation of
+# Geometry, not a comparison against conventional docking — that is
+# Experiment B's question, run separately over the same frozen dataset.
+
+engine: vina                                    # [1]
+
+ranking:
+  strategy: single                              # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    interaction_similarity: {}                  # [4]
+  reference_compound:                           # [5]
+    pose: REPLACE_ME/crystal_ligand.sdf         # [6]
+    compound_id: REFLIG                         # [7]
+
+# ---------------------------------------------------------------------
+# [1] Identical across both arms of Experiment A, and across
+#     Experiment B's arms too -- all of them re-rank one shared
+#     interactions.csv from a single frozen docking campaign.
+# [2] One metric, no blending. A combined docking-score +
+#     similarity arm is explicitly out of scope for the PRIMARY
+#     comparison — it would confound the two contributions.
+# [3] Load-bearing rather than redundant. This picks
+#     the representative pose BEFORE ranking; holding it at docking_score
+#     means G0 and G1 rank the SAME poses and differ only in how those
+#     poses are ordered. Dock2MD independently prevents the worst error:
+#     interaction_similarity is not pose-selectable, so it cannot become
+#     the selector by mistake.
+# [4] Empty block = binary similarity. Geometry is OFF by default and is
+#     NOT written here — G1 is where it appears. Do not add
+#     `geometry: {enabled: false}`; absence is the off state, and an
+#     explicit false would only invite someone to flip it in the wrong
+#     file.
+# [5] REQUIRED for this metric — similarity is meaningless without
+#     something to be similar to. `rank`'s inline --metric flag cannot
+#     supply this, which is why every arm runs through --config.
+# [6] One pose file: the target's co-crystallized ligand, docked once and
+#     reused. MUST be byte-identical between G0 and G1, or the geometry
+#     contrast is measuring two different references instead of one flag.
+#     PDB/PDBQT/SDF all accepted; a multi-pose file takes the top pose.
+# [7] DD-190. The pose file's own name (e.g. "thrombin_ref.sdf") has no
+#     relationship to the identifier the SAME compound was docked and
+#     screened under in the frozen corpus -- the campaign convention is
+#     "REFLIG" for every target. Without this, `is_reference_compound`
+#     can never mark REFLIG's row (the file-stem fallback is a different
+#     string), so spec §3.0's exclusion silently depends entirely on
+#     evaluate_enrichment.py's OWN separately-declared `reference_id`
+#     rather than being independently verifiable from the ranking output
+#     itself.
+#
+# NOTE ON VOCABULARY. The nested-mapping `metrics:` form above selects the
+# NEW vocabulary, which is why the reference key here is
+# `reference_compound` and not the older `fingerprint_reference`. The
+# parser chooses vocabulary from the metrics SHAPE, not the metric name,
+# and refuses a document that mixes the two. Every arm uses this form.
+# ---------------------------------------------------------------------

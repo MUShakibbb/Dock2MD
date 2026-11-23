@@ -1,0 +1,259 @@
+# Dock2MD existing-docking analysis -- for docking output you ALREADY
+# have on disk. Dock2MD reads it here; it never runs a docking engine.
+#   dock2md interactions --config workflow.yaml
+# Running docking yourself?  workflow_minimal/standard.yaml
+# Already have complexes?    dock2md build / dock2md compare
+#
+# Conventions:
+#   `enabled:` sections are real on/off switches. A line tagged OFF below
+#   is working YAML, commented out -- delete the leading "# " to turn it on.
+#   Inline comments are ONE line; longer explanations are in NOTES [n] at the end.
+
+# =====================================================================
+# INPUT -- exactly ONE mode below may be enabled -- [7]
+# =====================================================================
+
+# 1. Receptor and docking output you already have on disk.
+docking:
+  enabled: true
+  receptor: receptor.pdbqt          # PDB or PDBQT
+  path: docking/                     # a docking-output file, or a directory of them
+  ligand_dir: ligands/                # reference ligands, matched by identifier --
+                                       # optional: comment this line out to disable
+
+# 2. Already-reconstructed complex PDBs (one file per compound) -- skips
+#    reconstruction, still runs PLIP directly on each file. No receptor
+#    needed: each file already IS the complex. Cannot be combined with
+#    `ranking:` below (no docking score in a pre-built complex).
+complexes:
+  enabled: false
+  path: complexes/
+  ligand_resname: null              # only if a file holds several non-protein
+                                     # residues (cofactor, ions) and automatic
+                                     # ligand detection is ambiguous (DD-276)
+
+# 3. An already-finished, Dock2MD-schema interactions.csv -- skips
+#    reconstruction AND PLIP entirely, just copies it through.
+interactions_csv:
+  enabled: false
+  path: prior_run/interactions.csv
+
+# How compounds from `docking:` are identified. No effect on `complexes:`
+# (identified by filename stem) or `interactions_csv:` (identifiers
+# already come from the copied file). Shown values are the defaults -- [8]
+identifier:
+  fetch_pubchem: false              # allow PubChem lookup for CID-marker filenames
+  source: auto                      # auto | pubchem
+
+scores_input: null                  # optional precomputed score-manifest CSV
+                                     # (identifier, docking_file, pose, score_value)
+
+# =====================================================================
+# INPUT PROCESSING  (docking: mode only -- complexes:/interactions_csv:
+# skip reconstruction, so none of this applies to them)
+# =====================================================================
+
+engine: vina                        # format to READ, not engine to run -- vina | smina |
+                                     # gnina | autodock4 | rdock | glide | gold (read-only)
+gnina_score: cnnscore                # gnina only: cnnscore | cnnaffinity | minimizedaffinity
+
+# ----------------------------------------------------------------------
+pose: 1-3                           # literal index/range on disk, NOT a ranking cohort --
+                                     # e.g. 1 | 1-3 | 1,2,4 | 1-3,7 -- [10]
+
+# ----------------------------------------------------------------------
+complex_generation:                 # build + validate the complex; defaults shown
+  include_hetatm: false             # true keeps waters/metals/cofactors
+                                     # (needed for water_bridge/metal_complex)
+  validate: true                    # false lets an otherwise-rejected complex through
+
+# ----------------------------------------------------------------------
+selection:                          # population-aware cut on the on-disk results -- [9]
+  enabled: false                    # false == section absent
+
+  score_threshold:                  # an absolute docking-score cutoff
+    enabled: false
+    threshold: -7.0                 # EXAMPLE -- score ranges differ by target/engine
+
+  top_percent:                      # keep the best N% of the population
+    enabled: false
+    value: 20
+
+  top_n:                            # keep the best N candidates
+    enabled: false
+    value: 50
+
+  unit: compound                    # compound | pose
+
+# =====================================================================
+# REQUIREMENTS -- two forms of the SAME mechanism (identical to
+# workflow_standard.yaml) -- [5]
+# =====================================================================
+binding_requirements:              # simple form: a flat list, every entry must hold
+  enabled: false
+  mode: filter                     # filter (excludes) | penalize (ranks anyway)
+  essential_residues:
+    - residue: A:ASP123
+      interaction: hydrogen_bond
+    - residue: A:HIS57
+
+complex_requirements:               # advanced form: AND/OR nesting. As written:
+  enabled: false                     # must hydrogen-bond ASP123 AND (salt-bridge
+  mandatory:                          # GLU166 OR contact HIS57).
+    all_of:
+      - residue: A:ASP123
+        interaction: hydrogen_bond
+      - any_of:
+          - residue: A:GLU166
+            interaction: salt_bridge
+          - residue: A:HIS57
+
+# =====================================================================
+# RANKING  (the SAME canonical metrics/strategy machinery as
+# workflow_standard.yaml -- ranking.py, never a second implementation)
+# =====================================================================
+ranking:
+  enabled: true
+  strategy: weighted_rank_sum     # single | lexicographic | rank_sum | weighted_rank_sum [5]
+  primary_metric: docking_score   # score-based only; last 3 are gnina-only -- [1]
+
+  # ---- Metrics -- listing a metric turns it ON; enabled: false keeps one
+  # configured but out, its weight/settings survive, and any `***` inside it
+  # stops blocking the run. Weights are RELATIVE -- see note [4]. ----------
+  metrics:
+    docking_score:                # engine-native affinity estimate
+      weight: 0.40
+
+    hydrogen_bonds:                # how many hydrogen bonds this pose forms
+      weight: 0.20                # a crude signal alone -- these weights are an EXAMPLE
+
+    # -- The next three rank by something Dock2MD cannot guess -- your
+    # target's biology, or a known binder -- so they ship switched OFF.
+    important_residue_coverage:   # fraction of `residues` satisfied -- [2]
+      enabled: false
+      weight: 0.20
+      residues:                   # chain:resname:number, e.g. A:GLU166
+        - A:***                   # replace with real residue(s); weight: 2.0 counts one double
+        - A:***
+      geometry:                   # on: grade contacts by distance, not just presence -- [2]
+        enabled: false
+
+    binding_site_coverage:        # fraction of the pocket below engaged
+      enabled: false
+      weight: 0.20
+      residues:                   # the residues lining YOUR pocket -- unweighted by definition
+        - A:***
+        - A:***
+
+    interaction_similarity:       # contact overlap with a known binder -- [3]
+      enabled: false
+      weight: 0.20
+      reference_compound:
+        pose: reference/known_binder.pdb  # the known binder's pose -- [3]
+        # [OFF] ligand_reference: reference/ligand.sdf  # bond orders/H a bare pose lacks
+        # [OFF] reference_compound:
+        #   profile_csv: reference/interaction_profile.csv  # DD-205: curated profile -- declare the interactions a candidate SHOULD form (no receptor/PLIP needed); see templates/interaction_profile.csv
+      geometry:                   # on: grade by reference distance, not just presence -- [3]
+        enabled: false
+
+    # Also available, add with a weight: docking_score_per_heavy_atom (ligand-
+    # efficiency-style normalization); cnn_score/cnn_affinity/minimized_affinity
+    # (gnina only); essential_residue_satisfaction (needs binding_requirements.mode: penalize).
+    # important_residue_coverage = key_contact_satisfaction; interaction_similarity
+    # = fingerprint_similarity -- aliases, not extra metrics (DD-074A).
+
+# =====================================================================
+# OUTPUT
+# =====================================================================
+output:
+  interactions_csv: output/interactions.csv     # summary CSV written alongside
+  final_ranking_csv: output/final_ranking.csv   # required exactly when ranking is enabled
+  keep_complexes: null               # path -- save every reconstructed complex
+  keep_plip_output: null             # path -- save PLIP's own generated artifacts
+  scores_output: null                # path -- score selection/provenance audit CSV
+  run_manifest: null                 # path -- structured provenance record
+
+# Next step: fingerprint analysis (a separate command, never re-reads the
+# docking output or re-runs PLIP) -- [6]
+#   dock2md fingerprint -i output/interactions.csv -s output/interactions.summary.csv -o fingerprints.csv
+
+# =====================================================================
+# NOTES
+# =====================================================================
+# [1] ranking.primary_metric -- must be score-based (an interaction-derived
+#     metric would need PLIP on every pose before one is chosen). Also
+#     picks the ONE ranking-representative pose among the literal `pose:`
+#     poses above, and breaks ties. docking_score / docking_score_per_
+#     heavy_atom are universal; cnn_score / cnn_affinity / minimized_
+#     affinity are gnina-only. GNINA is the only engine with a real CHOICE
+#     of score: GOLD's fitness is auto-discovered per file; Glide prefers
+#     r_i_docking_score with r_i_glide_gscore only as fallback; AutoDock4's
+#     other terms land in output.scores_output, never read by ranking.
+#
+# [2] ranking.metrics.important_residue_coverage.geometry -- off: a contact
+#     counts or it doesn't. On: each contact is also scored 0-1 on HOW WELL
+#     it is formed (a 2.8 A hydrogen bond scores full marks, 4.0 A much less,
+#     past the detection distance scores zero). Each interaction type is
+#     judged against its own literature geometry; closer is NOT automatically
+#     better -- the score peaks over the ideal range, not at zero distance.
+#
+# [3] ranking.metrics.interaction_similarity -- reference_compound.pose is one
+#     file: the known binder's pose (co-crystal, docked, whatever you have),
+#     analysed against this workflow's receptor (`docking.receptor` when
+#     that is the enabled input mode -- the usual case -- or the optional
+#     top-level `receptor:` when using `interactions_csv:` with ranking)
+#     with the same reconstruction+PLIP as every candidate, so both sides
+#     compare the same way. A whole co-crystal PDB is fine (ligand detected,
+#     protein ignored); a multi-pose file contributes its first pose. Used
+#     AS SUPPLIED -- Dock2MD does not superpose it; align it to your
+#     receptor first if it came from elsewhere. ligand_reference is only
+#     needed when the pose file can't say what the molecule IS (.pdb/.pdbqt
+#     lack a bond table/H; usually not needed for a real .sdf/.mol2).
+#
+#     .geometry (on either metric): same idea as [2], anchored to the
+#     reference instead of the literature -- a shared contact counts fully
+#     when its distance reproduces the reference's own, less as it deviates;
+#     contacts the reference doesn't make are unaffected. The tolerance is
+#     wide on purpose: docked poses typically sit 1.5-3.0 A from the crystal
+#     geometry, about as large as the "good" ranges themselves, so a sharper
+#     score would rank docking error rather than chemistry. Full rationale:
+#     DD-179 in docs/DESIGN_DECISIONS.md.
+#
+# [4] weights are RELATIVE -- each is divided by the total of the ENABLED
+#     ones, so switching a metric off spreads its share over what remains
+#     instead of failing. Only the ratios matter: 0.40/0.20 and 40/20 mean
+#     the same thing, and weights that already sum to 1.0 are unchanged. The
+#     effective values are recorded in output.run_manifest, if set, and a
+#     CLI warning is printed when they differ from what was written.
+#
+# [5] strategy `single` takes exactly ONE enabled metric; the other three
+#     take two or more. At most one of binding_requirements/complex_requirements
+#     may be `enabled: true` at once -- both may ship visible like this.
+#
+# [6] From the fingerprint command: --matrix (dense feature matrix),
+#     --comparison/--pairwise (similarity vs. a reference / all-vs-all),
+#     --screening/--retention-detail (exact-feature/residue/per-interaction-
+#     type reference retention), --feature-schema-output/-input (a stable,
+#     reusable feature vocabulary), --summary-bundle (a descriptive analysis
+#     bundle). Full reference: dock2md fingerprint --help.
+#
+# [7] INPUT -- exactly one of docking:/complexes:/interactions_csv: may
+#     have `enabled: true`.
+#
+# [8] identifier.fetch_pubchem lets a "CID_1234" filename resolve via
+#     PubChem when no local reference matches; source: pubchem treats a
+#     bare numeric filename as a CID directly, no marker needed.
+#
+# [9] selection is meaningful here because the whole population is already
+#     on disk; workflow_standard.yaml's execution path has no equivalent,
+#     since its population isn't known until the run finishes. At most one
+#     of score_threshold/top_percent/top_n may be `enabled: true`.
+#
+# [10] pose is a literal pose index/range from the docking file, not a
+#      ranking cohort -- `complex_generation.poses_per_compound`
+#      (workflow_standard.yaml) is a different concept: a metric-ordered
+#      cohort. ranking.primary_metric picks the ONE ranking-representative
+#      among these literal poses for final_ranking.csv -- interactions.csv
+#      still holds every one of them. Only meaningful for `docking:` input
+#      -- with `complexes:`, each file already represents one selected
+#      pose; with `interactions_csv:`, pose selection is skipped entirely.

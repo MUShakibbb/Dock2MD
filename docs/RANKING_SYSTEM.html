@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dock2MD — The Ranking System</title>
+<style>
+  :root{
+    --bg:#fbfbfa; --fg:#1a1a19; --muted:#5f6360; --rule:#e2e2df;
+    --card:#ffffff; --accent:#1f6f5c; --accent-soft:#e8f2ef;
+    --warn:#8a5a00; --warn-soft:#fdf3e0; --bad:#8f2f2f; --bad-soft:#fbeceb;
+    --good:#1f6f5c; --code:#f2f2f0;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;
+    --serif:ui-serif,Georgia,"Iowan Old Style",Palatino,serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#14161a; --fg:#e6e7e6; --muted:#9aa0a0; --rule:#2b2f35;
+      --card:#1a1d22; --accent:#6fd0b4; --accent-soft:#15292a;
+      --warn:#e0b070; --warn-soft:#2a2113; --bad:#e08a86; --bad-soft:#2b1817;
+      --good:#6fd0b4; --code:#1f2329;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14161a; --fg:#e6e7e6; --muted:#9aa0a0; --rule:#2b2f35;
+    --card:#1a1d22; --accent:#6fd0b4; --accent-soft:#15292a;
+    --warn:#e0b070; --warn-soft:#2a2113; --bad:#e08a86; --bad-soft:#2b1817;
+    --good:#6fd0b4; --code:#1f2329;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:var(--sans); font-size:16.5px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:56rem; margin:0 auto; padding:3.5rem 1.5rem 6rem}
+  header.title{border-bottom:2px solid var(--fg); padding-bottom:1.5rem; margin-bottom:2.5rem}
+  h1{font-family:var(--serif); font-size:2.35rem; line-height:1.15; margin:0 0 .5rem; letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:1.02rem; margin:0}
+  .meta{margin-top:1rem; font-size:.85rem; color:var(--muted); font-family:var(--mono)}
+  h2{
+    font-family:var(--serif); font-size:1.5rem; margin:3.2rem 0 .9rem;
+    padding-bottom:.4rem; border-bottom:1px solid var(--rule); letter-spacing:-.005em;
+  }
+  h3{font-size:1.08rem; margin:2rem 0 .6rem; letter-spacing:.01em}
+  h4{font-size:.95rem; margin:1.4rem 0 .4rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  p{margin:0 0 1rem}
+  ul,ol{margin:0 0 1rem; padding-left:1.3rem}
+  li{margin:.35rem 0}
+  code{font-family:var(--mono); font-size:.88em; background:var(--code); padding:.12em .38em; border-radius:4px}
+  pre{
+    background:var(--code); border:1px solid var(--rule); border-radius:8px;
+    padding:1rem 1.1rem; overflow-x:auto; font-family:var(--mono);
+    font-size:.85rem; line-height:1.55; margin:0 0 1.2rem;
+  }
+  pre code{background:none; padding:0}
+  .tablewrap{overflow-x:auto; margin:0 0 1.3rem}
+  table{border-collapse:collapse; width:100%; font-size:.9rem}
+  th,td{text-align:left; padding:.55rem .7rem; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+  tbody tr:last-child td{border-bottom:none}
+  td.num{font-family:var(--mono); white-space:nowrap}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:1.1rem 1.3rem; margin:0 0 1.3rem}
+  .callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:.9rem 1.1rem; border-radius:0 8px 8px 0; margin:0 0 1.3rem}
+  .callout.warn{border-left-color:var(--warn); background:var(--warn-soft)}
+  .callout.bad{border-left-color:var(--bad); background:var(--bad-soft)}
+  .callout p:last-child{margin-bottom:0}
+  .lede{font-size:1.1rem; color:var(--muted)}
+  .pill{display:inline-block; font-family:var(--mono); font-size:.72rem; padding:.12em .5em; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+  .pill.good{color:var(--good); border-color:var(--good)}
+  .pill.warn{color:var(--warn); border-color:var(--warn)}
+  .pill.bad{color:var(--bad); border-color:var(--bad)}
+  .toc{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:1rem 1.3rem; margin-bottom:2.5rem}
+  .toc ol{margin:0; padding-left:1.2rem; columns:2; column-gap:2rem}
+  .toc li{margin:.22rem 0; break-inside:avoid}
+  .toc a{color:var(--fg); text-decoration:none; border-bottom:1px solid transparent}
+  .toc a:hover{border-bottom-color:var(--accent)}
+  .formula{font-family:var(--mono); background:var(--code); border:1px solid var(--rule); border-radius:8px; padding:.9rem 1.1rem; margin:0 0 1.2rem; overflow-x:auto; font-size:.87rem}
+  figure{margin:0 0 1.4rem}
+  figcaption{font-size:.82rem; color:var(--muted); margin-top:.5rem}
+  .bar{display:flex; align-items:center; gap:.6rem; font-family:var(--mono); font-size:.8rem; margin:.15rem 0}
+  .bar .lbl{width:5.2rem; text-align:right; color:var(--muted); flex:none}
+  .bar .fill{background:var(--accent); height:.85rem; border-radius:2px; flex:none}
+  .bar .n{color:var(--muted); flex:none}
+  footer{margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--rule); font-size:.85rem; color:var(--muted)}
+  .small{font-size:.85rem; color:var(--muted)}
+  hr{border:none; border-top:1px solid var(--rule); margin:2.5rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1>The Ranking System</h1>
+  <p class="sub">How Dock2MD orders compounds, what the ranking is built on, and what it does not yet claim.</p>
+  <p class="meta">Dock2MD · docs/RANKING_SYSTEM.html · 2026-08-18 · covers DD-049 → DD-182</p>
+</header>
+
+<p class="lede">Ranking is where a screen stops being a pile of poses and becomes an ordered list
+someone will act on. That makes it the part of the pipeline most able to mislead: a number
+appears, it is plausible, and nothing about it says which evidence it rests on. This document
+records how Dock2MD's ranking is built, what each part is grounded in, and — at least as
+important — where the evidence runs out.</p>
+
+<nav class="toc">
+  <ol>
+    <li><a href="#principle">The governing principle</a></li>
+    <li><a href="#pipeline">Where ranking sits</a></li>
+    <li><a href="#metrics">The metric vocabulary</a></li>
+    <li><a href="#strategies">Strategies and weights</a></li>
+    <li><a href="#eligibility">Eligibility versus ranking</a></li>
+    <li><a href="#geometry">The geometry layer</a></li>
+    <li><a href="#evidence">Measured evidence</a></li>
+    <li><a href="#status">Status of every interaction type</a></li>
+    <li><a href="#scope">Scope and limitations</a></li>
+    <li><a href="#distinct">What makes this distinctive</a></li>
+    <li><a href="#provenance">Provenance and reproducibility</a></li>
+    <li><a href="#open">Open questions</a></li>
+  </ol>
+</nav>
+
+<h2 id="principle">1. The governing principle</h2>
+
+<p><strong>Named metrics combined by a named strategy — never one opaque score.</strong>
+Every number that contributes to a Dock2MD ranking has a name the user chose, a weight the
+user set, and a defined meaning. There is no learned blend, no hidden term, and no composite
+whose provenance cannot be recovered from the run manifest.</p>
+
+<p>This is a deliberate trade. A single tuned score would almost certainly rank better on some
+benchmark. It would also be unexplainable to the medicinal chemist who has to decide whether
+to make the compound, and unfalsifiable to the reviewer who has to decide whether to believe
+the paper. Dock2MD optimises for the second audience.</p>
+
+<div class="callout">
+  <p><strong>The rule that follows from it:</strong> anything the ranking cannot justify, it does
+  not do. Several decisions recorded below are refusals — a metric that is not scored, a
+  parameter that is not fitted, a benchmark number that is not claimed — and each is a
+  consequence of this principle rather than an omission.</p>
+</div>
+
+<h2 id="pipeline">2. Where ranking sits</h2>
+
+<p>Ranking is the last stage of a chain, and it only ever sees what the earlier stages produced.
+Understanding the chain matters because most ranking failures are really failures further
+upstream.</p>
+
+<pre><code>ligand library ─▶ docking ─▶ pose selection ─▶ complex reconstruction
+                                                      │
+                                                      ▼
+                                            PLIP interaction analysis
+                                                      │
+                                                      ▼
+                              interactions.csv  ──▶  eligibility gate
+                                                      │
+                                                      ▼
+                                    metric computation ─▶ strategy ─▶ final_ranking.csv</code></pre>
+
+<p>Two properties of this chain are load-bearing:</p>
+
+<ul>
+  <li><strong>One pose per compound reaches ranking.</strong> The representative pose is chosen by
+  <code>primary_metric</code>, which must be score-based — an interaction-derived metric cannot
+  select a pose, because that would require running PLIP on every pose before knowing which
+  pose to analyse. This is a genuine ordering constraint, not a performance choice.</li>
+  <li><strong>Interaction metrics need <code>interactions.enabled: true</code>.</strong> A dock-only
+  run has no interaction data, and declaring an interaction-derived metric in that case is a
+  hard configuration error rather than a silently-zero column.</li>
+</ul>
+
+<p>Ranking is reachable from three entry points — <code>dock2md run</code> (live docking),
+<code>dock2md interactions</code> (docking output already on disk), and <code>dock2md rank</code>
+(re-rank a finished dataset). All three parse the same configuration through one shared
+function and drive the same ranking engine, so a ranking section means the same thing wherever
+it appears.</p>
+
+<h2 id="metrics">3. The metric vocabulary</h2>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Metric</th><th>What it measures</th><th>Needs</th></tr></thead>
+  <tbody>
+    <tr><td><code>docking_score</code></td><td>The engine's own affinity or fitness estimate</td><td>—</td></tr>
+    <tr><td><code>docking_score_per_heavy_atom</code></td><td>Ligand-efficiency-style normalisation</td><td>heavy-atom count</td></tr>
+    <tr><td><code>hydrogen_bonds</code></td><td>Count of hydrogen bonds the pose forms</td><td>interactions</td></tr>
+    <tr><td><code>important_residue_coverage</code></td><td>Weighted fraction of user-named residues engaged</td><td>a residue list</td></tr>
+    <tr><td><code>binding_site_coverage</code></td><td>Fraction of a declared pocket engaged</td><td>a residue list</td></tr>
+    <tr><td><code>interaction_similarity</code></td><td>Contact overlap with a known binder</td><td>a reference pose</td></tr>
+    <tr><td><code>essential_residue_satisfaction</code></td><td>Fraction of required contacts met</td><td><code>binding_requirements: penalize</code></td></tr>
+    <tr><td><code>cnn_score</code>, <code>cnn_affinity</code>, <code>minimized_affinity</code></td><td>GNINA's CNN and minimised terms</td><td>engine <code>gnina</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="small"><code>important_residue_coverage</code> is the public name of the internal
+<code>key_contact_satisfaction</code>, and <code>interaction_similarity</code> of
+<code>fingerprint_similarity</code>. These are aliases, not additional metrics. The internal
+names are what appear in the resolved configuration and run manifest.</p>
+
+<h3>Switching a metric off</h3>
+
+<p>A metric is <strong>on by being listed</strong>. Adding <code>enabled: false</code> keeps it
+configured but out of the ranking — its weight and its own residue list survive rather than
+being deleted:</p>
+
+<pre><code>metrics:
+  docking_score:
+    weight: 0.40
+  important_residue_coverage:
+    enabled: false          # ← the only line that changed
+    weight: 0.20
+    residues:
+      - A:GLU166</code></pre>
+
+<p>This matters more than it looks. Before DD-178, removing a metric meant deleting its
+configuration <em>and</em> recomputing every other weight by hand, because weights were required
+to sum to 1.0. A user with no known important residues could not simply switch that metric off.</p>
+
+<h2 id="strategies">4. Strategies and weights</h2>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Strategy</th><th>Behaviour</th><th>Enabled metrics</th></tr></thead>
+  <tbody>
+    <tr><td><code>single</code></td><td>Rank by one metric</td><td class="num">exactly 1</td></tr>
+    <tr><td><code>lexicographic</code></td><td>Strict priority order, later metrics break ties</td><td class="num">≥ 2</td></tr>
+    <tr><td><code>rank_sum</code></td><td>Sum of per-metric ranks, unweighted</td><td class="num">≥ 2</td></tr>
+    <tr><td><code>weighted_rank_sum</code></td><td>Weighted sum of per-metric ranks</td><td class="num">≥ 2</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Metrics are combined as <strong>ranks</strong>, not raw values. A docking score in kcal/mol and
+a coverage fraction in [0,1] cannot be added meaningfully; their ranks can. Missing values are
+excluded from that metric's rank pass rather than imputed, and a metric that is null for the
+entire eligible population is a hard error — an all-null column masquerading as a computed
+metric is exactly the silent failure this design exists to prevent.</p>
+
+<h3>Weights are relative</h3>
+
+<div class="formula">effective weight<sub>i</sub> = w<sub>i</sub> / Σ(w over ENABLED metrics)</div>
+
+<p>Only ratios matter, so <code>0.40 / 0.20</code> and <code>40 / 20</code> are the same
+configuration. Switching a metric off re-spreads its share proportionally over what remains,
+preserving the declared relative importance of the survivors. Any configuration that summed to
+1.0 normalises to itself, so this change moved no existing result.</p>
+
+<div class="callout warn">
+  <p><strong>A mismatch between strategy and enabled count is refused, never auto-corrected.</strong>
+  If disabling metrics leaves one, the run stops and names <code>strategy: single</code> as the
+  fix. Silently switching strategy would change what the run computes without saying so.</p>
+</div>
+
+<h2 id="eligibility">5. Eligibility versus ranking</h2>
+
+<p>Two distinct questions, kept separate on purpose:</p>
+
+<ul>
+  <li><strong>Is this pose admissible?</strong> — <code>binding_requirements</code> (a flat list) or
+  <code>complex_requirements</code> (AND/OR nesting). A compound failing the gate stays in
+  <code>final_ranking.csv</code> with no <code>final_rank</code>: visible, traceable, unranked.</li>
+  <li><strong>How good is this pose?</strong> — the metrics above.</li>
+</ul>
+
+<p>The <code>penalize</code> mode bridges them: instead of excluding a failing compound it lets
+<code>essential_residue_satisfaction</code> enter the ranking as an ordinary metric, so a
+partially-satisfying compound is ranked lower rather than removed. Which behaviour is right is a
+scientific choice, so it is the user's, not a default.</p>
+
+<h2 id="geometry">6. The geometry layer</h2>
+
+<p>Presence-based metrics answer "is the contact there?". The geometry layer adds "how well is it
+formed?" — a 2.8 Å hydrogen bond and a 4.0 Å one are both real, but only one is good.</p>
+
+<p><strong>It is off by default</strong>, and with it off every ranking is bit-identical to what it
+was before the layer existed.</p>
+
+<pre><code>important_residue_coverage:
+  enabled: false
+  weight: 0.20
+  residues: [A:GLU166]
+  geometry:
+    enabled: false        # ← the whole feature surface</code></pre>
+
+<h3>Four properties that hold for every geometric score</h3>
+
+<ol>
+  <li><strong>Bounded [0,1].</strong> These values multiply into metrics that must stay in range and
+  feed a weighted rank sum.</li>
+  <li><strong>Never 1/d.</strong> Closer is not better once an interaction has formed. A reciprocal
+  would rank a physically impossible 2.0 Å hydrogen bond above a textbook 2.8 Å one and give a
+  clash the highest score in the library.</li>
+  <li><strong>Zero slope at the optimum.</strong> Docking poses sit ~1.5–3.0 Å RMSD from crystal
+  geometry — the same magnitude as the width of the "good" ranges. A sharp scale would grade
+  docking error rather than chemistry.</li>
+  <li><strong>Detection is PLIP's job.</strong> An undetected interaction scores 0 by absence.
+  Dock2MD grades quality only inside the range PLIP already accepted, and never re-detects.</li>
+</ol>
+
+<h3>Two scoring paths</h3>
+
+<p><strong>Reference-anchored</strong> — used when a reference compound supplies an observed
+geometry for the same residue and interaction type. The candidate is graded on how closely it
+reproduces a <em>measurement</em> rather than a literature judgement:</p>
+
+<div class="formula">q = exp( −(d<sub>cand</sub> − d<sub>ref</sub>)² / 2σ² )</div>
+
+<p><strong>Literature range</strong> — the fallback, and the whole of
+<code>important_residue_coverage</code>'s normal use, since that metric has no reference:</p>
+
+<div class="formula">q = 1                                             d ≤ optimum
+q = 0.5 · (1 + cos( π·(d − opt) / (cut − opt) ))   optimum &lt; d ≤ cutoff
+q = 0                                             d &gt; cutoff</div>
+
+<h3>How quality enters the metrics</h3>
+
+<div class="formula">important_residue_coverage:  Σ( w<sub>i</sub> · satisfied<sub>i</sub> · q<sub>i</sub> ) / Σ( w<sub>i</sub> )
+interaction_similarity:      Σ<sub>f ∈ Q∩R</sub> q(f) / |Q ∪ R|</div>
+
+<p>Both reduce <em>exactly</em> to the presence-based forms when geometry is off, because
+<code>q ≡ 1</code>. Quality only ever scales a term that is already present, so "absent scores
+zero" needs no separate rule. <code>binding_site_coverage</code> is deliberately excluded — it
+measures how much of a pocket is engaged, a question about extent rather than quality.</p>
+
+<h2 id="evidence">7. Measured evidence</h2>
+
+<p>Everything below was measured by running PLIP over experimental co-crystal structures in the
+validation corpus — nine systems, all with deposited protein–ligand complexes. These are
+measurements, not literature quotations.</p>
+
+<h3>7.1 Hydrophobic contacts — a distance model was removed</h3>
+
+<p>PLIP defines a hydrophobic contact as <em>any pair of qualified carbon atoms within 4.0 Å, with
+no angle criterion</em>. The physical scale is therefore fixed by carbon: the van der Waals radius
+is 1.70 Å (Bondi 1964), so C···C contact is <strong>3.40 Å</strong>.</p>
+
+<figure>
+  <div class="bar"><span class="lbl">3.3–3.4</span><span class="fill" style="width:14px"></span><span class="n">2</span></div>
+  <div class="bar"><span class="lbl">3.4–3.5</span><span class="fill" style="width:35px"></span><span class="n">5</span></div>
+  <div class="bar"><span class="lbl">3.5–3.6</span><span class="fill" style="width:21px"></span><span class="n">3</span></div>
+  <div class="bar"><span class="lbl">3.6–3.7</span><span class="fill" style="width:126px"></span><span class="n">18</span></div>
+  <div class="bar"><span class="lbl">3.7–3.8</span><span class="fill" style="width:49px"></span><span class="n">7</span></div>
+  <div class="bar"><span class="lbl">3.8–3.9</span><span class="fill" style="width:84px"></span><span class="n">12</span></div>
+  <div class="bar"><span class="lbl">3.9–4.0</span><span class="fill" style="width:77px"></span><span class="n">11</span></div>
+  <figcaption>58 hydrophobic contacts, 8 experimental co-crystals. The distribution begins at van
+  der Waals contact and fills the window to PLIP's cutoff — what a contact criterion should look
+  like, with no preferred sub-region.</figcaption>
+</figure>
+
+<div class="callout bad">
+  <p><strong>The former model scored a clash as ideal.</strong> Its full-marks plateau was
+  <code>d ≤ 3.0 Å</code> — 0.4 Å <em>inside</em> van der Waals contact. Of the 58 observed
+  contacts, <strong>0</strong> fell inside that plateau, <strong>51</strong> scored below 0.5, and
+  <strong>none</strong> scored 1.0. Enabling geometry would have penalised almost every
+  experimentally observed hydrophobic contact.</p>
+</div>
+
+<p>Hydrophobic association is driven by buried surface area, not by a preferred pair separation
+(Kauzmann 1959; Chandler 2005), so no optimum exists to grade against. The ramp was removed and
+the type is now <strong>presence-only</strong>: detected ⇒ q = 1.0. A steric-clash check remains a
+legitimate idea, deliberately kept out of a score named "hydrophobic geometry".</p>
+
+<h3>7.2 Hydrogen bonds — the model was grading the wrong quantity</h3>
+
+<p>Every literature figure for a hydrogen bond — optimum 2.7–3.1 Å (Desiraju &amp; Steiner 1999;
+Jeffrey 1997), cutoff 4.1 Å (Hubbard &amp; Haider 2001) — is a <strong>donor···acceptor</strong>
+distance. What Dock2MD stored was PLIP's <strong>H···acceptor</strong> distance.</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>80 hydrogen bonds, 9 systems</th><th>H···A (before)</th><th>D···A (corrected)</th></tr></thead>
+  <tbody>
+    <tr><td>median distance</td><td class="num">2.32 Å</td><td class="num">3.11 Å</td></tr>
+    <tr><td>scored q = 1.0</td><td class="num">67 / 80 &nbsp;(84%)</td><td class="num">43 / 80 &nbsp;(54%)</td></tr>
+    <tr><td>scored q &lt; 0.5</td><td class="num">1 / 80</td><td class="num">20 / 80</td></tr>
+    <tr><td>beyond the 4.1 Å cutoff</td><td class="num">—</td><td class="num">0 / 80</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout warn">
+  <p><strong>The mismatch flattered the model, which is why it looked healthy.</strong> Grading
+  H···A distances against D···A thresholds scored 84% of bonds as geometrically perfect regardless
+  of quality. On the correct quantity the metric discriminates — and the parameters are vindicated
+  <em>as D···A figures</em>: the distribution centres at 2.8–3.2 Å, exactly the cited optimum.</p>
+</div>
+
+<p>PLIP already reported the donor–acceptor distance and Dock2MD already preserved it, so the fix
+introduced <strong>no conversion factor and no new measurement</strong>. Where that value is
+absent from an older dataset the interaction is left ungraded (q = 1.0) rather than falling back
+to the wrong quantity.</p>
+
+<h3>7.3 The remaining types</h3>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Type</th><th>Contacts</th><th>Systems</th><th>Observed</th><th>Finding</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>salt_bridge</code></td><td class="num">13</td><td class="num">5</td>
+      <td class="num">3.39–5.35 Å</td>
+      <td>Only 31% inside the 4.0 Å plateau — the optimum looks tight, but 13 contacts cannot say what it should be.</td>
+    </tr>
+    <tr>
+      <td><code>metal_complex</code></td><td class="num">8</td><td class="num">2</td>
+      <td class="num">1.98–2.90 Å</td>
+      <td><strong>Not one quantity.</strong> 3 Zn at 1.98–2.08 Å and 5 Ca at 2.55–2.90 Å, cleanly separated. A single optimum fits neither.</td>
+    </tr>
+    <tr>
+      <td><code>pi_cation</code></td><td class="num">3</td><td class="num">3</td>
+      <td class="num">3.72–5.43 Å</td>
+      <td>Too few to fit — and PLIP records an <em>offset</em> (1.18–1.59 Å) that centroid distance alone cannot express.</td>
+    </tr>
+    <tr>
+      <td><code>halogen_bond</code></td><td class="num">0</td><td class="num">0</td>
+      <td class="num">—</td>
+      <td>No halogenated ligand in the corpus. Also the most angle-dominated type, so distance-only is least defensible here.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>The metal result is the most instructive. Eight contacts sounds like a small sample; it is
+actually two chemistries. Zn–ligand coordination near 2.0 Å and Ca–O near 2.4–2.7 Å are both
+correct, and a single 2.4 Å optimum penalises Zn for being correctly short and Ca for being
+correctly long. The defensible model is <strong>per-element</strong> (Harding 2001 tabulates
+per metal) — a conclusion about the model's shape, not about sample size.</p>
+
+<h2 id="status">8. Status of every interaction type</h2>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Type</th><th>Treatment</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>hydrogen_bond</code></td><td>distance-graded on D···A</td><td><span class="pill good">checked</span> literature-supported; consistent with 80 measured contacts</td></tr>
+    <tr><td><code>salt_bridge</code></td><td>distance-graded</td><td><span class="pill warn">uncalibrated</span> literature-supported</td></tr>
+    <tr><td><code>hydrophobic</code></td><td><strong>presence-only</strong></td><td><span class="pill good">settled</span> no distance optimum exists to grade</td></tr>
+    <tr><td><code>metal_complex</code></td><td>distance-graded</td><td><span class="pill warn">uncalibrated</span> needs a per-element model</td></tr>
+    <tr><td><code>pi_cation</code></td><td>distance-graded</td><td><span class="pill warn">uncalibrated</span> distance alone questionable; offset available</td></tr>
+    <tr><td><code>halogen_bond</code></td><td>distance-graded</td><td><span class="pill bad">unevidenced</span> no corpus data; angle-dominated</td></tr>
+    <tr><td><code>pi_stacking</code></td><td>ungraded</td><td><span class="pill">not implemented</span> quality lives in offset and angular deviation</td></tr>
+    <tr><td><code>water_bridge</code></td><td>ungraded</td><td><span class="pill">not implemented</span> a two-distance, two-angle relay</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <p><strong>Three categories, not two.</strong> <em>Presence-only</em> (hydrophobic) is permanent —
+  a distance model would need new evidence that an optimum exists. <em>Not yet implemented</em>
+  (π-stacking, water bridge) have a real geometry nobody has built. Both score 1.0, and collapsing
+  them would lose a distinction that determines what future work is even worth doing.</p>
+</div>
+
+<h2 id="scope">9. Scope and limitations</h2>
+
+<p>The honest boundary of what this system currently supports.</p>
+
+<h4>No parameter has been formally calibrated</h4>
+<p>Every numeric constant is literature-derived. One type — hydrogen bond — has additionally been
+<em>checked against</em> 80 experimental contacts and found consistent. That is weaker than
+calibration and stronger than assumption, and the difference is worth stating precisely because
+it is what a reviewer will probe. σ, the kernel shape and the per-type optima remain
+module-private and are exposed by no configuration key, specifically so they cannot be tuned
+before there is evidence to tune them against.</p>
+
+<h4>No enrichment benchmark has been run</h4>
+<p>The DEKOIS 2.0 pilot specified in the benchmark plan has not been executed — the dataset has
+not yet been acquired. <strong>No claim that geometry improves ranking is currently supported.</strong>
+Until that runs, geometry stays off by default.</p>
+
+<h4>The corpus cannot calibrate four of six graded types</h4>
+<p>Halogen bonds are absent entirely; π-cation has three contacts; metal has two elements from two
+structures; salt bridge has thirteen contacts. Extending the corpus to fix this was explicitly
+rejected — selecting data to improve calibration statistics is how benchmarks stop meaning
+anything.</p>
+
+<h4>Curated ground truth is sparse and recall-only</h4>
+<p>The corpus's <code>known_interactions</code> field holds externally attested reference contacts —
+9 entries across 5 of 14 systems, against 8–43 PLIP interactions per structure. It can answer
+"did we reproduce the contacts a paper reported?" and <strong>cannot</strong> answer "is every
+contact we found real?". PLIP finding 43 contacts where the corpus lists 1 is not 42 false
+positives.</p>
+
+<p>All nine entries are now externally attested. Two of them were not until 2026-08-18: VAL-010
+carried a pair of contacts measured by Dock2MD's own earlier MD run, quarantined under a separate
+<code>md_v1_own_run</code> source value on the principle that asserting output against itself is
+not evidence. They were replaced with PDBe's computed interaction annotation over the deposited
+4EY7 coordinates — an external party, over deposited data.</p>
+
+<p><strong>The replacement corrected one of them, which is worth more than the rule it was meant
+to illustrate.</strong> The independent annotation confirms PHE295 as a hydrogen bond, but reports
+TYR337 as a cation-π contact and specifically <em>not</em> as a hydrogen bond. The quarantined
+entry had the residue right, the interaction type wrong, and recorded it at an occupancy of
+1.0000. The prohibition on self-citation had been argued from provenance hygiene alone; it turns
+out the quarantined entry was also simply <em>wrong</em>, and no amount of re-reading our own
+trajectory could have revealed that. A self-citation does not merely fail to add evidence — it can
+preserve an error indefinitely behind a confident-looking number.</p>
+
+<h4>Poses are used as supplied</h4>
+<p>A reference pose is analysed in the coordinate frame it arrives in; Dock2MD does not superpose.
+A ligand lifted from a different structure must already be aligned to the receptor.</p>
+
+<h4>Ranking inherits everything upstream</h4>
+<p>Wrong protonation, a missing cofactor, a receptor whose history is unknown — all of these
+change which interactions exist, and ranking will faithfully order poses on that altered basis.
+The ranking layer cannot detect an upstream error and does not try to.</p>
+
+<h2 id="distinct">10. What makes this distinctive</h2>
+
+<p>Several of these are ordinary in isolation. The combination is not.</p>
+
+<h4>Interaction-type-aware, not one universal rule</h4>
+<p>A hydrogen bond, a salt bridge and a hydrophobic contact measure different quantities between
+different objects over different ranges, and differ in whether direction means anything. Applying
+one distance rule to all of them is invalid by construction. The evidence in §7 is what that
+principle looks like when taken seriously: it produced one removal, one correction, and four
+refusals to fit.</p>
+
+<h4>"Geometry-aware" does not mean "distance-scored"</h4>
+<p>Whether a distance signal is scientifically meaningful is a per-type question the evidence
+answers. For hydrophobic contacts the answer is no, and the correct implementation is to score
+presence and stop. No interaction type is owed a distance score merely for appearing in a list.</p>
+
+<h4>Every ranking is explainable to a chemist</h4>
+<p>The output names which metrics ran, their effective weights, which contacts each compound
+satisfied, and why an excluded compound was excluded. "Ranked third" decomposes into statements
+about chemistry rather than a scalar.</p>
+
+<h4>Reference geometry from the same pipeline as the candidates</h4>
+<p>When a reference pose is supplied it is reconstructed against the workflow's own receptor and
+analysed by the same PLIP path every candidate takes. This is the reason the interface accepts a
+pose rather than a precomputed interaction table: only running our own pipeline guarantees both
+sides of a comparison mean the same thing.</p>
+
+<h4>Refusals are first-class</h4>
+<p>A metric declared without its data, a strategy that does not fit the enabled count, a reference
+that produced no interactions, a GNINA term under a non-GNINA engine — each is a hard error
+naming the fix. The alternative in every case is a plausible number with no meaning.</p>
+
+<h2 id="provenance">11. Provenance and reproducibility</h2>
+
+<ul>
+  <li><strong>Effective weights are recorded.</strong> The run manifest stores the normalised
+  weights actually used, not the ratios typed into the YAML.</li>
+  <li><strong>Geometry survives resume.</strong> Per-interaction geometry is persisted in the
+  checkpoint. It is a ranking input once geometry is on, so a resumed run that lost it would rank
+  differently from an uninterrupted one — silently, and only for the restored compounds.</li>
+  <li><strong>Fingerprint comparisons are guarded.</strong> Chemistry basis and feature policy must
+  match before two fingerprints are compared.</li>
+  <li><strong>One vocabulary.</strong> Interaction type names are bound by test to a single
+  canonical set shared by the package and the validation corpus, so the two cannot drift into
+  spellings that silently fail to match.</li>
+  <li><strong>Shipped templates run as shipped.</strong> Target-specific metrics ship switched off
+  with their placeholder residues intact; switching one on without editing them refuses at load.</li>
+</ul>
+
+<h2 id="open">12. Open questions</h2>
+
+<ol>
+  <li><strong>Does geometry improve ranking?</strong> Unanswered. Requires the DEKOIS pilot, with
+  parameters frozen and no tuning against the result.</li>
+  <li><strong>Per-element metal coordination.</strong> The model shape is known; the reference table
+  is not built.</li>
+  <li><strong>Offset-aware π-cation and π-stacking.</strong> PLIP already measures the offset; no
+  scoring model uses it.</li>
+  <li><strong>Angle scoring.</strong> Available for hydrogen bonds and recorded for several types,
+  but opt-in and uncalibrated. Halogen bonds cannot be modelled honestly without it.</li>
+  <li><strong>A configurable interaction profile.</strong> A reference pose is one molecule's actual
+  contacts, and a standard drug does not necessarily make every contact a user considers
+  desirable. A user-editable profile would express the wanted pattern instead — raising the
+  question of what similarity means when the reference is a wish rather than a measurement.</li>
+  <li><strong>Halogen-bond evidence.</strong> Needs a corpus system with a halogenated ligand,
+  admitted for its own scientific reasons rather than to complete a table.</li>
+</ol>
+
+<hr>
+
+<div class="card">
+  <h3 style="margin-top:0">Where the authoritative records live</h3>
+  <p class="small" style="margin-bottom:0">
+  This document is a synthesis and will drift. The sources of truth are
+  <code>docs/DESIGN_DECISIONS.md</code> (DD-049/050/051 ranking foundations; DD-074 metric
+  vocabulary; DD-178 metric switches and relative weights; DD-179 geometry design and evidence;
+  DD-180 the element-column fix that made re-analysis possible; DD-181 corpus vocabulary;
+  DD-182 per-type geometry treatment), <code>validation/corpus.yaml</code> for the corpus itself,
+  and the shipped templates for the configuration surface. Where this document and those
+  disagree, they win.</p>
+</div>
+
+<footer>
+  Dock2MD — ranking system note · generated 2026-08-18 · geometry scoring is <strong>off by
+  default</strong> and no enrichment claim is currently supported.
+</footer>
+
+</div>
+</body>
+</html>

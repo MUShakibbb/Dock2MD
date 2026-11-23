@@ -1,0 +1,17 @@
+# wwPDB Chemical Component Dictionary (CCD) Offline Oracle Snapshot
+# Gate 1 (OPEN-2) verification manifest for Validation F (DD-213)
+# Schema: validation/data/ccd/ccd_snapshot.yaml
+
+snapshot:
+  name: "wwPDB Chemical Component Dictionary"
+  file_name: "components.cif.gz"
+  source_url: "https://files.wwpdb.org/pub/pdb/data/monomers/components.cif.gz"
+  retrieved_date: "2026-09-05"
+  upstream_last_modified: "2026-08-29T11:43:19Z"
+  upstream_etag: '"f57130281830f76fc1724af7408218f9-15"'
+  local_storage_path: "/mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/components.cif.gz"
+  size_bytes: 118696509
+  sha256: "f00208bb29f7620cfcd710e35f5022f93863b8ae66ba112f27665e837e877df3"
+  component_count: 51106
+  integrity_check: "gzip -t passed (exit code 0)"
+  status: "VERIFIED_ON_DISK"

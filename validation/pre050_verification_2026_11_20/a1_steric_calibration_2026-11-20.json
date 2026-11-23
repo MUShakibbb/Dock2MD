@@ -1,0 +1,627 @@
+{
+  "c2_control": {
+    "n": 26,
+    "min_vdw_ratio": {
+      "id": "1V4S_MRK",
+      "lig": "LIG N23",
+      "lig_el": "N",
+      "prot": "TYR A 215 OH",
+      "prot_el": "O",
+      "dist": 2.4537,
+      "vdw_sum": 3.15,
+      "vdw_ratio": 0.779,
+      "cov_ratio": 1.791
+    },
+    "lowest_5": [
+      {
+        "id": "1V4S_MRK",
+        "lig": "LIG N23",
+        "lig_el": "N",
+        "prot": "TYR A 215 OH",
+        "prot_el": "O",
+        "dist": 2.4537,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.779,
+        "cov_ratio": 1.791
+      },
+      {
+        "id": "1K3U_IAD",
+        "lig": "LIG O11",
+        "lig_el": "O",
+        "prot": "TYR A 175 OH",
+        "prot_el": "O",
+        "dist": 2.4615,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.794,
+        "cov_ratio": 1.8648
+      },
+      {
+        "id": "1VCJ_IBA",
+        "lig": "LIG O9",
+        "lig_el": "O",
+        "prot": "ARG A 116 NH1",
+        "prot_el": "N",
+        "dist": 2.5272,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8023,
+        "cov_ratio": 1.8447
+      },
+      {
+        "id": "1LPZ_CMB",
+        "lig": "LIG N32",
+        "lig_el": "N",
+        "prot": "ASP B 189 OD2",
+        "prot_el": "O",
+        "dist": 2.5662,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8147,
+        "cov_ratio": 1.8732
+      },
+      {
+        "id": "1R58_AO5",
+        "lig": "LIG N13",
+        "lig_el": "N",
+        "prot": "HIS A 231 NE2",
+        "prot_el": "N",
+        "dist": 2.6442,
+        "vdw_sum": 3.2,
+        "vdw_ratio": 0.8263,
+        "cov_ratio": 1.8621
+      }
+    ]
+  },
+  "c2_x1": {
+    "n": 26,
+    "max_vdw_ratio": {
+      "id": "1KZK_JE2",
+      "lig": "LIG O13",
+      "lig_el": "O",
+      "prot": "ASP B 25 OD2",
+      "prot_el": "O",
+      "dist": 2.1926,
+      "vdw_sum": 3.1,
+      "vdw_ratio": 0.7073,
+      "cov_ratio": 1.6611
+    },
+    "highest_5": [
+      {
+        "id": "1KZK_JE2",
+        "lig": "LIG O13",
+        "lig_el": "O",
+        "prot": "ASP B 25 OD2",
+        "prot_el": "O",
+        "dist": 2.1926,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7073,
+        "cov_ratio": 1.6611
+      },
+      {
+        "id": "1SG0_STL",
+        "lig": "LIG O17",
+        "lig_el": "O",
+        "prot": "GLY B 174 O",
+        "prot_el": "O",
+        "dist": 2.0006,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.6454,
+        "cov_ratio": 1.5156
+      },
+      {
+        "id": "1R55_097",
+        "lig": "LIG O5",
+        "lig_el": "O",
+        "prot": "GLU A 346 OE1",
+        "prot_el": "O",
+        "dist": 2.0002,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.6452,
+        "cov_ratio": 1.5153
+      },
+      {
+        "id": "1X8X_TYR",
+        "lig": "LIG O12",
+        "lig_el": "O",
+        "prot": "ASP A 182 OD1",
+        "prot_el": "O",
+        "dist": 2.0001,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.6452,
+        "cov_ratio": 1.5153
+      },
+      {
+        "id": "1M2Z_DEX",
+        "lig": "LIG O26",
+        "lig_el": "O",
+        "prot": "GLN A 642 OE1",
+        "prot_el": "O",
+        "dist": 1.9999,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.6451,
+        "cov_ratio": 1.515
+      }
+    ],
+    "lowest_3": [
+      {
+        "id": "1R58_AO5",
+        "lig": "LIG N13",
+        "lig_el": "N",
+        "prot": "HIS A 231 NE2",
+        "prot_el": "N",
+        "dist": 1.9996,
+        "vdw_sum": 3.2,
+        "vdw_ratio": 0.6249,
+        "cov_ratio": 1.4082
+      },
+      {
+        "id": "1P2Y_NCT",
+        "lig": "LIG C5",
+        "lig_el": "C",
+        "prot": "LEU A 244 O",
+        "prot_el": "O",
+        "dist": 2.0002,
+        "vdw_sum": 3.25,
+        "vdw_ratio": 0.6154,
+        "cov_ratio": 1.4086
+      },
+      {
+        "id": "1G9V_RQ3",
+        "lig": "LIG C22",
+        "lig_el": "C",
+        "prot": "ASN B 308 ND2",
+        "prot_el": "N",
+        "dist": 2.0001,
+        "vdw_sum": 3.3,
+        "vdw_ratio": 0.6061,
+        "cov_ratio": 1.3606
+      }
+    ]
+  },
+  "astex_85": {
+    "n": 85,
+    "lowest_10": [
+      {
+        "id": "1V4S_MRK",
+        "lig": "N23",
+        "lig_el": "N",
+        "prot": "TYR A 215 OH",
+        "prot_el": "O",
+        "dist": 2.4537,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.779,
+        "cov_ratio": 1.791
+      },
+      {
+        "id": "1R1H_BIR",
+        "lig": "O6",
+        "lig_el": "O",
+        "prot": "GLU A 584 OE1",
+        "prot_el": "O",
+        "dist": 2.4192,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7804,
+        "cov_ratio": 1.8327
+      },
+      {
+        "id": "1HWW_SWA",
+        "lig": "O10",
+        "lig_el": "O",
+        "prot": "ASP A 92 OD2",
+        "prot_el": "O",
+        "dist": 2.4262,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7827,
+        "cov_ratio": 1.8381
+      },
+      {
+        "id": "1K3U_IAD",
+        "lig": "O11",
+        "lig_el": "O",
+        "prot": "TYR A 175 OH",
+        "prot_el": "O",
+        "dist": 2.4615,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.794,
+        "cov_ratio": 1.8648
+      },
+      {
+        "id": "1YQY_915",
+        "lig": "O14",
+        "lig_el": "O",
+        "prot": "GLU A 687 OE2",
+        "prot_el": "O",
+        "dist": 2.463,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7945,
+        "cov_ratio": 1.8659
+      },
+      {
+        "id": "1YV3_BIT",
+        "lig": "O13",
+        "lig_el": "O",
+        "prot": "LEU A 262 O",
+        "prot_el": "O",
+        "dist": 2.4759,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7987,
+        "cov_ratio": 1.8757
+      },
+      {
+        "id": "1P62_GEO",
+        "lig": "O1",
+        "lig_el": "O",
+        "prot": "GLU B 53 OE2",
+        "prot_el": "O",
+        "dist": 2.4784,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7995,
+        "cov_ratio": 1.8775
+      },
+      {
+        "id": "1VCJ_IBA",
+        "lig": "O9",
+        "lig_el": "O",
+        "prot": "ARG A 116 NH1",
+        "prot_el": "N",
+        "dist": 2.5272,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8023,
+        "cov_ratio": 1.8447
+      },
+      {
+        "id": "1MMV_3AR",
+        "lig": "O4",
+        "lig_el": "O",
+        "prot": "ASP B 597 OD2",
+        "prot_el": "O",
+        "dist": 2.4966,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8054,
+        "cov_ratio": 1.8914
+      },
+      {
+        "id": "1Y6B_AAX",
+        "lig": "N31",
+        "lig_el": "N",
+        "prot": "GLU A 883 OE2",
+        "prot_el": "O",
+        "dist": 2.5429,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8073,
+        "cov_ratio": 1.8561
+      }
+    ]
+  },
+  "handover_505": {
+    "n": 505,
+    "lowest_15": [
+      {
+        "arm": "P1",
+        "id": "1XOZ_CIA",
+        "pose": "lig_8",
+        "lig": "O17",
+        "lig_el": "O",
+        "prot": "LEU A 725 CD1",
+        "prot_el": "C",
+        "dist": 2.1864,
+        "vdw_sum": 3.25,
+        "vdw_ratio": 0.6727,
+        "cov_ratio": 1.5397
+      },
+      {
+        "arm": "P2",
+        "id": "1T46_STI",
+        "pose": "lig_4",
+        "lig": "C27",
+        "lig_el": "C",
+        "prot": "GLU A 640 OE1",
+        "prot_el": "O",
+        "dist": 2.3687,
+        "vdw_sum": 3.25,
+        "vdw_ratio": 0.7288,
+        "cov_ratio": 1.6681
+      },
+      {
+        "arm": "P2",
+        "id": "1T46_STI",
+        "pose": "lig_5",
+        "lig": "C37",
+        "lig_el": "C",
+        "prot": "VAL A 603 CG1",
+        "prot_el": "C",
+        "dist": 2.6223,
+        "vdw_sum": 3.4,
+        "vdw_ratio": 0.7713,
+        "cov_ratio": 1.7252
+      },
+      {
+        "arm": "P1",
+        "id": "1Z95_198",
+        "pose": "lig_1",
+        "lig": "O13",
+        "lig_el": "O",
+        "prot": "ASN A 705 OD1",
+        "prot_el": "O",
+        "dist": 2.4151,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7791,
+        "cov_ratio": 1.8296
+      },
+      {
+        "arm": "P2",
+        "id": "1T40_ID5",
+        "pose": "lig_5",
+        "lig": "F7",
+        "lig_el": "F",
+        "prot": "THR A 113 OG1",
+        "prot_el": "O",
+        "dist": 2.3842,
+        "vdw_sum": 3.05,
+        "vdw_ratio": 0.7817,
+        "cov_ratio": 1.9384
+      },
+      {
+        "arm": "P2",
+        "id": "1T46_STI",
+        "pose": "lig_7",
+        "lig": "C37",
+        "lig_el": "C",
+        "prot": "VAL A 654 CG1",
+        "prot_el": "C",
+        "dist": 2.6577,
+        "vdw_sum": 3.4,
+        "vdw_ratio": 0.7817,
+        "cov_ratio": 1.7485
+      },
+      {
+        "arm": "P1",
+        "id": "1Z95_198",
+        "pose": "lig_2",
+        "lig": "O13",
+        "lig_el": "O",
+        "prot": "ASN A 705 OD1",
+        "prot_el": "O",
+        "dist": 2.425,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7823,
+        "cov_ratio": 1.8371
+      },
+      {
+        "arm": "P2",
+        "id": "1HQ2_PH2",
+        "pose": "lig_5",
+        "lig": "O10",
+        "lig_el": "O",
+        "prot": "LEU A 45 O",
+        "prot_el": "O",
+        "dist": 2.4299,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7838,
+        "cov_ratio": 1.8408
+      },
+      {
+        "arm": "P2",
+        "id": "1Z95_198",
+        "pose": "lig_1",
+        "lig": "O13",
+        "lig_el": "O",
+        "prot": "ASN A 705 OD1",
+        "prot_el": "O",
+        "dist": 2.4359,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.7858,
+        "cov_ratio": 1.8454
+      },
+      {
+        "arm": "P1",
+        "id": "1S19_MC9",
+        "pose": "lig_7",
+        "lig": "C11",
+        "lig_el": "C",
+        "prot": "LEU A 233 CD2",
+        "prot_el": "C",
+        "dist": 2.7281,
+        "vdw_sum": 3.4,
+        "vdw_ratio": 0.8024,
+        "cov_ratio": 1.7948
+      },
+      {
+        "arm": "P2",
+        "id": "1Q1G_MTI",
+        "pose": "lig_4",
+        "lig": "O7",
+        "lig_el": "O",
+        "prot": "ASP F 206 OD1",
+        "prot_el": "O",
+        "dist": 2.4962,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8052,
+        "cov_ratio": 1.891
+      },
+      {
+        "arm": "P1",
+        "id": "1OPK_P16",
+        "pose": "lig_4",
+        "lig": "O16",
+        "lig_el": "O",
+        "prot": "THR A 334 OG1",
+        "prot_el": "O",
+        "dist": 2.5007,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8067,
+        "cov_ratio": 1.8945
+      },
+      {
+        "arm": "P1",
+        "id": "1HQ2_PH2",
+        "pose": "lig_3",
+        "lig": "N7",
+        "lig_el": "N",
+        "prot": "LEU A 45 O",
+        "prot_el": "O",
+        "dist": 2.5421,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.807,
+        "cov_ratio": 1.8555
+      },
+      {
+        "arm": "P2",
+        "id": "1XOZ_CIA",
+        "pose": "lig_9",
+        "lig": "C10",
+        "lig_el": "C",
+        "prot": "LEU A 725 CD1",
+        "prot_el": "C",
+        "dist": 2.7449,
+        "vdw_sum": 3.4,
+        "vdw_ratio": 0.8073,
+        "cov_ratio": 1.8059
+      },
+      {
+        "arm": "P2",
+        "id": "1HQ2_PH2",
+        "pose": "lig_3",
+        "lig": "N7",
+        "lig_el": "N",
+        "prot": "LEU A 45 O",
+        "prot_el": "O",
+        "dist": 2.5515,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.81,
+        "cov_ratio": 1.8624
+      }
+    ],
+    "counts_below_threshold": {
+      "0.66": 0,
+      "0.68": 1,
+      "0.7": 1,
+      "0.72": 1,
+      "0.74": 2,
+      "0.75": 2
+    }
+  },
+  "corpus_val": {
+    "n": 10,
+    "all": [
+      {
+        "id": "VAL-004",
+        "resn": "FOL",
+        "lig": "FOL O2",
+        "lig_el": "O",
+        "prot": "ARG A 57 NH2",
+        "prot_el": "N",
+        "dist": 2.6188,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8314,
+        "cov_ratio": 1.9116
+      },
+      {
+        "id": "VAL-002",
+        "resn": "JZ4",
+        "lig": "JZ4 OAB",
+        "lig_el": "O",
+        "prot": "GLN A 102 OE1",
+        "prot_el": "O",
+        "dist": 2.6414,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8521,
+        "cov_ratio": 2.001
+      },
+      {
+        "id": "VAL-006",
+        "resn": "RIT",
+        "lig": "RIT O41",
+        "lig_el": "O",
+        "prot": "ASP B 25 OD1",
+        "prot_el": "O",
+        "dist": 2.6522,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8556,
+        "cov_ratio": 2.0093
+      },
+      {
+        "id": "VAL-011",
+        "resn": "FSN",
+        "lig": "FSN N1",
+        "lig_el": "N",
+        "prot": "ASP H 189 OD2",
+        "prot_el": "O",
+        "dist": 2.778,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8819,
+        "cov_ratio": 2.0277
+      },
+      {
+        "id": "VAL-012",
+        "resn": "RAP",
+        "lig": "RAP O6",
+        "lig_el": "O",
+        "prot": "ASP A 37 OD2",
+        "prot_el": "O",
+        "dist": 2.7418,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.8844,
+        "cov_ratio": 2.0771
+      },
+      {
+        "id": "VAL-005",
+        "resn": "ETS",
+        "lig": "ETS N13",
+        "lig_el": "N",
+        "prot": "THR A 199 OG1",
+        "prot_el": "O",
+        "dist": 2.8061,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.8908,
+        "cov_ratio": 2.0482
+      },
+      {
+        "id": "VAL-015",
+        "resn": "JZ4",
+        "lig": "JZ4 OAB",
+        "lig_el": "O",
+        "prot": "GLN A 102 OE1",
+        "prot_el": "O",
+        "dist": 2.7953,
+        "vdw_sum": 3.1,
+        "vdw_ratio": 0.9017,
+        "cov_ratio": 2.1176
+      },
+      {
+        "id": "VAL-013",
+        "resn": "STR",
+        "lig": "STR O20",
+        "lig_el": "O",
+        "prot": "HIS A 222 NE2",
+        "prot_el": "N",
+        "dist": 2.906,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.9225,
+        "cov_ratio": 2.1212
+      },
+      {
+        "id": "VAL-003",
+        "resn": "LIG",
+        "lig": "LIG O36",
+        "lig_el": "O",
+        "prot": "MET A 290 SD",
+        "prot_el": "S",
+        "dist": 3.0953,
+        "vdw_sum": 3.35,
+        "vdw_ratio": 0.924,
+        "cov_ratio": 1.8101
+      },
+      {
+        "id": "VAL-010",
+        "resn": "E20",
+        "lig": "E20 O24",
+        "lig_el": "O",
+        "prot": "PHE A 295 N",
+        "prot_el": "N",
+        "dist": 2.9359,
+        "vdw_sum": 3.15,
+        "vdw_ratio": 0.932,
+        "cov_ratio": 2.143
+      }
+    ]
+  }
+}

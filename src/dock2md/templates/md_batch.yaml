@@ -1,0 +1,187 @@
+# Dock2MD MD batch -- run more than one molecular dynamics simulation from
+# one file.
+#
+#   dock2md md run   runs ONE simulation, described by an MD setup file
+#                     (e.g. md_standard.yaml) -- protein, ligand, force
+#                     field, temperature, simulation length, etc.
+#   dock2md md batch runs SEVERAL simulations, one after another, and
+#                     tells Dock2MD which ones, in what order, and what to
+#                     do if one of them fails.
+#
+# This file never describes simulation science itself (no force field, no
+# temperature, no timestep) -- that all stays in your MD setup file(s).
+# This file only decides WHICH simulations to run.
+#
+#   dock2md md batch md_batch.yaml
+#
+# Every list entry below (a ligand, a run, a simulation) may carry its own
+# `enabled: true/false` to skip it without deleting it -- see NOTE [4].
+
+# =====================================================================
+# WHAT ARE YOU TRYING TO RUN?  -- pick exactly ONE option below
+# (enabled: true). Leave every other option's enabled: false.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# OPTION 1 -- Same protein, multiple ligands, same MD setup.
+#
+# Use this to run the SAME simulation protocol (temperature, force field,
+# simulation length, analyses, ...) against several different ligands
+# docked into the same protein.
+# ---------------------------------------------------------------------
+multiple_ligands:
+  enabled: true
+
+  # A complete MD setup file (copy one of Dock2MD's templates --
+  # md_standard.yaml, md_charmm.yaml, ... -- and fill in your real
+  # protocol once). Temperature, force field, simulation length and
+  # analyses all live there; none of it is repeated below.
+  md_setup: md_standard.yaml
+
+  # One entry per ligand. Add as many as you need by copying a block
+  # below and editing its values -- 1, 2, 10, 50 ligands all work the
+  # same way.
+  #
+  # Pick exactly ONE shape below and use it for every ENABLED ligand --
+  # do not mix shapes in one list. All three shapes below are shown so
+  # you can see which one matches the files you actually have; the
+  # ligand entries you don't use should stay `enabled: false` or be
+  # deleted. All three assume the SAME protein for every ligand -- that
+  # is on you to ensure, since Shape 1/Shape 2 bundle protein+ligand
+  # into one file/directory with no separate field Dock2MD can check;
+  # only Shape 3's `protein:` field lets Dock2MD CONFIRM it, which is
+  # why RMSF comparison in combined_results only appears for Shape 3 --
+  # see NOTE [5].
+  ligands:
+    # Shape 1 -- a prepared complex: protein + this ligand, already
+    # combined in one file, plus the ligand's reference chemistry.
+    - name: JZ4
+      enabled: true
+      prepared_complex: complex_JZ4.pdb  # protein + this ligand's pose, one file
+      reference_ligand: JZ4.sdf          # this ligand's real chemistry (bond orders, stereochemistry)
+      ligand_name: null                  # null auto-detects; write a name (e.g. JZ4) to force one
+
+    - name: LIG2
+      enabled: true
+      prepared_complex: complex_LIG2.pdb
+      reference_ligand: LIG2.sdf
+      ligand_name: null
+
+    # Add a third ligand the same way:
+    # - name: LIG3
+    #   enabled: true
+    #   prepared_complex: complex_LIG3.pdb
+    #   reference_ligand: LIG3.sdf
+    #   ligand_name: null
+
+    # Shape 2 -- a CHARMM-GUI output directory: one directory per
+    # ligand, nothing else to supply. Use this instead of Shape 1 when
+    # your md_setup is md_charmm.yaml.
+    - name: JZ4_charmm
+      enabled: false
+      charmm_gui_output: charmm-gui-JZ4/
+      ligand_name: null
+
+    # Shape 3 -- protein and this ligand's docked pose as SEPARATE
+    # files, plus the ligand's reference chemistry.
+    - name: JZ4_separate
+      enabled: false
+      protein: receptor.pdb
+      docked_ligand: pose_JZ4.pdb
+      reference_ligand: JZ4.sdf
+      ligand_name: null
+
+# ---------------------------------------------------------------------
+# OPTION 2 -- Multiple, already-complete simulations.
+#
+# Use this to run several DIFFERENT, already-working `dock2md md run`
+# setup files back to back (different proteins, different force fields,
+# whatever you already have) -- nothing is shared between them.
+# ---------------------------------------------------------------------
+multiple_simulations:
+  enabled: false
+  simulations:
+    - name: protein_A
+      enabled: true
+      md_setup: protein_A.yaml
+    - name: protein_B
+      enabled: true
+      md_setup: protein_B.yaml
+
+# =====================================================================
+# ADVANCED -- most users can skip this. Use it only if you specifically
+# want to vary a numeric setting (e.g. random seed, simulation length)
+# across runs, or hand-write different settings for each run yourself.
+# =====================================================================
+
+# Same protein and ligand, but vary ONE setting (e.g. random seed) across
+# several repeat runs.
+parameter_sweep:
+  enabled: false
+  md_setup: md_standard.yaml
+  runs:
+    - name: seed_1
+      enabled: true
+      protocol: {seed: 1}
+    - name: seed_2
+      enabled: true
+      protocol: {seed: 2}
+
+# Hand-written, per-run settings on top of a shared md_setup -- for cases
+# the two options above don't cover.
+custom_per_run_settings:
+  enabled: false
+  md_setup: md_standard.yaml
+  runs:
+    - name: run1
+      enabled: true
+      settings: {protocol: {seed: 1}}
+    - name: run2
+      enabled: true
+      settings: {protocol: {seed: 2}, execution: {nt: 4}}
+
+# =====================================================================
+# EXECUTION
+# =====================================================================
+on_failure: stop        # stop = if one simulation fails, stop the whole batch (safe default)
+                         # continue = record the failure and keep running the rest
+resume: false             # re-running this file skips simulations that already finished
+# workspace_root: /abs/path/to/results   # default: put results next to this file, in batch_output/
+
+# =====================================================================
+# COMBINED RESULTS  (Option 1 only) -- on by default
+# =====================================================================
+combined_results:
+  enabled: true          # writes combined/ -- one publication-style comparison
+                          # figure (all ligands on one axis) + matching long-form
+                          # CSV per result type: RMSD, Radius of Gyration, SASA vs
+                          # time; RMSF vs residue only when every ligand shares the
+                          # same protein -- [5]. Never changes each ligand's own
+                          # individual results.
+  figure: [tiff, svg]     # which figure file(s) to write -- any of tiff | svg |
+                          # png. tiff is 300 DPI, journal-ready; svg is the vector
+                          # version for manuscript/poster editing.
+
+# =====================================================================
+# NOTES
+# =====================================================================
+# [1] Every simulation gets its own folder (item_01/, item_02/, ...) so
+#     runs never overwrite each other. Numbering only counts ENABLED
+#     entries -- a disabled one does not take up a number.
+# [2] If a ligand's files repeat a value already in md_setup (e.g. the
+#     same ligand_name), nothing changes. If they differ, the ligand's
+#     own value here always wins for that ligand's run.
+# [3] `name` above is just a label for you and for the results files --
+#     it is never treated as part of the simulation's own scientific
+#     settings.
+# [4] `enabled: false` on any ligand/run/simulation entry skips it
+#     without deleting it -- exactly like `enabled: false` on the four
+#     options above, just one level down.
+# [5] RMSD/Rg/SASA compare fine even across different proteins (each is a
+#     trajectory vs its OWN starting structure). RMSF needs matching
+#     residue numbering, so it is only combined when Dock2MD can CONFIRM
+#     every ligand used the SAME protein file (Shape 3's `protein:` field)
+#     -- with Shape 1/Shape 2 (protein bundled into the complex/CHARMM-GUI
+#     directory) that can't be confirmed, so RMSF is skipped rather than
+#     risk a misleading plot. Selecting `multiple_ligands` alone is never
+#     treated as proof the receptor is the same.

@@ -1,0 +1,2779 @@
+{
+  "study": "T4 arm B: geometry-gated build on the 138 registry cases",
+  "tree_sha": "8d1a9c935e4d298d813627a7e30dde8797ea983a",
+  "src_dirty": false,
+  "dock2md_file": "/home/mushakibbb/Gromacs/claude/.claude/worktrees/open-items-ev-docstring/src/dock2md/__init__.py",
+  "dock2md_version": "0.5.0",
+  "python": "3.12.13",
+  "manifest_sha256": "2a8e0b9aa47a40cad00f958638eae34e2dc6fab321c7404e24a0becd0ec2521d",
+  "script_sha256": "b85c86b75f705d141a8739f39ede35763636e0d1db36a1a575127e14cd363640",
+  "n_entries": 138,
+  "n_results": 138,
+  "worker_errors": [],
+  "summary": {
+    "completed": 117,
+    "refused_typed": 21
+  },
+  "results": [
+    {
+      "system": "7FC7_COA",
+      "pdb_id": "7FC7",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7FC7_COA/7FC7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7FC7_COA/7FC7_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7FC7_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7FC7_COA/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "10badf02c207f761cfd5b88db5b54c85c2c3d01b4337ee4de161ba0fc33871dd",
+        "ligand": "aead134caab3e3b9c63bcd6fd5e183edf7f1f13164a6e07ec990ac2f8eb750db",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "7U9D_M2R",
+      "pdb_id": "7U9D",
+      "ccd_id": "M2R",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7U9D_M2R/7U9D_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7U9D_M2R/7U9D_M2R_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7U9D_M2R/M2R_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7U9D_M2R/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7u9d_m2r_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "b34f4f37b78f06117ec5e4bc4da68f6f612e951e0265d557f75e1448056f1c39",
+        "ligand": "d7dc67771d17ad3dff9e8df03573f3ac5162d6e8af706421c2833fc9a8f95ab1",
+        "ccd_ideal": "1abc33891074d16b6fb905d42cb6fa71415c9369cb2b2dcf857db97b95b99940"
+      }
+    },
+    {
+      "system": "7X4T_2KH",
+      "pdb_id": "7X4T",
+      "ccd_id": "2KH",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7X4T_2KH/7X4T_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7X4T_2KH/7X4T_2KH_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7X4T_2KH/2KH_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7X4T_2KH/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7x4t_2kh_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "01ab924227e4c5b2c722d3a7b936ccced438554c587a652f792c4d0c46f55fa3",
+        "ligand": "92716090413a293e0fc7cf0e36c012ae2620c2b12aa8291d9632fd993b58192b",
+        "ccd_ideal": "ab456b59e5a4aa1c4674d0fa7776cadf4d4924d1d6b2c81e0bb0d89a2fb3d3ef"
+      }
+    },
+    {
+      "system": "7XQL_GNP",
+      "pdb_id": "7XQL",
+      "ccd_id": "GNP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XQL_GNP/7XQL_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XQL_GNP/7XQL_GNP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XQL_GNP/GNP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XQL_GNP/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7xql_gnp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "bfbc92fb5e5691617fd8911206042ae5c4f44f498dd13244c9ab2eb0af5fbc31",
+        "ligand": "00daa2cf1d336772bcc1c707909a8df9c20711011f56719a637f868855a84686",
+        "ccd_ideal": "cbf8f67f5f3134e4dfb49a969ae627cbbec0a3420c301627f3a27808ccfffcba"
+      }
+    },
+    {
+      "system": "7XWV_COA",
+      "pdb_id": "7XWV",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XWV_COA/7XWV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XWV_COA/7XWV_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XWV_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7XWV_COA/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7xwv_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "0d8618a27a2abd7360da95c00c535bdf83a340fd926a785dfb84f9b26bc64554",
+        "ligand": "51802e06cc563a88a5b5ce2548c66512beefd5da720a7e1990ac76e9d757f98e",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "7Y9G_POP",
+      "pdb_id": "7Y9G",
+      "ccd_id": "POP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7Y9G_POP/7Y9G_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7Y9G_POP/7Y9G_POP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7Y9G_POP/POP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7Y9G_POP/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7y9g_pop_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "42e1d99fb2c3db2a2660cb0083345056915b1f28d1ba8d9db345d164467945ff",
+        "ligand": "5f13aefbfeeb747c2ab3ebbf1334287e02500da3df377c3f68523b938d0b13b7",
+        "ccd_ideal": "e8110b0d69a23c8168225ddfa68369ff1af9ce3c1bd8fe71d1c6ada34f53c399"
+      }
+    },
+    {
+      "system": "7YDO_3PE",
+      "pdb_id": "7YDO",
+      "ccd_id": "3PE",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YDO_3PE/7YDO_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YDO_3PE/7YDO_3PE_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YDO_3PE/3PE_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YDO_3PE/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7ydo_3pe_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a3feee12d8af4ee825442b837f7152cfd2f7c5a405a6de05fbcee6b5be3dda98",
+        "ligand": "bab1771fc220de83eeb8e3fb2a9433c5051b2d202b8f871c6c98c0ff206642a1",
+        "ccd_ideal": "4673c4f831fb710184ddd68bf9ed7188ca539e346b70bc39a5448c4048134e34"
+      }
+    },
+    {
+      "system": "7YKV_IXK",
+      "pdb_id": "7YKV",
+      "ccd_id": "IXK",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YKV_IXK/7YKV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YKV_IXK/7YKV_IXK_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YKV_IXK/IXK_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YKV_IXK/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7ykv_ixk_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "7821880ac54671d68ee2b718244d12ba287223dc53743af14b2150fa9fa9ef64",
+        "ligand": "ad6ddfb6b6faf8679a701bba8f96959a53f66bc071c9919cede63f55f7bf11a0",
+        "ccd_ideal": "771d49a5306c581a4ff56ec0520529cc9378451fe7de143a35ee624d547cf31a"
+      }
+    },
+    {
+      "system": "7YW3_HQG",
+      "pdb_id": "7YW3",
+      "ccd_id": "HQG",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YW3_HQG/7YW3_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YW3_HQG/7YW3_HQG_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YW3_HQG/HQG_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7YW3_HQG/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7yw3_hqg_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f307a4b294d64ca1bd8ee5da75665e6edf85d47666b92e5b8f5180004a64ef58",
+        "ligand": "044168bf4c3d4be2fc87140c73e207cf3863b228d819790806cc5f168c73fcda",
+        "ccd_ideal": "c03b3953026a653b790409c9d3c3eb19b050c0d933027d720113b3ef703cca09"
+      }
+    },
+    {
+      "system": "7ZG5_COA",
+      "pdb_id": "7ZG5",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7ZG5_COA/7ZG5_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7ZG5_COA/7ZG5_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7ZG5_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7ZG5_COA/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/7zg5_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "3cfdbbc253c1d9a678cd1a9515ebbe6c2a9a5180304b60e2f9042d0a87274345",
+        "ligand": "5e5b4a28c48db22ba1dfc39cdaf97dc80519f7401bfb84a11e4f7786dd9485b5",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "8A45_HTL",
+      "pdb_id": "8A45",
+      "ccd_id": "HTL",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8A45_HTL/8A45_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8A45_HTL/8A45_HTL_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8A45_HTL/HTL_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8A45_HTL/build",
+      "returncode": 0,
+      "wall_s": 3.3,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8a45_htl_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "5a0444a6d7094d373233e4ac6f5d3a4d1b4210b7ce845879ac6010aadd128fee",
+        "ligand": "162037c0cc1fcafc6c9acd697ab1b9654f888bc87ddcb30373907b107848c548",
+        "ccd_ideal": "27b977f5663a3532210855bc867cf05cc4e050e4e6e37295a2ce81b5e8b837f3"
+      }
+    },
+    {
+      "system": "8AK5_AR6",
+      "pdb_id": "8AK5",
+      "ccd_id": "AR6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AK5_AR6/8AK5_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AK5_AR6/8AK5_AR6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AK5_AR6/AR6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AK5_AR6/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8ak5_ar6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "eef8e62092be3663b9d1a50ab3843798e388d048b6e34e9e0de879155a02d197",
+        "ligand": "2b1f5c21429de0dbc14d2eb1ac4ee98a2fb5ee7f60fc13b961222b4d1c7a4e14",
+        "ccd_ideal": "c73d61a0edd85a9f7852f765e5d9e025c72c6813296693388a1109aba0aefc7b"
+      }
+    },
+    {
+      "system": "8APQ_OA9",
+      "pdb_id": "8APQ",
+      "ccd_id": "OA9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8APQ_OA9/8APQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8APQ_OA9/8APQ_OA9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8APQ_OA9/OA9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8APQ_OA9/build",
+      "returncode": 0,
+      "wall_s": 2.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8apq_oa9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "7f087e95d4f0642cbaea84275b687bd78af2b4eddc8de7339fc542c344950684",
+        "ligand": "09ac0b0499d745ff08a5aad484300b9e65c5bf0c945e602998aec9c535ce6ed5",
+        "ccd_ideal": "59963a211e20cd45f710bdd4e323ae53317c327b1839a8fe5bd92e8ee7eb21f2"
+      }
+    },
+    {
+      "system": "8AQ3_6OU",
+      "pdb_id": "8AQ3",
+      "ccd_id": "6OU",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AQ3_6OU/8AQ3_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AQ3_6OU/8AQ3_6OU_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AQ3_6OU/6OU_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AQ3_6OU/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8aq3_6ou_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "6aae470375ac9647329c70fd2ef5d87f7770f0a7ead19249f2497f330b62d7d3",
+        "ligand": "92a4a4d25ab95b3af767ac6e6276de8f8fa26efaa5ea0fe3a317298c246246e4",
+        "ccd_ideal": "0bee8cff829ad83f391fdabd24c498ce20471dc9fc121562d0fbefba6199093f"
+      }
+    },
+    {
+      "system": "8AVQ_UDX",
+      "pdb_id": "8AVQ",
+      "ccd_id": "UDX",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AVQ_UDX/8AVQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AVQ_UDX/8AVQ_UDX_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AVQ_UDX/UDX_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8AVQ_UDX/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8avq_udx_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "64ebfa03066a45de17c92234e5183c61dd10be4656d4d27ecfda57a5da77e903",
+        "ligand": "925c3d255bbffb27a58d5a9feb914e870f63ed097c82df0c0efbcdae04e459c2",
+        "ccd_ideal": "21d73af65e3b6e1d4eda3c0b4f88169db17d3e7ce481745cba1dd60e93704f16"
+      }
+    },
+    {
+      "system": "8B6K_DCP",
+      "pdb_id": "8B6K",
+      "ccd_id": "DCP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8B6K_DCP/8B6K_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8B6K_DCP/8B6K_DCP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8B6K_DCP/DCP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8B6K_DCP/build",
+      "returncode": 0,
+      "wall_s": 2.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8b6k_dcp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "b46afb7feb2f38fc40b4cb956b4db07f1bffc6f2b0047ac9e44ea9435300d7f5",
+        "ligand": "3d752411d8aeac7ec12214e56aca28531b7af8d231b4d65bfc9f8e33c59e0c72",
+        "ccd_ideal": "0a0aca3ba58405d05e25c7bf8e86198466f5e166936d8a26240f046773795eba"
+      }
+    },
+    {
+      "system": "8BCR_AT9",
+      "pdb_id": "8BCR",
+      "ccd_id": "AT9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BCR_AT9/8BCR_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BCR_AT9/8BCR_AT9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BCR_AT9/AT9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BCR_AT9/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8bcr_at9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "fa6afee28d564b29163346e5f7dfd328797f6d201893b55386809c9b079730ff",
+        "ligand": "b08cdc269f77c38a74336cc382980767b3b52f1844756cc3023c3fee0cc08e74",
+        "ccd_ideal": "6fac6704cdcbd07bdf8f840815c34d72bbe1aaef4e2b966acd5d49fa2c490fe1"
+      }
+    },
+    {
+      "system": "8BEO_TDK",
+      "pdb_id": "8BEO",
+      "ccd_id": "TDK",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BEO_TDK/8BEO_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BEO_TDK/8BEO_TDK_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BEO_TDK/TDK_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BEO_TDK/build",
+      "returncode": 1,
+      "wall_s": 3.0,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "f89dc0d0f0e006215af81163e3a2d7efe3e1117d63baf1916a74896c57910b27",
+        "ligand": "eb5460661f6795b46b99f04cac8829df1517128a8ccb9f8106529f5a84175277",
+        "ccd_ideal": "48dab682beca983f100d1e977b2bc0c0a44e3bc39862a9f36210d8dee6b41ae2"
+      }
+    },
+    {
+      "system": "8BQH_MGD",
+      "pdb_id": "8BQH",
+      "ccd_id": "MGD",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BQH_MGD/8BQH_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BQH_MGD/8BQH_MGD_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BQH_MGD/MGD_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BQH_MGD/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8bqh_mgd_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "11ba9cc051148abe2e248a7f0fd3b319d922180d06860ba7f094901e5a03124b",
+        "ligand": "d4d93718187d1fa991052beaf4b4fcbd868649708a1e17ad42d298061936a80e",
+        "ccd_ideal": "9129bf1f5ab396c76e2c65abe688e6650456386f862ce674a456187fcc8b5baf"
+      }
+    },
+    {
+      "system": "8BR0_CH1",
+      "pdb_id": "8BR0",
+      "ccd_id": "CH1",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BR0_CH1/8BR0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BR0_CH1/8BR0_CH1_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BR0_CH1/CH1_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BR0_CH1/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8br0_ch1_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "fe9b7a3128cd757f83973131052ff6b55e0acaf9bead865eedc4f503e207494e",
+        "ligand": "a4aa09e42dac2251347228b12b24e9e8a200be769e226c56d943f64756de67b8",
+        "ccd_ideal": "9e9c41b18e54f263364f09a21de133fef9e59523b93d91b31c753cfe86630a6c"
+      }
+    },
+    {
+      "system": "8BRN_R9X",
+      "pdb_id": "8BRN",
+      "ccd_id": "R9X",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BRN_R9X/8BRN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BRN_R9X/8BRN_R9X_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BRN_R9X/R9X_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8BRN_R9X/build",
+      "returncode": 1,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "7413451159d34f93e4f92df118724ec5f71f0e00992997a66051609451959bb0",
+        "ligand": "df72dbf611344f49302ac60cdd7767ce97c1eef968c5b147b8bec597a9619f68",
+        "ccd_ideal": "edaa918f68cf8a6e1985dbe440c3a231fb3b187f19986c73629ef077a5e7c7c7"
+      }
+    },
+    {
+      "system": "8CIW_ZKK",
+      "pdb_id": "8CIW",
+      "ccd_id": "ZKK",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8CIW_ZKK/8CIW_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8CIW_ZKK/8CIW_ZKK_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8CIW_ZKK/ZKK_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8CIW_ZKK/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8ciw_zkk_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "5976c75fbbdf1f43ed4c39b366f859d5bffd2e0b1e2fbd32eeb04c00c5c60d61",
+        "ligand": "1e208e41f8040c42c407006eac0bc20282a859e23419b50b82dcdc3908e10fbc",
+        "ccd_ideal": "0c8e0e590f6ef66874be053ce9a67b51415b482be52445a8340068bbbd04d042"
+      }
+    },
+    {
+      "system": "8D0Q_6CK",
+      "pdb_id": "8D0Q",
+      "ccd_id": "6CK",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8D0Q_6CK/8D0Q_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8D0Q_6CK/8D0Q_6CK_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8D0Q_6CK/6CK_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8D0Q_6CK/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8d0q_6ck_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e873f4ad47e4a4db54c1de3b3a0549082af024587961ed642bf6813c1528dee9",
+        "ligand": "74e4d0aef1aab0f62c1902a663bf740847efbc65e7cd616a8e472fd4c9fbd5eb",
+        "ccd_ideal": "738bc8f6ba291f7cc952eba21793817ff14da6a1517f28f57e8f0bf2e8cac32f"
+      }
+    },
+    {
+      "system": "8DHU_91P",
+      "pdb_id": "8DHU",
+      "ccd_id": "91P",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DHU_91P/8DHU_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DHU_91P/8DHU_91P_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DHU_91P/91P_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DHU_91P/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8dhu_91p_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d7e407bace2ca9d88bc28785bf7736ef40597c9cfe0337d8ad39c3e1be21bb03",
+        "ligand": "9b041c284cf85530fa6f6564e989d42fc4f9e48ab7f679c64df8c81855f58071",
+        "ccd_ideal": "0141923a37a264475e675d700c09a45eca58093f2075661f5bab934cfb258d8f"
+      }
+    },
+    {
+      "system": "8DIO_91P",
+      "pdb_id": "8DIO",
+      "ccd_id": "91P",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DIO_91P/8DIO_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DIO_91P/8DIO_91P_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DIO_91P/91P_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DIO_91P/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8dio_91p_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "3c526260a8e30907e7385b6913aa9844ae61ceb3431013bc10e6ff1916537a2a",
+        "ligand": "3d2c38f93912f8db0a91e173f90ee8ef2828c5a175f4a1f775a6e174d4ebb0a6",
+        "ccd_ideal": "0141923a37a264475e675d700c09a45eca58093f2075661f5bab934cfb258d8f"
+      }
+    },
+    {
+      "system": "8DMR_AR6",
+      "pdb_id": "8DMR",
+      "ccd_id": "AR6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMR_AR6/8DMR_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMR_AR6/8DMR_AR6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMR_AR6/AR6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMR_AR6/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8dmr_ar6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "09b5582ba95daabb26491cd0140ae6f2a9488ff9619771e0e34e64e1e8d4a636",
+        "ligand": "25066fda7d4288a85ebeac484b59fc42970c1900c7c89d8590a63001cfa01154",
+        "ccd_ideal": "c73d61a0edd85a9f7852f765e5d9e025c72c6813296693388a1109aba0aefc7b"
+      }
+    },
+    {
+      "system": "8DMT_AR6",
+      "pdb_id": "8DMT",
+      "ccd_id": "AR6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMT_AR6/8DMT_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMT_AR6/8DMT_AR6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMT_AR6/AR6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8DMT_AR6/build",
+      "returncode": 0,
+      "wall_s": 2.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8dmt_ar6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "2cb657b372abf0576147d80b780ead7af6237a8b7d346ee1f3f3a65274811734",
+        "ligand": "6142093c9b344c73bd540aeca7f8301b04ea7bb848419173a0735bdfe2d714b6",
+        "ccd_ideal": "c73d61a0edd85a9f7852f765e5d9e025c72c6813296693388a1109aba0aefc7b"
+      }
+    },
+    {
+      "system": "8ELF_XP4",
+      "pdb_id": "8ELF",
+      "ccd_id": "XP4",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ELF_XP4/8ELF_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ELF_XP4/8ELF_XP4_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ELF_XP4/XP4_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ELF_XP4/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8elf_xp4_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "16d8c046bdb2752f01986b9374eb4faca03a8de81a425394b26f94d7d64da51c",
+        "ligand": "da54e1eac07e8252aa40fae183c16fe304502d143764f77b23145fed7c4fc3d3",
+        "ccd_ideal": "5c779b5ee3e3e6f16aee67e54a6760f8a069048012caaf4caf0171dcdebb8965"
+      }
+    },
+    {
+      "system": "8FV8_GTF",
+      "pdb_id": "8FV8",
+      "ccd_id": "GTF",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8FV8_GTF/8FV8_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8FV8_GTF/8FV8_GTF_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8FV8_GTF/GTF_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8FV8_GTF/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8fv8_gtf_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4f11d4f80c800aa77c16ce67f19b822c949907577ddc9967db0aed3fa97ed0ba",
+        "ligand": "116a1f013fd2090c70ef08ee35a1b604f3115d2f2686e6517ee0586ef5b1c10d",
+        "ccd_ideal": "baf7c945c2cfb76cba4c6f2ccfae104ebce9a980bb7de92ad7dd470d519b7714"
+      }
+    },
+    {
+      "system": "8G0U_YHQ",
+      "pdb_id": "8G0U",
+      "ccd_id": "YHQ",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G0U_YHQ/8G0U_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G0U_YHQ/8G0U_YHQ_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G0U_YHQ/YHQ_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G0U_YHQ/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8g0u_yhq_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "ed42cd98dc3dbe4eccdef41f0a0f837d5ebd50a417f665ac779662350672e195",
+        "ligand": "b02751099cc0fb4cab9a6a7f65c5ac8dca6055b82419a92304643c70aa4e7aba",
+        "ccd_ideal": "8e98705ccab1e06e5fbce3802713fc247823f0cf67a956bf8b07d749572d753c"
+      }
+    },
+    {
+      "system": "8G2L_NAJ",
+      "pdb_id": "8G2L",
+      "ccd_id": "NAJ",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G2L_NAJ/8G2L_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G2L_NAJ/8G2L_NAJ_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G2L_NAJ/NAJ_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8G2L_NAJ/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8g2l_naj_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "2f610efd80a55e8bde6eb90c933c05e92937ce60c185d773d6bfe30ed7a7cbec",
+        "ligand": "a7d9d2567a15dbe4e84d91a267c10345e3dde7e83fb7763705d63c2abf9af032",
+        "ccd_ideal": "80c465b1da340c44fe210bdb9931634a8724c6d5a2ab8dc978e86fa33a0b4b37"
+      }
+    },
+    {
+      "system": "8GB1_YWI",
+      "pdb_id": "8GB1",
+      "ccd_id": "YWI",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GB1_YWI/8GB1_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GB1_YWI/8GB1_YWI_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GB1_YWI/YWI_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GB1_YWI/build",
+      "returncode": 0,
+      "wall_s": 2.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8gb1_ywi_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "533e3f340a7d4af6d87a359644c3dc38960eaef509f66da44e34a195df6c812a",
+        "ligand": "c4dea15444bcf136db44a0f70097423941d40166bd4ef5138c921809d5b10de4",
+        "ccd_ideal": "d3778011f7d8a58ae346427ff20b7f7a7533d4b804bfc70db47b933830f69d26"
+      }
+    },
+    {
+      "system": "8GR9_COA",
+      "pdb_id": "8GR9",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GR9_COA/8GR9_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GR9_COA/8GR9_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GR9_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8GR9_COA/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8gr9_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "18004e3fa38908769b8ff8ca6051c8ae8ac99b6f8e198f4d739fbea63060988a",
+        "ligand": "f4effbae1fdfd174104ade74a8298ce16d737525b1d87cc50c4ae95aca08d0fa",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "8H2J_4BW",
+      "pdb_id": "8H2J",
+      "ccd_id": "4BW",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H2J_4BW/8H2J_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H2J_4BW/8H2J_4BW_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H2J_4BW/4BW_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H2J_4BW/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8h2j_4bw_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "6b4721523b89ee08abd7c8bed790a1f92a911063b3769a940fed4d8ead66d097",
+        "ligand": "7b222cb4f6d127f2e0876d2ebce5f749bc0e9914cd229ae32fad8822c13ee59f",
+        "ccd_ideal": "e164fc2f229db0c8959e8ba65fab8e771ace889df02b9d64caa512064e6660b3"
+      }
+    },
+    {
+      "system": "8H53_4AD",
+      "pdb_id": "8H53",
+      "ccd_id": "4AD",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H53_4AD/8H53_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H53_4AD/8H53_4AD_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H53_4AD/4AD_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8H53_4AD/build",
+      "returncode": 0,
+      "wall_s": 2.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8h53_4ad_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "abcdb00c873f59004c17bb976c2b780d9b0efd47238699b711e4a468941363f8",
+        "ligand": "6ca0a717a3c8d149639396ffcae0ddf271d6fd28989a028e523d470167f883b0",
+        "ccd_ideal": "b62195f6a863f7306c7d998c98a2de87ec2aae339f86c08a1bf95f68c7248d63"
+      }
+    },
+    {
+      "system": "8HAP_NA7",
+      "pdb_id": "8HAP",
+      "ccd_id": "NA7",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HAP_NA7/8HAP_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HAP_NA7/8HAP_NA7_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HAP_NA7/NA7_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HAP_NA7/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8hap_na7_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d145c1adf23cdd3cc4cb5def41f12d206adac0ca33c1359f9abaa2435fc3cf10",
+        "ligand": "00fb38d195569ae8e50aa8262fa62f6f9ea1ac711bfb6a9e1367e8370b46d062",
+        "ccd_ideal": "4f9dbf7cbd2dbc7aaaaf996b2eb9c5427af6e206b1996cb86c0d10fe54a0887a"
+      }
+    },
+    {
+      "system": "8HRV_DUP",
+      "pdb_id": "8HRV",
+      "ccd_id": "DUP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HRV_DUP/8HRV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HRV_DUP/8HRV_DUP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HRV_DUP/DUP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8HRV_DUP/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8hrv_dup_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "949b2dad603ec4271202c54991f856230e168e95c92f2c5e1ce13544364fd9b4",
+        "ligand": "f75fae731f5b5507802827890410f5129d5dc18b84f2366e1a297cb33a9382d4",
+        "ccd_ideal": "5f14b84873d745ac2371a881db82764aa87c86c09be9b1a4f33c4a5cdcf35a82"
+      }
+    },
+    {
+      "system": "8I3Y_SCA",
+      "pdb_id": "8I3Y",
+      "ccd_id": "SCA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8I3Y_SCA/8I3Y_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8I3Y_SCA/8I3Y_SCA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8I3Y_SCA/SCA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8I3Y_SCA/build",
+      "returncode": 0,
+      "wall_s": 2.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8i3y_sca_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e86fc3fdf907f82215e1aa5aaf76c7a47346dc34f8623bd3bbef77310f32ccff",
+        "ligand": "daf3693b2933a9ae61a0b7cbaa51c21520d8f16c212859353a517587bcc2fbe4",
+        "ccd_ideal": "4fea59eb67d67075aac1de53efc57452e48cb6c119343358d6cc9a6601e5f794"
+      }
+    },
+    {
+      "system": "8IDW_AN2",
+      "pdb_id": "8IDW",
+      "ccd_id": "AN2",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IDW_AN2/8IDW_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IDW_AN2/8IDW_AN2_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IDW_AN2/AN2_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IDW_AN2/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8idw_an2_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "cf0b1f1481e24b36e448ed15093d39b06eab7fc70d13978a84b35c2de6ee7204",
+        "ligand": "3b0e0e129b0d7d4ec86a0a45174ee5e47f353df260a89ba5a057c094dd5216ea",
+        "ccd_ideal": "abddb189e736075c459ba52450e6056a160a45373fcd50e3eaa615a3ebc5d762"
+      }
+    },
+    {
+      "system": "8ILD_DGT",
+      "pdb_id": "8ILD",
+      "ccd_id": "DGT",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ILD_DGT/8ILD_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ILD_DGT/8ILD_DGT_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ILD_DGT/DGT_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ILD_DGT/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8ild_dgt_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "49e63bbdc6cb420343daa7340653b6ae5f06b1d0458e17c3c839dc468d07f996",
+        "ligand": "47e870a68f63482b7cb9aa7805abcda2120d96e65a35fce3e3c529a56b01985c",
+        "ccd_ideal": "ab2d40e1b100d97e2d99b7207e1be58b9d8ee2c47f0671ec38e24922e123ffea"
+      }
+    },
+    {
+      "system": "8IQD_DCP",
+      "pdb_id": "8IQD",
+      "ccd_id": "DCP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IQD_DCP/8IQD_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IQD_DCP/8IQD_DCP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IQD_DCP/DCP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IQD_DCP/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8iqd_dcp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f675974928bc73330363684701bd987c895c3dbef9b2083bcc3727f2d88a96bc",
+        "ligand": "63415117dffe42eb1a5b5978502c97fdf4984f3dadda9fa6286a730905306546",
+        "ccd_ideal": "0a0aca3ba58405d05e25c7bf8e86198466f5e166936d8a26240f046773795eba"
+      }
+    },
+    {
+      "system": "8IXV_RZO",
+      "pdb_id": "8IXV",
+      "ccd_id": "RZO",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IXV_RZO/8IXV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IXV_RZO/8IXV_RZO_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IXV_RZO/RZO_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8IXV_RZO/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8ixv_rzo_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f2ba8e0861f0cd41ed519de34b9d97337f54966cf87ca978e18e0d31e842d635",
+        "ligand": "85c4922a3586624743c51fc7147825b151b6050014633f2d2a9f067e6a1f9f64",
+        "ccd_ideal": "e22d6f1605909f6ef6dff0b5a591acf28f4164dad157db545510f7d25ebf188c"
+      }
+    },
+    {
+      "system": "8JE4_PIS",
+      "pdb_id": "8JE4",
+      "ccd_id": "PIS",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JE4_PIS/8JE4_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JE4_PIS/8JE4_PIS_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JE4_PIS/PIS_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JE4_PIS/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8je4_pis_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "959b3eb5960aff99ea3e3bebf182e0f992f41b74349a289545cb1122a6865a8a",
+        "ligand": "e2327762f7ff4fdf7bd5da745e5406331d898097c10b7c0777eb61d89398f66d",
+        "ccd_ideal": "a0621f6b3f3cbcbfaf0eea8308a2fd460b857b6ac94638e15faeae162cd5ad1a"
+      }
+    },
+    {
+      "system": "8JGQ_UG3",
+      "pdb_id": "8JGQ",
+      "ccd_id": "UG3",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JGQ_UG3/8JGQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JGQ_UG3/8JGQ_UG3_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JGQ_UG3/UG3_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JGQ_UG3/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8jgq_ug3_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d5dcc51b68cfe9867ecc4581060f4e06f31fbc3cc6f52c7ac130d41ee2f04d61",
+        "ligand": "4d630f461714c16c887a9c3d476ccafef07f0bd9be6e784a6dc876181266acb0",
+        "ccd_ideal": "8473bf8547bc065c6082e4b1d7d947f20bd24fb4d63fed2ea1bfe36309b32cf6"
+      }
+    },
+    {
+      "system": "8JNC_E5I",
+      "pdb_id": "8JNC",
+      "ccd_id": "E5I",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNC_E5I/8JNC_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNC_E5I/8JNC_E5I_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNC_E5I/E5I_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNC_E5I/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8jnc_e5i_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a089d0baae1221b7354ad78e1448e634454d17a8874c8c8b5002059f0fc6607c",
+        "ligand": "dc2e6faf1963cdc7aa57e474019aa7555a5cf8e12f91e451e16e788f0b30ffd5",
+        "ccd_ideal": "9aac81d1fffd24cd240ed65cd95e8073485e29709ac6570c95d606f692dbb22f"
+      }
+    },
+    {
+      "system": "8JNP_EIA",
+      "pdb_id": "8JNP",
+      "ccd_id": "EIA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNP_EIA/8JNP_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNP_EIA/8JNP_EIA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNP_EIA/EIA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JNP_EIA/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8jnp_eia_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "980c952ae3660ac0d942f8ae5227651cedff7a88db5692dbbd66e681ee154597",
+        "ligand": "83d5e7ae424e8bba2a588dc457f8cdccb9f6549efef717f8fdf037dfd28c4ebd",
+        "ccd_ideal": "0ddd8abcb6dd848e3dfca0bbd26c2039de2263d98efd91074adb6e07ccc817b2"
+      }
+    },
+    {
+      "system": "8JRD_COA",
+      "pdb_id": "8JRD",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JRD_COA/8JRD_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JRD_COA/8JRD_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JRD_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JRD_COA/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8jrd_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a6416eb2221440e98ea35bc2444d2332196c1d7a4055f0057694fe4156ce5ba1",
+        "ligand": "2b491de88ac62fad25757e6637bd997c73c850723a24826aaabefdc6fb57d03c",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "8KGB_GST",
+      "pdb_id": "8KGB",
+      "ccd_id": "GST",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8KGB_GST/8KGB_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8KGB_GST/8KGB_GST_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8KGB_GST/GST_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8KGB_GST/build",
+      "returncode": 1,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "577f3a65bfb963999f6cd9805c42772191c84c32990c2f02131ab43d130ff46d",
+        "ligand": "09e0b5835c961b7a2474c8fb7669b7bdb3f96e24facf0732f3cced77e1d0d267",
+        "ccd_ideal": "bbed7d9dfe95a3d28e83dc1bda3075d9e08bfaa198a0249fa71ebdfef118adbd"
+      }
+    },
+    {
+      "system": "8OOV_PAP",
+      "pdb_id": "8OOV",
+      "ccd_id": "PAP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8OOV_PAP/8OOV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8OOV_PAP/8OOV_PAP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8OOV_PAP/PAP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8OOV_PAP/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8oov_pap_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "5d7592e1c9b053679ca953e9c1bd03df6f5aa723cbf0a150a60155e283af8b87",
+        "ligand": "8dee8403ab1f05df68b1f3d25c5e422c9814f419cb609063abaa7001ae69b6d2",
+        "ccd_ideal": "0f94781fb0b261e05d36e3b277aa905c46dc0b4aef2715a66d409f6397bddcb5"
+      }
+    },
+    {
+      "system": "8ORV_VZ6",
+      "pdb_id": "8ORV",
+      "ccd_id": "VZ6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ORV_VZ6/8ORV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ORV_VZ6/8ORV_VZ6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ORV_VZ6/VZ6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ORV_VZ6/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8orv_vz6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "60497fc7a171eed08e7fc0c5f369051539a8ccb8d5fccda10ec02d55f330aa0e",
+        "ligand": "14529e03a6d62cf48a2e9290fe4a36da097ad912fe149649cea963d39f976f74",
+        "ccd_ideal": "9302ed2ff5ed46390a192b3e394be30630809ccd375028e53318020cb11ecff3"
+      }
+    },
+    {
+      "system": "8P0O_GDU",
+      "pdb_id": "8P0O",
+      "ccd_id": "GDU",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P0O_GDU/8P0O_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P0O_GDU/8P0O_GDU_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P0O_GDU/GDU_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P0O_GDU/build",
+      "returncode": 1,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "1b0aa865c4270459dc1d3f47ba0b92785fbe0f28bda91d43a8d57ff4424eac48",
+        "ligand": "7f8482e99bf806c734f651da42e5fa2c4a2bffcaa360ea04d2f820074fc2af7d",
+        "ccd_ideal": "3fca78f09802b2ab16f2abe1dedfe3b31dfb54a0c5800f1c5912ac25048cee37"
+      }
+    },
+    {
+      "system": "8P8C_X5T",
+      "pdb_id": "8P8C",
+      "ccd_id": "X5T",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P8C_X5T/8P8C_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P8C_X5T/8P8C_X5T_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P8C_X5T/X5T_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8P8C_X5T/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8p8c_x5t_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e91f2ca00f5d0557eeef893c6d97fa8ef1d7bb3c3f32ee24b5e751d470f102d2",
+        "ligand": "b6c2eb78338cd7669c16eea78815a370215d90154f77a419a730f6a61a101d1f",
+        "ccd_ideal": "22dab9374d3ac445cda9ac27c0582bc9ea0ac1a12f2d3bfc18362e89c5350a76"
+      }
+    },
+    {
+      "system": "8PIE_7QT",
+      "pdb_id": "8PIE",
+      "ccd_id": "7QT",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8PIE_7QT/8PIE_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8PIE_7QT/8PIE_7QT_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8PIE_7QT/7QT_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8PIE_7QT/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8pie_7qt_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d0e68ea5d1a5f6eeea92413a13d0adede4bd83bca09dcae11ba959f6b96f33c6",
+        "ligand": "375241403f813986d888aa275f98144e549b61104ec92273521d176432ceb03e",
+        "ccd_ideal": "f3a94a73e237617a18e22960aae8568d3f3ca911d417b615c841ee6ce103127f"
+      }
+    },
+    {
+      "system": "8Q23_MYA",
+      "pdb_id": "8Q23",
+      "ccd_id": "MYA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q23_MYA/8Q23_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q23_MYA/8Q23_MYA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q23_MYA/MYA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q23_MYA/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8q23_mya_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "dd2d413bcdd9555357590dc39d27aa923b1e88dc1291136397aab3c56bbad8eb",
+        "ligand": "46af79a278dc839f689f47ec494f750d3ac018d85ef68a3cbedcd33a3e2726fa",
+        "ccd_ideal": "c013417c357edf8739518bfdd78b51ec2c026e469f9219730196517c09e8c671"
+      }
+    },
+    {
+      "system": "8Q9W_GNP",
+      "pdb_id": "8Q9W",
+      "ccd_id": "GNP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q9W_GNP/8Q9W_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q9W_GNP/8Q9W_GNP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q9W_GNP/GNP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8Q9W_GNP/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8q9w_gnp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "31c1bd5a52618cc778efd90140735df78bcc9db93b4c0db4b9e62953e8c25c70",
+        "ligand": "1e9c7de36ee39aff36cf36ff9f3d719f02e3ac32d461313c2bfb984ac0c080fa",
+        "ccd_ideal": "cbf8f67f5f3134e4dfb49a969ae627cbbec0a3420c301627f3a27808ccfffcba"
+      }
+    },
+    {
+      "system": "8QC7_CDM",
+      "pdb_id": "8QC7",
+      "ccd_id": "CDM",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QC7_CDM/8QC7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QC7_CDM/8QC7_CDM_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QC7_CDM/CDM_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QC7_CDM/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8qc7_cdm_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "efffa86dfaafe7b2f189fae145b8a9a668632f8ffbf05d54462f1f761bec177e",
+        "ligand": "4503ee196410c1522341204f0878a43191509cf6cc09f1dfa3393287a2ba625f",
+        "ccd_ideal": "aab25a13891e22795de8bd9d3c3d8e67daa3a7f84b60d3a4ce6cdfa817282bca"
+      }
+    },
+    {
+      "system": "8QH7_AP0",
+      "pdb_id": "8QH7",
+      "ccd_id": "AP0",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QH7_AP0/8QH7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QH7_AP0/8QH7_AP0_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QH7_AP0/AP0_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QH7_AP0/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8qh7_ap0_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "04a6d5dc48bb26e45e8e79a5036f7582378897f26acc5ff48225a83cbecfa9a6",
+        "ligand": "d771f042e030032fe0b64b1b31c3ee4691254f5d7a4c49d87e2543304c4c1c20",
+        "ccd_ideal": "55e4cb495b01628fb6d9c9450ff4a434aa9ec4b3230658ac68947a8239308d5e"
+      }
+    },
+    {
+      "system": "8QPL_F42",
+      "pdb_id": "8QPL",
+      "ccd_id": "F42",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QPL_F42/8QPL_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QPL_F42/8QPL_F42_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QPL_F42/F42_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QPL_F42/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8qpl_f42_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "58c1dc43f7ddbff80618dd82f9acfeeb1875b5c4ea6999ec1c39c1c5f70f7bcb",
+        "ligand": "ae3398d50b26588d182f86737c65ce51eda006e0ceb8cb91154a8957521bec47",
+        "ccd_ideal": "ea733f2c858d17ae1e0bc15edbbab753c4968844b40a64d3f98342d8e37b8f4f"
+      }
+    },
+    {
+      "system": "8QZI_COA",
+      "pdb_id": "8QZI",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QZI_COA/8QZI_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QZI_COA/8QZI_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QZI_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8QZI_COA/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8qzi_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e40d91063a4a58f68b632d1f9c040627d719d87dbe0d6d32b78f4f42b0ca513f",
+        "ligand": "a4109c97babc0dac7305eda4babcfecc80634fbabd5048fd7e95a75d7f5832f5",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "8R2V_PTY",
+      "pdb_id": "8R2V",
+      "ccd_id": "PTY",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2V_PTY/8R2V_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2V_PTY/8R2V_PTY_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2V_PTY/PTY_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2V_PTY/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8r2v_pty_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a66a17c9c1a885c5f8280a9e74ddf8c34cc395ea9c6f061bcbb418c48539f330",
+        "ligand": "49bcb86229a8983400338fcfddc1fd7b8ac31b4beff4a36ab2b10f5eea7aece0",
+        "ccd_ideal": "d7ef960b2c1b033f140753a73042ddafd76f6d35a3c4d65785337f550b2572bb"
+      }
+    },
+    {
+      "system": "8R2Z_XR9",
+      "pdb_id": "8R2Z",
+      "ccd_id": "XR9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2Z_XR9/8R2Z_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2Z_XR9/8R2Z_XR9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2Z_XR9/XR9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R2Z_XR9/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "185c75b97d212c344c44c86abbb5504e5b1affdb159d5b4224e8b10017d8ae07",
+        "ligand": "aa8da5c743cc3aa8104ff73e25b4abb280d0c14501227f8f93562be6ff143273",
+        "ccd_ideal": "75e43fc2a09e86361a2cf47eb579002d1e28f399c096865c3f1dfe18bdb186f6"
+      }
+    },
+    {
+      "system": "8R30_XR3",
+      "pdb_id": "8R30",
+      "ccd_id": "XR3",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R30_XR3/8R30_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R30_XR3/8R30_XR3_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R30_XR3/XR3_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R30_XR3/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "145d9a3a91e39675c85de4c258de31f7680517d50370d3ffb6e74ed5b419e4cc",
+        "ligand": "4e602a8ee91ae980ac41ba41e533e3cd726f6a18084694e9d71621c941225982",
+        "ccd_ideal": "69dcc3a29632d484f7673a99ecad76b7a28514470fe6d766d3f908b0d5137700"
+      }
+    },
+    {
+      "system": "8R66_Y65",
+      "pdb_id": "8R66",
+      "ccd_id": "Y65",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R66_Y65/8R66_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R66_Y65/8R66_Y65_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R66_Y65/Y65_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R66_Y65/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8r66_y65_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "3c28dd4cf8d167da27c2fb02ce9a98380faf4b83e6bfe1f3f996349fc53fa906",
+        "ligand": "3775878e5fb27fe9e2a9a283d3646cdf012cf400f27a293894aa3ece3e0a48f1",
+        "ccd_ideal": "777f7278569eba8ad8541e36b6e60a75a02801204e23a6759a8f7ef67c7c1b37"
+      }
+    },
+    {
+      "system": "8R7O_YGC",
+      "pdb_id": "8R7O",
+      "ccd_id": "YGC",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R7O_YGC/8R7O_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R7O_YGC/8R7O_YGC_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R7O_YGC/YGC_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8R7O_YGC/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8r7o_ygc_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "b4880fdeb612c1176399f83d881970088b0667b8f54fa0e68d1265ab88010847",
+        "ligand": "03fac066f5b5b95d46c62733073cd5a20a5726f7a55001d945d46887fbe25b65",
+        "ccd_ideal": "54fe4d0d2e158e0856e6bc16d65b770440810c97e0ed12b4fe34d43748f70ffc"
+      }
+    },
+    {
+      "system": "8RDA_A1H1A",
+      "pdb_id": "8RDA",
+      "ccd_id": "A1H1A",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RDA_A1H1A/8RDA_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RDA_A1H1A/8RDA_A1H1A_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RDA_A1H1A/A1H1A_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RDA_A1H1A/build",
+      "returncode": 1,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "3718ba3fb748ebfb3b99a7332ee8e8928e34bb3fe1184d1f3f560df696b832c2",
+        "ligand": "1db99ace2146268c7256dc9db30c396e8166e7f2486e3a44007f2beef92d3704",
+        "ccd_ideal": "fc0393c305017f16a13da3b6bc12743f1054f288cd8fd7858baa5506c1bffe87"
+      }
+    },
+    {
+      "system": "8RPA_AP5",
+      "pdb_id": "8RPA",
+      "ccd_id": "AP5",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPA_AP5/8RPA_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPA_AP5/8RPA_AP5_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPA_AP5/AP5_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPA_AP5/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8rpa_ap5_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "7d6f9e1cbba032701c6ec5791c2bbe609b0425d8d67746313eb6f1d8f51c0b44",
+        "ligand": "ff6e4f3adaf24609bdeee8a2f3ac5075166c293d7caa13357f6003787e85a06d",
+        "ccd_ideal": "c33618b287add3e4267fd05d0a5e257aa4357b066f76d1cf024275877780baab"
+      }
+    },
+    {
+      "system": "8RPL_6R9",
+      "pdb_id": "8RPL",
+      "ccd_id": "6R9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPL_6R9/8RPL_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPL_6R9/8RPL_6R9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPL_6R9/6R9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RPL_6R9/build",
+      "returncode": 0,
+      "wall_s": 3.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8rpl_6r9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "b79fe91b855e89ad79e5b6aa5f193039529e2242250c731367634e8e679a73ca",
+        "ligand": "1122dd5fd1a292fc69573a2d5f8c66a063de5eee49e7e91fe0cc674496f21bfa",
+        "ccd_ideal": "e238193db436531dad8f117d5d1940c2b3623f501206060992734771ab301c29"
+      }
+    },
+    {
+      "system": "8RSM_AR6",
+      "pdb_id": "8RSM",
+      "ccd_id": "AR6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RSM_AR6/8RSM_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RSM_AR6/8RSM_AR6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RSM_AR6/AR6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RSM_AR6/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8rsm_ar6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "dc3bb751180aaebc0cfd42aa15e70fefe16a0666c761102e2eeeb1ac930928ce",
+        "ligand": "fc0212c0bfcc3f41b7f0d188b0603da7e1e1e28dc26a657a1c734e728fb7cffc",
+        "ccd_ideal": "c73d61a0edd85a9f7852f765e5d9e025c72c6813296693388a1109aba0aefc7b"
+      }
+    },
+    {
+      "system": "8S1T_4KX",
+      "pdb_id": "8S1T",
+      "ccd_id": "4KX",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S1T_4KX/8S1T_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S1T_4KX/8S1T_4KX_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S1T_4KX/4KX_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S1T_4KX/build",
+      "returncode": 0,
+      "wall_s": 2.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8s1t_4kx_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "005d7a43ee2b84f99f38165212d877bd55421de1410757c63513b528be9a5585",
+        "ligand": "16de4e4f273fccf317057e962cd41b568f0dd08fa49dd77401ec525c8c2083b4",
+        "ccd_ideal": "f6fa64a570456cadde3ede375b0101126f74a8d5e0ed5305225ec4c90b5d8caf"
+      }
+    },
+    {
+      "system": "8S84_XG4",
+      "pdb_id": "8S84",
+      "ccd_id": "XG4",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S84_XG4/8S84_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S84_XG4/8S84_XG4_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S84_XG4/XG4_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8S84_XG4/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8s84_xg4_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "8116b2ca89e9552611d88589a8995362851b677a37068d1c47ae0cccb0ecb15b",
+        "ligand": "ee96080cacff44c963aa6125eedda93b61377f958966c3d627a61a8534fc00a0",
+        "ccd_ideal": "b4169bdd7e891591d4f72ca1a6d5007874446299671b5193c3ab617db8ba325b"
+      }
+    },
+    {
+      "system": "8SCG_DGT",
+      "pdb_id": "8SCG",
+      "ccd_id": "DGT",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SCG_DGT/8SCG_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SCG_DGT/8SCG_DGT_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SCG_DGT/DGT_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SCG_DGT/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8scg_dgt_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "5c306813ccd5d3b8710c2b56c17c0bf224a10abc6cc610a957fd3f026140aa03",
+        "ligand": "e949fe7ed2499339652bd7a9cb6927586fb415878f5bee9a5fdb0116c4ffa3cf",
+        "ccd_ideal": "ab2d40e1b100d97e2d99b7207e1be58b9d8ee2c47f0671ec38e24922e123ffea"
+      }
+    },
+    {
+      "system": "8SU8_GNP",
+      "pdb_id": "8SU8",
+      "ccd_id": "GNP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SU8_GNP/8SU8_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SU8_GNP/8SU8_GNP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SU8_GNP/GNP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SU8_GNP/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8su8_gnp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e523224372681056be2052acdb83770356dc0139154250d623b2b826a747ef8a",
+        "ligand": "6e149d2c0faa346e28d93042cd373aeadee6c2fffdd490a3df046bbb34b77de9",
+        "ccd_ideal": "cbf8f67f5f3134e4dfb49a969ae627cbbec0a3420c301627f3a27808ccfffcba"
+      }
+    },
+    {
+      "system": "8SWQ_DIH",
+      "pdb_id": "8SWQ",
+      "ccd_id": "DIH",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SWQ_DIH/8SWQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SWQ_DIH/8SWQ_DIH_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SWQ_DIH/DIH_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8SWQ_DIH/build",
+      "returncode": 1,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "ff90d75f43d6db51e02e8b50b5a28e330b3d847f0cc839f055180b47568693ed",
+        "ligand": "aea4d51c1ece0f2a3621028d693e16bb90f795896796f2a91fd261e01da79782",
+        "ccd_ideal": "98d38a9eba8336cdd6e6b0e0a837c03bf80b3a1806d3c7d3df741fea104981db"
+      }
+    },
+    {
+      "system": "8T5Y_CMP",
+      "pdb_id": "8T5Y",
+      "ccd_id": "CMP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5Y_CMP/8T5Y_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5Y_CMP/8T5Y_CMP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5Y_CMP/CMP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5Y_CMP/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8t5y_cmp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "73ef357f1509197cdffe797986a73bf28e285ca890b9d33b5172b3c592baf5b7",
+        "ligand": "dadefd1d0f756a3dd9e6515fbed3573d7439d49b9f0e2123b4f9858e594561de",
+        "ccd_ideal": "cb31c445d47e8c53310475ff8e051c0b20db32950c7904f6f2ed9e013da4684d"
+      }
+    },
+    {
+      "system": "8TYV_I8P",
+      "pdb_id": "8TYV",
+      "ccd_id": "I8P",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8TYV_I8P/8TYV_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8TYV_I8P/8TYV_I8P_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8TYV_I8P/I8P_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8TYV_I8P/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8tyv_i8p_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d1aa3bfc1632b67d217dd1d4d3867f727844563317a4664091bf3fba441aba84",
+        "ligand": "368efe5e6d56e293f8dddcc7dbb8216f9c3c70cfcdf921c9c41d30adfb43f908",
+        "ccd_ideal": "8b8516c4f6aad874616530859ee5fdbf9a2ac6d113eb23f4ec89e1b4eed49f07"
+      }
+    },
+    {
+      "system": "8V2K_PLI",
+      "pdb_id": "8V2K",
+      "ccd_id": "PLI",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V2K_PLI/8V2K_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V2K_PLI/8V2K_PLI_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V2K_PLI/PLI_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V2K_PLI/build",
+      "returncode": 0,
+      "wall_s": 2.2,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8v2k_pli_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "fdc457cb093b5e4c8216e46d2e38c46f01aa82b3cc1a1195935b1d8bc2ef89bd",
+        "ligand": "d12a05220c04f890318b88c44c32ce7dc92a233f6272c69e0bdfd0ed69cd085c",
+        "ccd_ideal": "f2d1c6db30d08df266c42140a25a59de01d4e0562adf942e97475df30d9bab10"
+      }
+    },
+    {
+      "system": "8V3N_A1AAG",
+      "pdb_id": "8V3N",
+      "ccd_id": "A1AAG",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V3N_A1AAG/8V3N_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V3N_A1AAG/8V3N_A1AAG_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V3N_A1AAG/A1AAG_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V3N_A1AAG/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8v3n_a1aag_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "10e5b0b08e6ee907463068cad6a21fb392122b6dc00687e487a0c2f47cdadac1",
+        "ligand": "64dc0fc723c412d6f8ad9a235a4fa0aa793ab83bdcd55123def85cf61d69e316",
+        "ccd_ideal": "89652edbddb8677b2c8898bf050796fd40c26ddd587b34a99c821b66ac9a9e59"
+      }
+    },
+    {
+      "system": "8V6S_YG8",
+      "pdb_id": "8V6S",
+      "ccd_id": "YG8",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V6S_YG8/8V6S_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V6S_YG8/8V6S_YG8_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V6S_YG8/YG8_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V6S_YG8/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8v6s_yg8_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "27c5af1a015bea50a44dd76122a4203d501caa8306baa8bb5f2d42691a5f2926",
+        "ligand": "c697d37005d7b29ea249effe722400808864971f6f05a4899fa4bd0d6970b272",
+        "ccd_ideal": "add4b98ba706d224634120267229666d8e8514408f4186f5b5aa90383c3ed089"
+      }
+    },
+    {
+      "system": "8V8M_COA",
+      "pdb_id": "8V8M",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V8M_COA/8V8M_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V8M_COA/8V8M_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V8M_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V8M_COA/build",
+      "returncode": 0,
+      "wall_s": 2.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8v8m_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "0fa31a0b3741bf3e09de4308bf069b4afbbc67ed8e6cfbd978d04ebadeae1fee",
+        "ligand": "eca42387a1ce01580028d880e2b2bf706c77e2571a5f4d5e9d78f0147e76d923",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "8V9I_A1AAN",
+      "pdb_id": "8V9I",
+      "ccd_id": "A1AAN",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V9I_A1AAN/8V9I_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V9I_A1AAN/8V9I_A1AAN_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V9I_A1AAN/A1AAN_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8V9I_A1AAN/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8v9i_a1aan_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "2a257500034df8ba37ce1ec9dc1abdce4fe36d395091cc2b9c160cdbc42ba505",
+        "ligand": "401aa7220fa286d009d2cbfebbc24730e6dee605590ababcb0868189306bec4e",
+        "ccd_ideal": "d2c9863f67e82bbbe806d04fce38cfde7b84586991dcd40218c279f69bbc720e"
+      }
+    },
+    {
+      "system": "8VFD_A1ACD",
+      "pdb_id": "8VFD",
+      "ccd_id": "A1ACD",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VFD_A1ACD/8VFD_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VFD_A1ACD/8VFD_A1ACD_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VFD_A1ACD/A1ACD_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VFD_A1ACD/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8vfd_a1acd_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "6282270f2aa1a2136afb35e7502a66bfd584970214df909bf5f57d60292664e2",
+        "ligand": "b010893365f01bed37f8569cf4e6225dc8bb05076c595bf3d07441f46d0840c2",
+        "ccd_ideal": "e801cc8af90ba8c317ddaa743b54dd9c77cc57097b264ea68c74ed46877a8f78"
+      }
+    },
+    {
+      "system": "8W6P_YA4",
+      "pdb_id": "8W6P",
+      "ccd_id": "YA4",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W6P_YA4/8W6P_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W6P_YA4/8W6P_YA4_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W6P_YA4/YA4_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W6P_YA4/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8w6p_ya4_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "9a2574e9cf9dafea588f62b0399009a571e8ff0e75bf427fe4548136f072f2ee",
+        "ligand": "0cb19a74fe846b1aeb6f12da06bb90297dd330d3811c57e46ccbf3f5b37e003c",
+        "ccd_ideal": "343c4528e03256c7f352ee44d306e8e5283fa4f0ec5a20a616e1c1fc38ae2451"
+      }
+    },
+    {
+      "system": "8W9S_US6",
+      "pdb_id": "8W9S",
+      "ccd_id": "US6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W9S_US6/8W9S_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W9S_US6/8W9S_US6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W9S_US6/US6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8W9S_US6/build",
+      "returncode": 0,
+      "wall_s": 2.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8w9s_us6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "c7f3e5033334fb6621a0d44680f6481dcc7fdf03f9f064721af7701385b61132",
+        "ligand": "e2d01fc16e55a9f6567ea0c772d3bbf81a618c15718eb363f29600dc2592740c",
+        "ccd_ideal": "36a5119eada07c49c5b7757cf4dec2dca594eaf22a33c4f28361961aef0790f7"
+      }
+    },
+    {
+      "system": "8WDQ_IPD",
+      "pdb_id": "8WDQ",
+      "ccd_id": "IPD",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WDQ_IPD/8WDQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WDQ_IPD/8WDQ_IPD_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WDQ_IPD/IPD_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WDQ_IPD/build",
+      "returncode": 1,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "1fd6f545c48f03fb06e27c32cf8af52ed8fb2f8e9e17a9b5550afbe3ecdf99d6",
+        "ligand": "ce605da30326cca9ee1bddba40974c7d24c5b4749eee8e55e7abbc258c43f603",
+        "ccd_ideal": "a7feba743e626bae311f9a318956d6055c6ce36f6724ae3867a2f230e2828647"
+      }
+    },
+    {
+      "system": "8WO2_WN9",
+      "pdb_id": "8WO2",
+      "ccd_id": "WN9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WO2_WN9/8WO2_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WO2_WN9/8WO2_WN9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WO2_WN9/WN9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8WO2_WN9/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8wo2_wn9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "cddb6341517a9c45b204ff14a7f6e05f0b283f04de0034219b24bac5c52274fa",
+        "ligand": "dfa1010335a9cac46b8e1e99d0280db179dbf2862e6f51f152416db69140ea44",
+        "ccd_ideal": "7bca8164b257e4b951ac66da41122a64fec46d2c9458c9e1426da8bbea7c4604"
+      }
+    },
+    {
+      "system": "8XJQ_PPS",
+      "pdb_id": "8XJQ",
+      "ccd_id": "PPS",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XJQ_PPS/8XJQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XJQ_PPS/8XJQ_PPS_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XJQ_PPS/PPS_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XJQ_PPS/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8xjq_pps_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "d769c3570cd6fc9b2433aad770d3232ca71fe0b2af39d31a0e0efc069a474b7f",
+        "ligand": "1e2ec6932d1d1ad54fa6725a139eae8f4dc586dcdd13c137dec7dbf27dc96dda",
+        "ccd_ideal": "a89276b111788ef880fcfb1bbb33c0ff5672cb42ef188161115e6b85e50b9abc"
+      }
+    },
+    {
+      "system": "8XOC_GDU",
+      "pdb_id": "8XOC",
+      "ccd_id": "GDU",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XOC_GDU/8XOC_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XOC_GDU/8XOC_GDU_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XOC_GDU/GDU_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XOC_GDU/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8xoc_gdu_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f63d4295c7140b923b114763acab048f7a56679e7793f03cda847d0c26f132c6",
+        "ligand": "d7c8132fcfe89856ecb0f7db6855c4430131bcafe7c49a8887aa59b4e86cca9a",
+        "ccd_ideal": "3fca78f09802b2ab16f2abe1dedfe3b31dfb54a0c5800f1c5912ac25048cee37"
+      }
+    },
+    {
+      "system": "8YE0_PIS",
+      "pdb_id": "8YE0",
+      "ccd_id": "PIS",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YE0_PIS/8YE0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YE0_PIS/8YE0_PIS_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YE0_PIS/PIS_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YE0_PIS/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8ye0_pis_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4c671198737cc80384aace03a4f252b1f4ea0997fb75b6ae400781f935bb446d",
+        "ligand": "60028f05fc6bf47fde3c31ced5fb88de819f3714e63f92f996315de0de66329b",
+        "ccd_ideal": "a0621f6b3f3cbcbfaf0eea8308a2fd460b857b6ac94638e15faeae162cd5ad1a"
+      }
+    },
+    {
+      "system": "8YP5_1FM",
+      "pdb_id": "8YP5",
+      "ccd_id": "1FM",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YP5_1FM/8YP5_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YP5_1FM/8YP5_1FM_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YP5_1FM/1FM_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8YP5_1FM/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error StereochemicalAmbiguityError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error StereochemicalAmbiguityError",
+      "input_sha256": {
+        "protein": "52ded82eb662cb30ec64cc6fa360e3c97e9d265ad1db4b6892ddcf91e03cd2a3",
+        "ligand": "03d305ea98e2e707ddb6016ad2b7a59d3b700d26cd6404890c39ddc23ba765c9",
+        "ccd_ideal": "04a5fb875ed4f3ae86a821c915e651c4878c73f89f4c2adf679c82197d3e4c70"
+      }
+    },
+    {
+      "system": "8ZA7_AR6",
+      "pdb_id": "8ZA7",
+      "ccd_id": "AR6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZA7_AR6/8ZA7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZA7_AR6/8ZA7_AR6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZA7_AR6/AR6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZA7_AR6/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8za7_ar6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "03d81ec131fc381f1d84238d8aad840ae9ecf13befebf3768e446c9ce67db7ad",
+        "ligand": "711eea30e6dedaee39d2bcad50cb18ca0469d70385cd03271540d5338f5b5032",
+        "ccd_ideal": "c73d61a0edd85a9f7852f765e5d9e025c72c6813296693388a1109aba0aefc7b"
+      }
+    },
+    {
+      "system": "8ZKA_A1L14",
+      "pdb_id": "8ZKA",
+      "ccd_id": "A1L14",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZKA_A1L14/8ZKA_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZKA_A1L14/8ZKA_A1L14_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZKA_A1L14/A1L14_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZKA_A1L14/build",
+      "returncode": 0,
+      "wall_s": -0.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8zka_a1l14_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "2d639fcd0e1f44928f43806eb493d590c62feaae9a096563242e675e73d7c3ef",
+        "ligand": "8ea2336a57a213f242cd748ebfdbbe98443d8eefe2e2c2813924c5a2618e0ee9",
+        "ccd_ideal": "e6f69b457ed32045ff4327af922f2d7def0590fdef8ea134e988bfd25b96790a"
+      }
+    },
+    {
+      "system": "8ZWR_UPF",
+      "pdb_id": "8ZWR",
+      "ccd_id": "UPF",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZWR_UPF/8ZWR_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZWR_UPF/8ZWR_UPF_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZWR_UPF/UPF_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8ZWR_UPF/build",
+      "returncode": 0,
+      "wall_s": -1.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8zwr_upf_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "5cc4b12e40b630d4f390519a24af2def91ee660fd579875587d13b900a2efd0f",
+        "ligand": "c673850c941871c3ca29e64993ac1ec8433143d40ca03d6f74f9cbf3d7474e20",
+        "ccd_ideal": "fd37ac7359f185e5c771e1ca9d0447362720c54451f8de852a2b817f7ee4f970"
+      }
+    },
+    {
+      "system": "9AXJ_4LM",
+      "pdb_id": "9AXJ",
+      "ccd_id": "4LM",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9AXJ_4LM/9AXJ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9AXJ_4LM/9AXJ_4LM_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9AXJ_4LM/4LM_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9AXJ_4LM/build",
+      "returncode": 0,
+      "wall_s": -1.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9axj_4lm_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f2454d224d2b903cfae99d468c86adf07d251915fe1c0922d32ced69a805d5a9",
+        "ligand": "c60e2381fa3ed0c2ac4a81b23f2c64ae0f798e383d8b7c4554410d74603840e3",
+        "ccd_ideal": "98f92ea35dc1540d4e4a461890f5a1b29dbd865dbf43070ce44a21f90b885913"
+      }
+    },
+    {
+      "system": "9B4Q_GNP",
+      "pdb_id": "9B4Q",
+      "ccd_id": "GNP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9B4Q_GNP/9B4Q_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9B4Q_GNP/9B4Q_GNP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9B4Q_GNP/GNP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9B4Q_GNP/build",
+      "returncode": 0,
+      "wall_s": -1.2,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9b4q_gnp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "42b3cdf3a6302f0fdc16a639730fe44dc14e6b68baeccbae00fd478a9a6b8a8b",
+        "ligand": "48ed20f295ed34b5f9a826841f566bcf099949283e4fdd5e54cebfb98089b161",
+        "ccd_ideal": "cbf8f67f5f3134e4dfb49a969ae627cbbec0a3420c301627f3a27808ccfffcba"
+      }
+    },
+    {
+      "system": "9BWL_COA",
+      "pdb_id": "9BWL",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9BWL_COA/9BWL_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9BWL_COA/9BWL_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9BWL_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9BWL_COA/build",
+      "returncode": 0,
+      "wall_s": -0.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9bwl_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "76f7473da8dfff4f06374eae021c8e58dc7a5717310e06c6c3ccb5e4d84cbd81",
+        "ligand": "4f78c156eaad2e2ec8efdad7687b24a022ba94995881970675271f55d0adf48b",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "9CVA_A12",
+      "pdb_id": "9CVA",
+      "ccd_id": "A12",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9CVA_A12/9CVA_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9CVA_A12/9CVA_A12_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9CVA_A12/A12_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9CVA_A12/build",
+      "returncode": 0,
+      "wall_s": -0.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9cva_a12_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "782cfca59487edc06db47b99103b02d2ba627c42f59bc76642c42c14e1df1f1e",
+        "ligand": "17ef9f71a4e3c506c1ec786ef0b33da320087a03f8d7c6caf8a36f5a85c6c610",
+        "ccd_ideal": "535baaaad22f99292e23f880a3ca1876534a7bcbf75830a5ffd8bc571d029715"
+      }
+    },
+    {
+      "system": "9DBJ_A1A3G",
+      "pdb_id": "9DBJ",
+      "ccd_id": "A1A3G",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DBJ_A1A3G/9DBJ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DBJ_A1A3G/9DBJ_A1A3G_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DBJ_A1A3G/A1A3G_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DBJ_A1A3G/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9dbj_a1a3g_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e6290acbeb12768ed41f2c54173298bed33a8c4c492c7f1775264b4d658babab",
+        "ligand": "13effc9c1177d71c9ac5a32a3afd3397e08cd0da251bc4a1a460363295b72406",
+        "ccd_ideal": "dd67c254d5edd565b818f55a2633615f9ad9e88477b15c1c9d22c9bbc347022a"
+      }
+    },
+    {
+      "system": "9DDR_TTP",
+      "pdb_id": "9DDR",
+      "ccd_id": "TTP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DDR_TTP/9DDR_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DDR_TTP/9DDR_TTP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DDR_TTP/TTP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DDR_TTP/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9ddr_ttp_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "458532d387456b26235bc9cfefa05f4752f02091dad18a2922ae91d6c0179ff5",
+        "ligand": "44b9411d257c382fc0386f490505d879aa54265f5aed47cc10ef3d2f0b8fdd14",
+        "ccd_ideal": "f22700de4e32a13442f4fc1ce0df058661dd10cd546946efd3ac5e5a68f888b9"
+      }
+    },
+    {
+      "system": "9DQ7_6V0",
+      "pdb_id": "9DQ7",
+      "ccd_id": "6V0",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DQ7_6V0/9DQ7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DQ7_6V0/9DQ7_6V0_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DQ7_6V0/6V0_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DQ7_6V0/build",
+      "returncode": 0,
+      "wall_s": 2.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9dq7_6v0_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4cc9a671c6fb423060ee06b04d9b7775a40316e23b77846c5862f7fe33487d73",
+        "ligand": "c9d1f96e5e870e5b10038e6823e774d0449231a80d436d88532621d0c8789b88",
+        "ccd_ideal": "9d042c6c8a873c22e84d14086cdebb7e14fe7392c6b775b8b78435ea4cf1f93b"
+      }
+    },
+    {
+      "system": "9E4W_4BW",
+      "pdb_id": "9E4W",
+      "ccd_id": "4BW",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9E4W_4BW/9E4W_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9E4W_4BW/9E4W_4BW_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9E4W_4BW/4BW_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9E4W_4BW/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9e4w_4bw_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "cfcd9b84557b684171f0018a3395f0b4f563c4083528cdf0d41718bef71a3d1f",
+        "ligand": "90fd036fbafbfe3a56ac281e8e67818039042e3ae82450a6ce01e4c4e4b76a69",
+        "ccd_ideal": "e164fc2f229db0c8959e8ba65fab8e771ace889df02b9d64caa512064e6660b3"
+      }
+    },
+    {
+      "system": "9EFN_PTY",
+      "pdb_id": "9EFN",
+      "ccd_id": "PTY",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EFN_PTY/9EFN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EFN_PTY/9EFN_PTY_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EFN_PTY/PTY_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EFN_PTY/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9efn_pty_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "640d4d58003e3cfd282683338af699bb96d539b4aeb60fb9806330f729b58269",
+        "ligand": "f6604412b05defefc99167c39f5b2177b99dfd17921579562a61dfb2f4333e96",
+        "ccd_ideal": "d7ef960b2c1b033f140753a73042ddafd76f6d35a3c4d65785337f550b2572bb"
+      }
+    },
+    {
+      "system": "9EIB_Y65",
+      "pdb_id": "9EIB",
+      "ccd_id": "Y65",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EIB_Y65/9EIB_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EIB_Y65/9EIB_Y65_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EIB_Y65/Y65_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EIB_Y65/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9eib_y65_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "ca79c9aed38fcd07f67c4a81bdf512fb0c1abccef6e7e357e35b78483a06e94f",
+        "ligand": "bbae711dfcc89d8b3f9836dbae4557002f5ea000b8e5bc88616909542c5fe4fc",
+        "ccd_ideal": "777f7278569eba8ad8541e36b6e60a75a02801204e23a6759a8f7ef67c7c1b37"
+      }
+    },
+    {
+      "system": "9EPN_AGS",
+      "pdb_id": "9EPN",
+      "ccd_id": "AGS",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EPN_AGS/9EPN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EPN_AGS/9EPN_AGS_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EPN_AGS/AGS_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9EPN_AGS/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9epn_ags_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4a223d557696352e9afce9fc64fe6364166e00bb4f023fd9da405658af870c0c",
+        "ligand": "bfe89e990deb212f4c0283dcd8a415948173fce5df277c4722cd14b5f7ca013c",
+        "ccd_ideal": "ca46966ada632e70acc70323de5e52ddc9671c769fae9f00e8ce529ce88de0e6"
+      }
+    },
+    {
+      "system": "9FOL_COA",
+      "pdb_id": "9FOL",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FOL_COA/9FOL_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FOL_COA/9FOL_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FOL_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FOL_COA/build",
+      "returncode": 0,
+      "wall_s": 2.1,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9fol_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e6e922cec02c6e28136737e5432116aee5586fbd57db5410918b607322c2c5a3",
+        "ligand": "8a8e36137336d823bf639a9077d08d4bbca040140cebb5de1e71f13fec7dc04c",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "9FPP_F42",
+      "pdb_id": "9FPP",
+      "ccd_id": "F42",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FPP_F42/9FPP_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FPP_F42/9FPP_F42_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FPP_F42/F42_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9FPP_F42/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9fpp_f42_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "c0138f7c226ae83fe4455ce7c01222a8fe989bc082cc04fdc45f4460c83961ea",
+        "ligand": "26238f27a094f5daa2a47598faad53faa20decc964fa70e76287f962690a0de6",
+        "ccd_ideal": "ea733f2c858d17ae1e0bc15edbbab753c4968844b40a64d3f98342d8e37b8f4f"
+      }
+    },
+    {
+      "system": "9G97_LOP",
+      "pdb_id": "9G97",
+      "ccd_id": "LOP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9G97_LOP/9G97_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9G97_LOP/9G97_LOP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9G97_LOP/LOP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9G97_LOP/build",
+      "returncode": 1,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "e3b27706d9e276b5975024d54758b7d7967c217567fb50d2803e45f59a9d4420",
+        "ligand": "2d0e0fc23737d8a07cc8773bd57444ec6440a60f00caf64103d81f44c3448139",
+        "ccd_ideal": "43535e0134603cdc81b8ac3ac2fc0f1377c75d47a3aec3a5e80a0404a2116b0b"
+      }
+    },
+    {
+      "system": "9GJZ_AT9",
+      "pdb_id": "9GJZ",
+      "ccd_id": "AT9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9GJZ_AT9/9GJZ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9GJZ_AT9/9GJZ_AT9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9GJZ_AT9/AT9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9GJZ_AT9/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9gjz_at9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4c8ea74d40fd5ed7f961231f6021816d9aa9ee01be5fca1433e382b5ae2b2175",
+        "ligand": "f985034452cf3984458e75862fd93e954bdab07be0c482759f99970277bb49d4",
+        "ccd_ideal": "6fac6704cdcbd07bdf8f840815c34d72bbe1aaef4e2b966acd5d49fa2c490fe1"
+      }
+    },
+    {
+      "system": "9HJG_A1IVH",
+      "pdb_id": "9HJG",
+      "ccd_id": "A1IVH",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HJG_A1IVH/9HJG_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HJG_A1IVH/9HJG_A1IVH_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HJG_A1IVH/A1IVH_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HJG_A1IVH/build",
+      "returncode": 0,
+      "wall_s": 2.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9hjg_a1ivh_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "faffdb6e8d6165d1b8063bf215b78b06eb3f9d04f515809725a80734e355d082",
+        "ligand": "38897c3fe6cb2b8b4716bd87fb3308648cf5a07a60750c9a19120b242b54abc2",
+        "ccd_ideal": "7bb169991af7f7512f72293bd9e80c56fdf4f8414d40cd436b0b9a2ee7dd977d"
+      }
+    },
+    {
+      "system": "9HQB_3E9",
+      "pdb_id": "9HQB",
+      "ccd_id": "3E9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQB_3E9/9HQB_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQB_3E9/9HQB_3E9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQB_3E9/3E9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQB_3E9/build",
+      "returncode": 0,
+      "wall_s": 2.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9hqb_3e9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "adce76f80dd4c010eb938f0333e2884eb451247ed477cad2f4a4b3c8a45d69b2",
+        "ligand": "3d0d8e65b6f09bd268044b059c1c248f093d64be3fa6c38f518eb32c3fdee64b",
+        "ccd_ideal": "d95a6e9aeaddf283cb19085be4ae70605c0f4d1f842cc311cbba8b88e2e64bfa"
+      }
+    },
+    {
+      "system": "9HQD_3E9",
+      "pdb_id": "9HQD",
+      "ccd_id": "3E9",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQD_3E9/9HQD_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQD_3E9/9HQD_3E9_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQD_3E9/3E9_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HQD_3E9/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9hqd_3e9_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "da741c57f73d30151ca7b7e62f936979d0a9e1070ca43d6c738bfc380dcd944a",
+        "ligand": "5d5b37a311e7f7be309dc142366e812741c8957e1ff7ecf3f8e5c161f480caf5",
+        "ccd_ideal": "d95a6e9aeaddf283cb19085be4ae70605c0f4d1f842cc311cbba8b88e2e64bfa"
+      }
+    },
+    {
+      "system": "9HS1_0O2",
+      "pdb_id": "9HS1",
+      "ccd_id": "0O2",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HS1_0O2/9HS1_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HS1_0O2/9HS1_0O2_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HS1_0O2/0O2_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9HS1_0O2/build",
+      "returncode": 0,
+      "wall_s": 1.9,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9hs1_0o2_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "0e91e8290fc076dcb50d773e307c37d894c2e921fb4d45d81368b46608544932",
+        "ligand": "00b806e047ac95d44a195f80108da0af25e8e20d423ccaa867b99f299b59d7e4",
+        "ccd_ideal": "6804f88fbb5332041aa665e0e3954d0898364e0c9aaf56e5a1f29af52f31236a"
+      }
+    },
+    {
+      "system": "9I2O_MGT",
+      "pdb_id": "9I2O",
+      "ccd_id": "MGT",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2O_MGT/9I2O_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2O_MGT/9I2O_MGT_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2O_MGT/MGT_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2O_MGT/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9i2o_mgt_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a8f4f598e096d490edcc5475803ce113b1eebd4c0dc490141fcbbae424dbab4c",
+        "ligand": "79f47fd88a2d453d05b1745d9c013221422b8d0ce41a33560d618d2d74d8c8e8",
+        "ccd_ideal": "7b5a5c521487589404b878e0e3cbe37b167ff7be70a71c4b463a8a744fa452d8"
+      }
+    },
+    {
+      "system": "9I2U_SFC",
+      "pdb_id": "9I2U",
+      "ccd_id": "SFC",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2U_SFC/9I2U_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2U_SFC/9I2U_SFC_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2U_SFC/SFC_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9I2U_SFC/build",
+      "returncode": 0,
+      "wall_s": 2.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9i2u_sfc_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e25417ff56a27a63798d50f1518449015cb68d37149ba92e4886de18ba15bc56",
+        "ligand": "84553c1c75d336922e54c0a69bc22f3699c03f97ecc95e6c97424b1278f941ca",
+        "ccd_ideal": "0e79244d11f42e4e4eec84a443657750dbfe31b3701595ab68faa63588dd8c22"
+      }
+    },
+    {
+      "system": "9IAF_RFP",
+      "pdb_id": "9IAF",
+      "ccd_id": "RFP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IAF_RFP/9IAF_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IAF_RFP/9IAF_RFP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IAF_RFP/RFP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IAF_RFP/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "e3ad2ffeb3bc834be46c437fd3b6a9300fac201aa9dad9f166f2fe40d9b29076",
+        "ligand": "ede3a5111cdb7f9e29270bc6baed983e02b6cd2e6443e606d6a9b5e0984cf381",
+        "ccd_ideal": "ed90a38e66d801d64189b01d61e387bfc6871354d5bc39c39046f15cb89719a4"
+      }
+    },
+    {
+      "system": "9IBA_RFP",
+      "pdb_id": "9IBA",
+      "ccd_id": "RFP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IBA_RFP/9IBA_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IBA_RFP/9IBA_RFP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IBA_RFP/RFP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IBA_RFP/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error CoordinateTransferError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error CoordinateTransferError",
+      "input_sha256": {
+        "protein": "a3ade9e2f8e3fe75d42569a1608b89e47df56947c40a4cac224cd9a59c3d4ba9",
+        "ligand": "f85e549d4eb856443340c39811910f50f2d881c2b5904a66b7d76a7df363b7bd",
+        "ccd_ideal": "ed90a38e66d801d64189b01d61e387bfc6871354d5bc39c39046f15cb89719a4"
+      }
+    },
+    {
+      "system": "9IGQ_6YY",
+      "pdb_id": "9IGQ",
+      "ccd_id": "6YY",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IGQ_6YY/9IGQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IGQ_6YY/9IGQ_6YY_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IGQ_6YY/6YY_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IGQ_6YY/build",
+      "returncode": 0,
+      "wall_s": 2.0,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9igq_6yy_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "17fa337d4d0df4e3b778ff7b17c6e6c2eff04910e82866cc73374bbba09cf990",
+        "ligand": "f1ea7c2b4d28892278a2d0d5401058c9a1012f9dd26c092204db259970525117",
+        "ccd_ideal": "2c8477bfb9391a0eec183359c6a563d3b082e0fa7d573b14aa9d0c7cb1870afe"
+      }
+    },
+    {
+      "system": "9IH0_A1I43",
+      "pdb_id": "9IH0",
+      "ccd_id": "A1I43",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IH0_A1I43/9IH0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IH0_A1I43/9IH0_A1I43_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IH0_A1I43/A1I43_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IH0_A1I43/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9ih0_a1i43_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "eaab753718e0215016e36992f7fb024c0b65ada24864f057b3ab66a0427182c7",
+        "ligand": "b0e2be90fefadda0603ecbf509d71130c3dfded4dd861a6c3c90846e3c4ebadf",
+        "ccd_ideal": "b188fa21afbbad8aefeea8607dac58e0bce338e3e40ba0bdd2fcaf0f2481091e"
+      }
+    },
+    {
+      "system": "9IL7_A1L2O",
+      "pdb_id": "9IL7",
+      "ccd_id": "A1L2O",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IL7_A1L2O/9IL7_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IL7_A1L2O/9IL7_A1L2O_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IL7_A1L2O/A1L2O_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IL7_A1L2O/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9il7_a1l2o_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "ebd9dcc19356af8a9ea9f26073c9398d1222f6ca48fd40269ebe5f96bbd5d1e9",
+        "ligand": "f2f31f1db9bbbab980275a8caf3e8750877e819b9fcae625615d972e7d01adff",
+        "ccd_ideal": "a60674476f9bdd0d87a5f5615205cfc9aee63563c8a9c51f9121127d98b518be"
+      }
+    },
+    {
+      "system": "9IOQ_A1AEP",
+      "pdb_id": "9IOQ",
+      "ccd_id": "A1AEP",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IOQ_A1AEP/9IOQ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IOQ_A1AEP/9IOQ_A1AEP_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IOQ_A1AEP/A1AEP_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IOQ_A1AEP/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9ioq_a1aep_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "1819135b83d1decfb720ca73d706c1a82253fd543e718cc3638a0e0d501eea4b",
+        "ligand": "73fefee7f48f7bb41fba87fbbcd99246003a0152ef452e629312b8f3e0ba2dd2",
+        "ccd_ideal": "ad24a0d2c18a869f47293f5f6831ea1c5b941319904cb0915ee91e0f2360eeda"
+      }
+    },
+    {
+      "system": "9IXR_CTJ",
+      "pdb_id": "9IXR",
+      "ccd_id": "CTJ",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IXR_CTJ/9IXR_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IXR_CTJ/9IXR_CTJ_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IXR_CTJ/CTJ_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9IXR_CTJ/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "b1aee012b10dfca76b2b5fcc1c8debf7876534e6c928b5018f086989e8b3c9a8",
+        "ligand": "4ba3d02af2ceb7ec511b53a0931ab8b03cf521fcbd96f73098c2599d8c99a24b",
+        "ccd_ideal": "ede63c96921223982fb4dc40e2723c4ed6d21646098061aa8e94ae05cfcc6d8f"
+      }
+    },
+    {
+      "system": "9J6E_COA",
+      "pdb_id": "9J6E",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9J6E_COA/9J6E_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9J6E_COA/9J6E_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9J6E_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9J6E_COA/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9j6e_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "1e85d6eac080f3bd0c5eb55141d459f9f06070535ca6798907630f3ae46e1fb7",
+        "ligand": "1e8769afb7c9d3fff21837ed3651c5889578fc969f4f84045c6a6e2ef6e8d22f",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "9JHZ_CAA",
+      "pdb_id": "9JHZ",
+      "ccd_id": "CAA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9JHZ_CAA/9JHZ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9JHZ_CAA/9JHZ_CAA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9JHZ_CAA/CAA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9JHZ_CAA/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9jhz_caa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e5aabcb904083e742ee0f3a9d0f30f55c17fd8773b05f2e1497a3d78aeec4ddf",
+        "ligand": "0a470b09a19ebd3eae12bb06b6717d90f97d60bd5a2efcd444f52c7160229884",
+        "ccd_ideal": "e78a0c5dcfa95bf5c35aff2a7f35585052df01f5c25d566c82174ee2843cc781"
+      }
+    },
+    {
+      "system": "9KN2_RDF",
+      "pdb_id": "9KN2",
+      "ccd_id": "RDF",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9KN2_RDF/9KN2_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9KN2_RDF/9KN2_RDF_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9KN2_RDF/RDF_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9KN2_RDF/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9kn2_rdf_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "b858b8768b81ee5841453540af5a63e145cc1e58d4f84964c8715395e3b9fab3",
+        "ligand": "1eca3c2f906ab0ac57dc98c0283c4e047e39cf8bd959109bd5ea752a2cbbe17e",
+        "ccd_ideal": "db48157d4f5bf0b2dd96f6d170c761fa11890faaf6560e965c6923c8e04fefef"
+      }
+    },
+    {
+      "system": "9MGS_COA",
+      "pdb_id": "9MGS",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9MGS_COA/9MGS_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9MGS_COA/9MGS_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9MGS_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9MGS_COA/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9mgs_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "8a3030cd0a2814d0cc06043228921635eeb038f657475648521d0db8d220c3cf",
+        "ligand": "19dccf2e30422adf3b1266683cf41ca0576b3d69302118afb6767eb621a107c4",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "9NTN_COA",
+      "pdb_id": "9NTN",
+      "ccd_id": "COA",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NTN_COA/9NTN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NTN_COA/9NTN_COA_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NTN_COA/COA_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NTN_COA/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9ntn_coa_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "f3ff15d8d4e687334bc00d04b8ba062d318a57d2b88720ca16a842c11087d816",
+        "ligand": "7b1155496f0991384b657cf2568ff6d8c81b1bf63c057fc7c64bc83eb68b1e1c",
+        "ccd_ideal": "8e369594c331e82d1f3866928cb30b595f451c2a2ac6ec43a0474796e75a9611"
+      }
+    },
+    {
+      "system": "9NWN_ZAN",
+      "pdb_id": "9NWN",
+      "ccd_id": "ZAN",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NWN_ZAN/9NWN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NWN_ZAN/9NWN_ZAN_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NWN_ZAN/ZAN_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9NWN_ZAN/build",
+      "returncode": 0,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9nwn_zan_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "ed87e568032dd4888e2585c65d1960e2da21c3c0bed48fada4f5d874dae08918",
+        "ligand": "008a7da3193afbf422edb059d9f02e88d5e9cb80ffcda514538c83654d1904b5",
+        "ccd_ideal": "d9bb6a82d1cf7f92b9a5dc62f332ceaeadec33faea2a4a12183697a80a1e1ca8"
+      }
+    },
+    {
+      "system": "9OMJ_GFB",
+      "pdb_id": "9OMJ",
+      "ccd_id": "GFB",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9OMJ_GFB/9OMJ_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9OMJ_GFB/9OMJ_GFB_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9OMJ_GFB/GFB_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9OMJ_GFB/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9omj_gfb_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "4df39451a80bc4a7369971d9937150fcac98ca97abacb74a9ca43ab087b03d58",
+        "ligand": "4dce4cd156fa5d7b0921b6523f60efd1ded5c9bea09f8aed8a20c13cd8a8fccd",
+        "ccd_ideal": "21e7931c1583befbae90864f0047a59dd457623ddc392bc3278c08ae6c4000f6"
+      }
+    },
+    {
+      "system": "9R08_FPS",
+      "pdb_id": "9R08",
+      "ccd_id": "FPS",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9R08_FPS/9R08_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9R08_FPS/9R08_FPS_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9R08_FPS/FPS_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9R08_FPS/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "17ef25a43f90d6e4ae737280fe1ba10d4abd379d606e44c16ce1f383369d57cf",
+        "ligand": "1340201eff85dfe44eeb1eb386adc23fc9be866dac5d048cceb7a9226188cc92",
+        "ccd_ideal": "49a259f9ed63fc40cdd2f5598157c01c4e9da8f774c61a38deddccf9b1ff4160"
+      }
+    },
+    {
+      "system": "9RS2_A1JI6",
+      "pdb_id": "9RS2",
+      "ccd_id": "A1JI6",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9RS2_A1JI6/9RS2_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9RS2_A1JI6/9RS2_A1JI6_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9RS2_A1JI6/A1JI6_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9RS2_A1JI6/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9rs2_a1ji6_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "e33768b7640d0ba3ae5013acc100abe9c498dc18644ed4b7c96f54cc11bf221f",
+        "ligand": "e6710bcf8caf66432caac23ddbc47980bd74f9ea363e63e4ce5cbbae72af4c1d",
+        "ccd_ideal": "5ed9f340af304c357ba63143fa5051c4a0d7a96d559d7263c2ff1600a2b6e095"
+      }
+    },
+    {
+      "system": "7WG0_MNH",
+      "pdb_id": "7WG0",
+      "ccd_id": "MNH",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7WG0_MNH/7WG0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7WG0_MNH/7WG0_MNH_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7WG0_MNH/MNH_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/7WG0_MNH/build",
+      "returncode": 1,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChemistryMismatchError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChemistryMismatchError",
+      "input_sha256": {
+        "protein": "553a5176de524df39f1470efad88d71375f502ab466484b6dbb57336e6ef6b60",
+        "ligand": "f0c5437fa5bca2ec8f7b5270d311a4ab4b781fbd61c1439a8bc24f3607fbf924",
+        "ccd_ideal": "a80791b21211fefc15df4afc32c96d47f658e02ce125a40af5d4864212f3febb"
+      }
+    },
+    {
+      "system": "8JZG_SAM",
+      "pdb_id": "8JZG",
+      "ccd_id": "SAM",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JZG_SAM/8JZG_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JZG_SAM/8JZG_SAM_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JZG_SAM/SAM_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8JZG_SAM/build",
+      "returncode": 1,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "63f27ae0db1f387535074406f5b140d56e8fbf5a42d5997cb1f902b882391ed1",
+        "ligand": "5c6b48b257246f1573e4586b395868ea5230819aed3f13f33f55b72a8228425c",
+        "ccd_ideal": "257518db3fd927c60e1ed80febbd21e99e5edebf068a62dabeb79f090962bfc3"
+      }
+    },
+    {
+      "system": "8RNN_PDN",
+      "pdb_id": "8RNN",
+      "ccd_id": "PDN",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RNN_PDN/8RNN_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RNN_PDN/8RNN_PDN_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RNN_PDN/PDN_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8RNN_PDN/build",
+      "returncode": 1,
+      "wall_s": 1.4,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "e5313b5118dbb9fc2e32b21517ec5377b5a7ca7a0a3fef08244779921c3405d9",
+        "ligand": "e13d3b69c61bb0a34aff65d80d31ba5a38f93316ad37b0aad68005fcc1e6cc9d",
+        "ccd_ideal": "ed6ed66fb3c257a7803944f6c4a06a5cd95266446f0be0bf5b85d06427d4a127"
+      }
+    },
+    {
+      "system": "8T5W_E4Z",
+      "pdb_id": "8T5W",
+      "ccd_id": "E4Z",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5W_E4Z/8T5W_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5W_E4Z/8T5W_E4Z_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5W_E4Z/E4Z_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8T5W_E4Z/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "b9f50d7bd8b087f3ae956e0b97261cdd0c0e0eb24fe5cb74de8ca41697690b48",
+        "ligand": "d0d8d7bebb37787b7cc5fd3fefa32120b7f2abae341a86405c76840bd1d6bb13",
+        "ccd_ideal": "343d4cdfc04ccf9969f4d578a5f2f9d4e9ce62ea0aca7b5f5ac9a1d6e6a8aa37"
+      }
+    },
+    {
+      "system": "8VCW_SAM",
+      "pdb_id": "8VCW",
+      "ccd_id": "SAM",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VCW_SAM/8VCW_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VCW_SAM/8VCW_SAM_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VCW_SAM/SAM_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8VCW_SAM/build",
+      "returncode": 1,
+      "wall_s": 1.3,
+      "timed_out": false,
+      "class": "refused_typed",
+      "outcome_marker": [
+        "DOCK2MD_OUTCOME: typed_error ChiralInversionError"
+      ],
+      "complex_pdbs": [],
+      "message_tail": "DOCK2MD_OUTCOME: typed_error ChiralInversionError",
+      "input_sha256": {
+        "protein": "9c92ef6a320eb34d154be5558f9d26229d4ec0a4d5e2124e2e8cdb9e31b78748",
+        "ligand": "c1d737c3605d7ae12bb95a83c37f30a449532c9d457c0e21117a99092e274b4b",
+        "ccd_ideal": "257518db3fd927c60e1ed80febbd21e99e5edebf068a62dabeb79f090962bfc3"
+      }
+    },
+    {
+      "system": "8XF0_CYC",
+      "pdb_id": "8XF0",
+      "ccd_id": "CYC",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XF0_CYC/8XF0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XF0_CYC/8XF0_CYC_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XF0_CYC/CYC_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/8XF0_CYC/build",
+      "returncode": 0,
+      "wall_s": 1.8,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/8xf0_cyc_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "359b149f4400ae770092075f64bd73721c3c57deab83034b11b9385f01254183",
+        "ligand": "4b07b095761b98ce70c6c166a6196b3f449d34d33234795f00350338c2c126d4",
+        "ccd_ideal": "864517650406700e4e2721ac098163840011d418d211eeb9347f9e3749133a58"
+      }
+    },
+    {
+      "system": "9DOS_A1A8V",
+      "pdb_id": "9DOS",
+      "ccd_id": "A1A8V",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DOS_A1A8V/9DOS_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DOS_A1A8V/9DOS_A1A8V_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DOS_A1A8V/A1A8V_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DOS_A1A8V/build",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9dos_a1a8v_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "a910db52df7820eb314c18f8e08f69e1e59bc563bc22fdd1b8a8343b1b6a9980",
+        "ligand": "a58a1433a990975e7d427536dcd884334ebad5b27271098511b4af7de9ab5826",
+        "ccd_ideal": "5c102c9643b9cc1f6fd3f1567f612836b6d2dee6fd33bbaf1e30ae05130767bc"
+      }
+    },
+    {
+      "system": "9DRI_A1BC7",
+      "pdb_id": "9DRI",
+      "ccd_id": "A1BC7",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DRI_A1BC7/9DRI_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DRI_A1BC7/9DRI_A1BC7_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DRI_A1BC7/A1BC7_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DRI_A1BC7/build",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9dri_a1bc7_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "3077fe734483489e60e087689187450c85b327d144732b4734b99d4b332243c4",
+        "ligand": "888c41069e39cab8c89d6b830bc72f8d81755b70b11549003f46e52a1969bb89",
+        "ccd_ideal": "25112da99e1eeab3502059105a0fab34ec101c5c926562c1592a6067ba46a056"
+      }
+    },
+    {
+      "system": "9DS0_A1BDC",
+      "pdb_id": "9DS0",
+      "ccd_id": "A1BDC",
+      "command": "/home/mushakibbb/miniconda3/envs/dock2md/bin/python -m dock2md build -r /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DS0_A1BDC/9DS0_protein.pdb -d /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DS0_A1BDC/9DS0_A1BDC_ligand.sdf -l /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DS0_A1BDC/A1BDC_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o /mnt/d/Research_works/Dock2MD/validation_f/t4_gated_builds_2026-11-08/9DS0_A1BDC/build",
+      "returncode": 0,
+      "wall_s": 1.7,
+      "timed_out": false,
+      "class": "completed",
+      "outcome_marker": [],
+      "complex_pdbs": [
+        "build/9ds0_a1bdc_ligand_pose1_complex.pdb"
+      ],
+      "message_tail": "INFO: Finished reconstruction.",
+      "input_sha256": {
+        "protein": "1a10f4c65ce2bc7974b88bd57051bdbf205c8ebc66a0cf249815fb50d1f8e807",
+        "ligand": "00701f50e452184a5615fca5c5e5f7ffcd0f7fe6766268862ec3037e05fdbb3a",
+        "ccd_ideal": "bc60ddf47d362a11889a7f68655ebf77d9fd30f60baa29b2b7db49eb199e5f09"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: tests-macos
+
+# macOS smoke job. MANUAL ONLY (workflow_dispatch): a macOS runner bills at about ten times a Linux one on a
+# private repository, so nothing here runs on push, on pull_request or on a schedule. It answers one question,
+# "does the declared environment install and does the fast suite run on a real Mac?", and it is the cheap way to
+# find out what actually breaks before macOS is documented as supported. docs/INSTALL.md still says macOS is not
+# verified, and the `Operating System` classifier in pyproject.toml still says Linux, until this passes.
+#
+# It builds from the same environment.yml as tests-full.yml, on Apple Silicon (macos-14), and runs the same fast
+# suite as tests.yml (`-m "not slow"`). No docking engine or GROMACS is installed: the real-binary tests are the
+# `slow` tier and stay out of scope for a first smoke run. The macOS risks that read from the code are the
+# multiprocessing start method (macOS spawns workers, Linux forks them) and a case-insensitive default filesystem.
+# The first run (2026-10-03, macOS 14.8.9, arm64) and what it found are recorded in DN-023.
+"on":
+  workflow_dispatch:
+
+concurrency:
+  group: tests-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: macos-14
+    # Read-only token: this job only checks the repository out and runs tests.
+    permissions:
+      contents: read
+    # A hard budget: at ten times the Linux rate a stuck job is expensive.
+    timeout-minutes: 35
+    env:
+      PYTHONNOUSERSITE: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up conda environment (environment.yml)
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          environment-file: environment.yml
+          activate-environment: dock2md
+          miniforge-version: latest
+          auto-update-conda: false
+
+      - name: Install Dock2MD (editable, --no-deps)
+        shell: bash -el {0}
+        run: pip install -e . --no-deps
+
+      - name: Install test dependency
+        shell: bash -el {0}
+        run: pip install pytest
+
+      - name: Environment diagnostics
+        shell: bash -el {0}
+        run: |
+          uname -a
+          uname -m
+          sw_vers
+          python --version
+          which python
+          conda info
+          conda list | grep -E '^(pytorch|libtorch|openmm|rdkit|openbabel|ambertools|plip|openff-toolkit|openff-nagl) '
+          python -c "import multiprocessing as mp; print('default start method:', mp.get_start_method())"
+          python -c "import sys; print(sys.path)"
+          pytest --version
+
+      # The environment report is useful whether or not it passes, so it does not gate the job.
+      - name: dock2md doctor
+        shell: bash -el {0}
+        continue-on-error: true
+        run: python -m dock2md doctor
+
+      - name: Run the fast test suite (excludes "slow")
+        shell: bash -el {0}
+        run: python -m pytest tests/ -m "not slow" -q -rfE --no-header -p no:cacheprovider

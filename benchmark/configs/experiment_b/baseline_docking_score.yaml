@@ -1,0 +1,40 @@
+# EXPERIMENT B (final benchmark) — BASELINE: conventional docking-score ranking
+#
+# The conventional-practice baseline. Ranks purely on the docking engine's
+# own score, which is what a user gets without Dock2MD's interaction layer.
+#
+# Experiment B asks: does the final Dock2MD ranking beat this? It is a
+# SEPARATE experiment from Experiment A's Geometry ablation, run over the
+# same frozen docking dataset, and it is the manuscript's primary benchmark.
+#
+# NOT RUN YET. Experiment A runs first, because whether the production
+# ranking includes Geometry is exactly what Experiment A decides.
+#
+# Consumes the SAME frozen interactions.csv as Experiment A's arms. Docking
+# and PLIP run ONCE per target for the whole campaign; every arm in both
+# experiments is a re-ranking of that one dataset, never a re-run.
+
+engine: vina                                    # [1]
+
+ranking:
+  strategy: single                              # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    docking_score: {}                           # [4]
+
+# ---------------------------------------------------------------------
+# [1] Resolves score DIRECTION (Vina: more negative is better) and which
+#     engine-specific metrics exist. Must match the engine that produced
+#     the poses, and must be identical across every arm of both experiments.
+# [2] `single` = order by one metric. Deliberately not a multi-metric
+#     strategy: blending docking score with interaction similarity would
+#     confound "similarity helps" with "the blend helps".
+# [3] Selects the representative pose for each compound BEFORE ranking.
+#     Pinned to docking_score in every arm — if it varied, the arms
+#     would rank different poses and this would stop being a ranking
+#     comparison at all. Redundant here (it equals the ranked metric) and
+#     stated anyway, so all three configs read identically on this line.
+# [4] Empty mapping is the metric's own config block, left at defaults.
+#     The nested-mapping form is also what pins the NEW vocabulary — see
+#     experiment_a/g0_geometry_off.yaml's closing note.
+# ---------------------------------------------------------------------

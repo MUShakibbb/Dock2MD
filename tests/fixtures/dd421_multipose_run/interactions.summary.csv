@@ -1,0 +1,4 @@
+identifier,pose,cid,ligand_source,status,interaction_count,failure_stage,exception_type,message,chemistry_basis,heavy_atom_count,candidate_index,docking_engine,score_name,score_value,score_direction,score_units,raw_scores_json,torsdof,ligand_span_a,docking_reliability_flags
+CHEMBL1081032,1,,explicit_ligand,ok,18,,,,reference_chemistry,33,0,vina,vina_affinity,-11.659,lower_is_better,kcal/mol,,7,19.68,
+CHEMBL1082979,1,,explicit_ligand,ok,13,,,,reference_chemistry,21,1,vina,vina_affinity,-9.569,lower_is_better,kcal/mol,,5,9.72,
+CHEMBL1179697,1,,explicit_ligand,ok,13,,,,reference_chemistry,29,2,vina,vina_affinity,-13.178,lower_is_better,kcal/mol,,5,15.43,

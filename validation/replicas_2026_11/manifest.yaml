@@ -1,0 +1,113 @@
+# Frozen manifest of the 5 ns replica study (DD-442, DESIGN.md). Read by make_configs.py and score_replicas.py.
+# Do not hand-edit after the design commit: a change is a deviation and goes in DEVIATIONS.md.
+
+manifest_version: 1
+study: replicas_2026_11
+
+# The shipped template every run is copied from (src/dock2md/templates/md_standard.yaml). Only the keys listed in
+# `config_keys_set_per_run` differ from it; make_configs.py asserts that and the unit test repeats the assertion.
+template: md_standard
+protocol_version: v1
+production_length_ns: 5.0
+replicas_per_system: 3
+force_field_family: GAFF2           # md_standard's own default; recorded, not set
+
+# seed = seed_base + 10 * system_index + replica_index. Written down before any run. None of these collides with
+# the seeds the DD-151 campaign used (20260807-20260811 and 50001-50045); the unit test checks.
+seed_base: 61000
+config_keys_set_per_run:
+  - input.complex.file
+  - input.complex.reference
+  - input.complex.resname
+  - input.complex.identifier
+  - protocol.production_length_ns
+  - protocol.seed
+  - execution.resume
+  - output.workspace
+
+# Names. Config: <system dir>/rep5ns_v1_replica_0<r>.yaml, workspace: run_output_v1_rep5ns_replica_0<r>. The v1
+# archive scans `*/run_output_v1` exactly (validation/protocol_v1_archive.yaml), so these are neither scanned nor
+# members of it.
+config_name: "rep5ns_v1_replica_0{r}.yaml"
+workspace_name: "run_output_v1_rep5ns_replica_0{r}"
+# The one DD-151-rule retry (infrastructure failure only): same seed, new workspace and config, never a resume of the
+# failed workspace. make_configs.py --retry SYSTEM:REPLICA writes it; run_study.sh --retry runs it.
+retry_suffix: "_retry1"
+
+# A completed 5 ns run has 5 ns / 10 ps + 1 frames in analysis/trajectory/whole.xtc (md_standard.yaml:
+# trajectory_interval_ps 10.0). A run with another frame count is not "scored".
+expected_frames: 501
+
+# Thresholds, fixed here before any 5 ns data (DESIGN.md section 4).
+endpoints:
+  contact_held_min_occupancy: 0.50        # a replica holds a contact at occupancy >= this over all frames
+  pose_kept_max_median_nm: 0.40           # median ligand heavy-atom RMSD, pocket C-alpha fit, <= this
+  no_excursion_max_nm: 1.0                # no frame of the run above this (the run's maximum, not a last-1-ns window)
+  system_held_min_replicas: 2             # a system "holds" a contact if held in >= this many replicas that completed
+  min_counted_replicas_to_assess: 2       # fewer: the system is "not assessable"
+
+# Each system's inputs are laid out under --inputs-root as <dir>/<file>, the same layout as experiments/<dir>/ in the
+# repository's working checkout, so a generated config can sit beside its inputs. `sha256` is checked before a config
+# is written. `start_pose` states what the ligand started from; it is not a claim about docking.
+systems:
+  VAL-003:
+    index: 1
+    dir: VAL-003_1IEP
+    pdb: 1IEP
+    ligand_name: imatinib (STI)
+    complex: {file: "reconstructed_complex.pdb/docked_sti_pose1_complex.pdb", sha256: "1b05a30b5310bbc8ff6fae482272441251ce378caf856126d3c5498cd1d89dc4"}
+    reference: {file: STI_ideal.sdf, sha256: "40632f45778eb6d01bfb78502d777559590559d4ae7feb452be911501b9958cd"}
+    identifier: STI
+    resname: null
+    start_pose: "Vina-docked pose 1, rebuilt into the complex (not the crystal pose)"
+    primary_contacts:
+      - {residue: MET318, type: hydrogen_bond, source: literature}
+    secondary_contacts: []
+
+  VAL-004:
+    index: 2
+    dir: VAL-004_1RA2
+    pdb: 1RA2
+    ligand_name: folate (FOL)
+    complex: {file: prepared_complex.pdb, sha256: "2c29867945c83b0d38bfbc3a1209cf89853e7c0d4b3215a60d48bcfb16384439"}
+    reference: {file: FOL_ideal.sdf, sha256: "c73eb52962cf94c57f9487fae96c1d6533a72fdebaceecf023498b600fe5b092"}
+    identifier: FOL
+    resname: FOL
+    start_pose: "crystal pose"
+    primary_contacts:
+      - {residue: ASP27, type: salt_bridge, source: literature}
+    secondary_contacts: []
+
+  VAL-006:
+    index: 3
+    dir: VAL-006_1HXW
+    pdb: 1HXW
+    ligand_name: ritonavir (RIT)
+    complex: {file: complex_generic.pdb, sha256: "3a7cefd9f017af1a43b2f89e7fcfde9202b145846f0479728cfd59d56f2e0c96"}
+    reference: {file: RIT_ideal.sdf, sha256: "694c49d6cc9ff005228043740f85e069dc5810cb67882d686a640548a7e23671"}
+    identifier: RIT
+    resname: null
+    start_pose: "crystal pose"
+    # DD-440: the package's MD interaction table keys every residue X:<RES><num>, so ASP25 and ASP29 of chains A and
+    # B are merged. These are scored as "either chain"; the corpus's A:ASP25 / A:ASP29 cannot be scored from it.
+    primary_contacts:
+      - {residue: ASP25, type: hydrogen_bond, source: literature, chain_resolved: false}
+      - {residue: ASP29, type: hydrogen_bond, source: literature, chain_resolved: false}
+    secondary_contacts: []
+
+  VAL-010:
+    index: 4
+    dir: VAL-010_4EY7
+    pdb: 4EY7
+    ligand_name: donepezil (E20)
+    complex: {file: complex_ter_split.pdb, sha256: "04c2470393cbed6914d44d3b61133caa6c6a56004a244d962c9850accc752041"}
+    reference: {file: E20_ideal.sdf, sha256: "1104ecc7d8ba8f51bd44e837121cb9f4f96b7fe11a0c7d9a3afb8fc7b430ea8c"}
+    identifier: E20
+    resname: "A:E20:604"
+    start_pose: "crystal pose, receptor cut at its two REMARK 465 gaps (validation/systems/VAL-010_4EY7_E20/derive_complex_ter_split.py)"
+    # wwPDB/PDBe annotations, not literature (corpus.yaml). TYR337 pi_cation was absent from every archived run
+    # (reported there as hydrogen_bond); its expected value from existing data is 0.0.
+    primary_contacts:
+      - {residue: PHE295, type: hydrogen_bond, source: wwpdb_annotation}
+    secondary_contacts:
+      - {residue: TYR337, type: pi_cation, source: wwpdb_annotation, expected_from_existing_data: 0.0}

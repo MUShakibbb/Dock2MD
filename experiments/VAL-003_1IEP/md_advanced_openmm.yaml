@@ -1,0 +1,65 @@
+# OpenMM cross-backend comparison variant, built from Dock2MD's
+# md_advanced.yaml template (per project-owner instruction: use the
+# advanced schema, not the minimal one, with parameters changed only
+# where logically valid). Same real complex/ligand as the already-
+# validated GROMACS run (md_basic.yaml) -- protocol/solvation values
+# kept IDENTICAL to that run's own real defaults so the two backends
+# remain a valid apples-to-apples comparison; the one deliberate
+# addition is `clustering` in analysis.capabilities, which the advanced
+# template documents as a real, opt-in-only capability -- adding it
+# broadens analysis coverage without touching anything RMSD/RMSF/
+# thermodynamics-comparable between the two backends. See
+# docs/VALIDATION_CORPUS.md VAL-003 §4 for the GROMACS run this
+# compares against.
+
+engine: openmm
+
+complex: reconstructed_complex.pdb/docked_sti_pose1_complex.pdb
+                                     # same real dock2md build --engine vina
+                                     # output the GROMACS run used; DD-105
+                                     # auto-detects ligand residue LIG.
+
+ligand:
+  identifier: STI
+  reference: STI_ideal.sdf
+  chemistry_basis: reference_chemistry  # default, explicit
+  ligand_source: docked                  # default, explicit
+
+force_field:
+  family: GAFF2
+
+solvation:
+  box:
+    type: cubic                     # default, explicit -- same as the GROMACS run used
+    distance_nm: 1.2                # default, explicit
+  ions:
+    concentration_m: 0.0            # default, explicit
+    positive: NA
+    negative: CL
+
+protocol:
+  em_nsteps: 50000                  # default, explicit
+  timestep_fs: 2.0
+  constraints: h-bonds
+  temperature_k: 300.0
+  tcoupl: v-rescale
+  pressure_bar: 1.0
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  nvt_length_ps: 100.0
+  npt_length_ps: 100.0
+  production_length_ns: 1.0         # matches the GROMACS run's own real length
+  trajectory_interval_ps: 10.0
+
+# No `analysis:` section -- checked against md_run_orchestrator.py
+# directly: the entire AnalysisEngine stage is unconditionally skipped
+# for engine: openmm today (no PBC-wrapping/RMSD/RMSF/thermodynamics
+# integration yet; a real production.dcd IS written). Specifying
+# capabilities here would be a silent no-op, not a logically valid
+# setting -- omitted rather than included misleadingly.
+
+output:
+  workspace: run_output_openmm
+
+execution:
+  resume: false                     # default, explicit

@@ -1,0 +1,61 @@
+{
+  "engine": "vina",
+  "dock_ligand": "/tmp/dock2md_validate_complex_jxpqzrzk/crystal_ligand_from_complex.sdf",
+  "crystal_ligand": "/tmp/dock2md_validate_complex_jxpqzrzk/crystal_ligand_from_complex.sdf",
+  "receptor": "receptor.pdbqt",
+  "best_score": -8.018,
+  "best_rmsd": 1.094929307078772,
+  "best_rmsd_pose": 8,
+  "top_scored_pose": 1,
+  "top_scored_score": -8.018,
+  "top_scored_rmsd": 2.0894604267609376,
+  "num_poses": 9,
+  "status": "FAIL (poor)",
+  "poses": [
+    {
+      "pose": 1,
+      "score": -8.018,
+      "rmsd": 2.0894604267609376
+    },
+    {
+      "pose": 2,
+      "score": -7.66,
+      "rmsd": 8.850020702659402
+    },
+    {
+      "pose": 3,
+      "score": -7.644,
+      "rmsd": 5.33164528429077
+    },
+    {
+      "pose": 4,
+      "score": -7.577,
+      "rmsd": 9.878353207582224
+    },
+    {
+      "pose": 5,
+      "score": -7.417,
+      "rmsd": 9.506757343463649
+    },
+    {
+      "pose": 6,
+      "score": -7.398,
+      "rmsd": 5.216104326386695
+    },
+    {
+      "pose": 7,
+      "score": -7.317,
+      "rmsd": 8.285324993625778
+    },
+    {
+      "pose": 8,
+      "score": -7.303,
+      "rmsd": 1.094929307078772
+    },
+    {
+      "pose": 9,
+      "score": -7.229,
+      "rmsd": 2.344776675133476
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# VALIDATION D — D1: CNN score alone (baseline analog, GNINA)
+#
+# The ML-scoring baseline. Ranks purely on GNINA's own CNNscore, which is
+# what a user gets without Dock2MD's interaction layer, using a learned
+# scoring function instead of a classical docking score.
+#
+# D1 vs D0 tests whether a learned score alone changes retrieval relative
+# to the classical docking score alone -- reported descriptively per
+# DD-197, not a pre-registered significance contrast.
+#
+# Consumes gnina_screen_out/interactions.csv (DD-195's frozen rescoring,
+# screened per DD-195's own downstream-analysis pass). Structurally
+# identical to experiment_b/baseline_docking_score.yaml -- only `engine`
+# differs. `docking_score` is engine-owned (dock2md/ranking.py
+# METRIC_DOCKING_SCORE): resolves to whatever score the interactions.csv
+# already embeds, direction included -- for this file that is GNINA's
+# CNNscore (higher_is_better), embedded at screen time via
+# `--gnina-score cnnscore` (DD-195's frozen choice).
+
+engine: gnina                                   # [1]
+
+ranking:
+  strategy: single                              # [2]
+  primary_metric: docking_score                 # [3]
+  metrics:
+    docking_score: {}                           # [4]
+
+# ---------------------------------------------------------------------
+# [1] Resolves score DIRECTION (GNINA CNNscore: higher is better) and
+#     which engine-specific metrics exist. Must match the engine that
+#     produced gnina_screen_out/ -- gnina, not vina.
+# [2] `single` = order by one metric, mirroring D0's own reasoning: no
+#     blending, so this arm answers "CNN score alone", not "CNN score
+#     plus something else".
+# [3] Selects the representative pose before ranking. Moot in practice --
+#     DD-195 rescored exactly pose 1 per compound -- but stated for the
+#     same reason D0 states it: so every D-arm config reads identically
+#     on this line regardless of whether it's structurally redundant.
+# [4] Empty mapping, defaults, mirroring D0.
+# ---------------------------------------------------------------------

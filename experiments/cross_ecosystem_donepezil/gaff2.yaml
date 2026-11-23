@@ -1,0 +1,46 @@
+# Cross-ecosystem consistency experiment -- GAFF2/ACPYPE leg.
+#
+# Real receptor (Final_receptor.pdb, 542-residue protein, chain A) +
+# real docked donepezil pose (test_md_3152/3152_pose1_complex.pdb,
+# PubChem CID 3152, 57 real HETATM atoms) -- the same untracked
+# project-owner fixture already used for backend-level testing
+# throughout DD-064C. This is the first time it's run through the
+# full `dock2md md run` pipeline end to end.
+#
+# Run with:
+#   dock2md md run experiments/cross_ecosystem_donepezil/gaff2.yaml --nt 8
+
+receptor: ../../Final_receptor.pdb
+
+ligand:
+  identifier: CID3152
+  docked_complex: ../../test_md_3152/3152_pose1_complex.pdb
+  reference: ../../runner_audit_inputs/Conformer3D_COMPOUND_CID_3152.sdf
+  chemistry_basis: reference_chemistry
+  ligand_source: docked
+
+force_field:
+  family: GAFF2
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false

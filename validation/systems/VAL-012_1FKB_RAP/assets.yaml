@@ -1,0 +1,132 @@
+# VAL-012 — FKBP12 + rapamycin (RAP)
+#
+# Asset manifest, conforming to validation/schema/asset.schema.json.
+# This file says where VAL-012's bytes are; validation/corpus.yaml says
+# what VAL-012 MEANS and why it is in the corpus. Neither restates the
+# other (DD-145, DD-132).
+#
+# VAL-012 is the ligand-complexity ceiling. Every earlier corpus ligand
+# is a small, mostly rigid, mostly acyclic drug: JZ4 has 10 heavy atoms,
+# donepezil 28 with one stereocentre, FSN 30 with four. Rapamycin has 65
+# heavy atoms, 15 stereocentres, 19 rotatable bonds and a 29-membered
+# macrocycle. Nothing about it is a scaled-up version of what came
+# before — a macrocycle has no acyclic decomposition, and 15 centres
+# make stereo comparison a combinatorial problem rather than a lookup.
+
+asset_schema_version: "1.1.0"
+system: VAL-012
+
+# Absent, deliberately. `detect_ligand_residue` resolves this deposit
+# unaided to ('RAP', 'A', 108) — the only non-water heteroatom is the
+# ligand itself. Detection is exercised rather than bypassed.
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: RAP
+    resnum: 108
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "564c290706b50fb51e0c0a1ac517ff4eb600a5e8bbc056571fe997d4e49984c3"
+    location:
+      in_repo:
+        path: inputs/1FKB.pdb
+        bytes: 131706
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1FKB"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1FKB.pdb https://files.rcsb.org/download/1FKB.pdb"
+    notes: >
+      The deposit exactly as RCSB distributes it — no filter, no
+      reduction. At 132 KB it is the smallest receptor in the corpus
+      carrying the largest ligand, which is what makes it cheap to run
+      repeatedly.
+
+      It also closes a gap the corpus had carried since it was written:
+      ALTERNATE LOCATIONS. ILE 90 and VAL 98 each have A/B conformers,
+      14 atom records in total. VAL-011 was admitted as the
+      metadata-stress system and could not supply these — 1OYT has none
+      — so `META.ALTLOC_UNHANDLED` was reachable by no system at all
+      until this one. It is a secondary property of VAL-012 rather than
+      its reason for admission, which is worth stating plainly: the
+      altlocs are two residues deep, not a pervasive stress, and a
+      system whose PURPOSE is altloc policy would need more than this.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "41f33341d3535439ea0ef202210251f3a86b7551f7a088abaed92e53a7d8f5c9"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 89019
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1FKB protein + RAP, waters removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+        substr($0,18,3)=="RAP") || /^END/' inputs/1FKB.pdb >
+        inputs/complex_generic.pdb
+    notes: >
+      The shape a user brings to `prepare-complex` or
+      `md run --complex`. The plain protein-plus-ligand filter is
+      correct HERE, and that was checked rather than assumed: VAL-011
+      showed the same filter silently dropping thrombin's structural
+      sodium and calcium, so the deposit's heteroatom inventory was
+      inspected first. 1FKB contains only RAP and 133 waters — no
+      metal, no cofactor, no cryoprotectant — so nothing
+      functionally load-bearing is removed.
+
+      All 14 alternate-location records survive the filter, so the
+      altloc coverage reaches the EP-4 branch and not only EP-2.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "ce4c9a67563d5ab6a0e799282842faae0fa920101228c97552d8ae0641fcffc2"
+    location:
+      in_repo:
+        path: reference/RAP_ideal.sdf
+        bytes: 9927
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "RAP"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/RAP_ideal.sdf https://files.rcsb.org/ligands/download/RAP_ideal.sdf"
+    notes: >
+      Authoritative bond orders, formal charges and stereo (framework
+      Part VII). C51H79NO13, neutral, 65 heavy atoms of 144 total.
+
+      Why this ligand rather than another large one:
+
+        - A 29-MEMBERED MACROCYCLE, in a 4-ring system. Every prior
+          corpus ligand's ring system decomposes into small independent
+          rings; a macrocycle does not, and ring-perception
+          (`CHEM.RING_TOPOLOGY`) has never been tested against one.
+        - 15 STEREOCENTRES against FSN's four. This is where the
+          order-independent multiset comparison stops being a
+          correctness nicety and becomes load-bearing — 15 centres
+          cannot be checked by eye in a failure report.
+        - 19 ROTATABLE BONDS against FSN's four, which was the specific
+          axis FSN could not reach and the reason VAL-012's declared
+          role was re-scoped rather than dropped.
+
+      Neutral, deliberately: formal-charge coverage is VAL-011's
+      contribution and repeating it here would buy nothing.
+
+      Only its GRAPH is authoritative. Its coordinates are idealized,
+      not the bound pose, so it is never the O2 reference.

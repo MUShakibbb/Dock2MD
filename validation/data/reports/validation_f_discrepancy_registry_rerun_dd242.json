@@ -1,0 +1,1279 @@
+{
+ "description": "Validation F reference-discrepancy registry (138 frozen entries) re-run on the DD-242 code. Measures what each arm does with each case when the output's coordinates are required to realise the declared stereochemistry. Companion to validation_f_discrepancy_registry_report.yaml (the 2026-09-10 run at d5d0c36), which it does not replace.",
+ "executed": "2026-09-23",
+ "code": {
+  "branch": "fix/transfer-stereo-inversion-gate (PR #173)",
+  "commit": "04ad7678515546cf305cf476ddd2b5eec80ef044"
+ },
+ "commands": {
+  "f0": "dock2md build -r <pdb>_protein.pdb -d <sys>_ligand.sdf -l <ccd>_ideal.sdf --engine generic --mode md --include-hetatm --overwrite -o <out>",
+  "p_tmpl": "dock2md reconstruct-ligand -c <sys>_complex_input.pdb -l <ccd>_ideal.sdf --ligand-resname Z:<ccd>:1 -o <out>.sdf"
+ },
+ "inputs": {
+  "registry_cases": "/mnt/d/Research_works/Dock2MD/validation_f/discrepancy_registry/<sys>/",
+  "ccd_ideal": "/mnt/d/Research_works/Dock2MD/benchmark_data/validation_f/ccd/cache/<ccd>_ideal.sdf"
+ },
+ "classification": "from each command's own error text: DD-217 'geometrically inverted' / DD-242 'invert N stereo element(s)' (E/Z when every element is a bond) / 'near-planar' or 'ambiguous' / 'matches no residue' (legacy PDB truncates 5-character CCD IDs to 3) / DD-040 metal refusal. 'completed' = exit 0; this rerun applies no chemistry oracle to completed outputs.",
+ "independent_check": "F0 refusals verified outside the gate: tetrahedral by CIP labels of CCD ideal vs deposit (CCD bond orders on deposit coordinates; P and labile N excluded), E/Z by the same on the output coordinates. 0 false refusals, 0 misses; the four cases the CIP check flags that build have no configuration declared in the CCD ideal (label '?').",
+ "n": 138,
+ "summary": {
+  "f0_build": {
+   "refused_inversion_DD242": 7,
+   "completed": 125,
+   "refused_metal_DD040": 1,
+   "refused_ez_flip_DD242": 4,
+   "refused_ambiguous": 1
+  },
+  "p_tmpl": {
+   "refused_tetrahedral_inversion_DD217": 13,
+   "completed": 105,
+   "refused_ambiguous": 2,
+   "refused_ez_flip_DD242": 4,
+   "input_identifier_truncated": 14
+  }
+ },
+ "entries": [
+  {
+   "system": "7FC7_COA",
+   "pdb_id": "7FC7",
+   "ccd_id": "COA",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 3 stereo element(s) the reference chemistry declares: C10, C11, C19. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 3 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "7U9D_M2R",
+   "pdb_id": "7U9D",
+   "ccd_id": "M2R",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7WG0_MNH",
+   "pdb_id": "7WG0",
+   "ccd_id": "MNH",
+   "f0_build": "refused_metal_DD040",
+   "f0_detail": null,
+   "p_tmpl": "refused_ambiguous",
+   "p_tmpl_detail": "Transferred coordinates have 1 stereocentre(s) with near-planar / ambiguous geometry (|v_norm| < 0.10)."
+  },
+  {
+   "system": "7X4T_2KH",
+   "pdb_id": "7X4T",
+   "ccd_id": "2KH",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7XQL_GNP",
+   "pdb_id": "7XQL",
+   "ccd_id": "GNP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7XWV_COA",
+   "pdb_id": "7XWV",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7Y9G_POP",
+   "pdb_id": "7Y9G",
+   "ccd_id": "POP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7YDO_3PE",
+   "pdb_id": "7YDO",
+   "ccd_id": "3PE",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7YKV_IXK",
+   "pdb_id": "7YKV",
+   "ccd_id": "IXK",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7YW3_HQG",
+   "pdb_id": "7YW3",
+   "ccd_id": "HQG",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "7ZG5_COA",
+   "pdb_id": "7ZG5",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8A45_HTL",
+   "pdb_id": "8A45",
+   "ccd_id": "HTL",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8AK5_AR6",
+   "pdb_id": "8AK5",
+   "ccd_id": "AR6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8APQ_OA9",
+   "pdb_id": "8APQ",
+   "ccd_id": "OA9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8AQ3_6OU",
+   "pdb_id": "8AQ3",
+   "ccd_id": "6OU",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8AVQ_UDX",
+   "pdb_id": "8AVQ",
+   "ccd_id": "UDX",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8B6K_DCP",
+   "pdb_id": "8B6K",
+   "ccd_id": "DCP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8BCR_AT9",
+   "pdb_id": "8BCR",
+   "ccd_id": "AT9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8BEO_TDK",
+   "pdb_id": "8BEO",
+   "ccd_id": "TDK",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8BQH_MGD",
+   "pdb_id": "8BQH",
+   "ccd_id": "MGD",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8BR0_CH1",
+   "pdb_id": "8BR0",
+   "ccd_id": "CH1",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8BRN_R9X",
+   "pdb_id": "8BRN",
+   "ccd_id": "R9X",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C13. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8CIW_ZKK",
+   "pdb_id": "8CIW",
+   "ccd_id": "ZKK",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8D0Q_6CK",
+   "pdb_id": "8D0Q",
+   "ccd_id": "6CK",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8DHU_91P",
+   "pdb_id": "8DHU",
+   "ccd_id": "91P",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8DIO_91P",
+   "pdb_id": "8DIO",
+   "ccd_id": "91P",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8DMR_AR6",
+   "pdb_id": "8DMR",
+   "ccd_id": "AR6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8DMT_AR6",
+   "pdb_id": "8DMT",
+   "ccd_id": "AR6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8ELF_XP4",
+   "pdb_id": "8ELF",
+   "ccd_id": "XP4",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8FV8_GTF",
+   "pdb_id": "8FV8",
+   "ccd_id": "GTF",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8G0U_YHQ",
+   "pdb_id": "8G0U",
+   "ccd_id": "YHQ",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8G2L_NAJ",
+   "pdb_id": "8G2L",
+   "ccd_id": "NAJ",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8GB1_YWI",
+   "pdb_id": "8GB1",
+   "ccd_id": "YWI",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8GR9_COA",
+   "pdb_id": "8GR9",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8H2J_4BW",
+   "pdb_id": "8H2J",
+   "ccd_id": "4BW",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8H53_4AD",
+   "pdb_id": "8H53",
+   "ccd_id": "4AD",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8HAP_NA7",
+   "pdb_id": "8HAP",
+   "ccd_id": "NA7",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8HRV_DUP",
+   "pdb_id": "8HRV",
+   "ccd_id": "DUP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8I3Y_SCA",
+   "pdb_id": "8I3Y",
+   "ccd_id": "SCA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8IDW_AN2",
+   "pdb_id": "8IDW",
+   "ccd_id": "AN2",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8ILD_DGT",
+   "pdb_id": "8ILD",
+   "ccd_id": "DGT",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8IQD_DCP",
+   "pdb_id": "8IQD",
+   "ccd_id": "DCP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8IXV_RZO",
+   "pdb_id": "8IXV",
+   "ccd_id": "RZO",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JE4_PIS",
+   "pdb_id": "8JE4",
+   "ccd_id": "PIS",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JGQ_UG3",
+   "pdb_id": "8JGQ",
+   "ccd_id": "UG3",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JNC_E5I",
+   "pdb_id": "8JNC",
+   "ccd_id": "E5I",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JNP_EIA",
+   "pdb_id": "8JNP",
+   "ccd_id": "EIA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JRD_COA",
+   "pdb_id": "8JRD",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8JZG_SAM",
+   "pdb_id": "8JZG",
+   "ccd_id": "SAM",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: S7. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8KGB_GST",
+   "pdb_id": "8KGB",
+   "ccd_id": "GST",
+   "f0_build": "refused_ez_flip_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C10=C11. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_ez_flip_DD242",
+   "p_tmpl_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C10=C11. The result would declare one stereoisomer while its geometry is another."
+  },
+  {
+   "system": "8OOV_PAP",
+   "pdb_id": "8OOV",
+   "ccd_id": "PAP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8ORV_VZ6",
+   "pdb_id": "8ORV",
+   "ccd_id": "VZ6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8P0O_GDU",
+   "pdb_id": "8P0O",
+   "ccd_id": "GDU",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8P8C_X5T",
+   "pdb_id": "8P8C",
+   "ccd_id": "X5T",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8PIE_7QT",
+   "pdb_id": "8PIE",
+   "ccd_id": "7QT",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8Q23_MYA",
+   "pdb_id": "8Q23",
+   "ccd_id": "MYA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8Q9W_GNP",
+   "pdb_id": "8Q9W",
+   "ccd_id": "GNP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8QC7_CDM",
+   "pdb_id": "8QC7",
+   "ccd_id": "CDM",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8QH7_AP0",
+   "pdb_id": "8QH7",
+   "ccd_id": "AP0",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8QPL_F42",
+   "pdb_id": "8QPL",
+   "ccd_id": "F42",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8QZI_COA",
+   "pdb_id": "8QZI",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8R2V_PTY",
+   "pdb_id": "8R2V",
+   "ccd_id": "PTY",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8R2Z_XR9",
+   "pdb_id": "8R2Z",
+   "ccd_id": "XR9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8R30_XR3",
+   "pdb_id": "8R30",
+   "ccd_id": "XR3",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8R66_Y65",
+   "pdb_id": "8R66",
+   "ccd_id": "Y65",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8R7O_YGC",
+   "pdb_id": "8R7O",
+   "ccd_id": "YGC",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8RDA_A1H1A",
+   "pdb_id": "8RDA",
+   "ccd_id": "A1H1A",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1H1A:1' matches no residue in the complex. HETATM residues present: L:EDO:302, L:ZN:301, Z:A1H:1"
+  },
+  {
+   "system": "8RNN_PDN",
+   "pdb_id": "8RNN",
+   "ccd_id": "PDN",
+   "f0_build": "refused_ez_flip_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C19=C20. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_ez_flip_DD242",
+   "p_tmpl_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C19=C20. The result would declare one stereoisomer while its geometry is another."
+  },
+  {
+   "system": "8RPA_AP5",
+   "pdb_id": "8RPA",
+   "ccd_id": "AP5",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8RPL_6R9",
+   "pdb_id": "8RPL",
+   "ccd_id": "6R9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8RSM_AR6",
+   "pdb_id": "8RSM",
+   "ccd_id": "AR6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8S1T_4KX",
+   "pdb_id": "8S1T",
+   "ccd_id": "4KX",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8S84_XG4",
+   "pdb_id": "8S84",
+   "ccd_id": "XG4",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8SCG_DGT",
+   "pdb_id": "8SCG",
+   "ccd_id": "DGT",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8SU8_GNP",
+   "pdb_id": "8SU8",
+   "ccd_id": "GNP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8SWQ_DIH",
+   "pdb_id": "8SWQ",
+   "ccd_id": "DIH",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8T5W_E4Z",
+   "pdb_id": "8T5W",
+   "ccd_id": "E4Z",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C27. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8T5Y_CMP",
+   "pdb_id": "8T5Y",
+   "ccd_id": "CMP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8TYV_I8P",
+   "pdb_id": "8TYV",
+   "ccd_id": "I8P",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8V2K_PLI",
+   "pdb_id": "8V2K",
+   "ccd_id": "PLI",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8V3N_A1AAG",
+   "pdb_id": "8V3N",
+   "ccd_id": "A1AAG",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1AAG:1' matches no residue in the complex. HETATM residues present: A:MLT:702, A:MLT:703, A:ZN:701, Z:A1A:1"
+  },
+  {
+   "system": "8V6S_YG8",
+   "pdb_id": "8V6S",
+   "ccd_id": "YG8",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8V8M_COA",
+   "pdb_id": "8V8M",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8V9I_A1AAN",
+   "pdb_id": "8V9I",
+   "ccd_id": "A1AAN",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1AAN:1' matches no residue in the complex. HETATM residues present: A:BGQ:704, A:MG:702, A:NA:703, B:MG:702, B:NA:703, Z:A1A:1"
+  },
+  {
+   "system": "8VCW_SAM",
+   "pdb_id": "8VCW",
+   "ccd_id": "SAM",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: S7. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8VFD_A1ACD",
+   "pdb_id": "8VFD",
+   "ccd_id": "A1ACD",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1ACD:1' matches no residue in the complex. HETATM residues present: A:MN:403, A:MN:404, A:NA:401, T:8NI:6, Z:A1A:1"
+  },
+  {
+   "system": "8W6P_YA4",
+   "pdb_id": "8W6P",
+   "ccd_id": "YA4",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8W9S_US6",
+   "pdb_id": "8W9S",
+   "ccd_id": "US6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8WDQ_IPD",
+   "pdb_id": "8WDQ",
+   "ccd_id": "IPD",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C0. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "8WO2_WN9",
+   "pdb_id": "8WO2",
+   "ccd_id": "WN9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8XF0_CYC",
+   "pdb_id": "8XF0",
+   "ccd_id": "CYC",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8XJQ_PPS",
+   "pdb_id": "8XJQ",
+   "ccd_id": "PPS",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8XOC_GDU",
+   "pdb_id": "8XOC",
+   "ccd_id": "GDU",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8YE0_PIS",
+   "pdb_id": "8YE0",
+   "ccd_id": "PIS",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8YP5_1FM",
+   "pdb_id": "8YP5",
+   "ccd_id": "1FM",
+   "f0_build": "refused_ambiguous",
+   "f0_detail": "Transferred coordinates leave 2 declared stereo element(s) geometrically ambiguous (near-planar centre, or a double bond twisted 60-120 degrees): C7=C9, C18=C19.",
+   "p_tmpl": "refused_ambiguous",
+   "p_tmpl_detail": "Transferred coordinates leave 2 declared stereo element(s) geometrically ambiguous (near-planar centre, or a double bond twisted 60-120 degrees): C7=C9, C18=C19."
+  },
+  {
+   "system": "8ZA7_AR6",
+   "pdb_id": "8ZA7",
+   "ccd_id": "AR6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "8ZKA_A1L14",
+   "pdb_id": "8ZKA",
+   "ccd_id": "A1L14",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1L14:1' matches no residue in the complex. HETATM residues present: A:MG:601, B:MG:601, Z:A1L:1"
+  },
+  {
+   "system": "8ZWR_UPF",
+   "pdb_id": "8ZWR",
+   "ccd_id": "UPF",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9AXJ_4LM",
+   "pdb_id": "9AXJ",
+   "ccd_id": "4LM",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9B4Q_GNP",
+   "pdb_id": "9B4Q",
+   "ccd_id": "GNP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9BWL_COA",
+   "pdb_id": "9BWL",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9CVA_A12",
+   "pdb_id": "9CVA",
+   "ccd_id": "A12",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9DBJ_A1A3G",
+   "pdb_id": "9DBJ",
+   "ccd_id": "A1A3G",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1A3G:1' matches no residue in the complex. HETATM residues present: A:F2A:302, A:MN:303, A:MN:304, B:F2A:301, B:MN:302, B:MN:303, C:A1A:301, C:F2A:302, C:MN:303, C:MN:304, D:D5M:301, D:F2A:302..."
+  },
+  {
+   "system": "9DDR_TTP",
+   "pdb_id": "9DDR",
+   "ccd_id": "TTP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9DOS_A1A8V",
+   "pdb_id": "9DOS",
+   "ccd_id": "A1A8V",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1A8V:1' matches no residue in the complex. HETATM residues present: A:GOL:501, B:A1A:501, C:A1A:501, D:A1A:501, Z:A1A:1"
+  },
+  {
+   "system": "9DQ7_6V0",
+   "pdb_id": "9DQ7",
+   "ccd_id": "6V0",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9DRI_A1BC7",
+   "pdb_id": "9DRI",
+   "ccd_id": "A1BC7",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1BC7:1' matches no residue in the complex. HETATM residues present: B:TRS:501, C:A1B:501, Z:A1B:1"
+  },
+  {
+   "system": "9DS0_A1BDC",
+   "pdb_id": "9DS0",
+   "ccd_id": "A1BDC",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1BDC:1' matches no residue in the complex. HETATM residues present: A:ACY:502, B:EDO:504, B:PEG:503, B:TRS:502, C:EDO:502, C:EDO:503, C:TRS:504, E:K:1, E:K:2, E:K:3, F:NA:5, G:CL:3..."
+  },
+  {
+   "system": "9E4W_4BW",
+   "pdb_id": "9E4W",
+   "ccd_id": "4BW",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9EFN_PTY",
+   "pdb_id": "9EFN",
+   "ccd_id": "PTY",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9EIB_Y65",
+   "pdb_id": "9EIB",
+   "ccd_id": "Y65",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9EPN_AGS",
+   "pdb_id": "9EPN",
+   "ccd_id": "AGS",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9FOL_COA",
+   "pdb_id": "9FOL",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9FPP_F42",
+   "pdb_id": "9FPP",
+   "ccd_id": "F42",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9G97_LOP",
+   "pdb_id": "9G97",
+   "ccd_id": "LOP",
+   "f0_build": "refused_ez_flip_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C22=C23. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_ez_flip_DD242",
+   "p_tmpl_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C22=C23. The result would declare one stereoisomer while its geometry is another."
+  },
+  {
+   "system": "9GJZ_AT9",
+   "pdb_id": "9GJZ",
+   "ccd_id": "AT9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9HJG_A1IVH",
+   "pdb_id": "9HJG",
+   "ccd_id": "A1IVH",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1IVH:1' matches no residue in the complex. HETATM residues present: A:CL:604, A:ZN:601, A:ZN:602, B:ZN:601, B:ZN:602, C:CA:604, C:CL:605, C:ZN:601, C:ZN:602, D:ZN:601, D:ZN:602, Z:A1I:1"
+  },
+  {
+   "system": "9HQB_3E9",
+   "pdb_id": "9HQB",
+   "ccd_id": "3E9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9HQD_3E9",
+   "pdb_id": "9HQD",
+   "ccd_id": "3E9",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9HS1_0O2",
+   "pdb_id": "9HS1",
+   "ccd_id": "0O2",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9I2O_MGT",
+   "pdb_id": "9I2O",
+   "ccd_id": "MGT",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9I2U_SFC",
+   "pdb_id": "9I2U",
+   "ccd_id": "SFC",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9IAF_RFP",
+   "pdb_id": "9IAF",
+   "ccd_id": "RFP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "9IBA_RFP",
+   "pdb_id": "9IBA",
+   "ccd_id": "RFP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "9IGQ_6YY",
+   "pdb_id": "9IGQ",
+   "ccd_id": "6YY",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9IH0_A1I43",
+   "pdb_id": "9IH0",
+   "ccd_id": "A1I43",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1I43:1' matches no residue in the complex. HETATM residues present: B:SO4:501, Z:A1I:1"
+  },
+  {
+   "system": "9IL7_A1L2O",
+   "pdb_id": "9IL7",
+   "ccd_id": "A1L2O",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1L2O:1' matches no residue in the complex. HETATM residues present: A:CL:303, A:CL:304, A:CL:305, A:CL:306, A:CL:307, A:CL:308, A:CL:309, A:PEG:302, A:PO4:310, A:PO4:311, B:CL:309, B:CL:310..."
+  },
+  {
+   "system": "9IOQ_A1AEP",
+   "pdb_id": "9IOQ",
+   "ccd_id": "A1AEP",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1AEP:1' matches no residue in the complex. HETATM residues present: Z:A1A:1"
+  },
+  {
+   "system": "9IXR_CTJ",
+   "pdb_id": "9IXR",
+   "ccd_id": "CTJ",
+   "f0_build": "refused_inversion_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C8. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_tetrahedral_inversion_DD217",
+   "p_tmpl_detail": "Transferred coordinates invert 1 authoritative template stereocentre(s)."
+  },
+  {
+   "system": "9J6E_COA",
+   "pdb_id": "9J6E",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9JHZ_CAA",
+   "pdb_id": "9JHZ",
+   "ccd_id": "CAA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9KN2_RDF",
+   "pdb_id": "9KN2",
+   "ccd_id": "RDF",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9MGS_COA",
+   "pdb_id": "9MGS",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9NTN_COA",
+   "pdb_id": "9NTN",
+   "ccd_id": "COA",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9NWN_ZAN",
+   "pdb_id": "9NWN",
+   "ccd_id": "ZAN",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9OMJ_GFB",
+   "pdb_id": "9OMJ",
+   "ccd_id": "GFB",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "completed",
+   "p_tmpl_detail": null
+  },
+  {
+   "system": "9R08_FPS",
+   "pdb_id": "9R08",
+   "ccd_id": "FPS",
+   "f0_build": "refused_ez_flip_DD242",
+   "f0_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C7=C8. The result would declare one stereoisomer while its geometry is another.",
+   "p_tmpl": "refused_ez_flip_DD242",
+   "p_tmpl_detail": "The pose's coordinates invert 1 stereo element(s) the reference chemistry declares: C7=C8. The result would declare one stereoisomer while its geometry is another."
+  },
+  {
+   "system": "9RS2_A1JI6",
+   "pdb_id": "9RS2",
+   "ccd_id": "A1JI6",
+   "f0_build": "completed",
+   "f0_detail": null,
+   "p_tmpl": "input_identifier_truncated",
+   "p_tmpl_detail": "Ligand selector 'Z:A1JI6:1' matches no residue in the complex. HETATM residues present: A:GOL:905, A:GOL:906, A:MG:901, A:MG:902, A:MG:903, A:NA:907, B:EDO:404, B:EDO:405, B:EDO:406, B:EDO:407, B:EDO:408, B:GOL:401..."
+  }
+ ]
+}

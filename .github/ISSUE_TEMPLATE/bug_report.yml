@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Dock2MD doesn't behave the way it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: check `docs/EVIDENCE_LEDGER.md`'s `EV-LIMIT-*`
+        entries and `docs/DESIGN_DECISIONS.md` for the module involved --
+        the behavior you're seeing might be a documented, deliberate
+        limitation rather than a bug.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, and what did Dock2MD actually do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: >-
+        The exact command(s) and, if possible, a minimal YAML config
+        or input file that reproduces it. If real docking/MD input
+        data is involved and can't be shared, describe its shape
+        (engine, force field, system size) instead.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error output
+      description: Paste the complete error/traceback, not just the last line.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Dock2MD version
+      description: Output of `python -c "import dock2md; print(dock2md.__version__)"`
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: >-
+        OS/platform (Ubuntu/WSL2/other), Python version, and the
+        output of `conda list rdkit plip openbabel` and `gmx --version`
+        if the MD module is involved.
+    validations:
+      required: true

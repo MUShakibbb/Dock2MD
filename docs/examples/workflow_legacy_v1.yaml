@@ -1,0 +1,106 @@
+# =====================================================================
+# LEGACY WORKFLOW SCHEMA (v1)
+#
+# This example demonstrates the legacy v1 workflow vocabulary
+# (eligibility / key_contacts / fingerprint_reference). v1 remains fully
+# supported for backward compatibility (DD-074) and this file is
+# intentionally pinned to it (test_committed_example_workflow_parses) --
+# it is not stale, it is the canonical v1 reference.
+#
+# For NEW workflows, use the current schema v2 vocabulary instead:
+#     src/dock2md/templates/workflow_standard.yaml
+# (binding_requirements / complex_requirements / important_residues /
+# binding_site / reference_compound, schema_version: 2 -- DD-074).
+# =====================================================================
+
+# =====================================================================
+# Dock2MD master workflow (dock2md run --config workflow.yaml)
+# DD-049 / DD-050. This template demonstrates EVERY supported section.
+# Sections marked "OPTIONAL -- remove to disable" can be deleted whole;
+# the workflow stays valid without them.
+#
+# Pipeline (DD-049 layering, none collapsed into another):
+#   raw ligand library
+#     -> real docking engine
+#     -> absolute score gate (DD-024, per-candidate, streaming)
+#     -> reconstruction + PLIP
+#     -> interaction eligibility (hard biological gate)
+#     -> compound-level ranking (named metrics + named strategy)
+#     -> final_ranking.csv (one row per compound, explainable)
+#
+# Precedence for scalar execution/tuning options:
+#   CLI > YAML > engine-native default > Dock2MD default.
+# A physical docking box specified BOTH here and on the CLI is a HARD
+# CONFLICT (never merged) -- define it in exactly one place.
+# =====================================================================
+
+# ---- required: what to dock ----
+receptor: receptor.pdb            # PDB or PDBQT
+ligands: library.sdf              # SDF/MOL2/SMILES/.smi/CSV/TSV/XLSX, or a directory
+
+# ---- required: where outputs go ----
+output:
+  interactions_csv: results/interactions.csv     # required (summary sibling written alongside)
+  final_ranking_csv: results/final_ranking.csv   # required whenever a `ranking:` section is present
+  run_manifest: results/run_manifest.json        # OPTIONAL -- structured run provenance (DD-050 §2)
+
+# ---- docking engine + box ----
+docking:
+  engine: vina                    # vina | smina | gnina | autodock4 | rdock
+  # gnina_score: cnnscore         # ONLY valid for engine: gnina (execution-time primary score)
+  exhaustiveness: 8               # engine-tuning option (validated against the chosen engine)
+  # ga_run: 10                    # autodock4 only;  n_runs: 5  -> rdock only  (wrong-engine = error)
+  box:                            # explicit box ...
+    center: [10.0, 12.5, -4.0]
+    size: [22.0, 22.0, 22.0]
+  # box:                          # ... OR a reference-ligand autobox (DD-048), mutually exclusive:
+  #   autobox_ligand: reference_ligand.sdf
+  #   padding: 4.0
+
+# ---- OPTIONAL: streaming score gate (DD-024). Remove -> no gate (all poses proceed) ----
+score_gate:
+  threshold: -7.0                 # absolute, engine-aware; direction resolved from the engine
+
+# ---- OPTIONAL: disable interaction generation. Remove -> interactions ON (default) ----
+# interactions:
+#   enabled: true                 # false forbids eligibility + any interaction-derived metric
+
+# ---- OPTIONAL: interaction eligibility (a HARD biological gate; DD-050 §3) ----
+# A compound failing eligibility is kept in final_ranking.csv with
+# interaction_eligibility_pass=false and a reason, but receives NO final_rank.
+# Residues may be chain-qualified (A:ASP123) or chainless (ASP123, resolved
+# against the receptor -- ambiguous or unmatched is a hard error, never a guess).
+eligibility:
+  mandatory:
+    all_of:
+      - residue: A:ASP123
+        interaction_type: hydrogen_bond    # omit interaction_type -> ANY interaction with the residue
+      - any_of:
+          - residue: A:GLU166
+            interaction_type: salt_bridge
+          - residue: A:HIS57                # engaged by any interaction type
+
+# ---- OPTIONAL: compound ranking (DD-049). Remove -> docking + interactions only, no final_ranking ----
+ranking:
+  strategy: rank_sum              # single | lexicographic | rank_sum | weighted_rank_sum
+  primary_metric: docking_score   # representative-pose selector (score-based; default docking_score)
+  metrics:                        # frozen v1 vocabulary (DD-049)
+    - docking_score               # engine-owned direction, never user-overridable
+    - docking_score_per_heavy_atom  # size-normalized; NOT experimental ligand efficiency
+    - key_contact_satisfaction    # requires key_contacts below; higher_is_better, [0,1]
+    - fingerprint_similarity      # requires fingerprint_reference below; Jaccard, higher_is_better
+    # GNINA-only (engine: gnina): cnn_score, cnn_affinity (both higher), minimized_affinity (lower)
+  # weights: [0.4, 0.2, 0.2, 0.2] # ONLY for weighted_rank_sum; finite, >=0, sum to 1.0
+
+  # required iff key_contact_satisfaction is a metric:
+  key_contacts:
+    - residue: A:ASP123
+      interaction_type: hydrogen_bond
+      weight: 2.0                 # OPTIONAL per contact (default 1.0); finite, >=0, total > 0
+    - residue: A:HIS57
+
+  # required iff fingerprint_similarity is a metric (a prior Dock2MD interactions dataset):
+  fingerprint_reference:
+    interactions_csv: reference/interactions.csv
+    identifier: known_binder      # OPTIONAL if the dataset has exactly one fingerprint
+    pose: 1                       # OPTIONAL

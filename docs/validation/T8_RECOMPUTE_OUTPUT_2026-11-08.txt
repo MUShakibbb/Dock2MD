@@ -1,0 +1,23 @@
+arm1.complete_n	(True, 11)	PASS
+arm2.complete_n	(True, 5)	PASS
+arm1.tree_clean	(False, False)	PASS
+arm1.outcome_markers	{None: 1, 'typed_error LigandDetectionError': 5, 'typed_error CoordinateTransferError': 1, 'typed_error MetalCoordinationError': 1, 'typed_error PreparationError': 3}	PASS
+arm1.ran	['1LYZ']	PASS
+arm1.typed_refusals	10	PASS
+arm1.no_traceback_or_unexpected	0	PASS
+arm1.raw_gromacs_text_in_typed_error	['1FD2', '1TUP']	PASS
+arm1.1MWR_gap_message	True	PASS
+arm1.silent_alterations	[]	PASS
+arm2.ran	['1RX2', '2BAT']	PASS
+arm2.typed_refusals	['2J5F', '2RH1', '3HS4']	PASS
+arm2.silent_alterations	[]	PASS
+arm2.1RX2_stripped	['BME', 'NAP']	PASS
+arm2.2BAT_stripped_glycan_residues	(15, {'BMA': 2, 'FUL': 1, 'MAN': 4, 'NAG': 7, 'NGK': 1})	PASS
+arm2.2BAT_every_input_non_ligand_residue_named	15	PASS
+arm2.stripped_waters_statement	[True, True]	PASS
+arm2.2RH1_pdb2gmx_missing_atom	True	PASS
+arm2.2J5F_covalent_named	True	PASS
+arm2.3HS4_three_copies_named	True	PASS
+arm1.1A6M_reference_unreadable	True	PASS
+arm1.1ATP_metal	True	PASS
+FAILS 0

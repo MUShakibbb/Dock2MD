@@ -1,0 +1,47 @@
+# =====================================================================
+# Dock2MD minimal workflow -- docking only, no filtering or ranking.
+#
+# Edit: receptor, ligands, output, and the docking box.
+# Run:  dock2md run --config workflow.yaml
+#
+# Already have docking output?  workflow_existing_docking.yaml
+# Already have complexes?       dock2md build / dock2md compare
+# Want filtering and ranking?   workflow_standard.yaml
+#
+# A line tagged [OFF] is working YAML, commented out -- delete the
+# leading "# " to turn it on.
+# =====================================================================
+
+meta:
+  schema_version: 2                # framework metadata -- do not edit
+
+# ---------------------------------------------------------------------
+# Required inputs
+# ---------------------------------------------------------------------
+receptor: receptor/receptor.pdb    # PDB or PDBQT
+ligands: ligands/library.sdf       # SDF/MOL2/SMILES/.smi/CSV/TSV/XLSX, or a directory
+
+# ---------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------
+output:
+  interactions_csv: output/interactions.csv   # required
+  run_manifest: output/run_manifest.json      # structured provenance for this run
+
+# ---------------------------------------------------------------------
+# Docking
+# ---------------------------------------------------------------------
+docking:
+  engine: vina                    # vina | smina | gnina | autodock4 | rdock
+  num_modes: 9                    # maximum docking poses generated per ligand
+                                  # (vina/smina/gnina only)
+  box:                          # REQUIRED: a run with no box is refused (DD-464)
+    center: [10.0, 12.5, -4.0]  # Angstrom -- EXAMPLE values: replace with your
+    size: [22.0, 22.0, 22.0]    # binding-site center; or use an autobox mode,
+                                # see docs/USAGE.md for the autobox options
+
+# ---------------------------------------------------------------------
+# Execution
+# ---------------------------------------------------------------------
+execution:
+  workers: 1                      # parallel compounds; raise for large libraries

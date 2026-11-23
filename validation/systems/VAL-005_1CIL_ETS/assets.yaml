@@ -1,0 +1,127 @@
+# VAL-005 — Human carbonic anhydrase II + ETS, with catalytic Zn²⁺
+#
+# The second system to carry an asset manifest, and the point of it is
+# reuse: every branch that runs here runs on the builders written for
+# VAL-002, unchanged. VAL-002 demonstrated one system through four
+# workflows; this demonstrates the same four workflows across a
+# different scientific class.
+#
+# What VAL-005 adds that VAL-002 cannot: a catalytic metal. Zn²⁺
+# coordination is not expressible as a standard bond, it is the defect
+# that produced DD-111, and `filter_out_ligand_lines` carries a
+# special rule to preserve monatomic metal ions where every other
+# HETATM is stripped. O3 counts metal ions precisely so that rule is
+# checkable — a receptor that silently lost its zinc must not read as
+# preserved.
+
+asset_schema_version: "1.0.0"
+system: VAL-005
+
+canonical_reference:
+  chemistry_asset: ligand_reference_ccd
+  structure_asset: receptor_cocrystal
+  ligand:
+    chain: A
+    resname: ETS
+    resnum: 263
+
+assets:
+
+  - id: receptor_cocrystal
+    role: receptor
+    format: pdb
+    sha256: "c4af75f00eee53c5ab4b7773a53047f71e4f7f7759bbce16b461e8fb6b2b09bf"
+    location:
+      in_repo:
+        path: inputs/1CIL.pdb
+        bytes: 214164
+    entry_points: [EP-1, EP-2, EP-4, EP-6, EP-7]
+    provenance:
+      source: RCSB
+      identifier: "1CIL"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o inputs/1CIL.pdb https://files.rcsb.org/download/1CIL.pdb"
+    notes: >
+      The deposit as distributed, unmodified: 197 waters, the ETS
+      inhibitor, and one catalytic Zn²⁺ coordinated by His94, His96 and
+      His119. The zinc is the reason this system is in the corpus, and
+      keeping the deposit whole is what lets a branch be judged on
+      whether it preserved it.
+
+  - id: complex_generic
+    role: complex
+    format: pdb
+    sha256: "fb59482dda90c4eb8d21f6bb80b3bb3f2c06fad7cd8970d5dd97dd9a9b5f942b"
+    location:
+      in_repo:
+        path: inputs/complex_generic.pdb
+        bytes: 167022
+    entry_points: [EP-4]
+    provenance:
+      source: generated
+      identifier: "1CIL protein + ETS + Zn, waters removed"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        awk 'function resn(){r=substr($0,18,3); gsub(/ /,"",r); return r}
+        /^CRYST1/ || /^ATOM  / || /^TER/ || /^END/ || (/^HETATM/ && (resn()=="ETS"
+        || resn()=="ZN"))' inputs/1CIL.pdb > inputs/complex_generic.pdb
+    notes: >
+      The zinc is deliberately KEPT while the waters are removed. A
+      "cleaned complex" that dropped the catalytic metal would not be a
+      cleaner version of this system, it would be a different and
+      chemically wrong one — carbonic anhydrase without its zinc has no
+      active site, and the sulfonamide has nothing to coordinate. This
+      is the same judgement `filter_out_ligand_lines` makes (DD-111),
+      arrived at independently here.
+
+  - id: docked_smina
+    role: docking_output
+    format: sdf
+    sha256: "ee09c82368efb1fb7f7a72cd10287784decba21aa11b229589fbd0619fd6d28d"
+    location:
+      in_repo:
+        path: inputs/docked_smina.sdf
+        bytes: 10335
+    entry_points: [EP-3]
+    provenance:
+      source: generated
+      identifier: "smina 2020.12.10 (AutoDock Vina 1.1.2), 5 modes"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: >-
+        smina -r <1CIL protein + Zn> -l reference/ETS_ideal.sdf
+        --autobox_ligand <ETS HETATM records> --autobox_add 4
+        --seed 42 --exhaustiveness 8 --num_modes 5 --cpu 1
+        -o inputs/docked_smina.sdf
+    notes: >
+      A real run, top pose −6.9 kcal/mol, byte-identical across repeats
+      at a fixed seed with `--cpu 1` (multithreaded search reorders
+      floating-point accumulation and loses reproducibility). The
+      docking receptor keeps the zinc: a sulfonamide inhibitor of
+      carbonic anhydrase binds by coordinating it, so a zinc-free
+      receptor would be docking into the wrong site.
+
+  - id: ligand_reference_ccd
+    role: ligand_reference
+    format: sdf
+    sha256: "4fd85a5136aeea698405a84e92b1db73afa689d01f7601f6e3587f6639cbee6a"
+    location:
+      in_repo:
+        path: reference/ETS_ideal.sdf
+        bytes: 2477
+    entry_points: [EP-1, EP-2, EP-3, EP-4, EP-7]
+    provenance:
+      source: wwPDB-CCD
+      identifier: "ETS"
+      retrieved: "2026-08-04"
+      license: public-domain
+      regeneration_command: "curl -o reference/ETS_ideal.sdf https://files.rcsb.org/ligands/download/ETS_ideal.sdf"
+    notes: >
+      Authoritative bond orders, formal charges and stereo for ETS.
+      Chemically a much harder reference than VAL-002's JZ4: 19 heavy
+      atoms against 10, two defined stereocentres against none, a
+      sulfonamide, a cyclic sulfone and two sulfurs. Recovering it
+      exactly through a PDB round trip is a stronger claim than
+      recovering 2-propylphenol.

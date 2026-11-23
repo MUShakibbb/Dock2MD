@@ -1,0 +1,57 @@
+# OpenMM cross-backend comparison variant, built from Dock2MD's
+# md_advanced.yaml template. Same real complex/ligand as the already-
+# validated GROMACS run (md_basic.yaml) -- protocol/solvation values
+# kept IDENTICAL to that run's own real defaults. No `analysis:`
+# section: the entire AnalysisEngine stage is unconditionally skipped
+# for engine: openmm today (checked directly against
+# md_run_orchestrator.py) -- specifying capabilities here would be a
+# silent no-op.
+#
+# REAL OPEN QUESTION this run tests: DD-111's catalytic Zn2+
+# preservation works via GROMACS's own bundled amber14sb.ff [ ZN ]
+# entry. Whether OpenMM's own SystemGenerator/openmmforcefields path
+# parameterizes the same Zn2+ ion is UNTESTED -- this run may fail at
+# system preparation, which is real, useful information (a feature-
+# parity gap), not an error to work around silently.
+
+engine: openmm
+
+complex: prepared_complex.pdb       # same real dock2md prepare-complex output
+                                     # the GROMACS run used: 1CIL chain A + real
+                                     # crystal-pose ETS + catalytic Zn2+ (DD-111).
+
+ligand:
+  identifier: ETS
+  reference: ETS_ideal.sdf
+
+force_field:
+  family: GAFF2
+
+solvation:
+  box:
+    type: cubic
+    distance_nm: 1.2
+  ions:
+    concentration_m: 0.0
+    positive: NA
+    negative: CL
+
+protocol:
+  em_nsteps: 50000
+  timestep_fs: 2.0
+  constraints: h-bonds
+  temperature_k: 300.0
+  tcoupl: v-rescale
+  pressure_bar: 1.0
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  nvt_length_ps: 100.0
+  npt_length_ps: 100.0
+  production_length_ns: 1.0
+  trajectory_interval_ps: 10.0
+
+output:
+  workspace: run_output_openmm
+
+execution:
+  resume: false

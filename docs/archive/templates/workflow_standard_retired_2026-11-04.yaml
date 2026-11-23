@@ -1,0 +1,93 @@
+# =====================================================================
+# Dock2MD standard workflow -- docking, score gate, ranking.
+# Recommended starting point for most runs.
+#
+# Edit: receptor, ligands, output, the docking box, and the optional
+#       sections below (each has its own `enabled:` switch).
+# Run:  dock2md run --config workflow.yaml
+#
+# Already have docking output?  workflow_existing_docking.yaml
+# Already have complexes?       dock2md build / dock2md compare
+# Every available option?       workflow_advanced.yaml
+# =====================================================================
+
+meta:
+  schema_version: 2                # framework metadata -- do not edit
+
+# ---------------------------------------------------------------------
+# Required inputs
+# ---------------------------------------------------------------------
+receptor: receptor/receptor.pdb    # PDB or PDBQT
+ligands: ligands/library.sdf       # SDF/MOL2/SMILES/.smi/CSV/TSV/XLSX, or a directory
+
+# ---------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------
+output:
+  interactions_csv: output/interactions.csv     # required
+  final_ranking_csv: output/final_ranking.csv   # required while `ranking:` is enabled
+  run_manifest: output/run_manifest.json        # structured provenance for this run
+
+# ---------------------------------------------------------------------
+# Docking
+# ---------------------------------------------------------------------
+docking:
+  engine: vina                    # vina | smina | gnina | autodock4 | rdock
+  exhaustiveness: 8               # search effort; vina/smina/gnina
+  num_modes: 9                    # maximum docking poses generated per ligand
+                                  # (vina/smina/gnina only)
+  box:
+    center: [10.0, 12.5, -4.0]    # Angstrom -- your binding-site center
+    size: [22.0, 22.0, 22.0]      # Angstrom
+
+# ---------------------------------------------------------------------
+# Execution
+# ---------------------------------------------------------------------
+execution:
+  workers: 1                      # parallel compounds; raise for large libraries
+
+# ---------------------------------------------------------------------
+# Score gate (optional)
+# ---------------------------------------------------------------------
+# Discards poses below an absolute score before reconstruction and
+# interaction analysis. The threshold below is an EXAMPLE, not a
+# recommendation -- score ranges differ by target and by engine, so a
+# value copied from another project will silently discard everything.
+# Set your own, then enable.
+#
+# Absolute cutoff only, never top-N. Population-aware selection
+# (top_percent/top_n) is meaningful only once every compound's score is
+# known, so it lives on the existing-docking-analysis path instead --
+# see workflow_existing_docking.yaml's `selection:` section.
+score_gate:
+  enabled: false                  # false behaves exactly as if this section were absent
+  threshold: -7.0                 # example only; direction resolved from the engine
+
+# ---------------------------------------------------------------------
+# Ranking (optional)
+# ---------------------------------------------------------------------
+# Named metrics combined by a named strategy -- never one opaque score.
+#
+# This starter ranks by the docking score alone (DD-241). Combining metrics
+# changes which compounds you take forward, and no fusion recipe here has an
+# enrichment result behind it, so a copied starter must not apply one
+# silently. Weighted combinations belong in workflow_advanced.yaml, which
+# exists for exactly that.
+ranking:
+  enabled: true                   # false behaves exactly as if this section were absent
+  strategy: single                # single | lexicographic | rank_sum | weighted_rank_sum
+  primary_metric: docking_score
+  metrics:
+    docking_score:
+    docking_score_per_heavy_atom:   # NOT experimental ligand efficiency
+      enabled: false
+    interaction_similarity:             # contact overlap with a known binder -- [3]
+      enabled: false
+      weight: 0.20
+      reference_compound:
+        pose: reference/known_binder.pdb   # the known binder's pose -- [3]
+        # [OFF] ligand_reference: reference/ligand.sdf  # bond orders/H a bare pose lacks
+        # [OFF] reference_compound:
+        #   profile_csv: reference/interaction_profile.csv  # DD-205: curated profile -- declare the interactions a candidate SHOULD form (all 8 PLIP types; see templates/interaction_profile.csv)
+      geometry:                           # on: grade by reference distance, not just presence -- [3]
+        enabled: false

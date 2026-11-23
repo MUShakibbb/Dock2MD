@@ -1,0 +1,115 @@
+# =====================================================================
+# Dock2MD execution profile -- HPC CLUSTER (SSH + Slurm)
+#
+# Run:  dock2md run --config workflow.yaml --execution execution_hpc_slurm.yaml
+#
+# Preview it first. This costs nothing and connects to nothing, and it
+# prints the exact job script that would be submitted:
+#
+#     dock2md run --config workflow.yaml \
+#         --execution execution_hpc_slurm.yaml --execution-dry-run
+#
+# The SAME workflow.yaml runs on your laptop and here. Nothing in it
+# changes, and nothing in it refers to this file.
+#
+# Every path in your workflow file must be RELATIVE and stay inside the
+# file's own directory -- that directory is what gets uploaded. Dock2MD
+# checks this before uploading anything and names the offending paths.
+#
+# Example values -- edit before use: connection, remote_workdir, environment,
+# resources. Details: docs/USAGE.md, "Running somewhere else".
+# =====================================================================
+
+meta:
+  schema_version: 1
+
+# Two independent axes. `backend` is how Dock2MD REACHES the machine;
+# `scheduler` is how the job is QUEUED once it gets there. They compose,
+# which is why `backend: local, scheduler: slurm` also works -- use that
+# when you are already sitting on a login node and want no SSH at all.
+#
+# `backend: slurm` is accepted as shorthand for exactly this pair.
+backend: ssh
+scheduler: slurm
+
+connection:
+  host: login.hpc.example.edu
+  username: you
+  # [OFF] identity_file: ~/.ssh/id_ed25519
+  # Your ~/.ssh/config applies unchanged -- ProxyJump, host aliases and
+  # agent forwarding all work as they normally do.
+  # [OFF] ssh_options: ["-o", "ServerAliveInterval=30"]
+
+# Prefer scratch over $HOME. Home directories usually carry a quota that
+# a trajectory will exceed, and a job that dies on a full filesystem at
+# hour twenty has wasted the whole allocation. A per-dispatch
+# subdirectory is created inside this, so two runs never collide.
+remote_workdir: /scratch/you/dock2md
+
+# Not optional. A batch job runs in a non-interactive shell, which
+# sources no login profile -- most .bashrc files exit at the top for
+# non-interactive shells -- so `module`, `conda activate` and your own
+# exports are simply ABSENT unless declared here. A job that dies
+# instantly with "dock2md: command not found" is nearly always this.
+environment:
+  modules:
+    - gromacs/2024.3
+  conda_env: dock2md
+  prelude: |
+    # Take the thread count FROM the allocation rather than hardcoding
+    # it -- these two numbers disagreeing is the classic way to get a
+    # job that is slow, oversubscribed, or killed for using more than
+    # it asked for.
+    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+
+# Every key below becomes one #SBATCH directive. Nothing is requested
+# that you do not declare here -- Dock2MD invents no defaults, because a
+# resource request you never made is, on a shared cluster, someone
+# else's job not starting.
+resources:
+  cpus: 16               # --ntasks=1 --cpus-per-task=16 (one process, many cores)
+  memory: 32G            # --mem
+  gpus: 1                # --gres=gpu:1
+  walltime: "24:00:00"   # --time; quote it, or YAML reads it as a number
+  partition: gpu         # --partition
+  account: proj-1234     # --account
+  # Site-specific directives no schema can anticipate, passed through
+  # verbatim. Either spelling works.
+  # [OFF] extra_directives:
+  #   - "--qos=long"
+  #   - "#SBATCH --constraint=avx512"
+
+transfer:
+  # rsync is incremental and resumable. If the cluster has no rsync
+  # (compute nodes and containers often do not), use `tar` -- it streams
+  # over this same SSH connection and needs only tar on the far side.
+  method: rsync
+  upload:
+    exclude:
+      - "*.log"
+  download:
+    results: true
+    logs: true
+    # Deliberately unset, so this one profile suits both commands. The
+    # default follows what the command produces: `dock2md run` does not
+    # retrieve trajectories (docking makes none), while `dock2md md run`
+    # does -- there the trajectory IS the scientific result, and a
+    # cluster is where you sent the simulation to produce it.
+    # Set it explicitly to override either direction, e.g. when you
+    # only want the analysis back from a very long production run.
+    # [OFF] trajectories: false
+    # Keep true. A job killed at its walltime is exactly when the
+    # partial output is worth the most.
+    on_failure: true
+
+monitor:
+  # Seconds between checks. Do not set this aggressively low: each poll
+  # is an SSH round trip, and most clusters rate-limit authentications.
+  poll_interval: 60
+  stream_logs: true
+  # [OFF] timeout: 172800
+
+# keep    -- leave the remote workspace (the default)
+# remove  -- delete it after a SUCCESSFUL run. A failed run's workspace
+#            is always kept: it is the evidence.
+cleanup: keep

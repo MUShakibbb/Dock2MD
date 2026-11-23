@@ -1,0 +1,28 @@
+# =====================================================================
+# Dock2MD minimal MD workflow -- VAL-006 (1HXW, HIV-1 protease
+# homodimer + ritonavir), multi-chain protein role.
+#
+# Real crystal pose used deliberately (not the imperfect docked pose,
+# real Vina redocking FAIL, RMSD 3.90 A) -- isolates multi-chain
+# reconstruction/MD stability (this role's actual purpose) from
+# docking-search accuracy, same rationale as VAL-004.
+# =====================================================================
+
+complex: prepared_complex.pdb       # real dock2md prepare-complex output: 1HXW
+                                     # both chains (A/B, obligate homodimer) +
+                                     # real crystal-pose RIT, chemistry restored
+                                     # from RIT_ideal.sdf.
+
+ligand:
+  identifier: RIT                   # ritonavir
+  reference: RIT_ideal.sdf          # RCSB CCD ideal SDF for RIT
+
+force_field:
+  family: GAFF2
+
+protocol:
+  temperature_k: 300.0
+  production_length_ns: 1.0
+
+output:
+  workspace: run_output

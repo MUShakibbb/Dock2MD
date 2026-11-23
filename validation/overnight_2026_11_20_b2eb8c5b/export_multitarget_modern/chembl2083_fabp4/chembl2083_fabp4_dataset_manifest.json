@@ -1,0 +1,67 @@
+{
+  "dock2md_version": "0.5.0",
+  "decision": "DD-362",
+  "inputs": {
+    "interactions": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/interactions.csv",
+      "sha256": "75ab88e79f614ac3d54b0271063e01bfaede6d086d297d459fc1a83e881656bf"
+    },
+    "summary": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/interactions.summary.csv",
+      "sha256": "de9c74f11c6a6f69bc552a5b040a4d0781172510aa3440f28030d2ad8feec563"
+    },
+    "interaction_coordinates": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/interactions.coordinates.csv",
+      "sha256": "91326d0c9d132b4ed89a6efd175fd9e5ca8d91c835d443609bd98d7c605cb45d"
+    },
+    "actives": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/chembl/CHEMBL2083_chembl_metadata.csv",
+      "sha256": "fd2da8d75bd4ac18fc9189324ebd40e36461234ee8cc470ca7bd90e9aa17ebcd"
+    },
+    "inactives": {
+      "path": "/tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/chembl/CHEMBL2083_chembl_inactives_metadata.csv",
+      "sha256": "f5d8386c21d40027785061cf94e4cec48a4a0f24c6d28d5049babe521af6e0f6"
+    }
+  },
+  "rows": {
+    "compound_poses": 128,
+    "distinct_identifiers": 128,
+    "extra_poses_of_an_identifier": 0,
+    "in_feature_matrix": 128,
+    "status": {
+      "ok": 128
+    },
+    "smiles_source": {
+      "activity_file": 128,
+      "ligand_sdf": 0,
+      "none": 0
+    }
+  },
+  "features": {
+    "mode": "observed",
+    "count": 57,
+    "observed_outside_schema": []
+  },
+  "labels": {
+    "requested": true,
+    "id_column": "molecule_chembl_id",
+    "molecules_in_activity_files": 195,
+    "identifiers_matched": 128,
+    "identifiers_unmatched": 0,
+    "activity_molecules_not_in_dataset": 67,
+    "activity_class": {
+      "active": 64,
+      "inactive": 64
+    },
+    "cutoffs": {
+      "source": "CHEMBL2083_chembl_provenance.json",
+      "active": "<= 1000 nM",
+      "active_pchembl_minimum": 7.0,
+      "inactive": ">= 10000 nM"
+    }
+  },
+  "pharmacophore_points": {
+    "written": 1457,
+    "interactions_without_a_point_or_role": 0
+  }
+}

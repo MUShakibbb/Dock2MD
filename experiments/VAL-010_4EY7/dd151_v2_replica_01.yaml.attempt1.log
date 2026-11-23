@@ -1,0 +1,63 @@
+[1/6] Loading docked ligand pose...
+[11:55:10] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[11:55:10] WARNING: More than one matching pattern found - picking one
+
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (GAFF2)...
+[2/6] Ligand parameterization (GAFF2)... done (2.1s)
+[3/6] System preparation (topology merge, solvation, neutralization)...
+[3/6] System preparation (topology merge, solvation, neutralization)... done (1.8s)
+[4/6] Molecular dynamics (em/nvt/npt/production, resuming after 3 completed stage(s))...
+[4/6] Molecular dynamics (em/nvt/npt/production, resuming after 3 completed stage(s))... failed (2432.6s)
+ERROR: Dock2MD failed: mdrun exited 1 for stage 'density_relax'.
+stdout:
+
+stderr:
+                      :-) GROMACS - gmx mdrun, 2026.3 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim
+Command line:
+  gmx mdrun -deffnm /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/density_relax -nt 8
+
+
+Back Off! I just backed up /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/density_relax.log to /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/#density_relax.log.2#
+Reading file /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/density_relax.tpr, VERSION 2026.3 (single precision)
+Changing nstlist from 20 to 80, rlist from 1.222 to 1.318
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+Using 1 MPI thread
+Using 8 OpenMP threads 
+
+
+NOTE: The number of threads is not equal to the number of (logical) cpus
+      and the -pin option is set to auto: will not pin threads to cpus.
+      This can lead to significant performance degradation.
+      Consider using -pin on (and -pinoffset in case you run multiple jobs).
+
+Back Off! I just backed up /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/density_relax.edr to /home/mushakibbb/Gromacs/claude/experiments/VAL-010_4EY7/run_output_v2_dd151_replica_01/sim/#density_relax.edr.2#
+starting mdrun 'Protein in water'
+250000 steps,    500.0 ps.
+
+
+Received the TERM signal, stopping within 80 steps
+
+
+               Core t (s)   Wall t (s)        (%)
+       Time:    18411.402     2301.427      800.0
+                         38:21
+                 (ns/day)    (hour/ns)    (ms/step)  (Matom*steps/s) 
+Performance:        4.091        5.867       42.243            2.468 
+
+GROMACS reminds you: "The time for theory is over" (J. Hajdu)
+
+
+Execution Environment
+----------------------
+Engine: GROMACS
+GPU-capable build: No
+Device preference: auto
+Resolved execution: runtime-selected by GROMACS
+Threads: 8

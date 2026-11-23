@@ -1,0 +1,122 @@
+meta:
+  schema_version: 2
+receptor: /mnt/d/Research_works/Dock2MD/Claude/c2_failure_injection_2026-11/work/fixtures_main/1TOW_CRZ/CONTROL/complex.pdb
+ligands: /tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/ligands/library.sdf
+ligand_preparation:
+  enabled: false
+  smiles_column: SMILES
+  id_column: Name
+  sheet: Sheet1
+  allow_salts: false
+  undefined_stereo: warn
+  optimize_existing_3d: false
+  n_conformers: 15
+  embedding_seed: 42
+docking:
+  engine: vina
+  exhaustiveness: 8
+  num_modes: 9
+  box:
+    center:
+      enabled: false
+      coordinates:
+      - 10.0
+      - 12.5
+      - -4.0
+      size:
+      - 22.0
+      - 22.0
+      - 22.0
+    autobox_ligand:
+      enabled: false
+      file: reference_ligand.sdf
+    autobox_receptor:
+      enabled: true
+      ligand: Z:LIG:1
+    autobox_residues:
+      enabled: false
+      residues:
+      - A:HIS41
+      - A:CYS145
+      - A:GLU166
+    padding: 4.0
+  timeout: 600
+  seed: 42
+flexible_docking:
+  enabled: false
+  residues:
+  - ARG132
+  - A:PRO146
+complex_generation:
+  enabled: true
+  poses_per_compound: 1
+  score_gate:
+    enabled: false
+    threshold: -7.0
+  reconstruction:
+    include_hetatm: false
+    validate: true
+interactions:
+  enabled: true
+binding_requirements:
+  enabled: false
+  mode: filter
+  essential_residues:
+  - residue: A:ASP123
+    interaction: hydrogen_bond
+  - residue: A:HIS57
+complex_requirements:
+  enabled: false
+  mandatory:
+    all_of:
+    - residue: A:ASP123
+      interaction: hydrogen_bond
+    - any_of:
+      - residue: A:GLU166
+        interaction: salt_bridge
+      - residue: A:HIS57
+ranking:
+  enabled: true
+  strategy: weighted_rank_sum
+  primary_metric: docking_score
+  metrics:
+    docking_score:
+      weight: 0.4
+    docking_score_per_heavy_atom:
+      enabled: false
+      weight: 0.15
+    hydrogen_bonds:
+      weight: 0.2
+    important_residue_coverage:
+      enabled: false
+      weight: 0.2
+      residues:
+      - A:***
+      - A:***
+      geometry:
+        enabled: false
+    binding_site_coverage:
+      enabled: false
+      weight: 0.2
+      residues:
+      - A:***
+      - A:***
+    interaction_similarity:
+      enabled: false
+      weight: 0.2
+      reference_compound:
+        pose: reference/known_binder.pdb
+      geometry:
+        enabled: false
+output:
+  interactions_csv: /tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/interactions.csv
+  final_ranking_csv: /tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/final_ranking.csv
+  run_manifest: /tmp/dock2md_overnight_2026-11-20/stage2/chembl2083_fabp4/output/run_manifest.json
+  keep_complexes: true
+  keep_raw_docking_output: false
+  keep_prepared_inputs: false
+  retention_layout: flat
+  keep_ligand_structures: true
+execution:
+  workers: 8
+  resume: auto

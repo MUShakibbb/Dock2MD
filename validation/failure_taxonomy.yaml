@@ -1,0 +1,229 @@
+# Dock2MD validation failure taxonomy
+#
+# Authoritative, machine-readable classification for every automated
+# validation result. Human-readable rationale lives in
+# docs/VALIDATION_FRAMEWORK.md Part V.
+#
+# Class identifiers are AREA.SPECIFIC and are STABLE: once published in
+# a frozen corpus version they are never renamed or repurposed, only
+# deprecated. Adding a class is a minor corpus version bump; removing or
+# redefining one is a major bump.
+
+# Compatibility is asserted by field, never inferred from filename: a
+# report's `taxonomy_version` names the taxonomy its `class` values
+# resolve against, so a class identifier stays interpretable after this
+# file evolves.
+taxonomy_version: "1.1.0"
+created: "2026-08-02"
+# 1.1.0 (2026-09-04): added CHEM.ISOTOPE. A minor bump, per this file's
+# own rule above -- a class was added, none was removed or redefined.
+# `corpus.yaml`'s `taxonomy_version` is bumped in the same commit: a
+# report asserts the two agree (framework 18c), so they are one edit.
+
+# ---------------------------------------------------------------------
+# Finding record contract
+#
+# Every emitted finding MUST carry these fields. `expected_failure: true`
+# marks a negative control, for which a correct failure counts as a PASS.
+# ---------------------------------------------------------------------
+finding_fields:
+  required:
+    - class            # AREA.SPECIFIC, must exist in `areas` below
+    - severity         # blocking | major | minor
+    - system_id        # VAL-*, NEG-*, or T0-*
+    - tier             # T0 | T1 | T2 | T3
+    - detected_by      # name of the check that produced it
+    - observed         # what was actually seen
+    - expected         # what should have been seen
+  optional:
+    - pathway_id       # W1..W23 where applicable
+    - evidence_level   # E1..E5, see framework Part I §4
+    - expected_failure # bool, default false; true for negative controls
+    - ledger_event     # id of the Transformation Ledger event implicated
+    - dd_reference     # DESIGN_DECISIONS.md entry, once diagnosed
+
+severity_levels:
+  blocking: >
+    Violates the conservation claim, or the software produced a
+    scientifically wrong result. Release-blocking without exception.
+  major: >
+    Correct result, incorrect behaviour — a missing warning, an
+    unactionable error, an undeclared policy decision.
+  minor: >
+    Cosmetic or non-scientific: formatting, message wording, performance.
+
+evidence_levels:
+  E5: Exact internal invariant, referenced against the input itself.
+  E4: Exact differential test, referenced against a second run.
+  E3: External reference check (CCD, PoseBusters, MolProbity).
+  E2: Physical plausibility (grompp, minimization, energy, density).
+  E1: Long-timescale MD observation.
+
+# ---------------------------------------------------------------------
+# Areas
+# ---------------------------------------------------------------------
+areas:
+
+  CHEM:
+    description: Chemical-graph integrity. The molecular graph changed.
+    default_severity: blocking
+    classes:
+      BOND_ORDER:      Bond order differs from the reference graph.
+      AROMATIC:        Aromatic perception differs; ring flags do not match.
+      FORMAL_CHARGE:   Per-atom or net formal charge differs.
+      STEREO_CENTER:   CIP code at a stereocentre differs or was lost.
+      STEREO_BOND:     Double-bond E/Z assignment differs or was lost.
+      RING_TOPOLOGY:   SSSR ring count or ring sizes differ.
+      VALENCE:         Atom has an impossible or unexpected valence.
+      ELEMENT:         Element assignment differs from the reference.
+      ISOTOPE:         Isotopic labelling differs from the reference or was dropped (DD-209 class).
+      ATOM_IDENTITY:   Mapped atom differs in element, degree, or aromaticity.
+      SANITIZE_FAIL:   RDKit SanitizeMol rejects the output molecule.
+      TAUTOMER_SHIFT:  Tautomeric form changed without a declared operation.
+      FRAGMENT_LOST:   A disconnected fragment was silently discarded.
+
+  COORD:
+    description: Coordinate and geometry integrity. Positions changed or degraded.
+    default_severity: blocking
+    classes:
+      TRANSFER_MISMATCH:   Per-atom coordinate deviation exceeds tolerance.
+      ORIGIN_COLLAPSE:     Coordinates collapsed to or near the origin (DD-125 class).
+      PRECISION_LOSS:      Coordinates lost significant digits in a round trip.
+      GEOMETRY_DISTORTION: Bond lengths or angles deviate beyond tolerance.
+      CLASH_INTRA:         Intramolecular steric clash introduced.
+      CLASH_INTER:         Protein-ligand steric clash introduced.
+      NONFINITE:           NaN or Inf present in a coordinate.
+
+  MAP:
+    description: Atom mapping between representations.
+    default_severity: blocking
+    classes:
+      AMBIGUOUS:          More than one valid mapping exists and they disagree.
+      FAILED:             No valid mapping could be established.
+      PARTIAL:            Mapping covers only a subset of atoms.
+      SYMMETRY_UNHANDLED: Automorphism not accounted for; naive mapping used.
+
+  HYDROGEN:
+    description: Hydrogen handling.
+    default_severity: blocking
+    classes:
+      MISSING:               Expected hydrogen absent.
+      EXCESS:                Unexpected hydrogen present.
+      MISPLACED:             Hydrogen bonded to the wrong parent atom.
+      MISLABELED:            Hydrogen named or typed incorrectly (DD-124 class).
+      PROTONATION_UNDECLARED: Protonation state chosen without a ledger record.
+
+  META:
+    description: Metadata and identity preservation.
+    default_severity: blocking
+    classes:
+      CHAIN_LOST:      Chain identifier dropped from the output.
+      CHAIN_COLLISION: Two distinct chains merged onto one identifier.
+      RESNAME_CHANGED: Residue name changed without a declared rename.
+      RESNUM_CHANGED:  Residue number changed without a declared mapping.
+      INSCODE_LOST:    Insertion code dropped.
+      BFACTOR_LOST:    B-factor column not preserved.
+      OCCUPANCY_LOST:  Occupancy column not preserved.
+      ALTLOC_UNHANDLED: Alternate locations present but no policy applied.
+      PROVENANCE_LOST: Provenance or ledger record missing for an output.
+
+  PDBFMT:
+    description: PDB file-format correctness of Dock2MD's own output.
+    default_severity: blocking
+    classes:
+      COLUMN_MISALIGN:     ATOM/HETATM record violates fixed-column layout.
+      ELEMENT_COLUMN:      Columns 77-78 empty or inconsistent with the element.
+      CONECT_MISSING:      Intra-ligand bond has no CONECT record.
+      CONECT_INCONSISTENT: CONECT record has no corresponding graph bond.
+      TER_MISPLACED:       TER record absent or in the wrong position.
+      DUPLICATE_ATOM:      Duplicate atom key or two atoms within 0.1 A.
+      REPARSE_FAIL:        Dock2MD cannot re-parse its own output.
+
+  PARSE:
+    description: Reading third-party input, chiefly docking-engine output.
+    default_severity: blocking
+    classes:
+      ENGINE_FORMAT:      Engine output not parsed correctly.
+      POSE_COUNT:         Parsed pose count differs from file content.
+      SCORE_EXTRACT:      Score missing, misread, or misordered.
+      TRUNCATED_INPUT:    Truncated file not detected.
+      EMPTY_RESULT:       Zero-pose output treated as success.
+      MULTIFILE_HANDLING: Multi-file-per-compound layout mishandled (GOLD class).
+      VERSION_DRIFT:      Output shape changed between engine versions.
+
+  LIGDETECT:
+    description: Ligand identification within a complex.
+    default_severity: blocking
+    classes:
+      NO_CANDIDATE:                  No ligand found where one exists.
+      AMBIGUOUS_CANDIDATE:           Several candidates, selection made silently.
+      WRONG_CANDIDATE:               Buffer, ion, or cofactor selected as the ligand.
+      EXCLUSION_LIST_FALSE_NEGATIVE: Real ligand rejected by the BioLiP list (DD-109 class).
+      COVALENT_UNDETECTED:           Covalently bound ligand treated as non-covalent.
+
+  TOPOLOGY:
+    description: Force-field topology generation.
+    default_severity: blocking
+    classes:
+      GROMPP_FAIL:        grompp rejected the topology.
+      GROMPP_WARNING:     grompp emitted a warning (zero-warning policy).
+      PARAM_MISSING:      No force-field parameter for an atom, bond, or angle.
+      CHARGE_MISMATCH:    Topology net charge differs from the molecule's.
+      ATOMCOUNT_MISMATCH: Topology atom count differs from the structure's.
+      RTP_LOOKUP_FAIL:    Residue absent from the force-field rtp.
+      TERMINUS_COLLISION: Terminal-residue naming collision (DD-123 class).
+      MERGE_FAIL:         Protein and ligand topology merge incorrect.
+
+  BACKEND:
+    description: MD backend construction and cross-backend agreement.
+    default_severity: blocking
+    classes:
+      OPENMM_SYSTEM_FAIL:        OpenMM System could not be constructed.
+      CROSS_BACKEND_DIVERGENCE:  GROMACS and OpenMM disagree on the same system.
+      FF_UNSUPPORTED:            Requested force field unavailable on this backend.
+      CAPABILITY_MISMATCH:       Requested capability unsupported by the engine.
+
+  SIMPREP:
+    description: Simulation preparation beyond topology.
+    default_severity: blocking
+    classes:
+      BOX_INVALID:       Box dimensions invalid or too small.
+      SOLVATION_FAIL:    Solvation produced an invalid system.
+      ION_COUNT_WRONG:   Neutralizing ion count inconsistent with net charge.
+      MINIMIZATION_FAIL: Energy minimization did not converge.
+      ENERGY_NONFINITE:  Single-point energy is NaN, Inf, or absurd.
+      RESTRAINT_INVALID: Position restraints reference wrong atoms.
+
+  BEHAVIOR:
+    description: >
+      Policy violations rather than crashes. The result may be correct
+      while the behaviour is wrong. Framework Appendix C is the policy.
+    default_severity: major
+    classes:
+      SILENT_GUESS:        Chose under ambiguity without failing or recording it.
+      SILENT_DISCARD:      Dropped information without reporting it.
+      SILENT_OVERWRITE:    Overwrote an existing artifact without warning.
+      NONDETERMINISTIC:    Identical inputs produced differing outputs.
+      MISSING_WARNING:     A policy-mandated warning was not emitted.
+      WRONG_ERROR_CLASS:   Failed correctly but reported the wrong reason.
+      UNACTIONABLE_MESSAGE: Error gives the user no way to proceed.
+
+  ENV:
+    description: >
+      Environment problems, not software defects. EXCLUDED from all
+      defect-rate metrics.
+    default_severity: minor
+    exclude_from_defect_rate: true
+    classes:
+      MISSING_DEPENDENCY:  Required external tool unavailable.
+      LICENSE_UNAVAILABLE: Commercial engine not licensed in this environment.
+      RESOURCE_EXHAUSTED:  Out of memory or disk.
+      TIMEOUT:             Exceeded the allotted wall-clock budget.
+
+  UNKNOWN:
+    description: >
+      Fallback. Any finding landing here is itself a taxonomy bug and
+      must be triaged into a real class or motivate a new one.
+    default_severity: major
+    classes:
+      UNCLASSIFIED: Failure not attributable to any defined class.

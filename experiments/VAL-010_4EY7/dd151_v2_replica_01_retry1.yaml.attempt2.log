@@ -1,0 +1,81 @@
+[1/6] Loading docked ligand pose...
+[11:53:21] Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.
+[11:53:21] WARNING: More than one matching pattern found - picking one
+
+[1/6] Loading docked ligand pose... done (0.0s)
+[2/6] Ligand parameterization (GAFF2)...
+[2/6] Ligand parameterization (GAFF2)... done (2.1s)
+[3/6] System preparation (topology merge, solvation, neutralization)...
+[3/6] System preparation (topology merge, solvation, neutralization)... done (1.9s)
+[4/6] Molecular dynamics (em/nvt/npt/production, resuming after 3 completed stage(s))...
+[4/6] Molecular dynamics (em/nvt/npt/production, resuming after 3 completed stage(s))... failed (22.8s)
+ERROR: Dock2MD failed: mdrun exited -11 for stage 'density_relax'.
+stdout:
+
+stderr:
+414, time 0.828 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 262.923370, max 11842.737305 (between atoms 1741 and 1743)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   5391   5392   90.0    0.1091   0.8143      0.1090
+   5391   5393   50.1    0.1090   0.1133      0.1090
+   5383   5384   43.1    0.1090   0.1090      0.1090
+   5385   5386   90.0    0.1090   0.1169      0.1090
+   5387   5388   34.1    0.1089   0.1090      0.1090
+   6860   6861   90.0    0.1090   0.1275      0.1090
+   8064   8065   36.5    0.1010   0.1010      0.1010
+   3464   3465   47.7    0.1090   0.1090      0.1090
+      7      8   42.2    0.1075   0.1137      0.1090
+      7      9   90.0    0.5489   0.1101      0.1090
+     10     11   74.3    0.4255   0.1068      0.1090
+     10     12   51.1    0.1116   0.1133      0.1090
+   1736   1738   61.4    0.1157   0.1097      0.1090
+   1739   1740  151.3    0.1796 1286.2944      0.1090
+   1741   1742   90.0    0.1090   0.4505      0.1090
+   1741   1743   41.1    0.1090 1290.9674      0.1090
+   1741   1744   90.0    0.1090   0.2788      0.1090
+   2840   2841   30.7    0.1090   0.1090      0.1090
+   7369   7370   30.4    0.1090   0.1090      0.1090
+Wrote pdb files with previous and current coordinates
+
+Step 415, time 0.83 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 78238.742188, max 4922261.000000 (between atoms 7253 and 7255)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   5391   5392   35.7    0.8143   0.1017      0.1090
+   5391   5393   90.0    0.1133   0.1218      0.1090
+   5391   5394   90.0    0.1123   0.1806      0.1090
+   5383   5384   48.6    0.1090   0.1090      0.1090
+   5385   5386   90.0    0.1169   0.1194      0.1090
+   6860   6861   90.0    0.1275   1.3180      0.1090
+   6857   6858   48.0    0.1090   0.1146      0.1090
+   6857   6859   90.0    0.1090   0.9074      0.1090
+   8068   8070   90.0    0.1090   0.1228      0.1090
+   8064   8065   30.8    0.1010   0.1010      0.1010
+   8066   8067   70.3    0.1090   0.1090      0.1090
+   3464   3465   31.1    0.1090   0.1090      0.1090
+      7      9   90.0    0.1101   1.0484      0.1090
+      1      2   50.7    0.1010   0.1016      0.1010
+      1      4   36.2    0.1011   0.1017      0.1010
+     10     11   90.0    0.1068   0.5172      0.1090
+     10     12   43.6    0.1133   0.1130      0.1090
+   1736   1738   90.0    0.1097   0.1247      0.1090
+   7253   7254   90.0    0.1090   2.1789      0.1090
+   7253   7255  114.5    0.1090 536526.5625      0.1090
+   7253   7256   90.0    0.1090   2.1597      0.1090
+   1741   1742  100.0    0.4505 45013.3359      0.1090
+   1741   1743   66.2  1290.9674 46000.0000      0.1090
+   1741   1744   70.7    0.2788 45015.7773      0.1090
+   3284   3285   32.5    0.1010   0.1010      0.1010
+   3286   3287   40.5    0.1090   0.1090      0.1090
+Wrote pdb files with previous and current coordinates
+
+Execution Environment
+----------------------
+Engine: GROMACS
+GPU-capable build: No
+Device preference: auto
+Resolved execution: runtime-selected by GROMACS
+Threads: 8

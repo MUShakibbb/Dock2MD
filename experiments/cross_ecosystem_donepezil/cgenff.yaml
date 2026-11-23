@@ -1,0 +1,63 @@
+# Cross-ecosystem consistency experiment -- CHARMM36/CGenFF leg.
+#
+# Same receptor + same docked donepezil pose + same reference
+# chemistry SDF as gaff2.yaml/openff.yaml. force_field.* below points
+# at the real CGenFF web-app output the project owner already obtained
+# for this exact ligand (donapezil_Raw/, DD-064C) and the real,
+# locally-built CHARMM36+CGenFF GROMACS force-field port
+# (charmm36-feb2026_cgenff-5.0.ff/) plus cgenff_charmm2gmx.py -- all
+# untracked, real, already used for CGenFFBackend-level testing, not
+# yet run through the full pipeline end to end.
+#
+# resname (DPZ) matches the residue name convention already used in
+# tests/integration/test_cgenff_backend.py for this exact .str/.mol2
+# pair -- unrelated to the docked complex's own "LIG" HETATM name,
+# which PreparationEngine matches by atom identity/order, not name.
+#
+# Run with:
+#   dock2md md run experiments/cross_ecosystem_donepezil/cgenff.yaml --nt 8
+
+receptor: ../../Final_receptor.pdb
+
+ligand:
+  identifier: CID3152
+  docked_complex: ../../test_md_3152/3152_pose1_complex.pdb
+  reference: ../../runner_audit_inputs/Conformer3D_COMPOUND_CID_3152.sdf
+  chemistry_basis: reference_chemistry
+  ligand_source: docked
+
+force_field:
+  family: CGenFF
+  str_path: ../../donapezil_Raw/donapezil_Raw.str
+  mol2_path: ../../donapezil_Raw/donapezil_Raw.mol2
+  resname: DPZ
+  ff_dir: ../../charmm36-feb2026_cgenff-5.0.ff
+  # NOTE: unlike str_path/mol2_path/ff_dir above, this field is a
+  # resolve_binary()-style override (like --gmx-bin), resolved relative
+  # to the process's CWD at invocation time, not to this YAML's own
+  # directory -- must be an absolute path (or resolvable from wherever
+  # `dock2md` is actually run) rather than a config-relative one.
+  cgenff_charmm2gmx_script: /home/mushakibbb/Gromacs/claude/cgenff_charmm2gmx/cgenff_charmm2gmx.py
+
+protocol:
+  temperature_k: 300.0
+  pressure_bar: 1.0
+  timestep_fs: 2.0
+  constraints: h-bonds
+  tcoupl: v-rescale
+  pcoupl: c-rescale
+  pcoupltype: isotropic
+  em_nsteps: 5000
+  nvt_length_ps: 20.0
+  npt_length_ps: 20.0
+  production_length_ns: 0.05
+  trajectory_interval_ps: 2.0
+
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence]
+
+output:
+  workspace: run_output
+
+execution:
+  resume: false
