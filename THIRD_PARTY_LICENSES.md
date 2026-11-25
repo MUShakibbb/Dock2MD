@@ -1,10 +1,9 @@
 # Third-party licences and the PLIP question
 
-Status: written 2026-10-02, not reviewed by a lawyer or a licensing office. The project's policy was decided as DD-354
+Status: written 2026-10-02 (updated 2026-11-25) as a technical reading of upstream licence metadata and how Dock2MD invokes each dependency (not formal legal advice). The project's policy was decided as DD-354
 (ACCEPTED, 2026-10-08, on the maintainer's delegation): stay MIT, never distribute PLIP or Open Babel with Dock2MD, and
 distribute only source and environment YAML files, never a bundle. That decision stands; a legal opinion is optional and is
-only needed if one of the events listed under "What would change this" in DD-354 occurs. This is a technical reading of
-licence texts and of how Dock2MD uses each dependency, not legal advice.
+only needed if one of the events listed under "What would change this" in DD-354 occurs.
 
 ## Short answer
 
@@ -66,9 +65,9 @@ can replace the library, which holds when they are installed as ordinary package
 into a single executable.
 
 Data, not code: ChEMBL data fetched in Stage 2 are CC BY-SA 3.0, and the notebook already tells users to credit ChEMBL.
-RCSB Chemical Component Dictionary files fetched by the "Get from RCSB" button are, as far as I know, released by the wwPDB
-under CC0 (not checked here; confirm on rcsb.org before the release). Cite the PDB entry or the CCD when you publish results
-that depend on them.
+RCSB Chemical Component Dictionary files fetched by the "Get from RCSB" button are covered by the wwPDB CC0 1.0
+archive-wide Public Domain Dedication verified below on 2026-11-14. Cite the PDB entry or the CCD when you publish
+results that depend on them.
 
 ## Guidance for anyone redistributing Dock2MD
 
