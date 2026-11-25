@@ -685,8 +685,8 @@ def test_stage8_and_stage9_export_flags_commands_log_and_safe_zip_name(tmp_path:
     h.ns["sh_stream"] = lambda args, **kw: captured.append(list(args)) or 1
     icsv = Path(h.ns["OUT_DIR"]) / "interactions.csv"
     icsv.write_text("identifier,pose\nA,1\n")
-    fschema = Path(h.ns["OUT_DIR"]) / "feature_schema.json"
-    fschema.write_text("{}")
+    fschema = Path(h.ns["OUT_DIR"]) / "feature_schema.csv"
+    fschema.write_text("feature_id,residue,interaction_type\n")
 
     ui8 = h.open_form("▶ Stage 8 ·")
     # Upload button on r_md toggles off for MD runs folder, on for Runs CSV

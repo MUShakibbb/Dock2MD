@@ -4274,10 +4274,10 @@ w_md.observe(_md_sync, names="value"); _md_sync()
 cb_ph  = W.Checkbox(value=False, indent=False, layout=W.Layout(width="560px", max_width="100%"),
                     description="Also write experimental Pharmit pharmacophore query (pharmacophore.json)")
 t_lidc = W.Text(value="", description="Label ID column", placeholder="auto (molecule_chembl_id / identifier)", style=STY, layout=TW())
-r_fschema, t_fschema = file_row("Feature schema JSON", "", None, dest_dir=OUT_DIR)
+r_fschema, t_fschema = file_row("Feature schema CSV", "", None, dest_dir=OUT_DIR)
 _adv8 = W.Accordion(children=[W.VBox([t_lidc, r_fschema, W.HTML(
     "<span style='color:#888'><b>Label ID column</b> overrides CSV label matching (<code>--label-id-column</code>). "
-    "<b>Feature schema JSON</b> locks columns to an earlier dataset's <code>feature_schema.json</code> (<code>--feature-schema-input</code>).</span>")])])
+    "<b>Feature schema CSV</b> locks columns to an earlier dataset's <code>feature_schema.csv</code> (<code>--feature-schema-input</code>).</span>")])])
 _adv8.set_title(0, "Advanced (optional): label ID column · feature schema alignment")
 _adv8.selected_index = None
 
@@ -4310,7 +4310,7 @@ def _on_run(_):
         if not os.path.isfile(icsv):
             print("✗ Interactions CSV not found:", icsv, "\n  → Run Stage 5 first."); return
         if t_fschema.value.strip() and not os.path.isfile(t_fschema.value.strip()):
-            print("✗ Feature schema JSON not found:", t_fschema.value); return
+            print("✗ Feature schema CSV not found:", t_fschema.value); return
         _ins = [x for x in (icsv, t_act.value.strip(), t_ina.value.strip(), t_fschema.value.strip(),
                             t_md.value.strip() if w_md.value != _MD_NONE else "") if x]
         _ins.append(os.path.join(os.path.dirname(icsv), "complexes"))

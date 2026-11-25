@@ -854,7 +854,7 @@ Read-only and out-of-process by design (DD-069 amendment): it reads the workspac
 dock2md md prepare --complex complex.pdb --ligand ligand.sdf --forcefield gaff2 --workspace prepared/
 ```
 
-Runs the same parameterization, pre-solvation steric overlap check (`DD-498`, refusing ligand–protein heavy-atom distances `<= 0.50` of the vdW-radius sum), topology merge, solvation and neutralization as `md run`, then stops: no execution plan, no `mdrun`, no analysis. Writes `prepared.json` (`schema: dd324-v2`, `DD-499`) recording `dock2md_version`, parameterization backend tool version, `source_inputs` SHA-256 digests, and `command_line`. Non-metal receptor heteroatoms follow `heteroatoms: {policy: strip|refuse}` in YAML (`strip` default with logging, `DD-475`). Takes the same inputs as `md run` (a YAML, or the Quick MD flags `--complex`, `--ligand`, `--forcefield {charmm36,gaff2,openff}`, `--str`/`--mol2`/`--ff-dir` for CHARMM36, `--offxml` for OpenFF, `--identifier`, `--ligand-resname`) plus `--workspace`, `--engine {gromacs,openmm}`, `--gmx-bin` and `--quiet`. Apo (protein-only) is supported.
+Runs the same parameterization, pre-solvation steric overlap check (`DD-498`, refusing ligand–protein heavy-atom distances `< 0.75` of the vdW-radius sum, `STERIC_CLASH_VDW_RATIO = 0.75`), topology merge, solvation and neutralization as `md run`, then stops: no execution plan, no `mdrun`, no analysis. Writes `prepared.json` (`schema: dd324-v2`, `DD-499`) recording `dock2md_version`, parameterization backend tool version, `source_inputs` SHA-256 digests, and `command_line`. Non-metal receptor heteroatoms follow `heteroatoms: {policy: strip|refuse}` in YAML (`strip` default with logging, `DD-475`). Takes the same inputs as `md run` (a YAML, or the Quick MD flags `--complex`, `--ligand`, `--forcefield {charmm36,gaff2,openff}`, `--str`/`--mol2`/`--ff-dir` for CHARMM36, `--offxml` for OpenFF, `--identifier`, `--ligand-resname`) plus `--workspace`, `--engine {gromacs,openmm}`, `--gmx-bin` and `--quiet`. Apo (protein-only) is supported.
 
 **`md progress` options.** `--v2` forces Protocol v2 stage-name detection (by default it tries v2's stage names, then v1's). `--pid PID` checks that an `mdrun` or `dock2md` process is alive (a standard-library check; omit it to skip).
 
@@ -1014,7 +1014,7 @@ dock2md md run --complex complexes/tophit_pose1_complex.pdb --ligand ligands/top
 | AMBER / GAFF2 | ✅ (ACPYPE) | ✅ (openmmforcefields) |
 | OpenFF (Sage) | ✅ | ✅ |
 | CHARMM36 / CGenFF *(`--str`/`--mol2`/`--ff-dir`)* | ✅ | ❌ (refused) |
-| CHARMM via a **CHARMM-GUI project directory** *(YAML only)* | ❌ | ✅ (complex mode) |
+| CHARMM via a **CHARMM-GUI project directory** *(YAML only)* | ✅ (complex mode, requires `force_field.ff_dir`) | ✅ (complex mode) |
 
 - Quick MD CLI `--forcefield` values: `gaff2`, `charmm36`, `openff`. The YAML `force_field.family` values are `GAFF2`, `OpenFF`, `CGenFF`, and `CHARMM` (CHARMM-GUI).
 - Each force field targets the engine where its parameterization path is authoritative; Dock2MD refuses a mismatched pairing with a clear message rather than guessing.

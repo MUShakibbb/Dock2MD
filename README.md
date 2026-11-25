@@ -11,7 +11,7 @@
 Dock2MD is designed for the command line, which has every feature and runs on your own hardware. The notebook is for trying it out and for people with little computing power: it runs in a browser with no installation, but it does not offer the full feature set. [`colab/dock2md.ipynb`](colab/dock2md.ipynb) takes a receptor and a ligand library (or one complex, or a ChEMBL target) through filtering, docking, redocking validation, complexes, interaction analysis and ranking, a GROMACS or OpenMM run, MD analysis and dataset export. Setup, runtimes and what was tested are in [colab/README.md](colab/README.md).
 
 - **A front end to the command-line tool.** Each stage is a form that runs the matching `dock2md` command, and a refusal is shown as the package gives it.
-- **Not every feature.** The forms expose a subset of the options, and `detect-ligand`, `expand-assembly`, `fingerprint`, `md batch` and multi-replica MD are command-line only. Use the command line for production work and long simulations.
+- **Not every feature.** The forms expose a subset of the options, and standalone `fingerprint` and `md batch` remain command-line only (while `detect-ligand`, `expand-assembly`, and multi-replica MD are wired into the notebook stage forms). Use the command line for production work and long simulations.
 - **Temporary and a step behind.** A Colab runtime ends, so download your results first. The notebook runs from `main` and can lag the command-line tool.
 
 ## Why Dock2MD exists

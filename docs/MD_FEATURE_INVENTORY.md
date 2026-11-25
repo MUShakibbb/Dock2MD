@@ -47,7 +47,7 @@ implementation).
 | YAML (`engine: openmm`) | ✅ (default) | ✅ |
 | YAML backend-specific runtime config | ✅ `execution.gmx_bin`/`execution.nt` | ✅ new optional `openmm:` section (execution platform, integrator friction, checkpoint/state-report cadence, force-field XML selection) -- one engine-neutral schema either way (DD-078/079/080), never a second parallel YAML file |
 | `--device`/`--threads` execution control | ✅ (DD-085) | 🚧 `--device` ✅ -- selects the OpenMM platform (`auto` / `cpu` / `gpu` = CUDA or HIP) and contradictions with `openmm.platform` are refused (DD-261). `--threads` ❌ -- a GROMACS `mdrun` flag, skipped for OpenMM, not silently mismapped |
-| Notebook/Colab backend selection | ✅ | ❌ Not wired |
+| Notebook/Colab backend selection | ✅ | ✅ (Stage 6 `md-openmm` tier in `colab/dock2md.ipynb`) |
 
 ---
 
@@ -76,7 +76,7 @@ implementation).
 | Final-system `grompp` validation gate | Implemented | `solvation.validate_with_grompp`; refuses to proceed on failure |
 | Force-field-family receptor policy table | Implemented | `force_field_policy.py`; GAFF2→amber14sb, CGenFF→local CHARMM36 port, OpenFF→amber14sb (DD-081, flagged for future review) |
 | Receptor cleaning (waters/heteroatoms/co-crystallized ligand removal) | Implemented (complex derived-receptor path) | Co-crystallized ligand and crystal waters stripped and logged in derived-receptor complex mode (DD-210); non-metal heteroatoms governed by `heteroatoms: {policy: strip\|refuse}` (DD-475, default `strip` with logging); apo path passes crystal waters directly |
-| Pre-solvation ligand–protein steric overlap gate | Implemented | `steric_clash.py` (DD-498, EV-BENCH-313); refuses heavy-atom distances `<= 0.50` of the sum of vdW radii before solvation |
+| Pre-solvation ligand–protein steric overlap gate | Implemented | `steric_clash.py` (DD-498, EV-BENCH-313); refuses heavy-atom distances `< 0.75` of the sum of vdW radii (`STERIC_CLASH_VDW_RATIO = 0.75`) before solvation |
 | Preparation provenance (`prepared.json` `dd324-v2`) | Implemented | `md prepare` writes `dock2md_version`, backend tool version, `source_inputs` SHA-256 digests, and `command_line` (DD-499, EV-BENCH-313) |
 | Multi-ligand / cofactor systems | Deferred | Not represented anywhere in `PreparedSystem`; single-ligand-or-none only |
 | Membrane systems | Deferred, out of scope | DD-063A explicit scope exclusion |
@@ -106,8 +106,8 @@ implementation).
 | Ledger-driven resume | Implemented | `ResumePoint`, `build_resume_point`; real subprocess skipping confirmed for completed stages only |
 | Resume-compatibility provenance check | Implemented | `md_resume.py`, `MDRunProvenance`; refuses resume across changed mode/receptor/force-field/protocol |
 | Thread-count control (`-nt`) | Implemented | `nt_override`, never Dock2MD-defaulted, passed through only if user-supplied |
-| GPU acceleration | Deferred | Not configured or exposed anywhere in the pipeline |
-| HPC/SLURM job-array scheduling | Deferred | DD-063E explicit deferral pending broader parallel-execution work |
+| GPU acceleration | Implemented | `--device auto\|cpu\|gpu` on GROMACS and OpenMM (DD-085, DD-261); verified on L4 and Colab T4 GPUs |
+| HPC/SLURM job-array scheduling | Partially implemented | Declarative local/SSH/Slurm single-node dispatch via `--execution` profiles (DD-143/DD-144, EV-BENCH-298); multi-node/array scheduling unbenchmarked |
 | Long-running-job CI strategy | Deferred | DD-063E explicit deferral, engineering problem not yet addressed |
 
 ## Analysis
@@ -169,7 +169,7 @@ implementation).
 | `--workspace`/`--resume`/`--gmx-bin`/`--nt` overrides | Implemented | CLI > YAML > default precedence; work identically in Quick MD CLI mode |
 | Stage-transition progress reporting | Implemented | Real stage announcements + elapsed time, never a fabricated intra-stage progress bar (deliberate DD-069 scope decision) |
 | A dedicated `md status`/resume-inspection subcommand | Deferred | DD-069 kept the `resume_from` API narrow specifically to allow this later without another signature change; not built |
-| `md prepare`/`md simulate`/`md analyze` as separate subcommands | Deferred | DD-063E's original blueprint considered this; DD-069 shipped only the unified `md run` |
+| `md prepare`/`md batch`/`md progress`/`md plot` subcommands | Implemented | `md prepare` (DD-324/DD-499), `md batch` (4 modes), `md progress`, and `md plot` shipped alongside `md run`; separate `md simulate`/`md analyze` remain deferred |
 
 ## YAML
 
