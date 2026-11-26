@@ -13,7 +13,12 @@ from .schema import _FINGERPRINT_REFERENCE_KEYS, _REFERENCE_POSE_SUFFIXES
 from .types import ReferenceCompoundSpec, WorkflowConfigError
 
 
-def _load_reference_fingerprint(ref_spec: Any, *, section: str = "ranking.fingerprint_reference"):
+def _load_reference_fingerprint(
+    ref_spec: Any,
+    *,
+    section: str = "ranking.fingerprint_reference",
+    receptor_residue_index: Optional[dict] = None,
+):
     """
     Resolve the `ranking.reference_compound` (or deprecated
     `ranking.fingerprint_reference`) block into a reference that
@@ -70,7 +75,9 @@ def _load_reference_fingerprint(ref_spec: Any, *, section: str = "ranking.finger
         )
 
     if has_profile:
-        return _validate_reference_profile(ref_spec, section)
+        return _validate_reference_profile(
+            ref_spec, section, receptor_residue_index=receptor_residue_index,
+        )
     if has_csv:
         return _load_interactions_csv_reference(ref_spec, section)
     if has_pose:
@@ -151,21 +158,27 @@ def _load_interactions_csv_reference(ref_spec: dict, section: str):
     return chosen, source
 
 
-def _validate_reference_profile(ref_spec: dict, section: str):
+def _validate_reference_profile(
+    ref_spec: dict,
+    section: str,
+    *,
+    receptor_residue_index: Optional[dict] = None,
+):
     """
-    DD-205: validate a curated interaction-profile CSV and build its
+    DD-205 / DD-507: validate a curated interaction-profile CSV and build its
     reference fingerprint.
 
     Validation here (config load) rather than at execution: the file must
-    exist, and `build_profile_fingerprint` validates every row against the
-    project's interaction vocabulary and refuses an empty profile. A typo or a
-    blank set costs a second here instead of surfacing after a full docking
-    run. The fingerprint carries `chemistry_basis='curated_profile'`, which
-    `ranking` reads as a signal to score by DESIRED COVERAGE rather than
-    Jaccard (DD-205 decision D2) and which `require_matching_chemistry_basis`
-    exempts (decision D1).
+    exist, `build_profile_fingerprint` validates every row against the
+    project's interaction vocabulary and refuses an empty profile, and when a
+    receptor residue index is available (`receptor:` supplied), every declared
+    residue is verified against the receptor (DD-507, closing the DD-353
+    silent-zero gap for `profile_csv`). Blank-chain wildcard rows (`_`) are
+    accepted when at least one chain in the receptor contains that residue.
     """
     from ..interaction_profile import build_profile_fingerprint
+    from ..retention import parse_feature_key
+    from .residues import _describe_receptor_position
 
     profile_csv = _require_existing_file(f"{section}.profile_csv", ref_spec["profile_csv"])
 
@@ -183,6 +196,30 @@ def _validate_reference_profile(ref_spec: dict, section: str):
         identifier = _require_string(f"{section}.identifier", identifier)
 
     fingerprint = build_profile_fingerprint(profile_csv, identifier=identifier)
+
+    if receptor_residue_index:
+        for feature_key in sorted(fingerprint.features):
+            ident = parse_feature_key(feature_key)
+            chains_at_pos = receptor_residue_index.get((ident.resname.upper(), ident.resnum), ())
+            if ident.chain == BLANK_CHAIN_PLACEHOLDER:
+                if not chains_at_pos:
+                    raise WorkflowConfigError(
+                        f"{section}.profile_csv ({profile_csv.name}): residue "
+                        f"'{ident.resname}{ident.resnum}' (any chain '{BLANK_CHAIN_PLACEHOLDER}') "
+                        "does not match any residue in the receptor. "
+                        "Check the residue name, number and insertion code."
+                    )
+            else:
+                if ident.chain not in chains_at_pos and not any(
+                    c.upper() == ident.chain.upper() for c in chains_at_pos
+                ):
+                    raise WorkflowConfigError(
+                        f"{section}.profile_csv ({profile_csv.name}): residue "
+                        f"'{ident.chain}:{ident.resname}{ident.resnum}' does not match the receptor: "
+                        f"{_describe_receptor_position(receptor_residue_index, ident.chain, ident.resnum)}. "
+                        "Check the residue name, number and insertion code."
+                    )
+
     source = f"{profile_csv} (curated profile)"
     return fingerprint, source
 

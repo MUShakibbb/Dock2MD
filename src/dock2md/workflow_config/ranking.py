@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..ranking import (ALL_METRICS, GNINA_ONLY_METRICS, INTERACTION_DERIVED_METRICS, METRIC_BINDING_SITE_COVERAGE, METRIC_ESSENTIAL_RESIDUE_SATISFACTION, METRIC_FINGERPRINT_SIMILARITY, METRIC_KEY_CONTACT_SATISFACTION, POSE_SELECTABLE_METRICS, STRATEGY_LEXICOGRAPHIC, STRATEGY_RANK_SUM, STRATEGY_SINGLE, STRATEGY_WEIGHTED_RANK_SUM, GEOMETRY_OFF, WEIGHT_SUM_TOLERANCE, GeometryScoring, KeyContact, KeyContactSet, RankingSpec)
+from ..ranking import (ALL_METRICS, GNINA_ONLY_METRICS, INTERACTION_DERIVED_METRICS, METRIC_BINDING_SITE_COVERAGE, METRIC_CURATED_SITE_CONTACT_SCORE, METRIC_ESSENTIAL_RESIDUE_SATISFACTION, METRIC_FINGERPRINT_SIMILARITY, METRIC_KEY_CONTACT_SATISFACTION, POSE_SELECTABLE_METRICS, STRATEGY_LEXICOGRAPHIC, STRATEGY_RANK_SUM, STRATEGY_SINGLE, STRATEGY_WEIGHTED_RANK_SUM, GEOMETRY_OFF, WEIGHT_SUM_TOLERANCE, GeometryScoring, KeyContact, KeyContactSet, RankingSpec)
 from typing import Any, Optional
 import math
 
@@ -501,6 +501,7 @@ def _build_ranking(
     receptor_residue_index: dict,
     *,
     essential_residues: Optional[KeyContactSet] = None,
+    curated_site: Any = None,
 ) -> tuple[
     RankingSpec, Optional[KeyContactSet], Optional[str], Any, Optional[str],
     Optional[KeyContactSet], Optional[str], str, list[str],
@@ -713,6 +714,19 @@ def _build_ranking(
             "'binding_requirements.mode: penalize' is not configured."
         )
 
+    # DD-507: curated_site_contact_score is a Python-API-only metric (DD-198);
+    # no YAML key configures `curated_site`, so declaring it in YAML used to
+    # pass `validate-config` and fail only at rank time (`ranking.py`). Refuse
+    # at config load instead.
+    if METRIC_CURATED_SITE_CONTACT_SCORE in metrics and curated_site is None:
+        raise WorkflowConfigError(
+            f"'{METRIC_CURATED_SITE_CONTACT_SCORE}' cannot be configured from "
+            "workflow YAML because no YAML key supplies 'curated_site' "
+            "(Python API only via `rank_compounds(..., curated_site=...)` / "
+            "`RankConfig`). Use 'important_residue_coverage' or "
+            "'interaction_similarity' with 'profile_csv' in workflow YAML."
+        )
+
     # binding_site (DD-074C, required iff binding_site_coverage is a
     # metric) -- unlike essential_residues above, 'binding_site' has no
     # independent purpose of its own (same "configured but unused" rule
@@ -754,7 +768,9 @@ def _build_ranking(
                 "was configured."
             )
         reference_fp, reference_source = _load_reference_fingerprint(
-            ref_spec, section=f"ranking.{section_key}"
+            ref_spec,
+            section=f"ranking.{section_key}",
+            receptor_residue_index=receptor_residue_index,
         )
     elif "fingerprint_reference" in ranking or "reference_compound" in ranking:
         raise WorkflowConfigError(

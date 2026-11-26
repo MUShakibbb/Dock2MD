@@ -573,15 +573,46 @@ def build_profile_fingerprint(
     )
 
 
+def matching_query_features(
+    declared_key: str,
+    query_features: Iterable[str],
+) -> tuple[str, ...]:
+    """
+    DD-507: return the canonical query feature key(s) matching `declared_key`.
+
+    * Explicit chain (`A:ASP123:hydrogen_bond`): exact-key membership only.
+    * Blank-chain wildcard (`_:PHE100:hydrophobic`, documented in
+      `templates/interaction_profile.csv` as matching any chain): matches every
+      query feature sharing `(resname, resnum, interaction_type)` regardless of
+      chain, returned in deterministic sorted order.
+    """
+
+    prefix = f"{BLANK_CHAIN_PLACEHOLDER}:"
+    if not declared_key.startswith(prefix):
+        return (declared_key,) if declared_key in query_features else ()
+
+    target = parse_feature_key(declared_key)
+    matched = []
+    for candidate in query_features:
+        ident = parse_feature_key(candidate)
+        if (ident.resname, ident.resnum, ident.interaction_type) == (
+            target.resname, target.resnum, target.interaction_type,
+        ):
+            matched.append(candidate)
+    return tuple(sorted(matched))
+
+
 def curated_profile_coverage(query, reference) -> float:
     """
-    DD-207: desired coverage, with author-declared bands applied as filters.
+    DD-207 / DD-507: desired coverage, with author-declared bands applied as
+    filters and `_:` blank-chain entries matching any chain.
 
     Generalizes DD-205's `|Q n R| / |R|` without changing its shape. A
-    declared row counts when the candidate forms that feature AND, if a
-    band was declared for it, the candidate's measured quantity falls
-    inside the band. The denominator is unchanged, so a presence-only
-    profile produces exactly the number it always did.
+    declared row counts when the candidate forms that feature (matching any
+    chain when declared with `BLANK_CHAIN_PLACEHOLDER`) AND, if a band was
+    declared for it, at least one matching measurement falls inside the band.
+    The denominator is unchanged, so an exact-chain presence-only profile
+    produces exactly the number it always did.
 
     A band is a FILTER, not a weight: a satisfied row counts 1.0 whether
     it sat at the middle or the edge of its band. Grading inside the band
@@ -589,9 +620,10 @@ def curated_profile_coverage(query, reference) -> float:
     profile does not have -- that is DD-206's territory and stays refused.
 
     Several measurements can share one feature key (two hydrogen bonds to
-    the same residue collapse to one key). The band is satisfied if ANY of
-    them falls inside it, mirroring DD-179's approved "grade on the best
-    of them" rule rather than picking an arbitrary first.
+    the same residue collapse to one key), and a wildcard row can match
+    several chains. The band is satisfied if ANY matching measurement falls
+    inside it, mirroring DD-179's approved "grade on the best of them" rule
+    rather than picking an arbitrary first.
 
     The distance compared here is already the type-correct quantity: the
     query's geometry index is built through `geometry_quality.
@@ -614,7 +646,8 @@ def curated_profile_coverage(query, reference) -> float:
 
     satisfied = 0
     for feature_key in declared:
-        if feature_key not in query.features:
+        matched_keys = matching_query_features(feature_key, query.features)
+        if not matched_keys:
             continue
 
         distance_band, angle_band = reference.constraint_for(feature_key)
@@ -625,7 +658,8 @@ def curated_profile_coverage(query, reference) -> float:
         if any(
             (distance_band is None or distance_band.accepts(distance))
             and (angle_band is None or angle_band.accepts(angle))
-            for distance, angle in query.geometry_for(feature_key)
+            for matched_key in matched_keys
+            for distance, angle in query.geometry_for(matched_key)
         ):
             satisfied += 1
 

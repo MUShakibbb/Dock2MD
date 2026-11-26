@@ -547,14 +547,21 @@ def _ranking_names_residues(ranking_dict: dict) -> bool:
 
     if any(k in ranking_dict for k in ("key_contacts", "important_residues", "binding_site")):
         return True
+    for ref_key in ("reference_compound", "fingerprint_reference"):
+        ref_val = ranking_dict.get(ref_key)
+        if isinstance(ref_val, dict) and "profile_csv" in ref_val:
+            return True
     metrics = ranking_dict.get("metrics")
     if isinstance(metrics, dict):
-        return any(
-            isinstance(entry, dict)
-            and entry.get("enabled", True) is not False
-            and "residues" in entry
-            for entry in metrics.values()
-        )
+        for entry in metrics.values():
+            if not isinstance(entry, dict) or entry.get("enabled", True) is False:
+                continue
+            if "residues" in entry:
+                return True
+            for ref_key in ("reference_compound", "fingerprint_reference"):
+                ref_val = entry.get(ref_key)
+                if isinstance(ref_val, dict) and "profile_csv" in ref_val:
+                    return True
     return False
 
 
@@ -660,6 +667,7 @@ def load_rank_config(
     overwrite: bool = False,
     quiet: bool = False,
     requirements_dict: Optional[dict] = None,
+    curated_site: Optional[CuratedSite] = None,
 ) -> tuple[RankConfig, list[str]]:
     """
     Build a `RankConfig` by parsing `ranking_dict` through the SINGLE
@@ -706,6 +714,7 @@ def load_rank_config(
     ) = _build_ranking(
         ranking_dict, engine, True, receptor_residue_index,
         essential_residues=essential_residues,
+        curated_site=curated_site,
     )
 
     config = RankConfig(
@@ -722,6 +731,7 @@ def load_rank_config(
         essential_residues=essential_residues,
         eligibility_expression=eligibility_expression,
         binding_site=binding_site,
+        curated_site=curated_site,
         overwrite=overwrite,
         quiet=quiet,
     )

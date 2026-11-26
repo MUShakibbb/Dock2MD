@@ -101,7 +101,7 @@ from .plip_runner import (
     serialize_complex_for_plip,
 )
 from .reference_resolution import ensure_reference_fingerprint
-from .rank_engine import reconstruct_ranking_rows
+from .rank_engine import reconstruct_ranking_rows, reduce_to_representative
 from .validate_config import resolve_reference_preflight
 from .ranking import (
     METRIC_DOCKING_SCORE,
@@ -1262,9 +1262,18 @@ class InteractionsEngine:
             )
 
         if self._ranking_active:
-            self._ranking_rows, _skipped = reconstruct_ranking_rows(
+            # DD-507: forward eligibility_expression and reduce multi-pose
+            # datasets to one representative row per compound, matching
+            # docking mode and `dock2md rank --config` (DD-186 / DD-416).
+            reconstructed_rows, _skipped = reconstruct_ranking_rows(
                 interactions_csv, summary_csv,
                 primary_metric=self._workflow.ranking_spec.primary_metric,
+                eligibility_expression=self._workflow.eligibility_expression,
+            )
+            self._ranking_rows = reduce_to_representative(
+                reconstructed_rows,
+                self._workflow.ranking_spec.primary_metric,
+                interactions_csv,
             )
 
     # ------------------------------------------------------

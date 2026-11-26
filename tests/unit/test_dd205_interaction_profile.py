@@ -182,7 +182,16 @@ def test_write_refuses_an_empty_feature_set(tmp_path):
 # Part B -- config-load dispatch (the third reference_compound form)
 # ====================================================================
 
-_RESIDUES = [("ASP", "A", 123), ("GLU", "A", 166), ("HIS", "A", 57)]
+# DD-507: stub receptor carries the residues referenced by `_VALID_PROFILE`
+# (A:ASP123, A:GLU166, A:HIS57, B:TRP286, A:PHE100), mirroring DD-353's
+# fixture update in test_workflow_config.py.
+_RESIDUES = [
+    ("ASP", "A", 123),
+    ("GLU", "A", 166),
+    ("HIS", "A", 57),
+    ("TRP", "B", 286),
+    ("PHE", "A", 100),
+]
 
 
 def _receptor(tmp_path: Path) -> Path:

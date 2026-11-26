@@ -280,26 +280,84 @@ def compute_retention(
     is the intent, not a loophole. The feature-POLICY gate below is never
     optional: a profile is built under `FeaturePolicy.default()`, the
     same policy candidates are built under, so it still applies and still
-    passes.
+    passes. For a curated profile carrying blank-chain wildcards (`_:`),
+    matched reference keys are counted against any matching query chain and
+    `jaccard_similarity` is defined as `|shared_ref| / (|R| + |unmatched_Q|)`
+    (bounded in `[0, 1]`; curated-profile ranking itself scores desired
+    coverage via `reference_retention_fraction` / `curated_profile_coverage`).
     """
 
     if enforce_chemistry_basis:
         require_matching_chemistry_basis(query, reference)
     require_matching_feature_policy(query, reference)
 
-    shared_features = query.features & reference.features
-    lost_reference_features = reference.features - query.features
-    gained_query_features = query.features - reference.features
-
     reference_identities = {f: parse_feature_key(f) for f in reference.features}
     query_identities = {f: parse_feature_key(f) for f in query.features}
 
-    reference_residues = {ident.residue_key for ident in reference_identities.values()}
-    query_residues = {ident.residue_key for ident in query_identities.values()}
+    # DD-507: for curated interaction profiles (`chemistry_basis == 'curated_profile'`),
+    # a blank-chain placeholder (`_:RES:type`) matches any chain carrying that
+    # residue and interaction type, matching `templates/interaction_profile.csv`.
+    # Non-curated references and exact-chain curated profiles keep exact set arithmetic.
+    wildcard_prefix = f"{BLANK_CHAIN_PLACEHOLDER}:"
+    use_curated_wildcard = (
+        getattr(reference, "chemistry_basis", None) == "curated_profile"
+        and any(f.startswith(wildcard_prefix) for f in reference.features)
+    )
+    if use_curated_wildcard:
+        shared_set: set[str] = set()
+        matched_query_set: set[str] = set()
+        for ref_key, ref_ident in reference_identities.items():
+            if ref_ident.chain == BLANK_CHAIN_PLACEHOLDER:
+                hits = [
+                    q_key for q_key, q_ident in query_identities.items()
+                    if (q_ident.resname, q_ident.resnum, q_ident.interaction_type) == (
+                        ref_ident.resname, ref_ident.resnum, ref_ident.interaction_type,
+                    )
+                ]
+                if hits:
+                    shared_set.add(ref_key)
+                    matched_query_set.update(hits)
+            elif ref_key in query.features:
+                shared_set.add(ref_key)
+                matched_query_set.add(ref_key)
+        shared_features = frozenset(shared_set)
+        lost_reference_features = reference.features - shared_features
+        gained_query_features = query.features - matched_query_set
 
-    shared_residues = reference_residues & query_residues
-    lost_reference_residues = reference_residues - query_residues
-    gained_query_residues = query_residues - reference_residues
+        reference_residues = {ident.residue_key for ident in reference_identities.values()}
+        query_residues = {ident.residue_key for ident in query_identities.values()}
+        query_res_by_name_num: dict[tuple[str, object], set[str]] = {}
+        for ident in query_identities.values():
+            query_res_by_name_num.setdefault((ident.resname, ident.resnum), set()).add(ident.residue_key)
+        shared_res_set: set[str] = set()
+        matched_query_res: set[str] = set()
+        for ident in reference_identities.values():
+            rk = ident.residue_key
+            if ident.chain == BLANK_CHAIN_PLACEHOLDER:
+                hits_r = query_res_by_name_num.get((ident.resname, ident.resnum), set())
+                if hits_r:
+                    shared_res_set.add(rk)
+                    matched_query_res.update(hits_r)
+            elif rk in query_residues:
+                shared_res_set.add(rk)
+                matched_query_res.add(rk)
+        shared_residues = frozenset(shared_res_set)
+        lost_reference_residues = reference_residues - shared_residues
+        gained_query_residues = query_residues - matched_query_res
+        denom = len(reference.features) + len(gained_query_features)
+        computed_jaccard = (len(shared_features) / denom) if denom else 1.0
+    else:
+        shared_features = query.features & reference.features
+        lost_reference_features = reference.features - query.features
+        gained_query_features = query.features - reference.features
+
+        reference_residues = {ident.residue_key for ident in reference_identities.values()}
+        query_residues = {ident.residue_key for ident in query_identities.values()}
+
+        shared_residues = reference_residues & query_residues
+        lost_reference_residues = reference_residues - query_residues
+        gained_query_residues = query_residues - reference_residues
+        computed_jaccard = jaccard_similarity(query.features, reference.features)
 
     reference_feature_count = len(reference.features)
     reference_retention_fraction = (
@@ -320,11 +378,7 @@ def compute_retention(
             f for f, ident in reference_identities.items()
             if ident.interaction_type == interaction_type
         }
-        query_type_features = {
-            f for f, ident in query_identities.items()
-            if ident.interaction_type == interaction_type
-        }
-        shared_type_features = reference_type_features & query_type_features
+        shared_type_features = reference_type_features & shared_features
 
         reference_type_count = len(reference_type_features)
         shared_type_count = len(shared_type_features)
@@ -358,7 +412,7 @@ def compute_retention(
         reference_feature_count=reference_feature_count,
         query_residue_count=len(query_residues),
         reference_residue_count=reference_residue_count,
-        jaccard_similarity=jaccard_similarity(query.features, reference.features),
+        jaccard_similarity=computed_jaccard,
         reference_retention_fraction=reference_retention_fraction,
         residue_retention_fraction=residue_retention_fraction,
         category_retention=category_retention,

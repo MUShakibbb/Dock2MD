@@ -48,6 +48,7 @@ from .fingerprint import (
     InteractionFingerprint,
     build_geometry_index,
     canonical_feature_key,
+    parse_residue_key,
 )
 from .geometry_quality import (
     best_quality_within_range,
@@ -303,10 +304,23 @@ def matched_feature_keys(predicate, query: InteractionFingerprint) -> tuple[str,
     if feature is not None:
         return (feature,) if feature in query.features else ()
 
-    residue_key = getattr(predicate, "residue_key", None)
-    if residue_key is not None:
+    # DD-507: ResidueEngagementPredicate stores its residue token on `.residue`
+    # (not `.residue_key`). Match via parsed (chain, resname, resnum) tuples
+    # exactly like `ResidueEngagementPredicate.evaluate` so both canonical YAML
+    # tokens and non-canonical Python-API tokens (e.g. "A:ASP0123") agree.
+    residue_token = getattr(predicate, "residue", None)
+    if residue_token is not None:
+        target = parse_residue_key(residue_token)
+        target_tuple = (target.chain, target.resname, target.resnum)
         return tuple(
-            f for f in query.features if parse_feature_key(f).residue_key == residue_key
+            sorted(
+                f for f in query.features
+                if (
+                    (ident := parse_feature_key(f)).chain,
+                    ident.resname,
+                    ident.resnum,
+                ) == target_tuple
+            )
         )
 
     return ()
