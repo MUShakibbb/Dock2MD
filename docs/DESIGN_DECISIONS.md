@@ -1,7 +1,5 @@
 # Dock2MD Design Decisions
 
-> **Public release history note:** Public git history begins cleanly at release `v0.5.0` (verified private-to-public git tree bridge: private `v0.5.0` code commit `5d723f3f`, `EV-BENCH-318` snapshot `00d3da0b`, `DD-507` merge `89c9525d`, shared pre-polish tree `90c8b6b9`). Commit SHAs cited in pre-`v0.5.0` entries (`DD-001`–`DD-507`) are historical identifiers from the private pre-release development archive (available to editors and reviewers upon request) and do not resolve via `git show` in this public repository.
-
 This file answers **why Dock2MD is built the way it is**. It is the
 companion to `docs/EVIDENCE_LEDGER.md`, which answers **what has been
 verified** — decisions here often cite one or more `EV-*` IDs as their
@@ -29,12 +27,12 @@ considered and rejected for a reason.
 
 ---
 
-## The ledger is split into 8 part files
+## The ledger is split into 9 part files
 
 This file used to hold all 318 entries in one 2.36 MB document. **GitHub
 will not render markdown over ~512 KB**, so the entire decision history
 was unreadable in the one place anyone would actually read it. The
-entries are byte-for-byte unchanged; they are only divided into 8
+entries are byte-for-byte unchanged; they are only divided into 9
 contiguous parts, each well under the limit:
 
 | Part | Entries | First | Last | Size | File |
@@ -46,13 +44,14 @@ contiguous parts, each well under the limit:
 | 5 | 28 | `DD-178` | `DD-205` | 405 KB | [`decisions/DESIGN_DECISIONS_part5.md`](decisions/DESIGN_DECISIONS_part5.md) |
 | 6 | 81 | `DD-206` | `DD-292` | 511 KB | [`decisions/DESIGN_DECISIONS_part6.md`](decisions/DESIGN_DECISIONS_part6.md) |
 | 7 | 110 | `DD-293` | `DD-403` | 511 KB | [`decisions/DESIGN_DECISIONS_part7.md`](decisions/DESIGN_DECISIONS_part7.md) |
-| 8 (open) | — | `DD-404` | — | 33 KB | [`decisions/DESIGN_DECISIONS_part8.md`](decisions/DESIGN_DECISIONS_part8.md) |
+| 8 | 107 | `DD-404` | `DD-507` | 509 KB | [`decisions/DESIGN_DECISIONS_part8.md`](decisions/DESIGN_DECISIONS_part8.md) |
+| 9 (open) | — | `DD-508` | — | 4 KB | [`decisions/DESIGN_DECISIONS_part9.md`](decisions/DESIGN_DECISIONS_part9.md) |
 
 **The last part is open.** New entries are appended to it, so its row shows
 no entry count and no last entry: those figures changed in every concurrent
 DD pull request and conflicted in every one. The closed parts above state
-theirs, and the test pins them. When part 8 nears the render limit, start
-part 9 and give part 8 its closed range in the same change. The per-entry
+theirs, and the test pins them. When part 9 nears the render limit, start
+part 10 and give part 9 its closed range in the same change. The per-entry
 rows at the bottom of this file are still appended by hand, one per entry.
 
 **Parts are sequential, not numeric.** The ledger is not in DD-number
@@ -675,3 +674,4 @@ token text stays in each entry's own title.
 | `DD-505` | Implemented | Disambiguates PDB `CONECT` serial collisions across concatenated `ATOM`/`HETATM` blocks by distance-backed geometry and strict fixed-width 5-column parsing across all three sibling call sites in `receptor_ligand_extraction.py` (`_scan_receptor`, `extract_and_clean_receptor`, `assert_selected_ligand_admissible`), removing `545` `CONECT`-serial false refusals in `Pop B P-tmpl` surfaced at `87e069c5` (live since `c089ad6f`/`DD-502`, with `32` of those complexes re-refused on genuine `1.30–2.13 A` covalent/coordination geometry), guards `test_colab_notebook_forms.py` when maintainer `build_notebook.py` is excluded from sdist, and closes verified P2 polish (`MolToMolBlock + $$$$` `.sdf` output without leaking reference SD tags, `.pdbqt` empty-`MODEL` logical-to-physical mapping, `reconstruct_ligand` error preservation, unified element fallback, `test_acpype_backend` timeout `600s`, wheel `cwd=/tmp` path anchoring). |
 | `DD-506` | Implemented | Remediates all 24 confirmed P0/P1 defects (`C1-01`–`C8-03`) from the 2026-11-23 Carbon audit across atom mapping/connectivity validation, element-aware X–H checks, UTF-8 BOM & multi-`MODEL`/MOL2/PDBQT ingestion, `export-dataset` stem/NaN/representative/sharded-MD integrity, workflow box/`run_manifest`/knob/type checks, ranking-free eligibility & resume/coordinates safety, OpenMM cache verification & CHARMM-GUI `.mol2`/`.mol`/resname handling, `PROVENANCE.md`/`CITATION.txt` sentinel suppression, `RunManifest.from_dict` v2 dispatch, and typed config loader errors (`0` frozen MD Protocol v1 files touched). |
 | `DD-507` | Implemented | Closes four declarative configuration-contract and ranking defects surfaced during the `v0.5.0` audit (`L60–L62`): validates `profile_csv` residues against the receptor PDB at config load and implements `_` blank-chain wildcard matching across `curated_profile_coverage`, `compute_retention`, and `rank_compounds`; fixes `matched_feature_keys` reading nonexistent `.residue_key` instead of `.residue` (via parsed-tuple comparison) so untyped `- H:RES` contacts grade under `important_residue_coverage.geometry`; forwards `eligibility_expression` and applies `reduce_to_representative` in `InteractionsEngine._run_interactions_csv_input`; and refuses Python-API-only `curated_site_contact_score` at YAML config load while preserving `enabled: false` inertness and `load_rank_config(..., curated_site=...)` (`0` frozen files touched). |
+| `DD-508` | Implemented | Fixes two pre-release audit defects: restores the 3-tuple return contract in `_normalize_dd178_ranking` and enforces a typed `WorkflowConfigError` when a new-vocabulary `ranking:` block omits or empties mapping-form `metrics:` (preventing `unexpected_error ValueError`/`KeyError` in `validate-config`); resolves canonical `<item>/analysis/*.csv` and multi-replica `<item>/replica_NN/analysis/*.csv` (as separate labelled curves without pooling, noting missing replica `analysis/` dirs) in `md_batch_orchestrator._write_combined_analysis` while preserving flat-root fallback; updates stale `requirement_expression.py` docstring (`0` frozen files touched). |

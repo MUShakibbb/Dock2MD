@@ -30,6 +30,7 @@ from __future__ import annotations
 import copy
 import csv
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -477,13 +478,77 @@ _TIME_METRICS = (
 _RECEPTOR_SEPARATE_FILE_MODES = ("receptor_and_pose", "receptor_and_pose_cgenff")
 
 
+_REPLICA_DIR_RE = re.compile(r"^replica_(\d{2,})$")
+
+
+def _resolve_csv_path(search_dir: Path, filename: str) -> Optional[Path]:
+    """Locate an analysis CSV under `search_dir`.
+
+    DD-508: real `md run` writes analysis CSVs under `<workspace>/analysis/`
+    (see `md_run_orchestrator.py`), whereas earlier flat fixtures placed them
+    directly in `<workspace>/`. Prefer `<search_dir>/analysis/<filename>` and
+    fall back to `<search_dir>/<filename>` so direct calls and legacy fixtures
+    keep working cleanly.
+    """
+    base = Path(search_dir)
+    canonical = base / "analysis" / filename
+    if canonical.exists():
+        return canonical
+    flat = base / filename
+    return flat if flat.exists() else None
+
+
+def _resolve_analysis_dirs(item_dir: Path, base_label: str) -> list[tuple[str, Path]]:
+    """Return `(series_label, csv_directory)` pairs for one completed batch item.
+
+    - Canonical single-replica `md run`: `<item_dir>/analysis/` -> `[(base_label, ...)]`
+      (if `analysis/` exists but holds no CSVs while flat CSVs sit at `item_dir`,
+      falls back to `item_dir`).
+    - Multi-replica `md run`: `<item_dir>/replica_NN/analysis/` (`NN >= 01`) ->
+      one curve per replica (`f"{base_label} ({rep_dir.name})"`), preserving
+      independent replicas without silently pooling/averaging; any `replica_NN/`
+      lacking an `analysis/` directory is noted explicitly on stdout.
+    - Legacy flat directory: `[(base_label, item_dir)]`.
+    """
+    base = Path(item_dir)
+    canonical = base / "analysis"
+    if canonical.is_dir():
+        if any(canonical.glob("*.csv")) or not any(base.glob("*.csv")):
+            return [(base_label, canonical)]
+    if base.is_dir():
+        matched_replicas = sorted(
+            (
+                (int(m.group(1)), p)
+                for p in base.iterdir()
+                if p.is_dir()
+                and (m := _REPLICA_DIR_RE.match(p.name))
+                and int(m.group(1)) >= 1
+            ),
+            key=lambda pair: pair[0],
+        )
+        if matched_replicas:
+            found: list[tuple[str, Path]] = []
+            for _, rep_dir in matched_replicas:
+                rep_an = rep_dir / "analysis"
+                if rep_an.is_dir():
+                    found.append((f"{base_label} ({rep_dir.name})", rep_an))
+                else:
+                    print(
+                        f"combined/: skipped {base_label} ({rep_dir.name}) -- "
+                        "no analysis/ directory found.",
+                        flush=True,
+                    )
+            return found
+    return [(base_label, base)]
+
+
 def _read_time_column(item_dir: Path, filename: str, column: str) -> Optional[tuple]:
     """One named column of a per-item, per-frame analysis CSV, as the FULL
     series (time_ns, values) -- never reduced to a mean. time_ps -> time_ns
     to match standard MD-publication axis convention. None if the file or
     column is absent (that item simply contributes no line)."""
-    csv_path = Path(item_dir) / filename
-    if not csv_path.exists():
+    csv_path = _resolve_csv_path(Path(item_dir), filename)
+    if csv_path is None:
         return None
     with csv_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.reader(handle)
@@ -511,8 +576,8 @@ def _read_time_column(item_dir: Path, filename: str, column: str) -> Optional[tu
 
 def _read_residue_series(item_dir: Path) -> Optional[tuple]:
     """rmsf.csv's (residue_id, rmsf_nm) as the FULL series."""
-    csv_path = Path(item_dir) / "rmsf.csv"
-    if not csv_path.exists():
+    csv_path = _resolve_csv_path(Path(item_dir), "rmsf.csv")
+    if csv_path is None:
         return None
     residues: list = []
     values: list = []
@@ -599,29 +664,33 @@ def _write_combined_analysis(
     wrote_anything = False
 
     # ONE canonical label set, in one fixed order, styled ONCE -- so a
-    # ligand keeps the SAME color/linestyle in every figure it appears in,
-    # even if it happens to be missing from one particular metric's series
-    # (Shakib review: per-figure positional assignment would silently shift
-    # every ligand after a gap).
-    canonical_labels = [item.ligand_identity or item.id for item, _ in completed]
+    # ligand (or replica curve, DD-508) keeps the SAME color/linestyle in every
+    # figure it appears in, even if it happens to be missing from one particular
+    # metric's series (Shakib review: per-figure positional assignment would
+    # silently shift every ligand after a gap).
+    analysis_entries: list[tuple[str, Path]] = []
+    for item, rec in completed:
+        base_label = item.ligand_identity or item.id
+        analysis_entries.extend(_resolve_analysis_dirs(Path(rec.workspace), base_label))
+    canonical_labels = [label for label, _ in analysis_entries]
     style_map = assign_styles(canonical_labels)
 
     for _name, filename, column, writer in _TIME_METRICS:
         series = {}
-        for item, rec in completed:
-            xy = _read_time_column(Path(rec.workspace), filename, column)
+        for label, analysis_dir in analysis_entries:
+            xy = _read_time_column(analysis_dir, filename, column)
             if xy is not None:
-                series[item.ligand_identity or item.id] = xy
+                series[label] = xy
         if series:
             writer(series, out_dir, formats=formats, style_map=style_map)
             wrote_anything = True
 
     if _detect_same_receptor([item for item, _ in completed]):
         rmsf_series = {}
-        for item, rec in completed:
-            xy = _read_residue_series(Path(rec.workspace))
+        for label, analysis_dir in analysis_entries:
+            xy = _read_residue_series(analysis_dir)
             if xy is not None:
-                rmsf_series[item.ligand_identity or item.id] = xy
+                rmsf_series[label] = xy
         if rmsf_series:
             write_rmsf_comparison(rmsf_series, out_dir, formats=formats, style_map=style_map)
             wrote_anything = True

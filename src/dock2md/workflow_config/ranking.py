@@ -214,7 +214,7 @@ def _parse_geometry_block(raw: Any, path: str) -> bool:
 
 def _normalize_dd178_ranking(
     ranking: dict, strategy: str,
-) -> tuple[dict, tuple[str, ...]]:
+) -> tuple[dict, tuple[str, ...], GeometryScoring]:
     """
     DD-178: rewrite the nested-mapping `metrics:` vocabulary into the shape
     the rest of `_build_ranking` already reads, and drop every metric
@@ -235,14 +235,14 @@ def _normalize_dd178_ranking(
       compile path then runs unchanged -- this is a translation layer, not a
       second parser.
 
-    Returns `(rewritten_ranking, disabled_metric_names)`; the disabled names
-    are carried out purely so a strategy/count refusal can tell the user
-    which metrics are sitting there switched off.
+    Returns `(rewritten_ranking, disabled_metric_names, geometry)`; the
+    disabled names are carried out purely so a strategy/count refusal can tell
+    the user which metrics are sitting there switched off.
     """
 
     raw_metrics = ranking.get("metrics")
     if not isinstance(raw_metrics, dict):
-        return ranking, ()          # old list-form vocabulary: untouched
+        return ranking, (), GEOMETRY_OFF  # DD-508: preserve 3-tuple contract when metrics is absent/non-dict
 
     rewritten = dict(ranking)
     metrics_out: dict[str, Any] = {}
@@ -300,6 +300,10 @@ def _normalize_dd178_ranking(
         metrics_out[name] = {"weight": entry["weight"]} if "weight" in entry else {}
 
     if not metrics_out:
+        if not disabled:
+            raise WorkflowConfigError(
+                "ranking.metrics (nested-mapping form) must be a non-empty mapping."
+            )
         raise WorkflowConfigError(
             "Every ranking metric is switched off with 'enabled: false' "
             f"({', '.join(disabled)}), so there is nothing to rank by. Enable "
@@ -544,6 +548,13 @@ def _build_ranking(
         # enabled metrics only, and never has to ask whether a section belongs
         # to a metric that is currently off.
         ranking, disabled_metrics, geometry = _normalize_dd178_ranking(ranking, strategy)
+        # DD-508: a new-vocabulary section marker (e.g. important_residues or
+        # reference_compound) without a mapping-form `metrics:` block must
+        # fail loudly as WorkflowConfigError instead of KeyError/TypeError.
+        if not isinstance(ranking.get("metrics"), dict):
+            raise WorkflowConfigError(
+                "ranking.metrics (nested-mapping form) must be a non-empty mapping."
+            )
         # Checked here, on the PUBLIC metric names, and before weights are
         # validated: "your strategy does not fit how many metrics are on" is a
         # more fundamental problem than "this weight is not valid for that

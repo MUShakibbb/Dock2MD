@@ -1,12 +1,7 @@
-# Dock2MD Design Decisions — part 8 of 8
+# Dock2MD Design Decisions — part 8 of 9
 
-Contains entries from `DD-404` onward in ledger order. **This is the open part:**
-new entries are appended here, so it states no entry count and no last entry. A
-count in this line changed in every concurrent DD pull request and conflicted in
-every one. `tests/unit/test_dd_status_headings.py` still pins the first entry.
-When this part nears GitHub's render limit, start part 9 and give this part the
-closed-range form its siblings use (`Contains **N entries**, `DD-404` through
-`DD-x``), in the same change.
+Contains **107 entries**, `DD-404` through `DD-507` in ledger order. Closed
+part; new entries go in [`DESIGN_DECISIONS_part9.md`](DESIGN_DECISIONS_part9.md).
 
 Part numbering is **sequential, not numeric**. The ledger is not in
 DD-number order — it has 13 inversions (DD-069 sits after DD-158,

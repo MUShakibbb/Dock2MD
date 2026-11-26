@@ -1,29 +1,26 @@
 """
 requirement_expression.py
 
-A small, composable, typed internal requirement-expression model --
-the stable abstraction underneath the current flat `FeatureRequirement`
-(retention.py), NOT yet wired into any CLI flag or public config.
+A small, composable, typed requirement-expression model -- the abstraction
+underneath declarative `complex_requirements` in `workflow_config/loader.py`
+and `candidate_eligibility.py` (alongside the flat `FeatureRequirement` in
+`retention.py`).
 
 Why this exists
 ----------------
-The real DHODH benchmark surfaced rules the current flat exact-feature
-ALL/ANY `FeatureRequirement` cannot express: residue engagement
-regardless of interaction type, "A AND (B OR C)", and "polar-anchor
-engagement AND hydrophobic-tunnel engagement" (an AND of two OR
-groups). Forcing today's `--require-features`/`--require-mode`
-contract to represent that logic would mean either enumerating every
-satisfying exact-feature combination (not equivalent to real Boolean
-logic, and potentially combinatorially large) or breaking backward
+The real DHODH benchmark surfaced rules the flat exact-feature ALL/ANY
+`FeatureRequirement` cannot express: residue engagement regardless of
+interaction type, "A AND (B OR C)", and "polar-anchor engagement AND
+hydrophobic-tunnel engagement" (an AND of two OR groups). Forcing
+`--require-features`/`--require-mode` to represent that logic would mean either
+enumerating every satisfying exact-feature combination (not equivalent to real
+Boolean logic, and potentially combinatorially large) or breaking backward
 compatibility.
 
-Per the explicit checkpoint boundary: this establishes the stable
-internal expression + evaluator, proven correct by tests, and leaves
-richer user-facing syntax (a CLI grammar, a YAML profile shape) for a
-later checkpoint once a second real use case demands it. Nothing here
-changes `evaluate_requirement`, `--require-features`, or any existing
-CSV output -- it is purely additive and currently unreferenced by any
-production orchestration path.
+This module provides the Boolean expression tree (`AllOf`, `AnyOf`,
+`ExactFeaturePredicate`, `ResidueEngagementPredicate`) and evaluator used by
+workflow `complex_requirements`, without altering `evaluate_requirement` or
+legacy `--require-features` CSV outputs.
 
 Two predicate kinds
 --------------------
