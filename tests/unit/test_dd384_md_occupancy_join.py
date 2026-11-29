@@ -402,7 +402,7 @@ def _kept_complex(dataset, name, text):
     complexes = dataset.parent / "complexes"
     complexes.mkdir(exist_ok=True)
     path = complexes / name
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
 
 

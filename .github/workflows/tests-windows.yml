@@ -147,3 +147,15 @@ jobs:
             tests/integration/test_dd126_chunk_equivalence.py `
             -rs -rfE --no-header -p no:cacheprovider
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real native Windows OpenMM apo simulation and resume tests
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          conda run --no-capture-output -n dock2md python -m pytest `
+            tests/integration/test_openmm_backend.py `
+            -k "apo or resume" -rs -rfE --no-header -p no:cacheprovider
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

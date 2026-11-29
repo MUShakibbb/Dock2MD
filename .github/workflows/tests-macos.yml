@@ -1,15 +1,18 @@
 name: tests-macos
 
 # macOS (Apple Silicon, macos-15) verification workflow on GitHub-hosted runners.
-# Covers Stages 1-3 of docs/MACOS_SUPPORT_PLAN.md:
-#   - Job 1 (fast-and-docking): environment.yml,
-#     separate vina=1.2.5 + smina=2020.12.10 + gromacs=2026.3 envs, doctor checks,
-#     full fast test suite (-m "not slow"), and real Vina/Smina/parallel-spawn/
-#     case-insensitive-retention docking integration tests.
-#   - Job 2 (md-simulation): real macOS ACPYPE/GAFF2 parameterization, OpenMM 8.5.2
-#     EM/NVT/NPT/production + resume tests, GROMACS 2026.3 preparation tests, and
-#     end-to-end `dock2md md run` on the shipped protein-only-apo and
-#     protein-ligand-basic (GAFF2/GROMACS) examples.
+# Covers Stages 1-3 of docs/MACOS_SUPPORT_PLAN.md in parallel jobs:
+#   - Job 1 (fast-and-docking): environment.yml, separate vina=1.2.5 +
+#     smina=2020.12.10 + gromacs=2026.3 envs, doctor checks, full fast test
+#     suite (-m "not slow"), and real Vina/Smina/parallel-spawn/retention
+#     docking integration tests.
+#   - Job 2 (md-openmm-and-prep): real macOS ACPYPE/GAFF2 parameterization,
+#     GROMACS 2026.3 preparation tests, and OpenMM 8.5.2 GAFF2/OpenFF/apo
+#     EM/NVT/NPT/production + resume tests.
+#   - Job 3 (md-gromacs-apo): end-to-end `dock2md md run` on the shipped
+#     protein-only-apo example with GROMACS 2026.3.
+#   - Job 4 (md-gromacs-complex): end-to-end `dock2md md run` on the shipped
+#     protein-ligand-basic (GAFF2/ACPYPE + GROMACS 2026.3 + PLIP) example.
 "on":
   pull_request:
     branches:
@@ -130,11 +133,11 @@ jobs:
             tests/integration/test_dd126_chunk_equivalence.py \
             -rs -rfE --no-header -p no:cacheprovider
 
-  md-simulation:
+  md-openmm-and-prep:
     runs-on: macos-15
     permissions:
       contents: read
-    timeout-minutes: 55
+    timeout-minutes: 45
     env:
       PYTHONNOUSERSITE: "1"
 
@@ -178,6 +181,37 @@ jobs:
             tests/integration/test_openmm_backend.py \
             -k "not charmm" -rs -rfE --no-header -p no:cacheprovider --durations=15
 
+  md-gromacs-apo:
+    runs-on: macos-15
+    permissions:
+      contents: read
+    timeout-minutes: 50
+    env:
+      PYTHONNOUSERSITE: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up conda environment (environment.yml)
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          environment-file: environment.yml
+          activate-environment: dock2md
+          miniforge-version: latest
+          auto-update-conda: false
+
+      - name: Install Dock2MD (editable, --no-deps)
+        shell: bash -el {0}
+        run: pip install -e . --no-deps
+
+      - name: Install GROMACS 2026.3 (separate conda-forge env)
+        shell: bash -el {0}
+        run: |
+          conda create -y -q -n ci-gromacs -c conda-forge --override-channels \
+            "gromacs=2026.3"
+          "$CONDA/envs/ci-gromacs/bin/gmx" --version | grep -iE "GROMACS version|Precision|GPU support|SIMD"
+
       - name: Stage 3b -- End-to-end macOS GROMACS MD run (shipped apo example)
         shell: bash -el {0}
         run: |
@@ -189,6 +223,37 @@ jobs:
           test -f /tmp/macos_apo_run/run_manifest.json
           test -f /tmp/macos_apo_run/PROVENANCE.md
           test -f /tmp/macos_apo_run/analysis/report.md
+
+  md-gromacs-complex:
+    runs-on: macos-15
+    permissions:
+      contents: read
+    timeout-minutes: 55
+    env:
+      PYTHONNOUSERSITE: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up conda environment (environment.yml)
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          environment-file: environment.yml
+          activate-environment: dock2md
+          miniforge-version: latest
+          auto-update-conda: false
+
+      - name: Install Dock2MD (editable, --no-deps)
+        shell: bash -el {0}
+        run: pip install -e . --no-deps
+
+      - name: Install GROMACS 2026.3 (separate conda-forge env)
+        shell: bash -el {0}
+        run: |
+          conda create -y -q -n ci-gromacs -c conda-forge --override-channels \
+            "gromacs=2026.3"
+          "$CONDA/envs/ci-gromacs/bin/gmx" --version | grep -iE "GROMACS version|Precision|GPU support|SIMD"
 
       - name: Stage 3c -- End-to-end macOS GROMACS MD run (shipped protein-ligand GAFF2 example)
         shell: bash -el {0}

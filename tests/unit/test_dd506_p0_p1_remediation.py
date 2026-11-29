@@ -587,8 +587,8 @@ def test_c4_02_md_runs_discovery_sharded_and_sha256_collision(tmp_path):
     complexes.mkdir(parents=True)
     ca = complexes / "VENDOR_A_pose1_complex.pdb"
     cb = complexes / "VENDOR_B_pose1_complex.pdb"
-    ca.write_text(pdb_txt, encoding="utf-8")
-    cb.write_text(pdb_txt, encoding="utf-8")
+    ca.write_text(pdb_txt, encoding="utf-8", newline="\n")
+    cb.write_text(pdb_txt, encoding="utf-8", newline="\n")
 
     ws_b = tmp_path / "md_runs" / "run_b"
     _mk_ws(ws_b, cb)
