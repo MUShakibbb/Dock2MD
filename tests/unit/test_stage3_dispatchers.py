@@ -246,6 +246,10 @@ def mock_docking_tool_discovery(monkeypatch):
     """
     monkeypatch.setattr(VinaDispatcher, "discover", lambda self: "/mock/bin/vina")
     monkeypatch.setattr(VinaDispatcher, "probe_version", lambda self: "1.2.7")
+    monkeypatch.setattr(MeekoDispatcher, "discover_ligand_tool", lambda self: "/mock/bin/mk_prepare_ligand.py")
+    monkeypatch.setattr(MeekoDispatcher, "discover_receptor_tool", lambda self: "/mock/bin/mk_prepare_receptor.py")
+    monkeypatch.setattr(AcpypeDispatcher, "discover", lambda self: "/mock/bin/acpype")
+    monkeypatch.setattr(AcpypeDispatcher, "probe_version", lambda self: "2023.10.27")
     monkeypatch.setattr(GromacsDispatcher, "discover", lambda self: "/mock/bin/gmx")
     monkeypatch.setattr(GromacsDispatcher, "probe_version", lambda self: "2024.4")
 
@@ -420,6 +424,7 @@ def test_openbabel_malformed_sdf_detection(tmp_path):
 # 4. MeekoDispatcher Tests
 # ==============================================================================
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_meeko_dispatcher_prepare_ligand_success(tmp_path):
     """Verifies ligand preparation with Meeko when atom counts match."""
     inp_sdf = tmp_path / "lig.sdf"
@@ -443,6 +448,7 @@ def test_meeko_dispatcher_prepare_ligand_success(tmp_path):
     assert record.error_type is None
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_meeko_dispatcher_macrocycle_atom_drop_trap(tmp_path):
     """Verifies detection and classification of macrocyclic heavy-atom dropping as TOOL_LIMIT."""
     inp_sdf = tmp_path / "macrocycle.sdf"
@@ -466,6 +472,7 @@ def test_meeko_dispatcher_macrocycle_atom_drop_trap(tmp_path):
     assert "Meeko atom drop detected" in record.error_message
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_meeko_dispatcher_prepare_receptor_command(tmp_path):
     """Verifies receptor preparation flags including -a for incomplete loops."""
     inp_pdb = tmp_path / "rec.pdb"
@@ -485,6 +492,7 @@ def test_meeko_dispatcher_prepare_receptor_command(tmp_path):
 # 5. AcpypeDispatcher Tests (Tier 1 Audit)
 # ==============================================================================
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_command_construction(tmp_path):
     """Verifies construct_command sets GAFF2, AM1-BCC, and net charge correctly."""
     inp = tmp_path / "lig.sdf"
@@ -502,6 +510,7 @@ def test_acpype_command_construction(tmp_path):
     ]
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_tier1_audit_success(tmp_path):
     """Verifies that all Tier 1 checks pass when artifacts are valid and consistent."""
     inp_sdf = tmp_path / "test.sdf"
@@ -555,6 +564,7 @@ def test_acpype_tier1_audit_success(tmp_path):
     assert audit["assigned_charge"] == -1.0
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_tier1_audit_tleap_error(tmp_path):
     """Verifies that tleap errors cause Tier 1 rejection as PARAM_FAIL."""
     inp_sdf = tmp_path / "test.sdf"
@@ -581,6 +591,7 @@ def test_acpype_tier1_audit_tleap_error(tmp_path):
     assert "tleap reported 2 error(s)" in record.error_message
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_tier1_audit_sqm_divergence(tmp_path):
     """Verifies that SQM quantum SCF convergence failure triggers PARAM_FAIL."""
     inp_sdf = tmp_path / "test.sdf"
@@ -608,6 +619,7 @@ def test_acpype_tier1_audit_sqm_divergence(tmp_path):
     assert "SQM quantum semi-empirical" in record.error_message
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_tier1_audit_natom_mismatch(tmp_path):
     """Verifies that NATOM mismatch between prmtop and gro triggers PARAM_FAIL."""
     inp_sdf = tmp_path / "test.sdf"
@@ -633,6 +645,7 @@ def test_acpype_tier1_audit_natom_mismatch(tmp_path):
     assert "NATOM mismatch" in record.error_message
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_acpype_tier1_audit_charge_balance_deviation(tmp_path):
     """Verifies that assigned partial charge deviating from target formal charge triggers PARAM_FAIL."""
     inp_sdf = tmp_path / "test.sdf"
@@ -841,6 +854,7 @@ def test_execution_lock_refuses_nonexistent_manifest():
 # 8. Stage3ExecutionEngine Tests (3-Arm Orchestration)
 # ==============================================================================
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_stage3_execution_engine_orchestration(tmp_path):
     """
     Verifies full 3-arm orchestration across synthetic molecules using mock runner functions.
@@ -1054,6 +1068,7 @@ def test_transfer_coordinates_permuted_atom_order_topological_success():
         assert min_dist < 1e-4
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_dispatch_arm3_uses_obabel_geometry_perception(tmp_path):
     """
     Asserts that _dispatch_arm3 invokes genuine Open Babel coordinate perception
@@ -1221,6 +1236,7 @@ def test_dispatch_arm3_handles_obabel_failure_as_tool_limit(tmp_path):
     assert arm3_mol is None
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_dispatch_arm3_preserves_independently_perceived_chemical_graph(tmp_path, monkeypatch):
     """
     Asserts that _dispatch_arm3 genuinely preserves an independently perceived chemical
@@ -1378,6 +1394,7 @@ def _run_engine_with_receptor(tmp_path, receptor_pdb, meeko_stdout):
     return triad, receptor_calls[0]
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_engine_passes_default_altloc_for_altloc_receptor(tmp_path):
     """The call site, not just the method, must pass the altloc (the Stage 3 defect)."""
     rec = _write_receptor(tmp_path / "rec.pdb", ["A", "B"])
@@ -1392,6 +1409,7 @@ def test_engine_passes_default_altloc_for_altloc_receptor(tmp_path):
         assert "Residues with alternate location" in arm.detail
 
 
+@pytest.mark.usefixtures("mock_docking_tool_discovery")
 def test_engine_omits_default_altloc_without_altlocs(tmp_path):
     rec = _write_receptor(tmp_path / "rec.pdb", [" "])
     _, cmd = _run_engine_with_receptor(tmp_path, rec, "Error: something else\n")

@@ -1135,6 +1135,7 @@ def test_c7_02_charmm_gui_pdbqt_resname_stamping_and_mol2_mol_dispatch(tmp_path)
         with pytest.MonkeyPatch.context() as mp:
             mp.setattr(Chem, "SDMolSupplier", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("SDMolSupplier called!")))
             mp.setattr(omm_app, "ForceField", lambda *_a, **_k: SimpleNamespace())
+            mp.setattr(omm_mod, "ForceField", lambda *_a, **_k: SimpleNamespace())
             mp.setattr(omm_mod, "_prepare_charmm_receptor", lambda *_a, **_k: [])
             mp.setattr(Molecule, "from_rdkit", staticmethod(_fake_from_rdkit))
             with pytest.raises(PreparationError, match="reached_openff_from_rdkit"):
@@ -1148,6 +1149,7 @@ def test_c7_02_charmm_gui_pdbqt_resname_stamping_and_mol2_mol_dispatch(tmp_path)
     )
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(omm_app, "ForceField", lambda *_a, **_k: SimpleNamespace())
+        mp.setattr(omm_mod, "ForceField", lambda *_a, **_k: SimpleNamespace())
         mp.setattr(omm_mod, "_prepare_charmm_receptor", lambda *_a, **_k: [])
         with pytest.raises(PreparationError, match="Could not read RDKit molecule"):
             backend.prepare_charmm(proj_bad_sdf, tmp_path / "omm_bad_sdf")

@@ -138,6 +138,7 @@ def test_a_directory_with_no_converter_is_refused_with_the_source(tmp_path):
 
 def test_tilde_is_expanded(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     script = _script(tmp_path / "tools" / "cgenff_charmm2gmx.py")
     assert Path(_resolve("~/tools/cgenff_charmm2gmx.py")) == script
 

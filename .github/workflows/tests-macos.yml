@@ -1,8 +1,8 @@
 name: tests-macos
 
-# macOS (Apple Silicon, macos-14) verification workflow on GitHub-hosted runners.
+# macOS (Apple Silicon, macos-15) verification workflow on GitHub-hosted runners.
 # Covers Stages 1-3 of docs/MACOS_SUPPORT_PLAN.md:
-#   - Job 1 (fast-and-docking): environment.yml (conda-forge pymol-open-source),
+#   - Job 1 (fast-and-docking): environment.yml,
 #     separate vina=1.2.5 + smina=2020.12.10 + gromacs=2026.3 envs, doctor checks,
 #     full fast test suite (-m "not slow"), and real Vina/Smina/parallel-spawn/
 #     case-insensitive-retention docking integration tests.
@@ -46,7 +46,7 @@ concurrency:
 
 jobs:
   fast-and-docking:
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: read
     timeout-minutes: 45
@@ -99,7 +99,7 @@ jobs:
           conda info
           conda list | grep -E '^(pytorch|libtorch|openmm|rdkit|openbabel|ambertools|plip|openff-toolkit|openff-nagl|pymol-open-source|glew) '
           python -c "import multiprocessing as mp; print('default start method:', mp.get_start_method())"
-          python -c "import pymol2; print('pymol2 import OK:', pymol2.__file__)"
+          python -c "from dock2md.docking_figure import is_pymol_available; print('pymol available:', is_pymol_available())"
           python -c "import openmm; print('openmm platforms:', [openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())])"
           pytest --version
 
@@ -131,7 +131,7 @@ jobs:
             -rs -rfE --no-header -p no:cacheprovider
 
   md-simulation:
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: read
     timeout-minutes: 55

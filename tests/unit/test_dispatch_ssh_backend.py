@@ -87,12 +87,13 @@ def test_batch_mode_is_always_set():
     assert "BatchMode=yes" in argv
 
 
-def test_polling_multiplexes_over_one_connection():
+def test_polling_multiplexes_over_one_connection(monkeypatch):
     """
     A dispatch opens one connection per poll for hours. Most clusters
     rate-limit authentications; unmultiplexed polling gets the user's
     IP banned.
     """
+    monkeypatch.setattr("dock2md.dispatch.ssh_backend.shutil.which", lambda name: f"/mock/{name}")
     backend = SSHBackend(_profile(), runner=_Recorder())
     backend.preflight()
     argv = backend._ssh_argv()

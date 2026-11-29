@@ -483,8 +483,8 @@ def build_manifest(entries: list[dict], pools: dict, header: dict) -> dict:
 def dump_manifest(manifest: dict, path: Path) -> str:
     text = yaml.safe_dump(manifest, sort_keys=True, default_flow_style=False, width=120)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
-    return hashlib.sha256(text.encode()).hexdigest()
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def _git(*args: str) -> str:

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import json
+from pathlib import Path
 
 import pytest
 
@@ -428,7 +429,7 @@ def test_a_folder_of_md_runs_is_matched_to_poses_by_the_complex_digest(tmp_path,
 
     assert result.md_simulated == 2
     resolved = _read(tmp_path / "out" / "md_runs_resolved.csv")
-    assert [(r["identifier"], r["pose"], r["workspace"].rsplit("/", 1)[-1]) for r in resolved] == [
+    assert [(r["identifier"], r["pose"], Path(r["workspace"]).name) for r in resolved] == [
         ("CHEMBL1", "1", "item_01"), ("CHEMBL2", "1", "item_02")]
     assert resolved[0]["complex_sha256"] == hashlib.sha256(b"complex one\n").hexdigest()
     md_manifest = json.loads((tmp_path / "out" / "dataset_manifest.json").read_text())["md_occupancy"]
@@ -455,7 +456,7 @@ def test_a_replicated_run_gives_one_row_per_replica(tmp_path, dataset):
     export_model_dataset(dataset, tmp_path / "out", md_runs=tmp_path / "md")
 
     resolved = _read(tmp_path / "out" / "md_runs_resolved.csv")
-    assert [r["workspace"].rsplit("/", 1)[-1] for r in resolved] == ["replica_01", "replica_02"]
+    assert [Path(r["workspace"]).name for r in resolved] == ["replica_01", "replica_02"]
     matrix = _read(tmp_path / "out" / "features_md_occupancy.csv")
     assert [(r["identifier"], r["n_replicas"]) for r in matrix] == [("CHEMBL1", "2")]
 

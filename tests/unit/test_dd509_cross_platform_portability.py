@@ -8,12 +8,16 @@ Verifies non-frozen portability invariants on every OS:
   `SIGKILL` AttributeError, cycle-safe descendant walk).
 - `dock2md doctor` emits platform-accurate fix hints for `win32` and `darwin`
   without breaking `_CHECKS`/`_OPTIONAL_CHECKS` contracts.
-- `environment.yml` sources `pymol-open-source` from conda-forge (fixing DN-023's
-  macOS libGLEW rpath issue) and `environment-windows.yml` preserves DD-245 /
-  DD-280 conda-only `plip=3.0.0` + `openbabel=3.1.1` pins while omitting the
-  three upstream `ambertools`-blocked packages.
-- `PreparationEngine._prepare_receptor_pdb2gmx` falls back to `shutil.copytree`
-  if directory `symlink_to` raises `OSError` on Windows without Developer Mode.
+- `environment.yml` keeps `pymol-open-source` under pip (avoiding the
+  conda-forge linux-64 qt-main/libpq conflict with rdkit 2025.09.5) while
+  `environment-windows.yml` uses conda-forge `pymol-open-source`, preserves
+  DD-245 / DD-280 conda-only `plip=3.0.0` + `openbabel=3.1.1` pins, and omits
+  the three upstream `ambertools`-blocked packages.
+- `openmm_backend` imports cleanly without `openmmforcefields` (enabling native
+  Windows OpenMM apo / simulation / resume) and raises an actionable
+  `DependencyMissingError` when `SystemGenerator` is requested without it.
+- `.gitattributes` enforces LF line endings on checksummed text assets across
+  platforms.
 """
 
 from __future__ import annotations
@@ -94,10 +98,10 @@ def _pkg_names(specs: list[str]) -> set[str]:
     return {re.split(r"[\s\[<>=!~;]", s.strip(), maxsplit=1)[0].lower() for s in specs}
 
 
-def test_environment_yml_sources_pymol_from_conda_forge():
+def test_environment_yml_and_windows_preserve_expected_pymol_sources():
     conda_deps, pip_deps = _split_env_deps(REPO / "environment.yml")
-    assert "pymol-open-source" in _pkg_names(conda_deps)
-    assert "pymol-open-source" not in _pkg_names(pip_deps)
+    assert "pymol-open-source" in _pkg_names(pip_deps)
+    assert "pymol-open-source" not in _pkg_names(conda_deps)
 
 
 def test_environment_windows_yml_preserves_pins_and_omits_ambertools_chain():
@@ -115,3 +119,39 @@ def test_environment_windows_yml_preserves_pins_and_omits_ambertools_chain():
     assert not (conda_names & {"ambertools", "acpype", "openmmforcefields"})
     for required_pip in ("meeko", "mdanalysis", "openpyxl", "spyrmsd", "gemmi", "scipy"):
         assert required_pip in pip_names
+
+
+def test_openmm_backend_imports_cleanly_without_openmmforcefields():
+    import subprocess
+
+    pytest.importorskip("openmm")
+
+    script = (
+        "import sys\n"
+        "sys.modules['openmmforcefields'] = None\n"
+        "sys.modules['openmmforcefields.generators'] = None\n"
+        "from dock2md import openmm_backend as mod\n"
+        "from dock2md.exceptions import DependencyMissingError\n"
+        "assert hasattr(mod, 'OpenMMPreparationBackend')\n"
+        "assert hasattr(mod, 'OpenMMSimulationBackend')\n"
+        "try:\n"
+        "    mod._import_system_generator()\n"
+        "except DependencyMissingError as exc:\n"
+        "    assert 'openmmforcefields' in exc.message\n"
+        "    assert 'WSL2' in (exc.fix_suggestion or '')\n"
+        "else:\n"
+        "    raise AssertionError('expected DependencyMissingError')\n"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", script],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr or completed.stdout
+
+
+def test_gitattributes_enforces_lf_for_checksummed_assets():
+    text = (REPO / ".gitattributes").read_text(encoding="utf-8")
+    for pattern in ("* text=auto eol=lf", "*.pdb text eol=lf", "*.sdf text eol=lf",
+                    "*.yaml text eol=lf", "*.json text eol=lf", "*.md text eol=lf"):
+        assert pattern in text

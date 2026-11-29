@@ -96,6 +96,7 @@ constructor's `padding_nm`/`ionic_strength_m` apply only when no
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import logging
 import re
@@ -111,13 +112,12 @@ from openmm.app import (
     AllBonds, DCDReporter, ForceField, HAngles, HBonds,
     Modeller, PDBFile, PME, Simulation, StateDataReporter, Topology, element,
 )
-from openmmforcefields.generators import SystemGenerator
 
 from .cgenff_backend import (
     _CGENFF_FF_VERSION_RE, _CGENFF_PROGRAM_VERSION_RE, _PARAM_PENALTY_LINE_RE, _RESI_LINE_RE,
 )
 from .charmm_gui_project import CharmmGuiProject
-from .exceptions import PreparationError, SimulationError
+from .exceptions import DependencyMissingError, PreparationError, SimulationError
 from .execution_policy import ExecutionPlan
 from .force_field_policy import get_receptor_policy
 from .parameterization_backend import NativeLigandParameters, ParameterSource
@@ -128,6 +128,31 @@ from .solvation import OpenMMSolvation, resolve_openmm_solvation
 
 
 _log = logging.getLogger(__name__)
+
+
+def _import_system_generator():
+    """Lazily import `openmmforcefields.generators.SystemGenerator`.
+
+    Importing `openmmforcefields` at module load time blocked OpenMM apo
+    preparation, simulation, and resume on platforms without AmberTools
+    (notably native Windows, where `openmm` and `parmed` are available on
+    conda-forge `win-64` while `openmmforcefields` is not).
+    """
+
+    try:
+        from openmmforcefields.generators import SystemGenerator
+    except ImportError as exc:
+        raise DependencyMissingError(
+            "openmmforcefields is not installed in the active Python environment.",
+            expected="openmmforcefields (provides SystemGenerator for OpenMM small-molecule preparation)",
+            found=f"ImportError: {exc}",
+            fix_suggestion=(
+                "Install openmmforcefields via environment.yml / environment-md-openmm.yml "
+                "(Linux and macOS). On Windows, run GAFF2/OpenFF complex-mode OpenMM "
+                "preparation inside WSL2."
+            ),
+        ) from exc
+    return SystemGenerator
 
 # Residue names `amber14-all.xml` can end a chain on (the 20 standard residues
 # plus the protonation/disulfide variants a receptor PDB may carry).
@@ -908,7 +933,8 @@ class OpenMMPreparationBackend:
         small_molecule_forcefield = _resolve_small_molecule_forcefield(
             ligand_topology, self.small_molecule_forcefield_overrides,
         )
-        system_generator = SystemGenerator(
+        system_generator_cls = _import_system_generator()
+        system_generator = system_generator_cls(
             forcefields=list(self.protein_forcefield_files),
             small_molecule_forcefield=small_molecule_forcefield,
             forcefield_kwargs={"constraints": self.constraints, "rigidWater": True},
@@ -983,7 +1009,20 @@ class OpenMMPreparationBackend:
             charmm_gui_project, ligand_ffxml_path, workspace,
         )
 
-        forcefield = ForceField("charmm/charmm36.xml", str(ligand_ffxml_path))
+        try:
+            forcefield = ForceField("charmm/charmm36.xml", str(ligand_ffxml_path))
+        except ValueError as exc:
+            if "charmm/charmm36.xml" in str(exc) and importlib.util.find_spec("openmmforcefields") is None:
+                raise DependencyMissingError(
+                    "openmmforcefields is not installed in the active Python environment.",
+                    expected="openmmforcefields (provides charmm/charmm36.xml for OpenMM CHARMM-GUI preparation)",
+                    found=f"ValueError: {exc}",
+                    fix_suggestion=(
+                        "Install openmmforcefields via environment.yml / environment-md-openmm.yml "
+                        "(Linux and macOS). On Windows, run CHARMM-GUI OpenMM preparation inside WSL2."
+                    ),
+                ) from exc
+            raise
 
         fingerprint = self._input_fingerprint(
             "charmm", *(_file_digest(path) for path in (

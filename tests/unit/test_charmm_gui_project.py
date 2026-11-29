@@ -421,9 +421,9 @@ def test_split_missing_pose_reference_mol2_are_all_named(
             charmm_gui_receptor_only_dir, charmm_gui_ligand_only_dir, pose, reference, mol2,
         )
     err = excinfo.value
-    assert str(pose) in err.found
-    assert str(reference) in err.found
-    assert str(mol2) in err.found
+    assert repr(str(pose)) in err.found
+    assert repr(str(reference)) in err.found
+    assert repr(str(mol2)) in err.found
 
 
 def test_split_ligand_resname_override_bypasses_content_sniffing(

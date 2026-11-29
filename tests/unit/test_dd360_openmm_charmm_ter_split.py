@@ -18,6 +18,7 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("openmm")
+pytest.importorskip("openmmforcefields")
 
 from openmm import CustomNonbondedForce, NonbondedForce, app  # noqa: E402
 from openmm import unit  # noqa: E402

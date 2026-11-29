@@ -91,11 +91,6 @@ dependencies:
   # self-hosted dock2md-ci env happens to have, and pip leaves torch alone:
   # a fresh build, the hosted nightly included, converges on that combination.
   - pytorch>=2.8
-  # DN-023 / DD-509: PyMOL comes from conda-forge rather than the pip block
-  # below so macOS and Windows receive matching libGLEW/OpenGL shared libraries
-  # (the PyPI wheel installed previously under `pip:` failed on macOS with a
-  # missing @rpath/libGLEW.2.1.dylib).
-  - pymol-open-source
   - pip
   # meeko is the LigandPreparer/DockingRunner layer's engine-native
   # PDBQT preparation tool (DD-042) -- installed via pip since that is
@@ -136,10 +131,15 @@ dependencies:
       # stay as they are; torch did not on a fresh solve, see DD-317).
       #   jsonschema  -> [validation]: five validation/ test modules
       #                  importorskip it.
+      #   pymol-open-source -> [figure]: `validate-docking --figure`
+      #                  (docking_figure.py imports pymol2). Kept under pip on
+      #                  Linux/macOS because conda-forge's linux-64 build pulls
+      #                  qt-main 5.15 / libpq <18, conflicting with rdkit 2025.09.5.
       #   admet-ai + chemprop -> [admet]: admet_backend.py; chemprop is
       #                  capped below 2.3 by DD-258.
       # posebusters (also in [validation]) is deliberately not added: no
       # test skips on its absence, so declaring it would be untested.
       - jsonschema>=4.18
+      - pymol-open-source
       - admet-ai>=2.0.1,<2.1
       - chemprop>=2.2.2,<2.3
