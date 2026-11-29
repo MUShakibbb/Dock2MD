@@ -471,7 +471,8 @@ class RDockRunner:
                     rbdock, "-i", str(ligand_path.resolve()), "-o", out_root,
                     "-r", prm_path.name, "-p", str(protocol_prm), "-n", str(self.n_runs),
                 ],
-                capture_output=True, text=True, cwd=receptor_dir, timeout=self.timeout,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                cwd=receptor_dir, timeout=self.timeout,
             )
         except subprocess.TimeoutExpired as exc:
             raise DockingRunnerError(

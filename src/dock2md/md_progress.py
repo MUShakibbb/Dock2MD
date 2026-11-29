@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Sequence
@@ -103,6 +104,10 @@ def read_planned_stage_extent(mdp_text: str) -> Optional[tuple[int, Optional[flo
 def is_process_alive(pid: int) -> bool:
     """Stdlib-only liveness check (no `psutil` dependency)."""
 
+    if sys.platform == "win32":
+        from .run_engine.termination import _win32_is_alive
+
+        return _win32_is_alive(pid)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:

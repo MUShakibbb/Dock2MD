@@ -102,13 +102,20 @@ def test_real_interactions_run_emits_no_plip_internals(tmp_path):
         (FIXTURE / "receptor_with_ligand.pdb").read_bytes()
     )
 
+    env = {
+        "PYTHONPATH": str(_REPO_ROOT / "src"),
+        "PATH": __import__("os").environ["PATH"],
+        "HOME": __import__("os").environ.get("HOME", str(tmp_path)),
+    }
+    for _k in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE", "CONDA_PREFIX"):
+        if _k in __import__("os").environ:
+            env[_k] = __import__("os").environ[_k]
     proc = subprocess.run(
         [sys.executable, "-m", "dock2md", "interactions",
          "--complex-dir", str(in_dir),
          "--output", str(tmp_path / "i.csv"), "--overwrite"],
-        capture_output=True, text=True, timeout=900,
-        env={"PYTHONPATH": str(_REPO_ROOT / "src"), "PATH": __import__("os").environ["PATH"],
-             "HOME": __import__("os").environ.get("HOME", "/tmp")},
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
+        env=env,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
 

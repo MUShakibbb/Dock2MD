@@ -306,9 +306,13 @@ def test_probe_binary_version_nonzero_exit_still_captures_output(tmp_path):
     # `probe_binary_version` must not discard the output just because
     # the exit code wasn't 0 (real engines are not guaranteed to return
     # 0 for `--version`; the text itself is what matters here).
-    script = tmp_path / "fake_engine.sh"
-    script.write_text("#!/bin/sh\necho 'FakeEngine version 9.9.9'\nexit 1\n")
-    script.chmod(0o755)
+    if sys.platform == "win32":
+        script = tmp_path / "fake_engine.cmd"
+        script.write_text("@echo off\r\necho FakeEngine version 9.9.9\r\nexit /b 1\r\n", encoding="utf-8")
+    else:
+        script = tmp_path / "fake_engine.sh"
+        script.write_text("#!/bin/sh\necho 'FakeEngine version 9.9.9'\nexit 1\n", encoding="utf-8")
+        script.chmod(0o755)
 
     result = probe_binary_version(str(script))
     assert result is not None

@@ -60,8 +60,9 @@ def test_a_self_contained_project_is_portable(tmp_path):
 
 
 def test_an_absolute_path_outside_the_root_is_caught(tmp_path):
-    config = _FakeConfig(receptor=Path("/etc/hosts"))
-    assert check_portability(config, tmp_path) == ("/etc/hosts",)
+    outside = Path(tmp_path.anchor) / "etc" / "hosts"
+    config = _FakeConfig(receptor=outside)
+    assert check_portability(config, tmp_path) == (str(outside),)
 
 
 def test_a_parent_escaping_path_is_caught(tmp_path):
@@ -77,13 +78,15 @@ def test_the_check_reaches_nested_dataclasses_and_sequences(tmp_path):
     nested config object or a tuple is exactly the kind of thing a
     key-driven check would silently stop covering.
     """
+    extra = Path(tmp_path.anchor) / "opt" / "data" / "x.pdb"
+    bad = Path(tmp_path.anchor) / "var" / "tmp" / "bad.sdf"
     config = _FakeConfig(
-        nested=_Nested(extra=Path("/opt/data/x.pdb")),
-        references=(tmp_path / "ok.sdf", Path("/var/tmp/bad.sdf")),
+        nested=_Nested(extra=extra),
+        references=(tmp_path / "ok.sdf", bad),
     )
     offenders = check_portability(config, tmp_path)
-    assert "/opt/data/x.pdb" in offenders
-    assert "/var/tmp/bad.sdf" in offenders
+    assert str(extra) in offenders
+    assert str(bad) in offenders
     assert len(offenders) == 2
 
 

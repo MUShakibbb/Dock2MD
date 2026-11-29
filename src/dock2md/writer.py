@@ -51,6 +51,15 @@ logger = logging.getLogger(__name__)
 # construction, which every caller shares.
 #
 _IDENTIFIER_SAFE_CHARS_RE = re.compile(r"[^A-Za-z0-9_-]+")
+# Windows reserves these bare device names (with or without any file extension)
+# across NTFS/FAT, so creating `CON.pdbqt` or `NUL.sdf` fails with OS errors
+# on native Windows. Applying the suffix uniformly keeps filenames identical
+# across Linux, macOS, and Windows.
+_WINDOWS_RESERVED_NAMES = frozenset({
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+})
 
 
 def sanitize_identifier_for_filesystem(identifier: str, *, lowercase: bool = True) -> str:
@@ -64,7 +73,10 @@ def sanitize_identifier_for_filesystem(identifier: str, *, lowercase: bool = Tru
     nothing (e.g. entirely punctuation) falls back to a fixed
     placeholder rather than an empty path segment. Already safe
     identifiers (the common case -- plain alphanumeric compound IDs)
-    pass through unchanged apart from lowercasing.
+    pass through unchanged apart from lowercasing. Windows reserved
+    device stems (`CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`,
+    `LPT1`-`LPT9`) receive a trailing `_` so files created from them
+    work identically on Windows, macOS, and Linux.
 
     DD-185: `lowercase=False` exists for exactly one class of caller --
     a docking-engine runner naming the PREPARED ligand/DOCKED pose
@@ -85,7 +97,11 @@ def sanitize_identifier_for_filesystem(identifier: str, *, lowercase: bool = Tru
     if lowercase:
         sanitized = sanitized.lower()
     sanitized = sanitized[:80]
-    return sanitized or "compound"
+    if not sanitized:
+        return "compound"
+    if sanitized.upper() in _WINDOWS_RESERVED_NAMES:
+        return f"{sanitized}_"
+    return sanitized
 
 
 # ==========================================================

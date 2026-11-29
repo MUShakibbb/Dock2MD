@@ -1,0 +1,56 @@
+# Native Windows (win-64) scientific environment for Dock2MD.
+#
+# Installs the full Dock2MD Python stack that is natively available on
+# conda-forge win-64: docking preparation (RDKit, Meeko, OpenPyXL, gemmi,
+# spyrmsd), chemistry-preserving reconstruction, PLIP 3.0.0 + Open Babel
+# 3.1.1 interaction analysis, ranking, filtering, ChEMBL, ADMET-AI,
+# PyMOL docking overlay figures, MDAnalysis trajectory analysis, OpenFF
+# Toolkit/Interchange, ParmEd, and OpenMM 8.5.2.
+#
+# Three packages from environment.yml are omitted because upstream
+# AmberTools has no win-64 conda-forge build:
+#   - ambertools=24.8          (Linux and macOS only upstream)
+#   - acpype=2023.10.27        (requires AmberTools at runtime)
+#   - openmmforcefields=0.16.0 (conda-forge recipe requires ambertools)
+#
+# For GAFF2/ACPYPE parameterization, GROMACS MD, or OpenMM complex-mode
+# preparation on Windows, use WSL2 (Ubuntu 24.04) with environment.yml --
+# see docs/INSTALL.md.
+#
+# Docking engines are installed separately and appended to PATH:
+#   - Smina: `conda create -n dock2md-smina -c conda-forge smina`
+#     (separate env required: smina uses libboost 1.82 vs rdkit's 1.86)
+#   - AutoDock Vina: download official `vina_*_win.exe` from GitHub
+#     Releases and place `vina.exe` on PATH.
+name: dock2md
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - rdkit=2025.09.5
+  # DD-245: PLIP and Open Babel come from conda ONLY -- never pip-install
+  # plip or openbabel into this environment.
+  - plip=3.0.0
+  - openbabel=3.1.1
+  - pyyaml>=6.0
+  - openff-toolkit=0.18.1
+  - openff-interchange=0.5.3
+  - openmm=8.5.2
+  - parmed=4.3.1
+  # DD-317: keep PyTorch from conda-forge so pip does not pull multi-GB
+  # CUDA wheels when installing admet-ai.
+  - pytorch>=2.8
+  # conda-forge build bundles matching glew/OpenGL libs on Windows & macOS.
+  - pymol-open-source
+  - pip
+  - pip:
+      - meeko==0.7.1
+      - scipy==1.18.0
+      - gemmi==0.7.5
+      - openpyxl==3.1.5
+      - MDAnalysis==2.10.0
+      - spyrmsd>=0.9.0,<0.10
+      - jsonschema>=4.18
+      - admet-ai>=2.0.1,<2.1
+      - chemprop>=2.2.2,<2.3

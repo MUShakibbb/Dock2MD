@@ -212,7 +212,8 @@ def run_gmx_command(gmx: str, args: list[str], *, cwd: Path, timeout: Optional[f
     try:
         result = subprocess.run(
             [gmx, *args], cwd=cwd, input=input_text,
-            capture_output=True, text=True, timeout=timeout, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=timeout, check=False,
         )
     except subprocess.TimeoutExpired as exc:
         raise AnalysisError(f"'{gmx} {' '.join(args)}' timed out after {timeout}s.") from exc

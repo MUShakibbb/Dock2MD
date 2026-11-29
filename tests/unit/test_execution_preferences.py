@@ -60,7 +60,7 @@ GPU support:         CUDA
 
 
 def _fake_version_run(stdout: str):
-    def _run(cmd, *, capture_output, text, check, timeout=None):
+    def _run(cmd, *, capture_output, text, check, timeout=None, **_kwargs):
         return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr="")
 
     return _run
@@ -91,7 +91,7 @@ def test_detect_gpu_capable_build_refuses_cleanly_when_version_exits_nonzero(mon
     # A broken/half-removed GROMACS install exits non-zero on --version;
     # that is this module's own typed refusal, never a raw
     # CalledProcessError traceback reaching the CLI's catch-all.
-    def _failing_run(cmd, *, capture_output, text, check, timeout=None):
+    def _failing_run(cmd, *, capture_output, text, check, timeout=None, **_kwargs):
         # Emulate check=True on a genuinely non-zero exit (e.g. a broken
         # GROMACS whose libs are missing).
         raise subprocess.CalledProcessError(
@@ -107,7 +107,7 @@ def test_detect_gpu_capable_build_refuses_cleanly_when_version_exits_nonzero(mon
 def test_detect_gpu_capable_build_refuses_cleanly_when_version_hangs(monkeypatch):
     # A hung binary must not stall an `md run` preflight forever -- the
     # probe is bounded at 5 s, same budget as probe_binary_version.
-    def _hanging_run(cmd, *, capture_output, text, check, timeout=None):
+    def _hanging_run(cmd, *, capture_output, text, check, timeout=None, **_kwargs):
         raise subprocess.TimeoutExpired(cmd, timeout)
 
     monkeypatch.setattr(subprocess, "run", _hanging_run)

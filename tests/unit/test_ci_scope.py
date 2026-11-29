@@ -67,12 +67,20 @@ def test_anything_else_is_full_scope(paths):
 
 
 def _run(cwd: Path, *args: str) -> str:
+    import os
+
+    env = {
+        "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull,
+        "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+        "PATH": os.environ["PATH"],
+    }
+    for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE"):
+        if key in os.environ:
+            env[key] = os.environ[key]
     return subprocess.run(
         ["git", *args], cwd=cwd, check=True, capture_output=True, text=True,
-        env={"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
-             "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
-             "PATH": __import__("os").environ["PATH"]},
+        encoding="utf-8", errors="replace", env=env,
     ).stdout.strip()
 
 
@@ -113,7 +121,7 @@ def test_every_test_that_reads_docs_is_in_the_docs_only_run():
     A test added later that opens a docs file must be listed, or a docs edit
     could break it and still skip it."""
     readers = {
-        str(path.relative_to(REPO))
+        path.relative_to(REPO).as_posix()
         for path in (REPO / "tests").rglob("*.py")
         if scanner._test_read_docs_paths(path.read_text(encoding="utf-8"))
     }
@@ -160,11 +168,11 @@ def _mentions_a_docs_file(source: str) -> bool:
 
 def test_a_test_that_names_a_docs_file_is_listed_or_explicitly_not_a_reader():
     unclassified = sorted(
-        str(path.relative_to(REPO))
+        path.relative_to(REPO).as_posix()
         for path in (REPO / "tests").rglob("*.py")
         if _mentions_a_docs_file(path.read_text(encoding="utf-8"))
-        and str(path.relative_to(REPO)) not in scope.DOC_READING_TESTS
-        and str(path.relative_to(REPO)) not in NOT_DOC_READERS
+        and path.relative_to(REPO).as_posix() not in scope.DOC_READING_TESTS
+        and path.relative_to(REPO).as_posix() not in NOT_DOC_READERS
     )
     assert not unclassified, (
         f"{unclassified} name a docs file in a string. If a test reads it, add it to "

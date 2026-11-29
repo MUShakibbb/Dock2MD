@@ -255,13 +255,13 @@ def _collect_test_reads() -> dict[str, set[str]]:
     """Map repo-relative docs path -> test modules that open it."""
     readers: dict[str, set[str]] = {}
     for path in sorted((REPO / "tests").rglob("*.py")):
-        for doc in _test_read_docs_paths(path.read_text()):
-            readers.setdefault(doc, set()).add(str(path.relative_to(REPO)))
+        for doc in _test_read_docs_paths(path.read_text(encoding="utf-8")):
+            readers.setdefault(doc, set()).add(path.relative_to(REPO).as_posix())
     return readers
 
 
 def _workflow_paths() -> tuple[dict, list[str]]:
-    config = yaml.safe_load(WORKFLOW.read_text())
+    config = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     on = config["on"]
     return on["push"], on["pull_request"]["paths"]
 

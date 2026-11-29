@@ -266,6 +266,7 @@ def _run(cmd: list[str], *, cwd: Path, timeout: Optional[float], stdin: Optional
     try:
         return subprocess.run(
             cmd, cwd=cwd, capture_output=True, text=True,
+            encoding="utf-8", errors="replace",
             timeout=timeout, input=stdin, check=False,
         )
     except subprocess.TimeoutExpired as exc:

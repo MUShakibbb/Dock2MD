@@ -573,6 +573,7 @@ class CGenFFBackend:
         try:
             result = subprocess.run(
                 cmd, cwd=workspace, capture_output=True, text=True,
+                encoding="utf-8", errors="replace",
                 timeout=self.timeout, check=False,
             )
         except subprocess.TimeoutExpired as exc:

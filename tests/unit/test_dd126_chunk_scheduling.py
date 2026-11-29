@@ -31,6 +31,7 @@ any engine's behaviour.
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import pytest
@@ -83,7 +84,7 @@ def _base_config(tmp_path: Path, **kwargs) -> RunConfig:
         receptor=tmp_path / "receptor.pdb", ligands="unused.sdf",
         csv_output=tmp_path / "out.csv", score_threshold=-7.0,
         box_center=(0.0, 0.0, 0.0), engine="vina", overwrite=True,
-        runner_kwargs={"vina_bin": "/bin/true"}, **kwargs,
+        runner_kwargs={"vina_bin": sys.executable}, **kwargs,
     )
 
 
@@ -277,6 +278,19 @@ def _crash_mid_chunk_once(
     return _fake_ok_result(candidate_index, candidate)
 
 
+def _chunk_crash_mid_chunk_once(items) -> list[CompoundResult]:
+    """Spawn-safe wrapper that delegates to the real `_worker_execute_chunk`
+    with `_worker_execute_one` swapped inside the worker process."""
+    from dock2md.run_engine.workers import _worker_execute_chunk
+
+    prev = run_engine_module._worker_execute_one
+    run_engine_module._worker_execute_one = _crash_mid_chunk_once
+    try:
+        return _worker_execute_chunk(items)
+    finally:
+        run_engine_module._worker_execute_one = prev
+
+
 def test_chunk_replay_after_crash_yields_every_candidate_exactly_once(
     monkeypatch, tmp_path,
 ):
@@ -299,7 +313,7 @@ def test_chunk_replay_after_crash_yields_every_candidate_exactly_once(
     monkeypatch.setattr(
         run_engine_module, "discover_ligand_candidates", lambda *a, **k: _candidates(6),
     )
-    monkeypatch.setattr(run_engine_module, "_worker_execute_one", _crash_mid_chunk_once)
+    monkeypatch.setattr(run_engine_module, "_worker_execute_chunk", _chunk_crash_mid_chunk_once)
     _patch_receptor_prep(monkeypatch)
 
     RunEngine(_base_config(tmp_path, workers=2, prepare_batch_size=2)).run()

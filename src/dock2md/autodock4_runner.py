@@ -352,7 +352,8 @@ class AutoDock4Runner:
         try:
             result = subprocess.run(
                 [autodock4, "-p", dpf_path.name, "-l", dlg_path.name],
-                capture_output=True, text=True, cwd=workspace, timeout=self.timeout,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                cwd=workspace, timeout=self.timeout,
             )
         except subprocess.TimeoutExpired as exc:
             raise DockingRunnerError(

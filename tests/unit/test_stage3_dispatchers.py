@@ -90,16 +90,17 @@ from validation.stage3_execution_harness import SystemTriadResult
 def test_base_tool_dispatcher_resolve_success():
     """Verifies binary resolution via standard PATH lookup."""
     dispatcher = BaseToolDispatcher()
-    python_bin = dispatcher.resolve("python3")
+    python_bin = dispatcher.resolve("python" if sys.platform == "win32" else "python3")
     assert Path(python_bin).exists()
     assert os.access(python_bin, os.X_OK)
 
 
 def test_base_tool_dispatcher_resolve_override(tmp_path):
     """Verifies resolution with an explicit executable override."""
-    fake_bin = tmp_path / "custom_tool"
-    fake_bin.write_text("#!/bin/sh\necho ok\n")
-    fake_bin.chmod(0o755)
+    fake_bin = tmp_path / ("custom_tool.cmd" if sys.platform == "win32" else "custom_tool")
+    fake_bin.write_text("@echo off\r\necho ok\r\n" if sys.platform == "win32" else "#!/bin/sh\necho ok\n", encoding="utf-8")
+    if sys.platform != "win32":
+        fake_bin.chmod(0o755)
 
     dispatcher = BaseToolDispatcher(executable_override=str(fake_bin))
     resolved = dispatcher.resolve("non_existent_tool")
@@ -122,9 +123,10 @@ def test_base_tool_dispatcher_resolve_missing():
 
 def test_base_tool_dispatcher_resolve_fallback(tmp_path):
     """Verifies that fallback paths are checked when tool is not on PATH."""
-    fb_bin = tmp_path / "fallback_tool"
-    fb_bin.write_text("#!/bin/sh\necho fb\n")
-    fb_bin.chmod(0o755)
+    fb_bin = tmp_path / ("fallback_tool.cmd" if sys.platform == "win32" else "fallback_tool")
+    fb_bin.write_text("@echo off\r\necho fb\r\n" if sys.platform == "win32" else "#!/bin/sh\necho fb\n", encoding="utf-8")
+    if sys.platform != "win32":
+        fb_bin.chmod(0o755)
 
     dispatcher = BaseToolDispatcher()
     resolved = dispatcher.resolve("tool_not_on_path", fallback_paths=[str(fb_bin)])

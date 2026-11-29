@@ -33,7 +33,14 @@ def test_run_bounded_passes_the_timeout_and_converts_expiry():
 
     with pytest.raises(DockingRunnerError, match="rbcavity exceeded the configured timeout of 7s"):
         run_bounded(fake, ["rbcavity"], timeout=7, what="rbcavity", cwd="/w")
-    assert seen == {"capture_output": True, "text": True, "timeout": 7, "cwd": "/w"}
+    assert seen == {
+        "capture_output": True,
+        "text": True,
+        "encoding": "utf-8",
+        "errors": "replace",
+        "timeout": 7,
+        "cwd": "/w",
+    }
 
 
 def test_run_bounded_default_is_unbounded():

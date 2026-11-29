@@ -175,8 +175,8 @@ class GninaRunner:
 
         try:
             result = subprocess.run(
-                cmd, capture_output=True, text=True, timeout=self.timeout,
-                env=external_engine_env(),
+                cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                timeout=self.timeout, env=external_engine_env(),
             )
         except subprocess.TimeoutExpired as exc:
             raise DockingRunnerError(

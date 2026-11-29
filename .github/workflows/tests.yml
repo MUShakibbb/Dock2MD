@@ -143,18 +143,8 @@ jobs:
         uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
         with:
           environment-file: environment.yml
-          # A dedicated env, never the developer's `dock2md`: this job runs
-          # on the self-hosted runner, which shares a conda install with
-          # local work, and the `pip install -e .` below re-points whatever
-          # env it runs in at the runner's checkout. In `dock2md` that
-          # silently made every local `import dock2md` load CI's copy of
-          # the source instead of the developer's tree.
+          # Dedicated CI environment name on the GitHub-hosted ubuntu-24.04 runner.
           activate-environment: dock2md-ci
-          # No `miniforge-version`: on this self-hosted runner that option
-          # re-ran the Miniforge installer INTO the developer's existing
-          # conda base (~/miniconda3) on every job. The runner's own
-          # `~/actions-runner/.env` sets CONDA to the installed conda, which
-          # setup-miniconda uses instead of installing one.
           miniforge-version: latest
           auto-update-conda: false
 

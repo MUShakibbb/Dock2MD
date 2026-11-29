@@ -7,6 +7,7 @@ replaced by a stub that fails the test if it is reached; no GROMACS is needed.
 from __future__ import annotations
 
 import stat
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -31,9 +32,10 @@ def _atom(serial, resname, record="ATOM  "):
 def backend(tmp_path):
     prefix = tmp_path / "prefix"
     (prefix / "bin").mkdir(parents=True)
-    gmx = prefix / "bin" / "gmx"
-    gmx.write_text("#!/bin/sh\nexit 0\n")
-    gmx.chmod(gmx.stat().st_mode | stat.S_IXUSR)
+    gmx = prefix / "bin" / ("gmx.cmd" if sys.platform == "win32" else "gmx")
+    gmx.write_text("@echo off\r\nexit /b 0\r\n" if sys.platform == "win32" else "#!/bin/sh\nexit 0\n", encoding="utf-8")
+    if sys.platform != "win32":
+        gmx.chmod(gmx.stat().st_mode | stat.S_IXUSR)
     top = prefix / "share" / "gromacs" / "top"
     top.mkdir(parents=True)
     (top / "residuetypes.dat").write_text(_RESIDUETYPES)

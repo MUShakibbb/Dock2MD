@@ -268,7 +268,10 @@ def test_directory_that_is_actually_a_symlinked_pdb_target_still_resolves(charmm
     """A directory reached via a symlink (this project's own D:-drive convention) resolves the same as a plain one."""
 
     link = tmp_path / "charmm_gui_link"
-    link.symlink_to(charmm_gui_dir, target_is_directory=True)
+    try:
+        link.symlink_to(charmm_gui_dir, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks require elevated privileges or Developer Mode on Windows")
     project = resolve_charmm_gui_project(link)
     assert project.complex_pdb.name == "step1_pdbreader.pdb"
 

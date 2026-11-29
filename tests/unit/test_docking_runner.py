@@ -8,7 +8,9 @@ preparation helpers (DD-042/DD-047).
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -83,10 +85,11 @@ def test_resolve_binary_caches_by_name_and_override(monkeypatch):
         return real_which(name)
 
     monkeypatch.setattr("shutil.which", _counting_which)
+    python_name = "python" if sys.platform == "win32" else "python3"
     try:
-        first = resolve_binary("python3")
-        second = resolve_binary("python3")
-        third = resolve_binary("python3")
+        first = resolve_binary(python_name)
+        second = resolve_binary(python_name)
+        third = resolve_binary(python_name)
     finally:
         resolve_binary.cache_clear()
 
@@ -110,6 +113,7 @@ def test_resolve_binary_cache_distinguishes_different_overrides():
         resolve_binary.cache_clear()
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX execute permission bits")
 def test_resolve_binary_override_exists_but_not_executable_raises_clean_error(tmp_path):
     """
     DD-060B: a real bug -- `shutil.which(override)` correctly returns
@@ -158,6 +162,7 @@ def test_resolve_binary_require_executable_false_accepts_non_executable_override
         resolve_binary.cache_clear()
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX execute permission bits")
 def test_resolve_binary_require_executable_true_still_rejects_non_executable_override(tmp_path):
     """The default (`require_executable=True`, every pre-existing caller) must be completely unaffected by this parameter's existence."""
 
@@ -204,12 +209,20 @@ def test_resolve_binary_require_executable_false_path_search_still_requires_exec
         resolve_binary.cache_clear()
 
 
+def _make_executable_stub(path: Path) -> Path:
+    if sys.platform == "win32":
+        win_path = path.with_suffix(".cmd")
+        win_path.write_text("@echo off\r\necho hi\r\n", encoding="utf-8")
+        return win_path
+    path.write_text("#!/bin/sh\necho hi\n", encoding="utf-8")
+    path.chmod(0o755)
+    return path
+
+
 def test_resolve_binary_override_executable_still_resolves(tmp_path):
     """The fix must not regress the legitimate executable-override case."""
 
-    fake_bin = tmp_path / "fake_vina"
-    fake_bin.write_text("#!/bin/sh\necho hi\n")
-    fake_bin.chmod(0o755)
+    fake_bin = _make_executable_stub(tmp_path / "fake_vina")
 
     resolve_binary.cache_clear()
     try:
@@ -222,9 +235,7 @@ def test_resolve_binary_override_executable_still_resolves(tmp_path):
 def test_resolve_binary_override_with_spaces_in_path(tmp_path):
     """DD-060B: a YAML string with embedded spaces needs no special quoting -- PyYAML/pathlib handle it natively."""
 
-    fake_bin = tmp_path / "my vina binary"
-    fake_bin.write_text("#!/bin/sh\necho hi\n")
-    fake_bin.chmod(0o755)
+    fake_bin = _make_executable_stub(tmp_path / "my vina binary")
 
     resolve_binary.cache_clear()
     try:
@@ -236,11 +247,12 @@ def test_resolve_binary_override_with_spaces_in_path(tmp_path):
 def test_resolve_binary_override_via_symlink(tmp_path):
     """DD-060B: a symlinked override resolves transparently, same as any other executable file."""
 
-    real_bin = tmp_path / "real_vina"
-    real_bin.write_text("#!/bin/sh\necho hi\n")
-    real_bin.chmod(0o755)
-    link = tmp_path / "vina_link"
-    link.symlink_to(real_bin)
+    real_bin = _make_executable_stub(tmp_path / "real_vina")
+    link = tmp_path / ("vina_link.cmd" if sys.platform == "win32" else "vina_link")
+    try:
+        link.symlink_to(real_bin)
+    except OSError:
+        pytest.skip("symlinks require elevated privileges or Developer Mode on Windows")
 
     resolve_binary.cache_clear()
     try:
@@ -252,14 +264,13 @@ def test_resolve_binary_override_via_symlink(tmp_path):
 def test_resolve_binary_override_relative_path(tmp_path, monkeypatch):
     """DD-060B: a relative override path resolves relative to the current working directory."""
 
-    real_bin = tmp_path / "real_vina"
-    real_bin.write_text("#!/bin/sh\necho hi\n")
-    real_bin.chmod(0o755)
+    real_bin = _make_executable_stub(tmp_path / "real_vina")
     monkeypatch.chdir(tmp_path)
+    rel_override = f".{os.sep}{real_bin.name}" if hasattr(__import__("os"), "sep") else f"./{real_bin.name}"
 
     resolve_binary.cache_clear()
     try:
-        assert resolve_binary("vina", override="./real_vina") == "./real_vina"
+        assert resolve_binary("vina", override=rel_override) == rel_override
     finally:
         resolve_binary.cache_clear()
 
