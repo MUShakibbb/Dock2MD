@@ -1,5 +1,7 @@
 # Saying "Dock2MD runs on macOS as well as Linux": what has to be true first
 
+> **Status update (2026-11-30 — `DD-509`, `EV-BENCH-319`):** Stages 1–4 below are now **complete** on GitHub-hosted Apple Silicon (`macos-15`, macOS 15.8.2, `arm64`, run `46303630646`): the fast suite (`7,863 passed, 65 skipped, 0 failed`), real Vina 1.2.5 / Smina 2020.12.10 / multi-worker `spawn` / retention docking (`14 passed`), real ACPYPE / GROMACS 2026.3 prep / OpenMM 8.5.2 simulation & resume tests (`19 passed`), and end-to-end `dock2md md run` on both the shipped apo and protein-ligand GAFF2 GROMACS examples all pass with `pymol available: True`. `docs/INSTALL.md`, `README.md`, `pyproject.toml`, and `DN-023` have been updated to declare **experimental Apple Silicon macOS support** (alongside experimental native Windows CLI support via `environment-windows.yml`). Stage 5 ("Supported") remains gated on sustained weekly CI runs and external user verification.
+
 Written 2026-10-03 from the evidence in DN-023 (the first macOS run) and the cross-platform checks made before it. This
 is a plan, not a decision: it lists what each public claim would rest on, in the order the work should happen, and what
 the owner has to decide. Nothing here changes `docs/INSTALL.md`, which still says macOS is not verified.

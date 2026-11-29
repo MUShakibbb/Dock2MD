@@ -1835,8 +1835,7 @@ rule), DN-021.
 
 ## DN-023 — The first macOS run: the fast suite passes on Apple Silicon bar five tests, none of which shows a package defect
 
-**Status: RECORDED, 2026-10-03. macOS is not declared supported.** `docs/INSTALL.md` still says macOS is not verified and
-`pyproject.toml` still declares Linux; this note is the evidence for deciding when that changes.
+**Status: PROMOTED TO `DD-509` (2026-11-30; originally recorded 2026-10-03).** All five original failures are now resolved (including spawn-safe fault injection across all four multiprocessing tests without skipping them and working PyMOL `3.2.0a0` wheels on `macos-15`), Stages 1–3 passed end-to-end on GitHub-hosted `macos-15` (run `46303630646`, `EV-BENCH-319`), and `docs/INSTALL.md`, `README.md`, and `pyproject.toml` now declare experimental Apple Silicon macOS and native Windows CLI support. Historical 2026-10-03 record preserved verbatim below.
 
 ### What was run
 
