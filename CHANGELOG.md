@@ -14,6 +14,21 @@ authorities above remain the source of truth for anything earlier.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-30
+
+Patch release adding experimental **macOS (Apple Silicon)** and **native Windows CLI** support and migrating CI to GitHub-hosted multi-OS runners (`DD-509`, `EV-BENCH-319`). **Zero scientific, algorithmic, MD Protocol v1, execution/resume infrastructure, or benchmark changes relative to `v0.5.0`** (manuscript archive: tag `v0.5.0`, `doi:10.5281/zenodo.24650808`).
+
+### Added
+
+- **Experimental macOS (Apple Silicon `arm64`) full-stack support (`DD-509`, promotes `DN-023`):** verified on GitHub-hosted `macos-15` (macOS 15.8.2, `arm64`, Python 3.12, `spawn`) with `environment.yml` (including working PyMOL overlay figures), separate conda-forge `vina=1.2.5`, `smina=2020.12.10`, and `gromacs=2026.3` (`ARM_NEON_ASIMD`), covering the full fast test suite, multi-worker `spawn` docking, APFS case-insensitive retention, ACPYPE/GAFF2 parameterization, OpenMM `8.5.2` CPU backend & resume, and end-to-end GROMACS apo and protein-ligand GAFF2 MD (`EV-BENCH-319`).
+- **Experimental native Windows CLI (`win-64`, PowerShell & `cmd.exe`) support (`DD-509`):** new `environment-windows.yml` (preserving conda-only `plip=3.0.0`, `openbabel=3.1.1`, `rdkit=2025.09.5`, `openmm=8.5.2`, `parmed=4.3.1`, `openff-toolkit=0.18.1`, `pymol-open-source`, and all pip extras while omitting only the three upstream AmberTools-blocked packages: `ambertools`, `acpype`, `openmmforcefields`), verified on `windows-latest` with separate conda-forge `smina=2020.12.10` and official `vina_1.2.5_win.exe` across PowerShell + `cmd.exe` `doctor`, the fast test suite, real multi-worker `spawn` docking/retention, and OpenMM `8.5.2` apo MD + resume (`EV-BENCH-319`; WSL2 remains the documented path on Windows for ACPYPE/GAFF2, GROMACS MD, and OpenMM complex-mode preparation).
+- **GitHub-hosted multi-OS CI:** migrated `.github/workflows/tests.yml` to `ubuntu-24.04`, upgraded `.github/workflows/tests-macos.yml` to four parallel `macos-15` jobs, and added `.github/workflows/tests-windows.yml` on `windows-latest`.
+- **Platform metadata & documentation:** added `Operating System :: MacOS` and `Operating System :: Microsoft :: Windows` classifiers to `pyproject.toml`, documented macOS and native Windows setup and boundaries in `docs/INSTALL.md` and `README.md`, and added `.gitattributes` (`text=auto eol=lf`) so checksummed validation assets and Markdown ledgers stay LF-identical across OS checkouts without dirtying fresh clones.
+
+### Fixed
+
+- **Windows & `spawn` runtime portability (`DD-509`, zero frozen files touched):** added Win32 `kernel32` Toolhelp/`OpenProcess` process-tree inspection and liveness checks (`run_engine/termination.py`, `md_progress.py`) plus `SIGTERM` fallback where `SIGKILL` is absent; guarded Windows reserved device stems (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`9`, `LPT1`–`9`) in `writer.sanitize_identifier_for_filesystem`; reconfigured Windows `stdout`/`stderr` with `errors="replace"` in `cli/__init__.py` and added explicit `encoding="utf-8", errors="replace"` across 18 non-frozen `subprocess.run` sites; added `shutil.copytree` fallback for Windows directory symlinks in `preparation_engine.py`; added platform-specific `win32`/`darwin` install hints in `cli/doctor.py`; lazy-imported `openmmforcefields.generators.SystemGenerator` in `openmm_backend.py` so native Windows runs OpenMM apo/simulation/resume cleanly and raises an actionable `DependencyMissingError` when complex/CHARMM preparation needs `openmmforcefields`; and fixed LF/POSIX cross-platform path/hash handling in `validation/acquire_population_c.py` and `validation/archive_protocol_v1.py`.
+
 ## [0.5.0] - 2026-11-23
 
 ### Added

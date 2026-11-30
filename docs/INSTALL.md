@@ -63,12 +63,12 @@ git clone https://github.com/MUShakibbb/Dock2MD.git
 cd Dock2MD
 ```
 
-If you received the source package instead (`dock2md-0.5.0.tar.gz`), unpack
+If you received the source package instead (`dock2md-0.5.1.tar.gz`), unpack
 it and work from the folder it creates; the rest of this guide is the same:
 
 ```bash
-tar xzf dock2md-0.5.0.tar.gz
-cd dock2md-0.5.0
+tar xzf dock2md-0.5.1.tar.gz
+cd dock2md-0.5.1
 ```
 
 ## D. Create the environment
