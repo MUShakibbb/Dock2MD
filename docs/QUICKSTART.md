@@ -12,7 +12,7 @@ every flag).
 
 ```bash
 git clone https://github.com/MUShakibbb/Dock2MD.git
-cd Dock2MD          # or, from the source package: tar xzf dock2md-0.5.0.tar.gz && cd dock2md-0.5.0
+cd Dock2MD          # or, from the source package: tar xzf dock2md-0.5.1.tar.gz && cd dock2md-0.5.1
 conda env create -f environment.yml
 conda activate dock2md
 pip install -e . --no-deps

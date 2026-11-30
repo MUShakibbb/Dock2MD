@@ -31,9 +31,18 @@ def _alive(pid: int) -> bool:
     except ProcessLookupError:
         return False
     # a zombie that nobody has reaped still answers kill(0); count it as gone
+    proc_stat = Path(f"/proc/{pid}/stat")
+    if proc_stat.is_file():
+        try:
+            state = proc_stat.read_text(encoding="utf-8", errors="replace").split(")")[-1].split()[0]
+            return state != "Z"
+        except OSError:
+            return False
     try:
-        state = Path(f"/proc/{pid}/stat").read_text().split(")")[-1].split()[0]
-        return state != "Z"
+        out = subprocess.run(
+            ["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True, timeout=5, check=False,
+        ).stdout.strip()
+        return bool(out) and not out.startswith("Z")
     except OSError:
         return True
 
@@ -135,27 +144,30 @@ _BROKEN_POOL = textwrap.dedent("""
         subprocess.run(["sleep", "6"])
         return "done"
 
-    with terminate_children_on_sigterm():
-        ex = ProcessPoolExecutor(max_workers=2)
-        futures = [ex.submit(work), ex.submit(die)]
-        try:
-            for f in as_completed(futures):
-                f.result()
-        except BrokenProcessPool:
-            pass
-        ex.shutdown(wait=False, cancel_futures=True)
-    print("recovered", flush=True)
+    if __name__ == "__main__":
+        with terminate_children_on_sigterm():
+            ex = ProcessPoolExecutor(max_workers=2)
+            futures = [ex.submit(work), ex.submit(die)]
+            try:
+                for f in as_completed(futures):
+                    f.result()
+            except BrokenProcessPool:
+                pass
+            ex.shutdown(wait=False, cancel_futures=True)
+        print("recovered", flush=True)
 """)
 
 
-def test_a_worker_crash_does_not_hang_the_pool_recovery_under_the_handler():
+def test_a_worker_crash_does_not_hang_the_pool_recovery_under_the_handler(tmp_path):
     """
     The first version made every forked worker run the handler. When a worker died, the standard library
     SIGTERMs the others while it recovers the pool; a busy worker swallowed the signal, ignored every later
     one and the recovery blocked forever (DD-058C's recovery path, with no signal sent by anyone).
     """
+    driver = tmp_path / "broken_pool_driver.py"
+    driver.write_text(_BROKEN_POOL.format(src=_SRC), encoding="utf-8")
     proc = subprocess.run(
-        [sys.executable, "-c", _BROKEN_POOL.format(src=_SRC)], capture_output=True, text=True, timeout=90,
+        [sys.executable, str(driver)], capture_output=True, text=True, timeout=90,
     )
     assert proc.returncode == 0, proc.stderr[-800:]
     assert "recovered" in proc.stdout

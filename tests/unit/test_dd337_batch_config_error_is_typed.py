@@ -31,11 +31,18 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _run(config: Path) -> subprocess.CompletedProcess:
+    env = {
+        "PYTHONPATH": str(_REPO_ROOT / "src"),
+        "PATH": os.environ["PATH"],
+        "HOME": os.environ.get("HOME", os.environ.get("USERPROFILE", "/tmp")),
+    }
+    for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE", "CONDA_PREFIX"):
+        if key in os.environ:
+            env[key] = os.environ[key]
     return subprocess.run(
         [sys.executable, "-m", "dock2md", "md", "batch", str(config)],
-        capture_output=True, text=True, timeout=300,
-        env={"PYTHONPATH": str(_REPO_ROOT / "src"), "PATH": os.environ["PATH"],
-             "HOME": os.environ.get("HOME", "/tmp")},
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+        env=env,
     )
 
 

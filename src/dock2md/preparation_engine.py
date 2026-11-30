@@ -38,7 +38,9 @@ from __future__ import annotations
 
 import logging
 import re
+import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional, Union
@@ -246,6 +248,7 @@ def _select_charmm_termini(gmx: str, receptor_path: Path, ff_arg: str, water_mod
     try:
         probe = subprocess.run(
             probe_cmd, cwd=workspace, capture_output=True, text=True,
+            encoding="utf-8", errors="replace",
             input=probe_stdin, timeout=timeout, check=False,
         )
     except subprocess.TimeoutExpired as exc:
@@ -393,6 +396,7 @@ def gmx_version(gmx_bin: str, timeout: Optional[float]) -> str:
     try:
         result = subprocess.run(
             [gmx_bin, "--version"], capture_output=True, text=True,
+            encoding="utf-8", errors="replace",
             timeout=timeout, check=False,
         )
     except subprocess.TimeoutExpired:
@@ -665,7 +669,13 @@ class PreparationEngine:
             # "<name>.ff.ff" lookup that pdb2gmx cannot find).
             link_target = workspace / policy.ff_dir.name
             if not link_target.exists():
-                link_target.symlink_to(Path(policy.ff_dir).resolve())
+                resolved_ff_dir = Path(policy.ff_dir).resolve()
+                try:
+                    link_target.symlink_to(resolved_ff_dir, target_is_directory=True)
+                except OSError:
+                    if sys.platform != "win32":
+                        raise
+                    shutil.copytree(resolved_ff_dir, link_target)
             ff_arg = policy.ff_dir.stem
 
         cmd = [
@@ -683,6 +693,7 @@ class PreparationEngine:
         try:
             result = subprocess.run(
                 cmd, cwd=workspace, capture_output=True, text=True,
+                encoding="utf-8", errors="replace",
                 timeout=self.timeout, check=False, **run_kwargs,
             )
         except subprocess.TimeoutExpired as exc:

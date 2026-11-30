@@ -171,6 +171,7 @@ class ACPYPEBackend:
         try:
             result = subprocess.run(
                 cmd, cwd=workspace, capture_output=True, text=True,
+                encoding="utf-8", errors="replace",
                 timeout=self.timeout, check=False,
             )
         except subprocess.TimeoutExpired as exc:
@@ -362,7 +363,8 @@ class ACPYPEBackend:
         try:
             result = subprocess.run(
                 ["conda", "list", "--json", "ambertools"],
-                capture_output=True, text=True, timeout=10, check=False,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                timeout=10, check=False,
             )
             if result.returncode == 0:
                 packages = json.loads(result.stdout)

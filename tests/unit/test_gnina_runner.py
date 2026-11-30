@@ -26,14 +26,14 @@ def test_build_command_shape(monkeypatch):
     cmd = runner.build_command(receptor, Path("/tmp/ligand.pdbqt"), box, Path("/tmp/out.pdbqt"))
 
     assert cmd[0] == "/fake/gnina"
-    assert "--receptor" in cmd and "/tmp/receptor.pdbqt" in cmd
-    assert "--ligand" in cmd and "/tmp/ligand.pdbqt" in cmd
+    assert "--receptor" in cmd and str(Path("/tmp/receptor.pdbqt")) in cmd
+    assert "--ligand" in cmd and str(Path("/tmp/ligand.pdbqt")) in cmd
     assert "--center_x" in cmd and "1.0" in cmd
     assert "--exhaustiveness" in cmd and "16" in cmd
     assert "--num_modes" in cmd and "20" in cmd
     assert "--seed" in cmd and "7" in cmd
     assert "--cnn_scoring" in cmd and "rescore" in cmd
-    assert "--out" in cmd and "/tmp/out.pdbqt" in cmd
+    assert "--out" in cmd and str(Path("/tmp/out.pdbqt")) in cmd
 
 
 def test_build_command_omits_optional_flags_by_default(monkeypatch):

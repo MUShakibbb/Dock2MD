@@ -27,6 +27,7 @@ other_workers_or_the_coordinator` below.
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -69,7 +70,7 @@ def _base_config(tmp_path: Path, workers: int) -> RunConfig:
         receptor=tmp_path / "receptor.pdb", ligands="unused.sdf",
         csv_output=tmp_path / "out.csv", score_threshold=-7.0,
         box_center=(0.0, 0.0, 0.0), engine="vina", overwrite=True,
-        runner_kwargs={"vina_bin": "/bin/true"}, workers=workers,
+        runner_kwargs={"vina_bin": sys.executable}, workers=workers,
     )
 
 
@@ -130,6 +131,29 @@ def _always_crash(
     return _fake_ok_result(candidate_index, candidate)
 
 
+def _run_chunk_with_worker_one(items, worker_one) -> list[CompoundResult]:
+    from dock2md.run_engine.workers import _worker_execute_chunk
+
+    prev = run_engine_module._worker_execute_one
+    run_engine_module._worker_execute_one = worker_one
+    try:
+        return _worker_execute_chunk(items)
+    finally:
+        run_engine_module._worker_execute_one = prev
+
+
+def _chunk_crash_once_then_succeed(items) -> list[CompoundResult]:
+    return _run_chunk_with_worker_one(items, _crash_once_then_succeed)
+
+
+def _chunk_always_crash(items) -> list[CompoundResult]:
+    return _run_chunk_with_worker_one(items, _always_crash)
+
+
+def _chunk_fake_timeout_result(items) -> list[CompoundResult]:
+    return _run_chunk_with_worker_one(items, _fake_timeout_result)
+
+
 def test_broken_process_pool_reconstructs_and_resubmits_once(monkeypatch, tmp_path):
     """
     One worker crash mid-run: the coordinator must reconstruct the
@@ -142,7 +166,7 @@ def test_broken_process_pool_reconstructs_and_resubmits_once(monkeypatch, tmp_pa
     flag_path = tmp_path / "crashed_once"
     monkeypatch.setenv("DD058D_TEST_CRASH_FLAG", str(flag_path))
     monkeypatch.setattr(run_engine_module, "discover_ligand_candidates", lambda *a, **k: _CANDIDATES)
-    monkeypatch.setattr(run_engine_module, "_worker_execute_one", _crash_once_then_succeed)
+    monkeypatch.setattr(run_engine_module, "_worker_execute_chunk", _chunk_crash_once_then_succeed)
     _patch_receptor_prep(monkeypatch)
 
     config = _base_config(tmp_path, workers=2)
@@ -166,7 +190,7 @@ def test_broken_process_pool_aborts_after_repeated_failures(monkeypatch, tmp_pat
     """
 
     monkeypatch.setattr(run_engine_module, "discover_ligand_candidates", lambda *a, **k: _CANDIDATES)
-    monkeypatch.setattr(run_engine_module, "_worker_execute_one", _always_crash)
+    monkeypatch.setattr(run_engine_module, "_worker_execute_chunk", _chunk_always_crash)
     _patch_receptor_prep(monkeypatch)
 
     config = _base_config(tmp_path, workers=2)
@@ -215,7 +239,7 @@ def test_one_compound_timeout_does_not_affect_other_workers_or_the_coordinator(m
     """
 
     monkeypatch.setattr(run_engine_module, "discover_ligand_candidates", lambda *a, **k: _CANDIDATES)
-    monkeypatch.setattr(run_engine_module, "_worker_execute_one", _fake_timeout_result)
+    monkeypatch.setattr(run_engine_module, "_worker_execute_chunk", _chunk_fake_timeout_result)
     _patch_receptor_prep(monkeypatch)
 
     config = _base_config(tmp_path, workers=2)

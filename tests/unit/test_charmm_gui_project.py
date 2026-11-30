@@ -268,7 +268,10 @@ def test_directory_that_is_actually_a_symlinked_pdb_target_still_resolves(charmm
     """A directory reached via a symlink (this project's own D:-drive convention) resolves the same as a plain one."""
 
     link = tmp_path / "charmm_gui_link"
-    link.symlink_to(charmm_gui_dir, target_is_directory=True)
+    try:
+        link.symlink_to(charmm_gui_dir, target_is_directory=True)
+    except OSError:
+        pytest.skip("directory symlinks require elevated privileges or Developer Mode on Windows")
     project = resolve_charmm_gui_project(link)
     assert project.complex_pdb.name == "step1_pdbreader.pdb"
 
@@ -418,9 +421,9 @@ def test_split_missing_pose_reference_mol2_are_all_named(
             charmm_gui_receptor_only_dir, charmm_gui_ligand_only_dir, pose, reference, mol2,
         )
     err = excinfo.value
-    assert str(pose) in err.found
-    assert str(reference) in err.found
-    assert str(mol2) in err.found
+    assert repr(str(pose)) in err.found
+    assert repr(str(reference)) in err.found
+    assert repr(str(mol2)) in err.found
 
 
 def test_split_ligand_resname_override_bypasses_content_sniffing(

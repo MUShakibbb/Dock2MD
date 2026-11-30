@@ -178,8 +178,8 @@ def test_structural_conflict_rejected_even_with_overwrite(tmp_path):
 
 
 @pytest.mark.skipif(
-    hasattr(os, "geteuid") and os.geteuid() == 0,
-    reason="root bypasses filesystem permission bits",
+    sys.platform == "win32" or (hasattr(os, "geteuid") and os.geteuid() == 0),
+    reason="Windows ACLs and POSIX root bypass chmod directory permission bits",
 )
 def test_permission_error_raised_as_project_initialization_error(tmp_path):
     readonly_parent = tmp_path / "readonly"

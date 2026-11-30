@@ -167,10 +167,15 @@ def resolve_binary(name: str, *, override: Optional[str] = None, require_executa
             # see this function's own docstring.
             return str(override_path)
         if override_path.is_file() and not os.access(override_path, os.X_OK):
+            fix = (
+                f"Ensure '{override}' is a valid executable (.exe/.bat/.cmd) or check file permissions."
+                if _IS_WINDOWS
+                else f"Grant execute permission: chmod +x '{override}'."
+            )
             raise DockingRunnerError(
                 f"'{override}' (explicit override for '{name}') exists "
                 "but is not executable.",
-                fix_suggestion=f"Grant execute permission: chmod +x '{override}'.",
+                fix_suggestion=fix,
             )
         raise DockingRunnerError(
             f"'{override}' (explicit override for '{name}') is not an "
@@ -239,6 +244,8 @@ def run_bounded(run, cmd, *, timeout: Optional[float], what: str, **kwargs):
 
     import subprocess
 
+    kwargs.setdefault("encoding", "utf-8")
+    kwargs.setdefault("errors", "replace")
     try:
         return run(cmd, capture_output=True, text=True, timeout=timeout, **kwargs)
     except subprocess.TimeoutExpired as exc:
@@ -278,7 +285,8 @@ def probe_binary_version(binary_path: str, timeout: float = 5.0) -> Optional[str
 
     try:
         result = subprocess.run(
-            [binary_path, "--version"], capture_output=True, text=True, timeout=timeout,
+            [binary_path, "--version"], capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=timeout,
         )
     except Exception:
         return None

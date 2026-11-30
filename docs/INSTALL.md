@@ -1,22 +1,49 @@
 # Installing Dock2MD
 
-## A. Verified platform
+## A. Verified platforms
 
-**Ubuntu 24.04 (LTS) under WSL2 is the currently verified platform.**
-All installation and regression testing for this release was performed
-there.
+Dock2MD is verified in CI across three operating systems (`DD-509`,
+`EV-BENCH-319`):
 
-Other Linux environments may work, since the scientific stack is
-resolved entirely through conda-forge, but they are not yet verified.
-Native Windows and macOS are **not** currently verified or supported.
+- **Linux (`Ubuntu 24.04 LTS`, native and WSL2) — primary full-stack
+  platform.** All benchmark campaigns, validation studies, CUDA GPU runs,
+  and release regression tests run here via `environment.yml`.
+- **macOS (Apple Silicon `arm64`, verified on macOS 15.8.2) —
+  experimental full-stack support.** Verified with `environment.yml`
+  (including PyMOL docking overlay figures), separate conda-forge
+  `vina=1.2.5`, `smina=2020.12.10`, and `gromacs=2026.3`
+  (`ARM_NEON_ASIMD`), covering the full fast test suite, multi-worker
+  `spawn` docking, chemistry-preserving reconstruction, PLIP interaction
+  analysis, ACPYPE/GAFF2 parameterization, and CPU MD with both GROMACS
+  and OpenMM (`8.5.2`). **Limits:** no NVIDIA/CUDA GPU (GROMACS
+  conda-forge builds run on CPU; OpenMM `--device auto` probes `OpenCL`
+  before `CPU`, so pass `--device cpu` to force CPU explicitly), no
+  `gnina` binary, and Intel Macs (`osx-64`), AutoDock4, and rDock are
+  unverified.
+- **Native Windows (`win-64`, PowerShell and `cmd.exe`, verified on
+  `windows-latest`) — experimental CLI support.** Verified with
+  `environment-windows.yml`, separate conda-forge `smina=2020.12.10`, and
+  the official AutoDock Vina 1.2.5 Windows executable (`vina.exe`),
+  covering the full fast test suite, multi-worker `spawn` docking,
+  chemistry-preserving reconstruction, PLIP 3.0.0 + Open Babel 3.1.1
+  interaction analysis, ranking, filtering, ChEMBL, ADMET-AI, PyMOL
+  figures, MDAnalysis trajectory analysis, and OpenMM 8.5.2 apo MD.
+  **Boundary:** upstream AmberTools has no `win-64` conda-forge build, so
+  `ambertools`, `acpype`, and `openmmforcefields` (as well as `gmx`,
+  `gnina`, `autodock4`, and `rdock`) are omitted from
+  `environment-windows.yml`. For GAFF2/ACPYPE parameterization, GROMACS
+  MD, or OpenMM complex-mode preparation on Windows, use **WSL2 (Ubuntu
+  24.04)** with `environment.yml`.
+
+Other Linux distributions may work since the scientific stack resolves
+through conda-forge, but Ubuntu 24.04 is the verified baseline.
 
 ## B. Prerequisites
 
 - Git (only for the clone in section C; not needed if you start from the
   source package)
-- Conda or Miniconda. If you have neither, install Miniconda from the
-  official page, <https://docs.anaconda.com/miniconda/> (download the
-  Linux installer, run it with `bash`). Two things to expect: the
+- Conda or Miniconda. If you have neither, install Miniforge or Miniconda
+  (download the installer for your platform). Two things to expect: the
   installer asks you to accept Anaconda's licence terms, and recent
   conda versions may refuse `conda env create` until you accept the
   terms of service of Anaconda's own channels (`CondaToSNonInteractiveError`;
@@ -36,12 +63,12 @@ git clone https://github.com/MUShakibbb/Dock2MD.git
 cd Dock2MD
 ```
 
-If you received the source package instead (`dock2md-0.5.0.tar.gz`), unpack
+If you received the source package instead (`dock2md-0.5.1.tar.gz`), unpack
 it and work from the folder it creates; the rest of this guide is the same:
 
 ```bash
-tar xzf dock2md-0.5.0.tar.gz
-cd dock2md-0.5.0
+tar xzf dock2md-0.5.1.tar.gz
+cd dock2md-0.5.1
 ```
 
 ## D. Create the environment
@@ -82,6 +109,65 @@ on `PATH` (`dock2md doctor` shows which are missing and what to do):
 Putting an engine into a *separate* conda environment is fine as long as
 its `bin/` directory is on `PATH` when you run Dock2MD (append it, do not
 put it before the Dock2MD environment's own).
+
+### D.2 macOS (Apple Silicon `arm64`, experimental)
+
+Install [Miniforge](https://github.com/conda-forge/miniforge) for
+`MacOSX-arm64`, then create the full environment and separate engine
+environments:
+
+```bash
+conda env create -f environment.yml
+conda activate dock2md
+pip install -e . --no-deps
+
+# Separate engine environments (append their bin/ dirs to PATH, never prepend):
+conda create -y -n dock2md-docking -c conda-forge --override-channels vina=1.2.5 smina=2020.12.10
+conda create -y -n dock2md-gromacs -c conda-forge --override-channels gromacs=2026.3
+export PATH="$PATH:$CONDA_PREFIX/../dock2md-docking/bin:$CONDA_PREFIX/../dock2md-gromacs/bin"
+
+dock2md doctor --profile docking
+dock2md doctor --profile md-gromacs
+dock2md doctor --profile md-openmm
+```
+
+Because macOS has no NVIDIA GPU, pass `--device cpu` to run GROMACS and
+OpenMM explicitly on CPU (OpenMM `--device auto` probes `OpenCL` before
+falling back to `CPU`; conda-forge GROMACS runs on CPU).
+
+### D.3 Native Windows CLI (PowerShell / Command Prompt, experimental)
+
+Install [Miniforge](https://github.com/conda-forge/miniforge) for
+`Windows-x86_64`, clone the repo (with LF line endings preserved via
+`.gitattributes`), and create `environment-windows.yml`:
+
+```powershell
+conda env create -f environment-windows.yml
+conda activate dock2md
+pip install -e . --no-deps
+
+# Smina (must stay in a separate env: libboost 1.82 vs RDKit's 1.86):
+conda create -y -n dock2md-smina -c conda-forge --override-channels smina
+
+# AutoDock Vina (official Windows release executable):
+New-Item -ItemType Directory -Force -Path C:\dock2md-tools | Out-Null
+Invoke-WebRequest -Uri "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.5/vina_1.2.5_win.exe" `
+  -OutFile C:\dock2md-tools\vina.exe
+
+# Append engine directories to PATH (PowerShell):
+$sminaRoot = Join-Path (Split-Path $env:CONDA_PREFIX -Parent) "dock2md-smina"
+$env:PATH = "$env:PATH;$sminaRoot\Library\bin;$sminaRoot\Scripts;$sminaRoot;C:\dock2md-tools"
+
+dock2md doctor --profile docking
+```
+
+In `cmd.exe`, append the same directories with `set "PATH=%PATH%;..."`
+(using quotes so no trailing space is added to `PATH`). Native Windows
+supports docking, chemistry-preserving reconstruction, PLIP interaction
+analysis, ranking, filtering, ChEMBL, ADMET-AI, PyMOL figures, MDAnalysis
+trajectory analysis, and OpenMM apo MD. For ACPYPE/GAFF2 parameterization,
+GROMACS MD, or OpenMM complex-mode preparation, run inside **WSL2 (Ubuntu
+24.04)** with `environment.yml`.
 
 ## E. Install Dock2MD
 

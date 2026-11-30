@@ -127,6 +127,7 @@ def detect_gpu_capable_build(gmx_bin: Optional[str] = None) -> bool:
     try:
         result = subprocess.run(
             [binary, "--version"], capture_output=True, text=True,
+            encoding="utf-8", errors="replace",
             check=True, timeout=5.0,
         )
     except subprocess.TimeoutExpired as exc:

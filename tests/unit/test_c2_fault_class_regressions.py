@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import stat
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -129,9 +130,10 @@ def test_c2_neg005_mse_preserved_in_receptor_and_refused_by_name(tmp_path: Path)
 
     prefix = tmp_path / "gmx_prefix"
     (prefix / "bin").mkdir(parents=True)
-    gmx = prefix / "bin" / "gmx"
-    gmx.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-    gmx.chmod(gmx.stat().st_mode | stat.S_IXUSR)
+    gmx = prefix / "bin" / ("gmx.cmd" if sys.platform == "win32" else "gmx")
+    gmx.write_text("@echo off\r\nexit /b 0\r\n" if sys.platform == "win32" else "#!/bin/sh\nexit 0\n", encoding="utf-8")
+    if sys.platform != "win32":
+        gmx.chmod(gmx.stat().st_mode | stat.S_IXUSR)
     top = prefix / "share" / "gromacs" / "top"
     top.mkdir(parents=True)
     (top / "residuetypes.dat").write_text("ALA\tProtein\nGLY\tProtein\nMSE\tProtein\n", encoding="utf-8")

@@ -106,7 +106,7 @@ def test_every_unconditional_top_level_third_party_import_is_declared():
                     continue
                 if root in guarded_backend and path.name == "openmm_backend.py":
                     continue
-                undeclared.setdefault(root, []).append(str(path.relative_to(ROOT)))
+                undeclared.setdefault(root, []).append(path.relative_to(ROOT).as_posix())
 
     assert undeclared == {}
 

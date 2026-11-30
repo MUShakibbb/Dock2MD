@@ -132,7 +132,9 @@ dependencies:
       #   jsonschema  -> [validation]: five validation/ test modules
       #                  importorskip it.
       #   pymol-open-source -> [figure]: `validate-docking --figure`
-      #                  (docking_figure.py imports pymol2).
+      #                  (docking_figure.py imports pymol2). Kept under pip on
+      #                  Linux/macOS because conda-forge's linux-64 build pulls
+      #                  qt-main 5.15 / libpq <18, conflicting with rdkit 2025.09.5.
       #   admet-ai + chemprop -> [admet]: admet_backend.py; chemprop is
       #                  capped below 2.3 by DD-258.
       # posebusters (also in [validation]) is deliberately not added: no

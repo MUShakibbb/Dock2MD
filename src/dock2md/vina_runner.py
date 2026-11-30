@@ -174,7 +174,10 @@ class VinaRunner:
             cmd += ["--cpu", str(self.cpu)]
 
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
+            result = subprocess.run(
+                cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                timeout=self.timeout,
+            )
         except subprocess.TimeoutExpired as exc:
             raise DockingRunnerError(
                 f"Vina execution for '{ligand_path}' exceeded the configured "

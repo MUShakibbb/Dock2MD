@@ -117,6 +117,73 @@ _DOCKING_ENGINE_GROUPS = (
 PROFILES = ("all",) + tuple(_PROFILE_REQUIRED)
 
 
+_PLATFORM_HINT_OVERRIDES: dict[str, dict[str, str]] = {
+    "win32": {
+        "vina": (
+            "download official vina_*_win.exe from AutoDock-Vina GitHub Releases "
+            "and place vina.exe on PATH (conda-forge has no win-64 vina package)"
+        ),
+        "smina": (
+            "conda create -n dock2md-smina -c conda-forge smina, then append its "
+            "Library\\bin to PATH (separate env required due to libboost version)"
+        ),
+        "gnina": "GNINA requires Linux + NVIDIA CUDA (not available natively on Windows; use WSL2)",
+        "autodock4": (
+            "bioconda has no win-64 autodock4 build; use vina or smina on Windows, "
+            "or run AutoDock4 inside WSL2 Ubuntu 24.04 (see docs/INSTALL.md)"
+        ),
+        "autogrid4": (
+            "bioconda has no win-64 autogrid4 build; use vina or smina on Windows, "
+            "or run AutoDock4 inside WSL2 Ubuntu 24.04 (see docs/INSTALL.md)"
+        ),
+        "rbdock": "bioconda rdock is Linux-only (not available natively on Windows; use WSL2)",
+        "rbcavity": "bioconda rdock is Linux-only (not available natively on Windows; use WSL2)",
+        "gmx": (
+            "conda-forge has no win-64 GROMACS build; use WSL2 Ubuntu 24.04 for GROMACS MD "
+            "(or put a native gmx.exe on PATH -- see docs/INSTALL.md)"
+        ),
+        "acpype": (
+            "AmberTools has no win-64 conda-forge build; use WSL2 Ubuntu 24.04 for "
+            "GAFF2/ACPYPE parameterization (see docs/INSTALL.md)"
+        ),
+        "openmmforcefields": (
+            "openmmforcefields depends on AmberTools (no win-64 conda-forge build); "
+            "use WSL2 Ubuntu 24.04 for OpenMM complex-mode MD (see docs/INSTALL.md)"
+        ),
+        "pymol2": "conda install -c conda-forge pymol-open-source",
+    },
+    "darwin": {
+        "vina": (
+            "conda create -n dock2md-docking -c conda-forge vina=1.2.5 smina=2020.12.10, "
+            "then append its bin/ to PATH (see docs/INSTALL.md)"
+        ),
+        "smina": (
+            "conda create -n dock2md-docking -c conda-forge vina=1.2.5 smina=2020.12.10, "
+            "then append its bin/ to PATH (separate env required due to libboost version)"
+        ),
+        "gmx": (
+            "conda create -n dock2md-gromacs -c conda-forge gromacs=2026.3, then append its "
+            "bin/ to PATH (see docs/INSTALL.md)"
+        ),
+        "gnina": "GNINA requires Linux + NVIDIA CUDA (not available on macOS; use vina or smina)",
+        "autodock4": (
+            "bioconda has no osx-arm64 autodock4 build (unverified on macOS; use vina or smina)"
+        ),
+        "autogrid4": (
+            "bioconda has no osx-arm64 autogrid4 build (unverified on macOS; use vina or smina)"
+        ),
+        "rbdock": "bioconda rdock is Linux-only (not available on macOS; use vina or smina)",
+        "rbcavity": "bioconda rdock is Linux-only (not available on macOS; use vina or smina)",
+        "pymol2": "pip install pymol-open-source (included in environment.yml)",
+    },
+}
+
+
+def _platform_hint(name: str, default_hint: str, *, platform_key: str | None = None) -> str:
+    key = sys.platform if platform_key is None else platform_key
+    return _PLATFORM_HINT_OVERRIDES.get(key, {}).get(name, default_hint)
+
+
 def _pypi_wheel_shadows_conda(name: str) -> bool:
     """True iff, inside a conda env, `name` has pip-visible metadata not
     written by conda. conda-forge's openbabel registers NO such metadata,
@@ -275,7 +342,7 @@ def run_doctor(*, verbose: bool = False, profile: str = "all") -> int:
             failed = "ABSENT"
         print(f"[{'OK' if ok else failed:<7}] {label}")
         if verbose or (not ok and counts):
-            print(f"          fix: {hint}")
+            print(f"          fix: {_platform_hint(name, hint)}")
     if profile == "docking":
         if any(all(_is_available("binary", name) for name in group) for group in _DOCKING_ENGINE_GROUPS):
             print("[OK     ] docking engine: at least one is complete")
@@ -288,7 +355,7 @@ def run_doctor(*, verbose: bool = False, profile: str = "all") -> int:
         found = _is_available(kind, name)
         print(f"[{'OK' if found else 'OFF':<7}] {label} (optional: {feature})")
         if verbose or not found:
-            print(f"          fix: {hint}")
+            print(f"          fix: {_platform_hint(name, hint)}")
     ob_status, ob_detail = _openbabel_backend_row()
     print(f"[{ob_status:<7}] env: PLIP's Open Babel backend is the declared version (DN-014)")
     if verbose or ob_status != "OK":

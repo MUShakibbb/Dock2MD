@@ -52,6 +52,7 @@ def test_compute_receptor_centroid_directory_raises_clean_error(tmp_path):
         _compute_receptor_centroid(tmp_path)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX chmod(0o000) does not deny file reads on Windows")
 def test_compute_receptor_centroid_permission_denied_raises_clean_error(tmp_path):
     receptor = tmp_path / "receptor.pdb"
     receptor.write_text("END\n")
@@ -110,6 +111,7 @@ def test_identify_receptor_bound_ligand_missing_receptor_raises_clean_error(tmp_
         identify_receptor_bound_ligand(tmp_path / "does_not_exist.pdb")
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX chmod(0o000) does not deny file reads on Windows")
 def test_identify_receptor_bound_ligand_permission_denied_raises_clean_error(tmp_path):
     receptor = tmp_path / "receptor.pdb"
     receptor.write_text("END\n")
@@ -177,6 +179,7 @@ def test_discover_ligand_candidates_empty_directory_raises_clean_error(tmp_path)
         discover_ligand_candidates(tmp_path)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX chmod(0o000) does not deny file reads on Windows")
 def test_discover_ligand_candidates_permission_denied_raises_clean_error(tmp_path):
     lib = tmp_path / "lib.csv"
     lib.write_text("id,smiles\na,CCO\n")

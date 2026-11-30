@@ -274,10 +274,12 @@ def _synthetic_campaign(tmp_path, target="T1"):
     (td / "checksums.sha256").write_text("a" * 64 + f"  {target}_ref.sdf\n")
     (td / "step0_redock" / "validation_report.json").write_text(
         json.dumps({"top_scored_rmsd": 1.0}))
+    import shlex
+
     (td / "screen_out" / "run_manifest.json").write_text(json.dumps({
         "funnel": {"discovered_compound_count": 100,
                    "reconstruction_success_count": 99},
-        "provenance": {"command_line": f"dock2md screen --receptor {receptor}"},
+        "provenance": {"command_line": shlex.join(["dock2md", "screen", "--receptor", str(receptor)])},
     }))
     (td / "screen_out" / "interactions.csv").write_text(
         "identifier,interaction_type\nREFLIG,hydrogen_bond\n")

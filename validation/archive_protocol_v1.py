@@ -203,7 +203,7 @@ def _scan_run_dirs(run_root: Path) -> set[str]:
         # it as unaccounted-for would be misleading. It surfaces
         # instead as a `missing` member if the manifest claims it.
         if path.is_dir():
-            found.add(str(path.relative_to(run_root)))
+            found.add(path.relative_to(run_root).as_posix())
     return found
 
 

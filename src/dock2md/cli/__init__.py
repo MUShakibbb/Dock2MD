@@ -281,6 +281,17 @@ def main() -> int:
     # (openff -> torchmetrics) can trigger inside `md run`.
     replace_unloadable_inherited_mplbackend()
 
+    # Prevent UnicodeEncodeError on legacy Windows cp1252/cp437 consoles when
+    # output contains symbols such as Angstrom or em-dash.
+    if sys.platform == "win32":
+        for _stream in (sys.stdout, sys.stderr):
+            reconfigure = getattr(_stream, "reconfigure", None)
+            if callable(reconfigure):
+                try:
+                    reconfigure(errors="replace")
+                except (OSError, ValueError):
+                    pass
+
     try:
         code = run()
         #

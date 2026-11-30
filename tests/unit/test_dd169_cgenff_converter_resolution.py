@@ -21,6 +21,7 @@ No GROMACS, no CGenFF, no subprocess -- resolution is pure path logic.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -137,6 +138,7 @@ def test_a_directory_with_no_converter_is_refused_with_the_source(tmp_path):
 
 def test_tilde_is_expanded(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     script = _script(tmp_path / "tools" / "cgenff_charmm2gmx.py")
     assert Path(_resolve("~/tools/cgenff_charmm2gmx.py")) == script
 
@@ -149,6 +151,7 @@ def test_an_environment_variable_is_expanded(tmp_path, monkeypatch):
 
 def test_a_tilde_directory_is_expanded_and_searched(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     canonical = _script(tmp_path / "clone" / "cgenff_charmm2gmx.py")
     assert Path(_resolve("~/clone")) == canonical
 
@@ -159,7 +162,10 @@ def test_a_tilde_directory_is_expanded_and_searched(tmp_path, monkeypatch):
 
 def test_no_override_falls_back_to_path(tmp_path, monkeypatch):
     script = _script(tmp_path / "cgenff_charmm2gmx.py")
-    script.chmod(0o755)
+    if sys.platform != "win32":
+        script.chmod(0o755)
+    else:
+        monkeypatch.setenv("PATHEXT", ".COM;.EXE;.BAT;.CMD;.PY")
     monkeypatch.setenv("PATH", str(tmp_path))
     assert Path(_resolve(None)).name == "cgenff_charmm2gmx.py"
 

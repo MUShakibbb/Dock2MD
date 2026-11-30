@@ -718,7 +718,9 @@ def _run_obabel_bounded(cmd: list[str], *, timeout: Optional[float], what: str):
     import subprocess
 
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return subprocess.run(
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+        )
     except subprocess.TimeoutExpired as exc:
         raise LigandPreparationError(
             f"{what} exceeded the time budget of {timeout}s derived from "

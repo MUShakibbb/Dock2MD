@@ -427,6 +427,8 @@ def test_thresholds_in_the_manifest_are_the_ones_the_design_states():
 
 def _fake_environment(tmp_path: Path, *, dock2md_exit: int = 0, identity_exit: int = 0):
     """A PATH whose `dock2md` makes the workspace and exits as told, and whose `python` stands in for the identity check."""
+    if sys.platform == "win32":
+        pytest.skip("run_study.sh is a POSIX bash script")
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     (bin_dir / "dock2md").write_text(

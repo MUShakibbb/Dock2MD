@@ -63,10 +63,12 @@ def test_annotated_pdbqt_needs_no_companion(tmp_path):
     """(a) unchanged: an already-annotated PDBQT works with no companion given."""
     import subprocess
 
+    from dock2md.docking_runner import resolve_binary
+
     annotated = tmp_path / "annotated.pdbqt"
     subprocess.run(
         [
-            "mk_prepare_ligand.py", "-i",
+            resolve_binary("mk_prepare_ligand.py"), "-i",
             str(FIXTURES_DIR / "cid3152" / "cid3152_ligand.sdf"), "-o", str(annotated),
         ],
         check=True, capture_output=True,

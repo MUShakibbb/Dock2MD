@@ -121,29 +121,53 @@ _SIGINT_SCRIPT = textwrap.dedent("""
         path=w / "receptor.pdbqt"
     )
 
-    cfg = RunConfig(
-        receptor=tmp / "receptor.pdb", ligands="unused.sdf",
-        csv_output=tmp / "out.csv", score_threshold=-7.0,
-        box_center=(0.0, 0.0, 0.0), engine="vina", overwrite=True,
-        workers=2, prepare_batch_size=1,
-        runner_kwargs={{"vina_bin": "/bin/true"}},
-    )
-    try:
-        RunEngine(cfg).run()
-    except KeyboardInterrupt:
-        print("INTERRUPTED", flush=True)
-        raise SystemExit(130)
+    if __name__ == "__main__":
+        cfg = RunConfig(
+            receptor=tmp / "receptor.pdb", ligands="unused.sdf",
+            csv_output=tmp / "out.csv", score_threshold=-7.0,
+            box_center=(0.0, 0.0, 0.0), engine="vina", overwrite=True,
+            workers=2, prepare_batch_size=1,
+            runner_kwargs={{"vina_bin": sys.executable}},
+        )
+        try:
+            RunEngine(cfg).run()
+        except KeyboardInterrupt:
+            print("INTERRUPTED", flush=True)
+            raise SystemExit(130)
 """)
+
+
+def _pid_is_non_zombie(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except (ProcessLookupError, OSError):
+        return False
+    proc_stat = Path(f"/proc/{pid}/stat")
+    if proc_stat.is_file():
+        try:
+            state = proc_stat.read_text(encoding="utf-8", errors="replace").split(")")[-1].split()[0]
+            return state != "Z"
+        except OSError:
+            return False
+    try:
+        out = subprocess.run(
+            ["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True, timeout=5, check=False,
+        ).stdout.strip()
+        return bool(out) and not out.startswith("Z")
+    except OSError:
+        return True
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="POSIX SIGINT required")
 def test_sigint_with_multiple_workers_aborts_promptly_without_draining_queue(tmp_path: Path):
+    driver = tmp_path / "sigint_driver.py"
+    driver.write_text(_SIGINT_SCRIPT.format(src=_SRC, workdir=str(tmp_path)), encoding="utf-8")
     proc = subprocess.Popen(
-        [sys.executable, "-c", _SIGINT_SCRIPT.format(src=_SRC, workdir=str(tmp_path))],
+        [sys.executable, str(driver)],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     )
     started_dir = tmp_path / "started"
-    deadline = time.monotonic() + 15.0
+    deadline = time.monotonic() + 20.0
     while time.monotonic() < deadline:
         if started_dir.exists() and len(list(started_dir.glob("*.flag"))) >= 2:
             break
@@ -155,18 +179,13 @@ def test_sigint_with_multiple_workers_aborts_promptly_without_draining_queue(tmp
     rc = proc.wait(timeout=10.0)
     elapsed = time.monotonic() - t_sig
 
-    assert rc == 130, proc.stderr
+    assert rc == 130, proc.stderr.read()
     assert elapsed < 5.0, f"SIGINT waited too long ({elapsed:.2f}s)"
 
     # Only the in-flight window (<= 2 chunks) should ever have started.
     assert len(list(started_dir.glob("*.flag"))) <= 2
 
     time.sleep(0.2)
-    pids = [int(x) for x in (tmp_path / "child_pids.txt").read_text().split() if x.strip()]
+    pids = [int(x) for x in (tmp_path / "child_pids.txt").read_text(encoding="utf-8").split() if x.strip()]
     for pid in pids:
-        try:
-            os.kill(pid, 0)
-            state = Path(f"/proc/{pid}/stat").read_text().split(")")[-1].split()[0]
-            assert state == "Z", f"grandchild pid {pid} still alive after SIGINT"
-        except (ProcessLookupError, OSError):
-            pass
+        assert not _pid_is_non_zombie(pid), f"grandchild pid {pid} still alive after SIGINT"

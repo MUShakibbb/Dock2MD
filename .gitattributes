@@ -1,0 +1,31 @@
+# Keep LF line endings across Linux, macOS, and Windows checkouts so
+# SHA-256-verified validation inputs (PDB/SDF/YAML/JSON/CSV), shipped
+# templates, and Markdown ledgers stay byte-identical on every platform.
+# Use `text=auto eol=lf` (not bare `text eol=lf`) so pre-existing CRLF-stored
+# blobs are not flagged dirty on fresh clones while every LF-stored asset
+# checks out with LF bytes even under Git for Windows' default core.autocrlf=true.
+* text=auto eol=lf
+*.pdb text=auto eol=lf
+*.sdf text=auto eol=lf
+*.mol2 text=auto eol=lf
+*.pdbqt text=auto eol=lf
+*.gro text=auto eol=lf
+*.itp text=auto eol=lf
+*.top text=auto eol=lf
+*.mdp text=auto eol=lf
+*.mdp.j2 text=auto eol=lf
+*.str text=auto eol=lf
+*.rtf text=auto eol=lf
+*.prm text=auto eol=lf
+*.yaml text=auto eol=lf
+*.yml text=auto eol=lf
+*.json text=auto eol=lf
+*.csv text=auto eol=lf
+*.tsv text=auto eol=lf
+*.md text=auto eol=lf
+*.py text=auto eol=lf
+*.sh text=auto eol=lf
+*.txt text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

@@ -25,6 +25,8 @@ from dock2md.simulation_engine import SimulationEngine, SimulationRun
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="POSIX bash/SIGTERM signal forwarding")
+
 FAKE_MDRUN = textwrap.dedent("""\
     #!/usr/bin/env bash
     echo started > started.flag

@@ -1,0 +1,157 @@
+name: tests-windows
+
+# Native Windows (win-64, windows-latest) CLI and test-suite verification.
+# Builds environment-windows.yml (full native win-64 stack omitting only the
+# three upstream AmberTools-blocked packages: ambertools, acpype,
+# openmmforcefields), installs Smina in a separate conda-forge env and the
+# official CCSB AutoDock Vina 1.2.5 Windows binary, verifies `dock2md doctor
+# --profile docking` from both PowerShell and cmd.exe, runs the fast test suite,
+# and executes real Windows Vina/Smina/multi-worker-spawn docking integration
+# tests.
+"on":
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**.md'
+      - '!colab/**'
+      - 'docs/USAGE.md'
+      - 'docs/INSTALL.md'
+      - 'docs/QUICKSTART.md'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'THIRD_PARTY_LICENSES.md'
+      - 'docs/BENCHMARK_DESIGN.md'
+      - 'docs/DESIGN_DECISIONS.md'
+      - 'docs/decisions/**'
+      - 'docs/DESIGN_NOTES.md'
+      - 'docs/EVIDENCE_LEDGER.md'
+      - 'docs/evidence/**'
+      - 'docs/examples/**'
+      - 'Dock2MD Command Reference.md'
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "30 4 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: tests-windows-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    env:
+      PYTHONNOUSERSITE: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up conda environment (environment-windows.yml)
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          environment-file: environment-windows.yml
+          activate-environment: dock2md
+          miniforge-version: latest
+          auto-update-conda: false
+
+      - name: Install Dock2MD (editable, --no-deps)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          conda run --no-capture-output -n dock2md pip install -e . --no-deps
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          conda run --no-capture-output -n dock2md pip install pytest pytest-xdist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install Smina (separate win-64 conda-forge env) and official Vina 1.2.5 binary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          conda create -y -q -n ci-smina -c conda-forge --override-channels smina
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $toolsDir = "C:\dock2md-tools"
+          New-Item -ItemType Directory -Force -Path $toolsDir | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.5/vina_1.2.5_win.exe" -OutFile "$toolsDir\vina.exe"
+          $sminaRoot = Join-Path $env:CONDA "envs\ci-smina"
+          $extraPath = "$sminaRoot\Library\bin;$sminaRoot\Scripts;$sminaRoot;$toolsDir"
+          "DOCK2MD_EXTRA_PATH=$extraPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $env:PATH = "$env:PATH;$extraPath"
+          & "$toolsDir\vina.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          smina --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Environment diagnostics and native CLI check (PowerShell + cmd.exe, default console encoding)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PATH = "$env:PATH;$env:DOCK2MD_EXTRA_PATH"
+          conda run --no-capture-output -n dock2md python --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          conda run --no-capture-output -n dock2md python -c "import multiprocessing as mp, rdkit, plip, meeko, MDAnalysis, openmm, pymol2; print('spawn:', mp.get_start_method(), 'all core/optional imports OK')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          conda run --no-capture-output -n dock2md dock2md --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          conda run --no-capture-output -n dock2md dock2md doctor --profile docking
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Also verify invocation through Windows Command Prompt (cmd.exe) without trailing space on PATH
+          cmd /c 'set "PATH=%PATH%;%DOCK2MD_EXTRA_PATH%" && conda run --no-capture-output -n dock2md dock2md doctor --profile docking'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run the fast test suite (excludes "slow")
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PATH = "$env:PATH;$env:DOCK2MD_EXTRA_PATH"
+          conda run --no-capture-output -n dock2md python -m pytest tests/ -m "not slow" -n 4 --dist worksteal -q -rfE --no-header -p no:cacheprovider
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real native Windows docking, multi-worker spawn, and retention tests
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PATH = "$env:PATH;$env:DOCK2MD_EXTRA_PATH"
+          conda run --no-capture-output -n dock2md python -m pytest `
+            tests/integration/test_vina_runner.py `
+            tests/integration/test_smina_runner.py `
+            tests/integration/test_run_engine_parallel.py `
+            tests/integration/test_run_engine_retention_real.py `
+            tests/integration/test_dd126_chunk_equivalence.py `
+            -rs -rfE --no-header -p no:cacheprovider
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run real native Windows OpenMM apo simulation and resume tests
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          conda run --no-capture-output -n dock2md python -m pytest `
+            tests/integration/test_openmm_backend.py `
+            -k "apo or resume" -rs -rfE --no-header -p no:cacheprovider
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

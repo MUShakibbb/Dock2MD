@@ -34,10 +34,12 @@ a new dependency: `psutil` is not a declared dependency of Dock2MD.
 from __future__ import annotations
 
 import contextlib
+import ctypes
 import logging
 import os
 import signal
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -46,6 +48,87 @@ from typing import Iterator
 logger = logging.getLogger(__name__)
 
 _EXIT_CODE_SIGTERM = 128 + int(signal.SIGTERM)
+_FORCE_KILL_SIGNAL = getattr(signal, "SIGKILL", signal.SIGTERM)
+
+# Win32 constants for stdlib-only process-tree enumeration and liveness checks.
+_TH32CS_SNAPPROCESS = 0x00000002
+_INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
+_PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+_STILL_ACTIVE = 259
+_ERROR_ACCESS_DENIED = 5
+
+
+def _win32_process_table() -> dict[int, list[int]]:
+    """`{parent pid: [child pids]}` via Win32 Toolhelp snapshot (stdlib ctypes only)."""
+
+    windll = getattr(ctypes, "WinDLL", None)
+    if windll is None:
+        return {}
+    kernel32 = windll("kernel32", use_last_error=True)
+
+    class _ProcessEntry32W(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", ctypes.c_uint32),
+            ("cntUsage", ctypes.c_uint32),
+            ("th32ProcessID", ctypes.c_uint32),
+            ("th32DefaultHeapID", ctypes.c_size_t),
+            ("th32ModuleID", ctypes.c_uint32),
+            ("cntThreads", ctypes.c_uint32),
+            ("th32ParentProcessID", ctypes.c_uint32),
+            ("pcPriClassBase", ctypes.c_int32),
+            ("dwFlags", ctypes.c_uint32),
+            ("szExeFile", ctypes.c_wchar * 260),
+        ]
+
+    kernel32.CreateToolhelp32Snapshot.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+    kernel32.CreateToolhelp32Snapshot.restype = ctypes.c_void_p
+    kernel32.Process32FirstW.argtypes = [ctypes.c_void_p, ctypes.POINTER(_ProcessEntry32W)]
+    kernel32.Process32FirstW.restype = ctypes.c_int
+    kernel32.Process32NextW.argtypes = [ctypes.c_void_p, ctypes.POINTER(_ProcessEntry32W)]
+    kernel32.Process32NextW.restype = ctypes.c_int
+    kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+    kernel32.CloseHandle.restype = ctypes.c_int
+
+    snapshot = kernel32.CreateToolhelp32Snapshot(_TH32CS_SNAPPROCESS, 0)
+    if not snapshot or snapshot == _INVALID_HANDLE_VALUE:
+        return {}
+    table: dict[int, list[int]] = {}
+    try:
+        entry = _ProcessEntry32W()
+        entry.dwSize = ctypes.sizeof(_ProcessEntry32W)
+        ok = kernel32.Process32FirstW(snapshot, ctypes.byref(entry))
+        while ok:
+            table.setdefault(int(entry.th32ParentProcessID), []).append(int(entry.th32ProcessID))
+            ok = kernel32.Process32NextW(snapshot, ctypes.byref(entry))
+    finally:
+        kernel32.CloseHandle(snapshot)
+    return table
+
+
+def _win32_is_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    windll = getattr(ctypes, "WinDLL", None)
+    if windll is None:
+        return False
+    kernel32 = windll("kernel32", use_last_error=True)
+    kernel32.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    kernel32.OpenProcess.restype = ctypes.c_void_p
+    kernel32.GetExitCodeProcess.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+    kernel32.GetExitCodeProcess.restype = ctypes.c_int
+    kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+    kernel32.CloseHandle.restype = ctypes.c_int
+
+    handle = kernel32.OpenProcess(_PROCESS_QUERY_LIMITED_INFORMATION, 0, pid)
+    if not handle:
+        return ctypes.get_last_error() == _ERROR_ACCESS_DENIED
+    try:
+        exit_code = ctypes.c_uint32()
+        if not kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+            return False
+        return exit_code.value == _STILL_ACTIVE
+    finally:
+        kernel32.CloseHandle(handle)
 
 
 class RunTerminated(BaseException):
@@ -54,12 +137,15 @@ class RunTerminated(BaseException):
 
 
 def _process_table() -> dict[int, list[int]]:
-    """`{parent pid: [child pids]}` for every process: from `ps`, else from `/proc`, else empty."""
+    """`{parent pid: [child pids]}` for every process: Toolhelp on Windows, else `ps`, else `/proc`, else empty."""
 
+    if sys.platform == "win32":
+        return _win32_process_table()
     pairs: list[tuple[int, int]] = []
     try:
         listing = subprocess.run(
-            ["ps", "-A", "-o", "pid=,ppid="], capture_output=True, text=True, timeout=10, check=False,
+            ["ps", "-A", "-o", "pid=,ppid="], capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=10, check=False,
         ).stdout
         for line in listing.splitlines():
             parts = line.split()
@@ -89,15 +175,21 @@ def descendant_pids(root: int | None = None) -> list[int]:
     root = os.getpid() if root is None else root
     table = _process_table()
     found: list[int] = []
+    seen: set[int] = {root}
     stack = list(table.get(root, []))
     while stack:
         pid = stack.pop()
+        if pid in seen:
+            continue
+        seen.add(pid)
         found.append(pid)
         stack.extend(table.get(pid, []))
     return found
 
 
 def _alive(pid: int) -> bool:
+    if sys.platform == "win32":
+        return _win32_is_alive(pid)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -112,15 +204,15 @@ def terminate_descendants(grace_seconds: float = 5.0, *, keep: frozenset[int] = 
 
     pids = [pid for pid in descendant_pids() if pid not in keep]
     for pid in pids:
-        with contextlib.suppress(ProcessLookupError, PermissionError):
+        with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
             os.kill(pid, signal.SIGTERM)
     deadline = time.monotonic() + grace_seconds
     while time.monotonic() < deadline and any(_alive(pid) for pid in pids):
         time.sleep(0.1)
     for pid in pids:
         if _alive(pid):
-            with contextlib.suppress(ProcessLookupError, PermissionError):
-                os.kill(pid, signal.SIGKILL)
+            with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+                os.kill(pid, _FORCE_KILL_SIGNAL)
     return len(pids)
 
 

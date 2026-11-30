@@ -37,11 +37,15 @@ FIXTURE = _REPO_ROOT / "tests" / "fixtures" / "cid3152"
 
 
 def _env():
-    return {
+    env = {
         "PYTHONPATH": str(_REPO_ROOT / "src"),
         "PATH": os.environ["PATH"],
-        "HOME": os.environ.get("HOME", "/tmp"),
+        "HOME": os.environ.get("HOME", os.environ.get("USERPROFILE", "/tmp")),
     }
+    for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "USERPROFILE", "CONDA_PREFIX"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    return env
 
 
 def _screen(out_dir: Path, *extra: str) -> subprocess.CompletedProcess:

@@ -16,6 +16,7 @@ stand-ins that can be pickled).
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -117,18 +118,29 @@ def _used_plip_and_rdkit(candidate_index, candidate, *_args, **_kwargs) -> Compo
     )
 
 
+def _chunk_used_plip_and_rdkit(items) -> list[CompoundResult]:
+    from dock2md.run_engine.workers import _worker_execute_chunk
+
+    prev = run_engine_module._worker_execute_one
+    run_engine_module._worker_execute_one = _used_plip_and_rdkit
+    try:
+        return _worker_execute_chunk(items)
+    finally:
+        run_engine_module._worker_execute_one = prev
+
+
 def _config(tmp_path: Path, workers: int) -> RunConfig:
     return RunConfig(
         receptor=tmp_path / "receptor.pdb", ligands="unused.sdf",
         csv_output=tmp_path / "out.csv", score_threshold=-7.0,
         box_center=(0.0, 0.0, 0.0), engine="vina", overwrite=True,
-        runner_kwargs={"vina_bin": "/bin/true"}, workers=workers,
+        runner_kwargs={"vina_bin": sys.executable}, workers=workers,
     )
 
 
 def test_what_two_worker_processes_used_is_recorded_in_the_parent(monkeypatch, tmp_path):
     monkeypatch.setattr(run_engine_module, "discover_ligand_candidates", lambda *a, **k: _CANDIDATES)
-    monkeypatch.setattr(run_engine_module, "_worker_execute_one", _used_plip_and_rdkit)
+    monkeypatch.setattr(run_engine_module, "_worker_execute_chunk", _chunk_used_plip_and_rdkit)
     monkeypatch.setattr(
         VinaRunner, "prepare_receptor",
         lambda self, receptor_path, workspace, box, flexible_residues=(): PreparedReceptor(

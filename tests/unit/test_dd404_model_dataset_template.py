@@ -365,18 +365,20 @@ def test_top_compounds_follow_final_rank_and_skip_unranked_and_reference(tmp_pat
 
 def _docked_files(workflow, identifiers):
     from dock2md.interaction_dataset import InteractionDatasetWriter, ProcessingSummaryRecord
+    from dock2md.run_engine.file_stems import assign_file_stems
 
     out = workflow.run_config.csv_output.parent
     (out / "complexes").mkdir(parents=True, exist_ok=True)
     (out / "ligands").mkdir(exist_ok=True)
+    stems = assign_file_stems(identifiers)
     with InteractionDatasetWriter(workflow.run_config.csv_output) as writer:
-        for name in identifiers:
+        for index, (name, stem) in enumerate(zip(identifiers, stems)):
             writer.write_summary(ProcessingSummaryRecord(
                 identifier=name, pose=1, cid=None, ligand_source="test", status="ok",
-                interaction_count=1, chemistry_basis="test",
+                interaction_count=1, chemistry_basis="test", candidate_index=index,
             ))
-            (out / "complexes" / f"{name}_pose1_complex.pdb").write_text(f"REMARK {name}\n")
-            (out / "ligands" / f"{name}.sdf").write_text(f"{name}\n")
+            (out / "complexes" / f"{stem}_pose1_complex.pdb").write_text(f"REMARK {name}\n")
+            (out / "ligands" / f"{stem}.sdf").write_text(f"{name}\n")
     ranking = "final_rank,compound_id,representative_pose,is_reference_compound\n" + "".join(
         f"{i},{name},1,false\n" for i, name in enumerate(identifiers, 1))
     workflow.final_ranking_csv.write_text(ranking)
@@ -445,8 +447,8 @@ def test_md_batch_runs_one_md_run_per_replica_of_pose_1_of_the_top_compounds(tmp
     assert setup["protocol"]["seed"] == seeds["B"][1]
     # md batch checks each setup as a complete `md run` file: it names a real system.
     assert list(setup["input"]) == ["complex"]
-    assert setup["input"]["complex"]["file"].endswith("complexes/B_pose1_complex.pdb")
-    assert setup["input"]["complex"]["reference"].endswith("ligands/B.sdf")
+    assert Path(setup["input"]["complex"]["file"]).as_posix().endswith("complexes/B_pose1_complex.pdb")
+    assert Path(setup["input"]["complex"]["reference"]).as_posix().endswith("ligands/B.sdf")
     assert setup["input"]["complex"]["identifier"] == "B"
     shared = yaml.safe_load((md_dir / "md_setup.yaml").read_text())
     assert "input" not in shared and shared["execution"]["replicas"] == 1

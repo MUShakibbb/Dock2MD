@@ -50,7 +50,7 @@ conda activate dock2md
 pip install -e . --no-deps
 ```
 
-`--no-deps` is intentional: scientific dependencies come from conda, and PLIP and Open Babel (GPL-2.0-only) are installed by the conda environment (`environment.yml`) and deliberately left out of the pip metadata. Linux, Python 3.12 or newer; docking engines (`vina`, `smina`, `gnina`, `autodock4`, `rdock` — e.g., `conda install -c conda-forge vina` or system binaries) and GROMACS are installed separately. Check with `dock2md doctor`. Details: [docs/INSTALL.md](docs/INSTALL.md).
+`--no-deps` is intentional: scientific dependencies come from conda, and PLIP and Open Babel (GPL-2.0-only) are installed by the conda environment (`environment.yml`) and deliberately left out of the pip metadata. Verified on Linux (`Ubuntu 24.04`, native and WSL2; primary full-stack platform), macOS Apple Silicon (`macos-15`, experimental full-stack including CPU GROMACS/OpenMM MD), and native Windows CLI (`environment-windows.yml` in PowerShell/`cmd.exe`, experimental — docking, reconstruction, PLIP interaction analysis, ranking, dataset export, and OpenMM apo MD; use WSL2 on Windows for ACPYPE/GAFF2, GROMACS MD, and OpenMM complex MD). Python 3.12 or newer; docking engines (`vina`, `smina`, `gnina`, `autodock4`, `rdock`) and GROMACS are installed separately. Check with `dock2md doctor`. Details: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Quick start
 

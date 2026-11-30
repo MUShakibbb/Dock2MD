@@ -605,7 +605,7 @@ def _detect_git_commit() -> Optional[str]:
         package_dir = Path(__file__).resolve().parent
         result = subprocess.run(
             ["git", "-C", str(package_dir), "rev-parse", "--short", "HEAD"],
-            capture_output=True, text=True, timeout=3,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3,
         )
     except Exception:
         return None

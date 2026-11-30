@@ -11,6 +11,7 @@ real `gmx grompp`/`mdrun` execution is verified separately, in
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -155,6 +156,7 @@ def _write_fake_gmx_that_rejects_cpi(path: Path) -> None:
     path.chmod(0o755)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX fake gmx shell script")
 def test_continuation_failure_falls_back_to_restart_and_prints_clear_message(tmp_path, capsys):
     gmx_path = tmp_path / "gmx"
     _write_fake_gmx_that_rejects_cpi(gmx_path)

@@ -384,7 +384,10 @@ def test_stage4b_kernel_import_error_falls_back_to_conda_python(tmp_path: Path, 
 
     h.ns["sh_stream"] = _ok_sdf_stream
     # Ensure child subprocess resolves REPO_ROOT/src even under clean env
-    h.ns["_conda_env"] = lambda: dict(os.environ, PYTHONPATH=f"{REPO_ROOT / 'src'}:{os.environ.get('PYTHONPATH', '')}")
+    h.ns["_conda_env"] = lambda: dict(
+        os.environ,
+        PYTHONPATH=f"{REPO_ROOT / 'src'}{os.pathsep}{os.environ.get('PYTHONPATH', '')}",
+    )
     ui = h.open_form("▶ Stage 4b ·")
 
     # Simulate condacolab kernel lacking dock2md / rdkit in-process while conda_python() resolves

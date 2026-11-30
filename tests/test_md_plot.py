@@ -178,7 +178,7 @@ def test_parse_series_args_plain_files_get_parent_dir_labels():
 
 def test_parse_series_args_series_flag_uses_equals_separator():
     specs = parse_series_args([], ["A/rmsd.csv=JZ4", "B/rmsd.csv=LIG2"], None)
-    assert [(str(s.file), s.label) for s in specs] == [("A/rmsd.csv", "JZ4"), ("B/rmsd.csv", "LIG2")]
+    assert [(s.file.as_posix(), s.label) for s in specs] == [("A/rmsd.csv", "JZ4"), ("B/rmsd.csv", "LIG2")]
 
 
 def test_parse_series_args_series_flag_tolerates_windows_drive_path():
