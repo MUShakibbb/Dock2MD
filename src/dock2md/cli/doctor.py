@@ -128,6 +128,14 @@ _PLATFORM_HINT_OVERRIDES: dict[str, dict[str, str]] = {
             "Library\\bin to PATH (separate env required due to libboost version)"
         ),
         "gnina": "GNINA requires Linux + NVIDIA CUDA (not available natively on Windows; use WSL2)",
+        "autodock4": (
+            "bioconda has no win-64 autodock4 build; use vina or smina on Windows, "
+            "or run AutoDock4 inside WSL2 Ubuntu 24.04 (see docs/INSTALL.md)"
+        ),
+        "autogrid4": (
+            "bioconda has no win-64 autogrid4 build; use vina or smina on Windows, "
+            "or run AutoDock4 inside WSL2 Ubuntu 24.04 (see docs/INSTALL.md)"
+        ),
         "rbdock": "bioconda rdock is Linux-only (not available natively on Windows; use WSL2)",
         "rbcavity": "bioconda rdock is Linux-only (not available natively on Windows; use WSL2)",
         "gmx": (
@@ -146,24 +154,27 @@ _PLATFORM_HINT_OVERRIDES: dict[str, dict[str, str]] = {
     },
     "darwin": {
         "vina": (
-            "conda create -n dock2md-engines -c conda-forge vina smina, then append its "
-            "bin/ to PATH (see docs/INSTALL.md)"
+            "conda create -n dock2md-docking -c conda-forge vina=1.2.5 smina=2020.12.10, "
+            "then append its bin/ to PATH (see docs/INSTALL.md)"
         ),
         "smina": (
-            "conda create -n dock2md-engines -c conda-forge vina smina, then append its "
-            "bin/ to PATH (separate env required due to libboost version)"
+            "conda create -n dock2md-docking -c conda-forge vina=1.2.5 smina=2020.12.10, "
+            "then append its bin/ to PATH (separate env required due to libboost version)"
         ),
         "gmx": (
-            "conda create -n dock2md-gmx -c conda-forge gromacs=2026.3, then append its "
+            "conda create -n dock2md-gromacs -c conda-forge gromacs=2026.3, then append its "
             "bin/ to PATH (see docs/INSTALL.md)"
         ),
         "gnina": "GNINA requires Linux + NVIDIA CUDA (not available on macOS; use vina or smina)",
+        "autodock4": (
+            "bioconda has no osx-arm64 autodock4 build (unverified on macOS; use vina or smina)"
+        ),
+        "autogrid4": (
+            "bioconda has no osx-arm64 autogrid4 build (unverified on macOS; use vina or smina)"
+        ),
         "rbdock": "bioconda rdock is Linux-only (not available on macOS; use vina or smina)",
         "rbcavity": "bioconda rdock is Linux-only (not available on macOS; use vina or smina)",
-        "pymol2": (
-            "conda install -c conda-forge pymol-open-source (the conda-forge build bundles "
-            "libGLEW cleanly on macOS; PyPI wheels can fail with a missing libGLEW rpath)"
-        ),
+        "pymol2": "pip install pymol-open-source (included in environment.yml)",
     },
 }
 

@@ -41,7 +41,7 @@ dependencies:
   # DD-317: keep PyTorch from conda-forge so pip does not pull multi-GB
   # CUDA wheels when installing admet-ai.
   - pytorch>=2.8
-  # conda-forge build bundles matching glew/OpenGL libs on Windows & macOS.
+  # conda-forge build bundles matching glew/OpenGL libs on Windows.
   - pymol-open-source
   - pip
   - pip:

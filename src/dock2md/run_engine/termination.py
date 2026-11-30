@@ -75,7 +75,7 @@ def _win32_process_table() -> dict[int, list[int]]:
             ("th32ModuleID", ctypes.c_uint32),
             ("cntThreads", ctypes.c_uint32),
             ("th32ParentProcessID", ctypes.c_uint32),
-            ("pcPriClassBase", ctypes.c_long),
+            ("pcPriClassBase", ctypes.c_int32),
             ("dwFlags", ctypes.c_uint32),
             ("szExeFile", ctypes.c_wchar * 260),
         ]

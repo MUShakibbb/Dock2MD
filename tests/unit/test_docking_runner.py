@@ -266,7 +266,7 @@ def test_resolve_binary_override_relative_path(tmp_path, monkeypatch):
 
     real_bin = _make_executable_stub(tmp_path / "real_vina")
     monkeypatch.chdir(tmp_path)
-    rel_override = f".{os.sep}{real_bin.name}" if hasattr(__import__("os"), "sep") else f"./{real_bin.name}"
+    rel_override = f".{os.sep}{real_bin.name}"
 
     resolve_binary.cache_clear()
     try:

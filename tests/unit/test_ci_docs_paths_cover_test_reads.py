@@ -290,7 +290,7 @@ def test_push_run_has_no_path_filter():
 
 def test_pull_request_uses_reinclusion_not_blanket_ignore():
     """`pull_request` must not blanket-ignore docs: test-read files re-run CI."""
-    config = yaml.safe_load(WORKFLOW.read_text())
+    config = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     pr = config["on"]["pull_request"]
     assert "paths-ignore" not in pr, (
         "paths-ignore cannot re-include files; use `paths:` with `!` negations "

@@ -68,6 +68,29 @@ def test_is_process_alive_for_self_and_invalid_pid():
     assert is_process_alive(2**30) is False
 
 
+def test_descendant_pids_and_is_process_alive_observe_real_child_process():
+    """Live process-table verification across Linux (`ps`/`/proc`), macOS (`ps`),
+    and Windows (`kernel32` Toolhelp snapshot + `OpenProcess`)."""
+    import subprocess
+
+    proc = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        assert is_process_alive(proc.pid) is True
+        assert proc.pid in termination.descendant_pids()
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=10)
+    assert is_process_alive(proc.pid) is False
+
+
 def test_doctor_platform_hints_cover_windows_and_macos():
     win_vina = doctor._platform_hint("vina", "default", platform_key="win32")
     assert "vina_*_win.exe" in win_vina
@@ -75,13 +98,21 @@ def test_doctor_platform_hints_cover_windows_and_macos():
     assert "dock2md-smina" in win_smina
     win_acpype = doctor._platform_hint("acpype", "default", platform_key="win32")
     assert "WSL2" in win_acpype
+    win_ad4 = doctor._platform_hint("autodock4", "default", platform_key="win32")
+    assert "WSL2" in win_ad4
     win_pymol = doctor._platform_hint("pymol2", "default", platform_key="win32")
     assert "conda-forge pymol-open-source" in win_pymol
 
     mac_gnina = doctor._platform_hint("gnina", "default", platform_key="darwin")
     assert "not available on macOS" in mac_gnina
+    mac_ad4 = doctor._platform_hint("autodock4", "default", platform_key="darwin")
+    assert "osx-arm64" in mac_ad4
+    mac_vina = doctor._platform_hint("vina", "default", platform_key="darwin")
+    assert "dock2md-docking" in mac_vina
+    mac_gmx = doctor._platform_hint("gmx", "default", platform_key="darwin")
+    assert "dock2md-gromacs" in mac_gmx
     mac_pymol = doctor._platform_hint("pymol2", "default", platform_key="darwin")
-    assert "conda-forge pymol-open-source" in mac_pymol
+    assert "pip install pymol-open-source" in mac_pymol
 
     # Linux keeps the default hint untouched.
     assert doctor._platform_hint("vina", "default-linux", platform_key="linux") == "default-linux"
@@ -152,6 +183,9 @@ def test_openmm_backend_imports_cleanly_without_openmmforcefields():
 
 def test_gitattributes_enforces_lf_for_checksummed_assets():
     text = (REPO / ".gitattributes").read_text(encoding="utf-8")
-    for pattern in ("* text=auto eol=lf", "*.pdb text eol=lf", "*.sdf text eol=lf",
-                    "*.yaml text eol=lf", "*.json text eol=lf", "*.md text eol=lf"):
+    for pattern in ("* text=auto eol=lf", "*.pdb text=auto eol=lf", "*.sdf text=auto eol=lf",
+                    "*.yaml text=auto eol=lf", "*.json text=auto eol=lf", "*.md text=auto eol=lf"):
         assert pattern in text
+    # Bare `text eol=lf` dirties pre-existing CRLF-stored blobs on fresh clones.
+    non_comment = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert not any(" text eol=lf" in ln for ln in non_comment)

@@ -15,9 +15,11 @@ Dock2MD is verified in CI across three operating systems (`DD-509`,
   (`ARM_NEON_ASIMD`), covering the full fast test suite, multi-worker
   `spawn` docking, chemistry-preserving reconstruction, PLIP interaction
   analysis, ACPYPE/GAFF2 parameterization, and CPU MD with both GROMACS
-  and OpenMM (`8.5.2`). **Limits:** no NVIDIA/CUDA GPU (`--device auto`
-  runs on CPU), no `gnina` binary, and Intel Macs (`osx-64`), AutoDock4,
-  and rDock are unverified.
+  and OpenMM (`8.5.2`). **Limits:** no NVIDIA/CUDA GPU (GROMACS
+  conda-forge builds run on CPU; OpenMM `--device auto` probes `OpenCL`
+  before `CPU`, so pass `--device cpu` to force CPU explicitly), no
+  `gnina` binary, and Intel Macs (`osx-64`), AutoDock4, and rDock are
+  unverified.
 - **Native Windows (`win-64`, PowerShell and `cmd.exe`, verified on
   `windows-latest`) — experimental CLI support.** Verified with
   `environment-windows.yml`, separate conda-forge `smina=2020.12.10`, and
@@ -40,9 +42,8 @@ through conda-forge, but Ubuntu 24.04 is the verified baseline.
 
 - Git (only for the clone in section C; not needed if you start from the
   source package)
-- Conda or Miniconda. If you have neither, install Miniconda from the
-  official page, <https://docs.anaconda.com/miniconda/> (download the
-  Linux installer, run it with `bash`). Two things to expect: the
+- Conda or Miniconda. If you have neither, install Miniforge or Miniconda
+  (download the installer for your platform). Two things to expect: the
   installer asks you to accept Anaconda's licence terms, and recent
   conda versions may refuse `conda env create` until you accept the
   terms of service of Anaconda's own channels (`CondaToSNonInteractiveError`;
@@ -130,8 +131,9 @@ dock2md doctor --profile md-gromacs
 dock2md doctor --profile md-openmm
 ```
 
-Because macOS has no NVIDIA GPU, pass `--device cpu` (or leave `--device
-auto`) for GROMACS and OpenMM runs.
+Because macOS has no NVIDIA GPU, pass `--device cpu` to run GROMACS and
+OpenMM explicitly on CPU (OpenMM `--device auto` probes `OpenCL` before
+falling back to `CPU`; conda-forge GROMACS runs on CPU).
 
 ### D.3 Native Windows CLI (PowerShell / Command Prompt, experimental)
 
