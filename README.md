@@ -2,6 +2,8 @@
 
 **A modular, auditable workflow for structure-based computer-aided drug design: from compound acquisition and docking through interaction analysis and ranking to molecular dynamics, with the ligand's chemistry kept under explicit control.**
 
+**Documentation, tutorials & live 3D playgrounds:** [https://dock2md.pages.dev](https://dock2md.pages.dev) — try [`reconstruct-ligand`](https://dock2md.pages.dev/playground/reconstruct/), [`build`](https://dock2md.pages.dev/playground/complex/), and [`workflow_existing_docking.yaml` + live PLIP 3.0.0](https://dock2md.pages.dev/playground/existing-docking/) directly in a browser with 3Dmol.js (no installation required).
+
 ![Dock2MD workflow: acquire and prepare, dock, reconstruct, analyse and rank, simulate](docs/images/dock2md_workflow.png)
 
 ## Colab notebook
