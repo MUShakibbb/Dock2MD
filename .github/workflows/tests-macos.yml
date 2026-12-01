@@ -13,32 +13,24 @@ name: tests-macos
 #     protein-only-apo example with GROMACS 2026.3.
 #   - Job 4 (md-gromacs-complex): end-to-end `dock2md md run` on the shipped
 #     protein-ligand-basic (GAFF2/ACPYPE + GROMACS 2026.3 + PLIP) example.
+# Trigger policy:
+#   - pull_request (code/packaging paths only): runs ONLY `fast-and-docking`
+#     (1 macos-15 job) so PRs stay well under GitHub's 5-concurrent-macOS-job
+#     limit and docs/README/Colab PRs never queue macOS runners.
+#   - schedule (weekly) & workflow_dispatch: runs all 4 jobs including the 3
+#     slow end-to-end OpenMM/GROMACS MD suites.
+#   - No unfiltered `push: main` trigger (avoids duplicate PR+merge bursts).
 "on":
   pull_request:
     branches:
       - main
     paths:
-      - '**'
-      - '!docs/**'
-      - '!**.md'
-      - '!colab/**'
-      - 'docs/USAGE.md'
-      - 'docs/INSTALL.md'
-      - 'docs/QUICKSTART.md'
-      - 'README.md'
-      - 'CHANGELOG.md'
-      - 'THIRD_PARTY_LICENSES.md'
-      - 'docs/BENCHMARK_DESIGN.md'
-      - 'docs/DESIGN_DECISIONS.md'
-      - 'docs/decisions/**'
-      - 'docs/DESIGN_NOTES.md'
-      - 'docs/EVIDENCE_LEDGER.md'
-      - 'docs/evidence/**'
-      - 'docs/examples/**'
-      - 'Dock2MD Command Reference.md'
-  push:
-    branches:
-      - main
+      - 'src/**'
+      - 'tests/**'
+      - 'environment.yml'
+      - 'pyproject.toml'
+      - 'examples/**'
+      - '.github/workflows/tests-macos.yml'
   schedule:
     - cron: "0 4 * * 0"
   workflow_dispatch:
@@ -134,6 +126,7 @@ jobs:
             -rs -rfE --no-header -p no:cacheprovider
 
   md-openmm-and-prep:
+    if: github.event_name != 'pull_request'
     runs-on: macos-15
     permissions:
       contents: read
@@ -182,6 +175,7 @@ jobs:
             -k "not charmm" -rs -rfE --no-header -p no:cacheprovider --durations=15
 
   md-gromacs-apo:
+    if: github.event_name != 'pull_request'
     runs-on: macos-15
     permissions:
       contents: read
@@ -225,6 +219,7 @@ jobs:
           test -f /tmp/macos_apo_run/analysis/report.md
 
   md-gromacs-complex:
+    if: github.event_name != 'pull_request'
     runs-on: macos-15
     permissions:
       contents: read

@@ -2,9 +2,16 @@
 
 **A modular, auditable workflow for structure-based computer-aided drug design: from compound acquisition and docking through interaction analysis and ranking to molecular dynamics, with the ligand's chemistry kept under explicit control.**
 
-**Documentation, tutorials & live 3D playgrounds:** [https://dock2md.pages.dev](https://dock2md.pages.dev) — try [`reconstruct-ligand`](https://dock2md.pages.dev/playground/reconstruct/), [`build`](https://dock2md.pages.dev/playground/complex/), and [`workflow_existing_docking.yaml` + live PLIP 3.0.0](https://dock2md.pages.dev/playground/existing-docking/) directly in a browser with 3Dmol.js (no installation required).
-
 ![Dock2MD workflow: acquire and prepare, dock, reconstruct, analyse and rank, simulate](docs/images/dock2md_workflow.png)
+
+## Website & live workbench
+
+[https://dock2md.pages.dev](https://dock2md.pages.dev) hosts documentation, step-by-step tutorials, and three stateless browser workbenches running the real `dock2md` CLI with 3Dmol.js (no installation; uploads purged automatically).
+
+- **[Interactions & Ranking](https://dock2md.pages.dev/playground/existing-docking/).** Upload docked poses, pre-built complexes, or `interactions.csv` (up to 150 poses) for PLIP 3.0.0 profiling, active-site ranking, and 3D interaction PNG export.
+- **[Ligand Reconstruction](https://dock2md.pages.dev/playground/reconstruct/) & [Complex Generation](https://dock2md.pages.dev/playground/complex/).** Turn bond-lossy `.pdbqt`/`.pdb` poses into verified MD-ready `.sdf` ligands (ACPYPE/CGenFF/CHARMM-GUI/OpenFF) and `complex.pdb` files (GROMACS/OpenMM/PLIP), or trigger a live stereochemical refusal.
+- **AI coding agents.** [`/llms.txt`](https://dock2md.pages.dev/llms.txt) and [`/llms-full.txt`](https://dock2md.pages.dev/llms-full.txt) provide a single-file CLI, YAML, and exception reference.
+- **No hosted docking or MD execution.** Use Colab or the local CLI for full runs.
 
 ## Colab notebook
 
