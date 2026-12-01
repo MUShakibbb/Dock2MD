@@ -22,7 +22,7 @@ each stage stay local.
 import json, pathlib, re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-NOTEBOOK_VERSION = "3.12 (2026-11-21)"
+NOTEBOOK_VERSION = "3.13 (2026-12-01)"
 # The Dock2MD ref the notebook installs (§3 clones it). `main` until the first release tag exists
 # (no release has been tagged yet); then set this to that tag, so the notebook installs what it was tested with.
 # Do not leave a name here on `main` before that tag exists: a ref that does not exist makes every §3 run fail.
@@ -3099,13 +3099,13 @@ display(W.VBox([
 md(r"""
 ---
 # 🏆 Stage 5 · Interactions & ranking
-**Profile protein–ligand contacts with PLIP and rank screened compounds across one or more criteria.**
+**Profile protein–ligand contacts with PLIP, inspect 3D interactions, and rank screened compounds across one or more criteria.**
 
-- **Interaction profiling (PLIP):** detects hydrogen bonds, hydrophobic contacts, salt bridges, π-stacking, and water/metal contacts on **MD-ready** complexes (explicit hydrogens & bond orders required; heavy-atom viewing complexes are refused).
-- **Multi-criterion ranking:** writes one row per compound from its best pose with every component column preserved transparently:
-  - `single`: rank by **1** selected criterion (default: docking score — no combined scoring function is pre-weighted for enrichment).
-  - `lexicographic` / `rank_sum` / `weighted_rank_sum`: combine **2+** selected criteria (re-ranking reuses `interactions.csv` without repeating PLIP).
-- **Note:** complexes built in Stage 4 carry no docking score, so Stage 5 writes interactions only without ranking.""")
+- **Three starting points:**
+  - **Docking poses from Stage 3:** rebuilds MD-ready complexes, runs PLIP, and ranks compounds.
+  - **Complexes from Stage 4:** runs PLIP directly on pre-built complexes (no docking score, so interactions only without ranking).
+  - **Interactions CSV (re-rank):** skips reconstruction and PLIP to test ranking strategies, weights, curated profiles, and active-site rules directly on an existing `interactions.csv` + `interactions.summary.csv`.
+- **Multi-criterion ranking & active-site rules:** supports `single`, `lexicographic` (with custom priority order), `rank_sum`, and `weighted_rank_sum`; `important_residue_coverage`, `binding_site_coverage`, `interaction_similarity` (known-binder pose or curated `profile_csv`), `essential_residue_satisfaction`, simple `binding_requirements` (`filter` / `penalize`), nested AND/OR `complex_requirements`, `validate-config` preflight, and an interactive 3D PLIP contact viewer.""")
 
 codeui(r'''
 #@title ▶ Stage 5 · Open form { display-mode: "form" }
@@ -3113,24 +3113,30 @@ import os, glob
 import ipywidgets as W
 from IPython.display import display
 
-# Input source: Stage 4's complexes (PLIP only; a built complex carries no docking
-# score, so no ranking -- DD-183) or Stage 3's poses (rebuild + PLIP + ranking).
-_SRC_CX, _SRC_POSES = "Complexes from Stage 4", "Docking poses from Stage 3"
-w_src  = W.ToggleButtons(options=[_SRC_CX, _SRC_POSES],
-                         # Poses when Stage 3 published them: only that route ranks and carries the
-                         # top hit to MD. Complexes (PLIP only) when they are all there is.
+# Input source: Stage 4's complexes (PLIP only; no docking score so no ranking),
+# Stage 3's poses (rebuild + PLIP + ranking), or an existing interactions.csv (instant re-ranking).
+_SRC_CX, _SRC_POSES, _SRC_CSV = "Complexes from Stage 4", "Docking poses from Stage 3", "Interactions CSV (re-rank)"
+w_src  = W.ToggleButtons(options=[_SRC_CX, _SRC_POSES, _SRC_CSV],
                          value=_SRC_POSES if WORKFLOW_STATE.get("poses") or not WORKFLOW_STATE.get("complexes") else _SRC_CX,
-                         style={"button_width": "230px"})
+                         style={"button_width": "205px"})
 src_note = W.HTML()
 r_cx,   t_cx   = file_row("Complexes folder", OUT_DIR + "/complexes", "complexes", dest_dir=OUT_DIR + "/complexes")
+t_cx_resname   = W.Text(value="", description="Ligand resname", placeholder="Auto-detect (leave blank unless cofactors/ions are ambiguous)",
+                        style=STY, layout=TW())
+cx_box = W.VBox([r_cx, t_cx_resname])
+
+r_in_icsv, t_in_icsv = file_row("Interactions CSV", OUT_DIR + "/interactions.csv", "interactions", dest_dir=OUT_DIR)
+csv_rec_note = W.HTML("<span style='color:#888'>Needs companion <code>interactions.summary.csv</code> in the same folder. "
+                      "Supply a receptor PDB below if you use residue rules/metrics or a known-binder reference pose.</span>")
+csv_in_box = W.VBox([r_in_icsv, csv_rec_note])
+
 r_rec,  t_rec  = file_row("Receptor (.pdb/.pdbqt)", RECEPTOR_DIR + "/receptor.pdb", "receptor", dest_dir=RECEPTOR_DIR)
 r_dock, t_dock = file_row("Docking poses", POSES_DIR, "poses", dest_dir=DOCKING_DIR)
 w_eng  = W.Dropdown(options=__ENGINES_READ__, value="vina", description="Docked with", style=STY)
 gsc_w, gsc_val = gnina_score_selector(w_eng)
 pose_w, pose_val = pose_selector()
 # Score pre-selection BEFORE PLIP (--top-n / --top-percent / --score-cutoff are mutually
-# exclusive): analyse only the best candidates of a large library. Unit = whole compounds
-# (each by its best pose) or every pose independently.
+# exclusive): analyze only the best candidates of a large library.
 _SEL = {"none — analyze everything": None, "top N": "--top-n",
         "top %": "--top-percent", "score cutoff": "--score-cutoff"}
 w_sel  = W.Dropdown(options=list(_SEL), value="none — analyze everything", description="Pre-select", style=STY, layout=W.Layout(width="370px", max_width="100%"))
@@ -3146,6 +3152,15 @@ w_het = W.Checkbox(value=False, indent=False, layout=W.Layout(width="560px", max
                    description="Keep waters / metal ions / cofactors (HETATM) in the receptor")
 het_note = W.HTML("<span style='color:#888'>Needed for PLIP to report <b>water bridges</b> and <b>metal "
                   "complexes</b>: without it those atoms are discarded, so such contacts cannot appear.</span>")
+w_val_cx = W.Checkbox(value=True, indent=False, layout=W.Layout(width="560px", max_width="100%"),
+                      description="Validate reconstructed complex geometry (recommended)")
+r_scores, t_scores = file_row("Score manifest CSV (optional)", "", None, dest_dir=DOCKING_DIR)
+scores_note = W.HTML("<span style='color:#888'>Optional precomputed <code>scores_input</code> CSV "
+                     "(<code>identifier,docking_file,pose,score_value</code>) to override on-disk score parsing.</span>")
+_build_acc = W.Accordion(children=[W.VBox([w_val_cx, r_scores, scores_note])])
+_build_acc.set_title(0, "Complex build & score manifest options (optional)")
+_build_acc.selected_index = None
+
 r_ref, t_ref = file_row("Reference ligand(s) (optional)", "", "reference_ligand", dest_dir=LIGAND_DIR)
 ccd_ref = ccd_row(t_ref, "Or RCSB code (1 ligand)")
 ref_note = W.HTML()
@@ -3170,20 +3185,22 @@ for _w in (t_ref, t_dock, w_eng): _w.observe(_ref_sync, names="value")
 _ref_sync()
 # Retention: interaction analysis is TRANSIENT by default -- reconstructed complexes and
 # raw PLIP output are made in scratch space and discarded once interactions.csv is written.
-# Tick these to also keep them on disk (independent opt-ins).
 keepc_w, keepc_dir = keep_toggle("Keep reconstructed complexes (PDB)", OUT_DIR + "/complexes")
 keepp_w, keepp_dir = keep_toggle("Keep raw PLIP output (per-pose reports)", OUT_DIR + "/plip_output")
 retain_note = W.HTML("<span style='color:#888'>By default only "
-                     "<code>interactions.csv</code> is kept. Tick below to also keep the "
-                     "rebuilt complexes, the raw PLIP reports, or both.</span>")
-# DD-241: rank by docking score alone unless the user opts into more -- no shipped
-# combination has an enrichment result behind it (issue #170). The widgets below build
-# the package's own `ranking:` block (the grammar of the workflow templates) and write it
-# to a YAML for `rank --config`; nothing is edited or uploaded by hand.
+                     "<code>interactions.csv</code> is kept. Tick <b>Keep reconstructed complexes</b> to enable the interactive 3D PLIP viewer and carry hits into Stage 6 MD.</span>")
+
+# Ranking criteria & strategies (builds canonical `ranking:` + optional requirements YAML)
 _STRATS = ["single", "lexicographic", "rank_sum", "weighted_rank_sum"]
 _ITYPES = ["hydrogen_bond", "hydrophobic", "salt_bridge", "pi_stacking", "pi_cation", "halogen_bond", "water_bridge", "metal_complex"]
 _GREY = "<span style='color:#888'>%s</span>"
-w_rank = W.Dropdown(options=_STRATS, value="single", description="Ranking", style=STY)
+w_rank = W.Dropdown(options=_STRATS, value="single", description="Ranking", style=STY, layout=MW())
+w_prim = W.Dropdown(options=["docking_score", "docking_score_per_heavy_atom"], value="docking_score",
+                    description="Primary metric", style=STY, layout=MW())
+t_lex  = W.Text(value="", description="Priority order", placeholder="Optional: comma-separated metric names (blank = form order)",
+                style=STY, layout=TW())
+lex_note = W.HTML(_GREY % "For <code>lexicographic</code>, list ticked metric names in priority order (e.g. <code>important_residue_coverage, docking_score</code>), or leave blank to use the order shown below.")
+lex_box = W.VBox([t_lex, lex_note])
 rank_note = W.HTML()
 _WTS = []            # every weight box: shown only for weighted_rank_sum
 def _weight(v=1.0, desc="weight", width="150px"):
@@ -3197,13 +3214,20 @@ row_eff   = _mrow("docking_score_per_heavy_atom", "by size-normalized score (sco
 row_hb    = _mrow("hydrogen_bonds", "by hydrogen-bond count (from PLIP)")
 # GNINA-only metrics (the package refuses them for any other engine) -- shown for gnina.
 gnina_box = W.VBox([_mrow("cnn_score", "by CNN score"), _mrow("cnn_affinity", "by CNN affinity"), _mrow("minimized_affinity", "by minimized affinity")])
-w_eng.observe(lambda *_: wshow(gnina_box, w_eng.value == "gnina"), names="value")
-wshow(gnina_box, w_eng.value == "gnina")
+def _eng_rank_sync(*_):
+    is_g = w_eng.value == "gnina"
+    wshow(gnina_box, is_g)
+    opts = ["docking_score", "docking_score_per_heavy_atom"] + (["cnn_score", "cnn_affinity", "minimized_affinity"] if is_g else [])
+    cur = w_prim.value if w_prim.value in opts else "docking_score"
+    w_prim.options = opts
+    w_prim.value = cur
+w_eng.observe(_eng_rank_sync, names="value")
+_eng_rank_sync()
 
-# --- what you know about the target: residues, pocket, a known binder -----------------
+# --- what you know about the target: residues, pocket, known binder / curated profile ---
 cb_imp = W.Checkbox(value=False, indent=False, layout=W.Layout(width="430px"), description="by important residues I expect contacts with")
 wt_imp = _weight()
-imp_rows = []        # (residue text, interaction, weight, row, remove button)
+imp_rows = []        # (residue text, interaction, weight, row)
 imp_box = W.VBox([])
 def _imp_refresh(): imp_box.children = [e[3] for e in imp_rows]
 def _imp_add(*_):
@@ -3221,37 +3245,115 @@ cb_geo_imp = W.Checkbox(value=False, indent=False, layout=W.Layout(width="560px"
 imp_note = W.HTML(_GREY % "Residue as <code>A:GLU166</code> (chain:name+number) or <code>A:166</code>. The interaction narrows a residue to one kind of contact. "
                   "The per-residue weight is its importance inside this criterion (2 counts a residue double). The score is the weighted fraction of your residues that the pose contacts.")
 imp_body = W.VBox([imp_box, b_imp_add, cb_geo_imp, imp_note])
+
 cb_pocket = W.Checkbox(value=False, indent=False, layout=W.Layout(width="430px"), description="by pocket coverage (residues lining the pocket)")
 wt_pocket = _weight()
 t_pocket = W.Text(value="", description="Pocket residues", placeholder="A:HIS41 A:CYS145 A:GLU166", style=STY, layout=TW())
 pocket_body = W.VBox([t_pocket, W.HTML(_GREY % "Space or comma separated. The score is the fraction of these residues the pose engages; every residue counts the same.")])
-cb_sim = W.Checkbox(value=False, indent=False, layout=W.Layout(width="430px"), description="by similarity of contacts to a known binder")
+
+cb_sim = W.Checkbox(value=False, indent=False, layout=W.Layout(width="430px"), description="by interaction similarity (known binder or curated profile)")
 wt_sim = _weight()
+w_sim_src = W.ToggleButtons(options=[("Known binder pose", "pose"), ("Curated profile CSV", "profile_csv")],
+                            value="pose", style={"button_width": "190px"})
 r_bind, t_bind = file_row("Known binder pose", "", None, dest_dir=LIGAND_DIR)
 r_bchem, t_bchem = file_row("Binder chemistry (optional)", "", None, dest_dir=LIGAND_DIR)
 cb_geo_sim = W.Checkbox(value=False, indent=False, layout=W.Layout(width="560px", max_width="100%"),
                         description="Also grade shared contacts by how close their distances are to the binder's")
-sim_body = W.VBox([r_bind, r_bchem, cb_geo_sim, W.HTML(_GREY % "The binder's pose (a co-crystal complex PDB is fine) is analyzed against the receptor like every candidate and used as supplied: "
-                  "align it to your receptor first. Binder chemistry is only needed when the pose is .pdb/.pdbqt and its bond orders matter.")])
+sim_pose_box = W.VBox([r_bind, r_bchem, cb_geo_sim, W.HTML(_GREY % "The binder's pose (a co-crystal complex PDB is fine) is analyzed against the receptor like every candidate and used as supplied: "
+                      "align it to your receptor first. Binder chemistry is only needed when the pose is .pdb/.pdbqt and its bond orders matter.")])
+r_prof, t_prof = file_row("Profile CSV file (optional)", "", None, dest_dir=CONFIG_DIR)
+t_prof_txt = W.Textarea(
+    value="chain,residue,interaction_type,distance,angle,comment\nA,PHE295,hydrogen_bond,<=3.8,,Backbone NH anchor\nA,TRP86,pi_stacking,<=5.5,,Aromatic stacking\n",
+    description="Inline CSV", style=STY, layout=W.Layout(width="540px", max_width="100%", height="95px"))
+sim_prof_box = W.VBox([r_prof, t_prof_txt, W.HTML(_GREY % "Curated <code>profile_csv</code> declares required contacts and optional distance/angle acceptance bands. "
+                      "Geometry grading stays off (refused for curated profiles). Leave file path blank to use the inline CSV above.")])
+def _sim_src_sync(*_):
+    is_pose = w_sim_src.value == "pose"
+    wshow(sim_pose_box, is_pose); wshow(sim_prof_box, not is_pose)
+    if not is_pose: cb_geo_sim.value = False
+w_sim_src.observe(_sim_src_sync, names="value"); _sim_src_sync()
+sim_body = W.VBox([w_sim_src, sim_pose_box, sim_prof_box])
+
 for _cb, _body in ((cb_imp, imp_body), (cb_pocket, pocket_body), (cb_sim, sim_body)):
     _cb.observe(lambda *_, _c=_cb, _b=_body: wshow(_b, _c.value), names="value"); wshow(_body, False)
 
+# --- Active-site requirements (mutually exclusive: binding_requirements vs complex_requirements) ---
 cb_breq = W.Checkbox(value=False, indent=False, layout=W.Layout(width="460px"),
                      description="Require essential contacts (binding_requirements)")
 w_bmode = W.Dropdown(options=[("filter — exclude poses missing required contacts", "filter"),
-                              ("penalize — keep all compounds but score failing poses last", "penalize")],
+                              ("penalize — keep all compounds and unlock essential_residue_satisfaction", "penalize")],
                      value="filter", description="Requirement mode", style=STY, layout=TW())
 t_bres  = W.Textarea(value="", placeholder="One per line, e.g.:\nA:GLU166 hydrogen_bond\nA:HIS41",
                      description="Essential contacts", style=STY, layout=W.Layout(width="470px", height="72px"))
-breq_body = W.VBox([w_bmode, t_bres, W.HTML(_GREY % "One residue per line: <code>CHAIN:RES [interaction_type]</code> (omit interaction type to allow any PLIP contact). Requires a receptor PDB in Stage 5.")])
-cb_breq.observe(lambda *_: wshow(breq_body, cb_breq.value), names="value"); wshow(breq_body, False)
+row_ess = _mrow("essential_residue_satisfaction", "rank by essential_residue_satisfaction (penalize mode)")
+breq_body = W.VBox([w_bmode, t_bres, row_ess,
+                    W.HTML(_GREY % "One residue per line: <code>CHAIN:RES [interaction_type]</code> (omit interaction type to allow any PLIP contact). Requires a receptor PDB.")])
+def _bmode_sync(*_):
+    wshow(row_ess, cb_breq.value and w_bmode.value == "penalize")
+    if not (cb_breq.value and w_bmode.value == "penalize"):
+        _MROWS["essential_residue_satisfaction"][0].value = False
+w_bmode.observe(_bmode_sync, names="value")
+
+cb_creq = W.Checkbox(value=False, indent=False, layout=W.Layout(width="490px"),
+                     description="Require AND/OR active-site rules (complex_requirements)")
+creq_clauses = []    # ("single", t, d, row) or ("any_of", [(t, d, opt_row), ...], opts_box, group_box)
+creq_box = W.VBox([])
+def _creq_refresh(): creq_box.children = [c[-1] for c in creq_clauses]
+def _creq_add_single(*_):
+    t = W.Text(placeholder="A:TYR341", description="Must contact", style={"description_width": "90px"}, layout=W.Layout(width="250px"))
+    d = W.Dropdown(options=["any contact"] + _ITYPES, value="any contact", layout=W.Layout(width="170px"))
+    rm = W.Button(icon="trash", tooltip="Remove clause", layout=W.Layout(width="40px"))
+    row = W.HBox([t, d, rm])
+    entry = ("single", t, d, row)
+    def _rm(_): creq_clauses.remove(entry); _creq_refresh()
+    rm.on_click(_rm); creq_clauses.append(entry); _creq_refresh()
+def _creq_add_anyof(*_):
+    opts = []
+    opts_box = W.VBox([])
+    def _refresh_opts(): opts_box.children = [o[2] for o in opts]
+    def _add_opt(*_):
+        t = W.Text(placeholder="A:PHE295", description="OR", style={"description_width": "35px"}, layout=W.Layout(width="205px"))
+        d = W.Dropdown(options=["any contact"] + _ITYPES, value="hydrogen_bond", layout=W.Layout(width="170px"))
+        rm = W.Button(icon="trash", tooltip="Remove OR option", layout=W.Layout(width="40px"))
+        orow = W.HBox([t, d, rm])
+        oent = (t, d, orow)
+        def _rmo(_):
+            if len(opts) > 1: opts.remove(oent); _refresh_opts()
+        rm.on_click(_rmo); opts.append(oent); _refresh_opts()
+    b_o = W.Button(description="Add OR option", icon="plus", layout=W.Layout(width="140px"))
+    b_o.on_click(_add_opt)
+    rm_g = W.Button(description="Remove OR group", icon="trash", layout=W.Layout(width="155px"))
+    hdr = W.HBox([W.HTML("<b>any_of</b> <span style='color:#888'>(match at least one)</span>"), rm_g])
+    gbox = W.VBox([hdr, opts_box, b_o], layout=W.Layout(border="1px solid rgba(125,133,145,.35)", padding="6px", margin="4px 0"))
+    entry = ("any_of", opts, opts_box, gbox)
+    def _rmg(_): creq_clauses.remove(entry); _creq_refresh()
+    rm_g.on_click(_rmg); _add_opt(); _add_opt(); creq_clauses.append(entry); _creq_refresh()
+b_creq_single = W.Button(description="Add required contact", icon="plus", layout=W.Layout(width="180px"))
+b_creq_anyof  = W.Button(description="Add any_of (OR) group", icon="plus", layout=W.Layout(width="190px"))
+b_creq_single.on_click(_creq_add_single); b_creq_anyof.on_click(_creq_add_anyof)
+_creq_add_single(); _creq_add_anyof()
+creq_body = W.VBox([
+    W.HTML(_GREY % "Every clause below must hold (<code>mandatory.all_of</code>). Use <code>any_of</code> groups for alternative pocket contacts. Mutually exclusive with simple <code>binding_requirements</code>."),
+    creq_box, W.HBox([b_creq_single, b_creq_anyof]),
+])
+
+def _req_mutex_b(*_):
+    if cb_breq.value and cb_creq.value: cb_creq.value = False
+    wshow(breq_body, cb_breq.value); _bmode_sync()
+def _req_mutex_c(*_):
+    if cb_creq.value and cb_breq.value: cb_breq.value = False
+    wshow(creq_body, cb_creq.value); _bmode_sync()
+cb_breq.observe(_req_mutex_b, names="value"); wshow(breq_body, False)
+cb_creq.observe(_req_mutex_c, names="value"); wshow(creq_body, False)
+_bmode_sync()
 
 def _rank_sync(*_):
     weighted = w_rank.value == "weighted_rank_sum"
     for _w in _WTS: wshow(_w, weighted)
+    wshow(lex_box, w_rank.value == "lexicographic")
     rank_note.value = _GREY % {
         "single": "Ranks by exactly 1 ticked criterion.",
-        "lexicographic": "Sorts by the first ticked criterion and breaks exact ties with the next (needs ≥ 2 criteria).",
+        "lexicographic": "Sorts by the first criterion and breaks exact ties with the next (needs ≥ 2 criteria).",
         "rank_sum": "Averages each compound's rank equally across ≥ 2 ticked criteria.",
         "weighted_rank_sum": "Averages ranks across ≥ 2 ticked criteria weighted by the numbers beside them (ratios only matter)."}[w_rank.value]
 w_rank.observe(_rank_sync, names="value"); _rank_sync()
@@ -3261,7 +3363,7 @@ t_icsv = W.Text(value=OUT_DIR + "/interactions.csv", description="Interactions C
 t_rcsv = W.Text(value=OUT_DIR + "/final_ranking.csv", description="Ranking CSV", style=STY, layout=TW())
 
 def _build_ranking():
-    """Build `ranking:` (+ optional `binding_requirements:`) -> ((ranking, breq), None), or (None, why)."""
+    """Build `ranking:` (+ optional `binding_requirements:` or `complex_requirements:`) -> ((ranking, req_key, req_val), None) or (None, why)."""
     import re as _re
     weighted = w_rank.value == "weighted_rank_sum"
     metrics = {}
@@ -3292,12 +3394,31 @@ def _build_ranking():
             if not pocket: return None, "'By pocket coverage' is ticked but no pocket residue is given. Type them (e.g. A:HIS41 A:CYS145), or untick it."
             add("binding_site_coverage", wt_pocket, residues=pocket)
         if cb_sim.value:
-            if not os.path.isfile(t_bind.value.strip()): return None, "'By similarity to a known binder' needs the binder's pose file: upload it on the 'Known binder pose' row, or untick it."
-            ref = {"pose": t_bind.value.strip()}
-            if t_bchem.value.strip():
-                if not os.path.isfile(t_bchem.value.strip()): return None, "Binder chemistry file not found: " + t_bchem.value
-                ref["ligand_reference"] = t_bchem.value.strip()
-            add("interaction_similarity", wt_sim, reference_compound=ref, **({"geometry": {"enabled": True}} if cb_geo_sim.value else {}))
+            if w_sim_src.value == "profile_csv":
+                pf = t_prof.value.strip()
+                if pf:
+                    if not os.path.isfile(pf):
+                        return None, "Curated profile CSV file not found: " + pf
+                    prof_path = pf
+                else:
+                    if not t_prof_txt.value.strip():
+                        return None, "'Curated profile CSV' is selected, but no CSV file or inline rows were provided."
+                    os.makedirs(CONFIG_DIR, exist_ok=True)
+                    prof_path = CONFIG_DIR + "/interaction_profile.csv"
+                    with open(prof_path, "w", encoding="utf-8") as _pf:
+                        _pf.write(t_prof_txt.value.strip() + "\n")
+                add("interaction_similarity", wt_sim, reference_compound={"profile_csv": prof_path}, geometry={"enabled": False})
+            else:
+                if not os.path.isfile(t_bind.value.strip()): return None, "'By similarity to a known binder' needs the binder's pose file: upload it on the 'Known binder pose' row, or switch to Curated profile CSV."
+                ref = {"pose": t_bind.value.strip()}
+                if t_bchem.value.strip():
+                    if not os.path.isfile(t_bchem.value.strip()): return None, "Binder chemistry file not found: " + t_bchem.value
+                    ref["ligand_reference"] = t_bchem.value.strip()
+                add("interaction_similarity", wt_sim, reference_compound=ref, **({"geometry": {"enabled": True}} if cb_geo_sim.value else {}))
+        if _MROWS["essential_residue_satisfaction"][0].value:
+            if not (cb_breq.value and w_bmode.value == "penalize"):
+                return None, "'essential_residue_satisfaction' requires binding_requirements in 'penalize' mode."
+            add("essential_residue_satisfaction", _MROWS["essential_residue_satisfaction"][1])
     except ValueError as exc:
         return None, str(exc)
 
@@ -3310,7 +3431,20 @@ def _build_ranking():
         return None, (f"Ranking strategy '{w_rank.value}' requires at least 2 metrics (you ticked {len(metrics)}). "
                       "Tick another criterion or switch Ranking to 'single'.")
 
-    breq = None
+    if w_rank.value == "lexicographic" and t_lex.value.strip():
+        order = [tok.strip() for tok in _re.split(r"[,\s]+", t_lex.value.strip()) if tok.strip()]
+        unknown = [tok for tok in order if tok not in metrics]
+        if unknown:
+            return None, f"Priority order names unticked/unknown metric(s): {', '.join(unknown)}. Ticked: {', '.join(metrics)}."
+        ordered = {k: metrics[k] for k in order}
+        for k, v in metrics.items():
+            if k not in ordered: ordered[k] = v
+        metrics = ordered
+
+    if cb_breq.value and cb_creq.value:
+        return None, "'binding_requirements' and 'complex_requirements' are mutually exclusive — enable at most one."
+
+    req_key, req_val = None, None
     if cb_breq.value:
         erows = []
         for raw in t_bres.value.splitlines():
@@ -3326,21 +3460,94 @@ def _build_ranking():
             erows.append(item)
         if not erows:
             return None, "'Require essential contacts' is ticked, but no residues were entered."
-        breq = {"enabled": True, "mode": w_bmode.value, "essential_residues": erows}
+        req_key, req_val = "binding_requirements", {"enabled": True, "mode": w_bmode.value, "essential_residues": erows}
+    elif cb_creq.value:
+        all_of = []
+        for c in creq_clauses:
+            if c[0] == "single":
+                rv = c[1].value.strip()
+                if not rv: continue
+                item = {"residue": rv}
+                if c[2].value != "any contact": item["interaction"] = c[2].value
+                all_of.append(item)
+            else:
+                any_opts = []
+                for ot, od, _orow in c[1]:
+                    rv = ot.value.strip()
+                    if not rv: continue
+                    oitem = {"residue": rv}
+                    if od.value != "any contact": oitem["interaction"] = od.value
+                    any_opts.append(oitem)
+                if any_opts:
+                    all_of.append({"any_of": any_opts})
+        if not all_of:
+            return None, "'Require AND/OR active-site rules' is ticked, but no residues were entered."
+        req_key, req_val = "complex_requirements", {"enabled": True, "mandatory": {"all_of": all_of}}
 
-    _scored = [k for k in picked if k != "hydrogen_bonds"]
-    prim = "docking_score" if "docking_score" in picked or not _scored else _scored[0]
-    return ({"strategy": w_rank.value, "primary_metric": prim, "metrics": metrics}, breq), None
+    prim = w_prim.value or "docking_score"
+    return ({"strategy": w_rank.value, "primary_metric": prim, "metrics": metrics}, req_key, req_val), None
 
 def _write_ranking():
     import yaml
     built, why = _build_ranking()
     if why: return None, None, why
-    cfg, breq = built
+    cfg, req_key, req_val = built
     os.makedirs(CONFIG_DIR, exist_ok=True)
     p = CONFIG_DIR + "/ranking.yaml"
     doc = {"ranking": cfg}
-    if breq: doc["binding_requirements"] = breq
+    if req_key and req_val: doc[req_key] = req_val
+    with open(p, "w") as f: yaml.safe_dump(doc, f, sort_keys=False)
+    return doc, p, None
+
+def _write_workflow_yaml():
+    """Write a complete workflow_existing_docking.yaml for `dock2md validate-config --kind interactions`."""
+    import yaml
+    os.makedirs(CONFIG_DIR, exist_ok=True)
+    p = CONFIG_DIR + "/workflow_existing_docking.yaml"
+    doc = {}
+    if w_src.value == _SRC_CX:
+        cblk = {"enabled": True, "path": t_cx.value}
+        if t_cx_resname.value.strip():
+            cblk["ligand_resname"] = t_cx_resname.value.strip()
+        doc["complexes"] = cblk
+        doc["output"] = {"interactions_csv": t_icsv.value}
+        with open(p, "w") as f: yaml.safe_dump(doc, f, sort_keys=False)
+        return doc, p, None
+
+    built, why = _build_ranking()
+    if why: return None, None, why
+    cfg, req_key, req_val = built
+    if w_src.value == _SRC_CSV:
+        if t_rec.value.strip() and os.path.exists(t_rec.value.strip()):
+            doc["receptor"] = t_rec.value.strip()
+        doc["interactions_csv"] = {"enabled": True, "path": t_in_icsv.value}
+    else:
+        dblk = {"enabled": True, "receptor": t_rec.value, "path": t_dock.value}
+        _rf = t_ref.value.strip()
+        if _rf:
+            dblk["ligand_dir" if os.path.isdir(_rf) else "ligand"] = _rf
+        doc["docking"] = dblk
+        doc["engine"] = w_eng.value
+        if w_eng.value == "gnina" and gsc_val():
+            doc["gnina_score"] = gsc_val()
+        doc["pose"] = pose_val()
+        if t_scores.value.strip():
+            doc["scores_input"] = t_scores.value.strip()
+        doc["complex_generation"] = {"include_hetatm": bool(w_het.value), "validate": bool(w_val_cx.value)}
+        if _SEL[w_sel.value]:
+            skey = {"top N": "top_n", "top %": "top_percent", "score cutoff": "score_threshold"}[w_sel.value]
+            val = int(t_selv.value) if skey == "top_n" else float(t_selv.value)
+            inner = {"enabled": True, ("threshold" if skey == "score_threshold" else "value"): val}
+            doc["selection"] = {"enabled": True, skey: inner, "unit": w_unit.value}
+    if req_key and req_val:
+        doc[req_key] = req_val
+    doc["ranking"] = {"enabled": True, **cfg}
+    out_blk = {"interactions_csv": t_icsv.value, "final_ranking_csv": t_rcsv.value}
+    if w_src.value == _SRC_POSES and keepc_dir():
+        out_blk["keep_complexes"] = keepc_dir()
+    if keepp_dir():
+        out_blk["keep_plip_output"] = keepp_dir()
+    doc["output"] = out_blk
     with open(p, "w") as f: yaml.safe_dump(doc, f, sort_keys=False)
     return doc, p, None
 
@@ -3351,14 +3558,12 @@ def _n_compounds(summary_csv):
         return sum(1 for r in _csv.DictReader(fh) if r.get("status") in ("ok", "zero_interactions"))
 
 def _show_table(path, title, n=15, cols=None):
-    # A real (scrollable) table rather than a wrapped wall of text; `cols` picks the
-    # columns worth reading here (the CSV keeps everything).
     try:
         import pandas as pd
         df = pd.read_csv(path)
         print("%s: %s  (%d rows; first %d shown)" % (title, path, len(df), min(n, len(df))))
         view = df[[c for c in cols if c in df.columns]] if cols else df
-        view = view.dropna(axis=1, how="all")            # hide columns empty for this run
+        view = view.dropna(axis=1, how="all")
         display(view.head(n).style.hide(axis="index").format(precision=3))
         return df
     except Exception:
@@ -3380,11 +3585,133 @@ def _show_interactions(path, n=20):
         counts = g["interaction_type"].value_counts()
         res = g.groupby(["protein_chain", "protein_resname", "protein_resnum"], sort=False)["interaction_type"] \
                .apply(lambda t: "/".join(sorted(set(t))))
-        sn, sv = g["score_name"].iloc[0], g["score_value"].iloc[0]   # empty for a built complex (no docking score)
+        sn, sv = g["score_name"].iloc[0], g["score_value"].iloc[0]
         sc = "" if pd.isna(sn) or pd.isna(sv) else ", %s %s" % (sn, sv)
         print("  %s (pose %s%s): %s" % (cid, pose, sc, ", ".join("%s ×%d" % (k, v) for k, v in counts.items())))
         print("     residues: " + ", ".join("%s:%s%s (%s)" % (c, rn, int(ri), t) for (c, rn, ri), t in res.items()))
     return df
+
+_PLIP_PAL = {
+    "hydrogen_bond": ("H-Bond", "#1D5FD6"),
+    "hydrophobic":   ("Hydrophobic", "#B87414"),
+    "pi_stacking":   ("π-Stacking", "#1E824C"),
+    "pi_cation":     ("π-Cation", "#7C3AED"),
+    "salt_bridge":   ("Salt Bridge", "#C83E2B"),
+    "halogen_bond":  ("Halogen", "#008080"),
+    "water_bridge":  ("Water Bridge", "#0284C7"),
+    "metal_complex": ("Metal", "#4F46E5"),
+}
+
+def _show_plip_3d(icsv_path, complexes_dir=None):
+    """Render an interactive publication-style py3Dmol viewer for retained complexes + PLIP 3D coordinates."""
+    import csv as _csv, math as _math, re as _re, subprocess, sys
+    coords_path = icsv_path[:-4] + ".coordinates.csv" if icsv_path.endswith(".csv") else icsv_path + ".coordinates.csv"
+    cdir = complexes_dir or WORKFLOW_STATE.get("complexes")
+    if not (cdir and os.path.isdir(cdir)):
+        return
+    pdbs = sorted(glob.glob(os.path.join(cdir, "*.pdb")))
+    if not pdbs:
+        return
+    coords = []
+    if os.path.isfile(coords_path):
+        with open(coords_path, newline="", encoding="utf-8", errors="replace") as fh:
+            coords = list(_csv.DictReader(fh))
+    try:
+        import py3Dmol
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "py3Dmol"], capture_output=True)
+        try:
+            import py3Dmol
+        except ImportError:
+            print("ℹ Install py3Dmol to view interactive 3D PLIP contacts."); return
+
+    pdb_map = {os.path.splitext(os.path.basename(p))[0]: p for p in pdbs[:40]}
+    w_pick = W.Dropdown(options=list(pdb_map.keys()), value=next(iter(pdb_map)), description="3D Complex", style=STY, layout=MW())
+    w_lbl  = W.Checkbox(value=True, indent=False, description="Labels", layout=W.Layout(width="85px"))
+    w_dst  = W.Checkbox(value=True, indent=False, description="Dist (Å)", layout=W.Layout(width="95px"))
+    w_rib  = W.Checkbox(value=True, indent=False, description="Ribbon", layout=W.Layout(width="90px"))
+    w_dark = W.Checkbox(value=False, indent=False, description="Dark bg", layout=W.Layout(width="95px"))
+    v_out  = W.Output()
+
+    def _add_dashes(v, a, b, color, radius=0.09, dash=0.24, gap=0.16):
+        dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+        tot = _math.sqrt(dx * dx + dy * dy + dz * dz)
+        if tot < 0.05: return
+        ux, uy, uz = dx / tot, dy / tot, dz / tot
+        d, step = 0.0, dash + gap
+        while d < tot:
+            e = min(d + dash, tot)
+            if e - d >= 0.04:
+                v.addCylinder({"start": {"x": a[0] + ux * d, "y": a[1] + uy * d, "z": a[2] + uz * d},
+                               "end": {"x": a[0] + ux * e, "y": a[1] + uy * e, "z": a[2] + uz * e},
+                               "radius": radius, "color": color, "fromCap": 2, "toCap": 2})
+            d += step
+
+    def _render(*_):
+        v_out.clear_output(wait=True)
+        stem = w_pick.value
+        m = _re.match(r"^(.+)_pose(\d+)_complex$", stem, _re.I)
+        if m:
+            cid, pnum = m.group(1), m.group(2)
+            sub = [r for r in coords if str(r.get("identifier", "")) == cid and str(r.get("pose", "")) == pnum]
+        else:
+            sub = [r for r in coords if str(r.get("identifier", "")) == stem]
+        bg = "#0B0F14" if w_dark.value else "#FFFFFF"
+        v = py3Dmol.view(width=820, height=460)
+        v.setBackgroundColor(bg)
+        v.addModel(open(pdb_map[stem], encoding="utf-8", errors="replace").read(), "pdb", {"keepH": True})
+        v.setStyle({}, {})
+        if w_rib.value:
+            v.setStyle({"hetflag": False}, {"cartoon": {"color": "#64748B" if w_dark.value else "#CBD5E1", "opacity": 0.55}})
+        seen_res = set()
+        for r in sub:
+            ch, rn = str(r.get("protein_chain", "")).strip(), str(r.get("protein_resnum", "")).strip()
+            if not rn: continue
+            resi = int(rn) if _re.fullmatch(r"-?\d+", rn) else rn
+            if (ch, rn) not in seen_res:
+                seen_res.add((ch, rn))
+                sel = {"hetflag": False, "resi": resi, "not": {"elem": "H"}}
+                if ch: sel["chain"] = ch
+                v.addStyle(sel, {"stick": {"radius": 0.17, "colorscheme": "grayCarbon" if w_dark.value else "default"}})
+        v.setStyle({"hetflag": True, "not": {"elem": "H"}}, {"stick": {"radius": 0.22, "colorscheme": "cyanCarbon"}})
+        labeled = set()
+        for r in sub:
+            try:
+                lp = (float(r["ligand_x"]), float(r["ligand_y"]), float(r["ligand_z"]))
+                pp = (float(r["protein_x"]), float(r["protein_y"]), float(r["protein_z"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+            itype = str(r.get("interaction_type", "")).lower()
+            _, chex = _PLIP_PAL.get(itype, (itype, "#1D5FD6"))
+            _add_dashes(v, lp, pp, chex)
+            if w_dst.value:
+                dist = _math.dist(lp, pp)
+                mid = {"x": (lp[0] + pp[0]) / 2, "y": (lp[1] + pp[1]) / 2, "z": (lp[2] + pp[2]) / 2}
+                v.addLabel(f"{dist:.2f} Å", {"position": mid, "fontSize": 10,
+                           "fontColor": "#F8FAFC" if w_dark.value else "#14181F",
+                           "backgroundColor": "#0F172A" if w_dark.value else "#FFFFFF",
+                           "backgroundOpacity": 0.85, "borderColor": chex, "borderThickness": 1})
+            rk = f"{r.get('protein_chain', '')}:{r.get('protein_resname', '')}{r.get('protein_resnum', '')}"
+            if w_lbl.value and rk not in labeled:
+                labeled.add(rk)
+                v.addLabel(rk, {"position": {"x": pp[0], "y": pp[1] + 0.35, "z": pp[2]}, "fontSize": 11,
+                           "fontColor": "#F8FAFC" if w_dark.value else "#14181F",
+                           "backgroundColor": "#111827" if w_dark.value else "#FFFFFF", "backgroundOpacity": 0.9})
+        v.zoomTo({"hetflag": True}); v.zoom(0.82)
+        with v_out: v.show()
+
+    for _ctl in (w_pick, w_lbl, w_dst, w_rib, w_dark):
+        _ctl.observe(_render, names="value")
+    _render()
+    legend_html = " &nbsp; ".join(
+        f"<span style='display:inline-flex;align-items:center;gap:4px'><span style='display:inline-block;width:9px;height:9px;background:{hx}'></span>{lbl}</span>"
+        for lbl, hx in _PLIP_PAL.values())
+    display(W.VBox([
+        section_header("3D PLIP interaction viewer"),
+        W.HBox([w_pick, w_lbl, w_dst, w_rib, w_dark]),
+        W.HTML(f"<div style='font-size:12px;color:#888;margin:2px 0 6px'>{legend_html}</div>"),
+        v_out,
+    ]))
 
 out = W.Output()
 b_run = W.Button(description="Analyze & rank", icon="play", button_style="success", layout=W.Layout(width="200px"))
@@ -3403,6 +3730,7 @@ def _run_complexes():
     with out: display(prog.widget())
     prog.start(_PHASES[0])
     ia = DOCK2MD + ["interactions", "--complex-dir", cx, "-o", t_icsv.value, "--overwrite"]
+    flag(ia, "--ligand-resname", t_cx_resname.value.strip())
     flag(ia, "--keep-plip-output", keepp_dir())
     with out: rc = sh_stream(ia)
     prog.finish(ok=(rc == 0))
@@ -3410,21 +3738,22 @@ def _run_complexes():
         publish("interactions", t_icsv.value)
         with out:
             print(); _show_interactions(t_icsv.value)
+            _show_plip_3d(t_icsv.value, complexes_dir=cx)
             print("\nℹ No ranking file: complexes carry no docking score. Choose 'Docking poses from Stage 3' above to rank the compounds.")
             display(published_badge(t_icsv.value))
 
 _RANK_COLS = ["final_rank", "compound_id", "docking_score", "representative_pose", "docking_score_per_heavy_atom", "hydrogen_bonds",
-              "key_contact_satisfaction", "binding_site_coverage", "fingerprint_similarity",
+              "key_contact_satisfaction", "binding_site_coverage", "fingerprint_similarity", "essential_residue_satisfaction",
               "interaction_eligibility_pass", "interaction_eligibility_failure_reason", "heavy_atom_count", "tie_break_reason"]
-def _do_rank():
+def _do_rank(icsv_override=None):
     """`rank --config <ranking.yaml>` on the interactions CSV; show the table. Returns True on success."""
     cfg, p, why = _write_ranking()
     if why:
         with out: print("✗", why)
         return False
-    rk = DOCK2MD + ["rank", "--config", p, "--interactions", t_icsv.value, "-o", t_rcsv.value,
+    in_csv = icsv_override or t_icsv.value
+    rk = DOCK2MD + ["rank", "--config", p, "--interactions", in_csv, "-o", t_rcsv.value,
                     "--engine", w_eng.value, "--overwrite"]
-    # --receptor lets chain-qualified residues (A:GLU166) resolve; only the residue/pocket criteria read it.
     if os.path.exists(t_rec.value): rk += ["--receptor", t_rec.value]
     if cb_pose_rank.value:
         rk += ["--pose-level-ranking-csv", os.path.join(os.path.dirname(t_rcsv.value), "pose_level_ranking.csv")]
@@ -3435,7 +3764,6 @@ def _do_rank():
         print()
         df = _show_table(t_rcsv.value, "Ranking", 20, cols=_RANK_COLS)
         display(published_badge(t_rcsv.value))
-        # Carry the top-ranked hit's complex (from Stage 4) into MD.
         try:
             cdir = WORKFLOW_STATE.get("complexes")
             if df is not None and len(df) and "compound_id" in df.columns and cdir:
@@ -3457,6 +3785,15 @@ def _do_rank():
 def _on_run(_):
     out.clear_output()
     if w_src.value == _SRC_CX: return _run_complexes()
+    if w_src.value == _SRC_CSV:
+        in_csv = t_in_icsv.value.strip()
+        summary = in_csv[:-4] + ".summary.csv" if in_csv.endswith(".csv") else in_csv + ".summary.csv"
+        with out:
+            if not (os.path.isfile(in_csv) and os.path.isfile(summary)):
+                print("✗ Both interactions.csv and its companion interactions.summary.csv are required:\n  ", in_csv); return
+        _do_rank(icsv_override=in_csv)
+        with out: _show_plip_3d(in_csv)
+        return
     with out:
         if not os.path.exists(t_dock.value):
             print("✗ Docking poses not found:", t_dock.value,
@@ -3479,10 +3816,14 @@ def _on_run(_):
     prog.start(_PHASES[0])
     ia = DOCK2MD + ["interactions", "-r", t_rec.value, "-d", t_dock.value,
                     "--engine", w_eng.value, "--pose", pose_val(), "-o", t_icsv.value, "--overwrite"]
-    _rf = t_ref.value.strip()          # one file for one pose; a folder of <ID>.sdf for a folder of poses
+    _rf = t_ref.value.strip()
     flag(ia, "--ligand-dir" if _rf and os.path.isdir(_rf) else "-l", _rf)
     flag(ia, "--gnina-score", gsc_val())
     flag(ia, "--include-hetatm", w_het.value, is_bool=True)
+    if not w_val_cx.value:
+        ia.append("--no-validate")
+    if t_scores.value.strip():
+        flag(ia, "--scores-input", t_scores.value.strip())
     if _SEL[w_sel.value]:
         v = t_selv.value
         ia += [_SEL[w_sel.value], str(int(v) if w_sel.value == "top N" else v),
@@ -3493,7 +3834,7 @@ def _on_run(_):
     if rc != 0:
         prog.finish(ok=False); return
     publish("interactions", t_icsv.value)
-    if keepc_dir(): publish("complexes", keepc_dir())   # retained complexes feed Stage 4/6
+    if keepc_dir(): publish("complexes", keepc_dir())
     summary = t_icsv.value[:-4] + ".summary.csv" if t_icsv.value.endswith(".csv") else t_icsv.value + ".summary.csv"
     n = _n_compounds(summary)
     if n == 0:
@@ -3502,20 +3843,22 @@ def _on_run(_):
             print("✗ No compound could be analyzed. The warnings above say why; the usual cause is that the poses have no\n"
                   "  3D chemistry: give a reference ligand above (a file, or a folder with one <ID>.sdf per compound).")
         return
-    # Rank only when there are >=2 compounds -- ranking one compound is moot.
     if n < 2:
         prog.finish(ok=True, task="Analysis done; ranking skipped (%d compound)" % n)
         with out:
             print("\nℹ Only one compound, so there is nothing to rank.")
             _show_interactions(t_icsv.value)
+            _show_plip_3d(t_icsv.value, complexes_dir=keepc_dir())
             display(published_badge(t_icsv.value))
         return
     prog.step(_PHASES[1]); prog.update(_PHASES[1] + " ...")
-    prog.finish(ok=_do_rank())
+    ok_rk = _do_rank()
+    prog.finish(ok=ok_rk)
+    if ok_rk:
+        with out: _show_plip_3d(t_icsv.value, complexes_dir=keepc_dir())
 b_run.on_click(lambda b: run_with_busy_guard(b, lambda: _on_run(b)))
 
-# Re-rank: change criteria or weights and rerun ONLY `rank` on the existing interactions.csv (no docking, no PLIP).
-b_rerank = W.Button(description="Re-rank only", icon="refresh", layout=W.Layout(width="200px"),
+b_rerank = W.Button(description="Re-rank only", icon="refresh", layout=W.Layout(width="165px"),
                     tooltip="Rank again with the criteria above, reusing the interactions CSV (PLIP is not repeated)")
 def _on_rerank(_):
     out.clear_output()
@@ -3524,49 +3867,70 @@ def _on_rerank(_):
         with out: print("✗ No interactions CSV to re-rank yet:", t_icsv.value, "\n  → Run 'Analyze & rank' once first."); return
     _do_rank()
 b_rerank.on_click(lambda b: run_with_busy_guard(b, lambda: _on_rerank(b)))
-b_yaml = W.Button(description="Show ranking settings (YAML)", icon="eye", layout=W.Layout(width="260px"))
+
+b_val = W.Button(description="Validate config", icon="check", layout=W.Layout(width="165px"),
+                 tooltip="Run dock2md validate-config --kind interactions before PLIP")
+def _on_validate(_):
+    out.clear_output()
+    doc, p, why = _write_workflow_yaml()
+    with out:
+        if why: print("✗", why); return
+        rc = sh_stream(DOCK2MD + ["validate-config", "--kind", "interactions", p])
+        if rc == 0: print("\n✓ Configuration passed Dock2MD load-time validation:", p)
+b_val.on_click(lambda b: run_with_busy_guard(b, lambda: _on_validate(b)))
+
+b_yaml = W.Button(description="Show workflow YAML", icon="eye", layout=W.Layout(width="195px"))
 def _on_yaml(_):
     import yaml
     out.clear_output()
-    doc, p, why = _write_ranking()
+    doc, p, why = _write_workflow_yaml()
     with out:
         if why: print("✗", why)
-        else: print("Ranking settings -> " + p + "\n"); print(yaml.safe_dump(doc, sort_keys=False))
+        else: print("Workflow YAML -> " + p + "\n"); print(yaml.safe_dump(doc, sort_keys=False))
 b_yaml.on_click(_on_yaml)
 
-_poses_box = W.VBox([r_rec, r_dock, W.HBox([w_eng]), gsc_w, r_ref, ccd_ref, ref_note, w_het, het_note,
+_poses_box = W.VBox([r_dock, gsc_w, r_ref, ccd_ref, ref_note, w_het, het_note, _build_acc,
                      section_header("Pose selection"), *pose_w, w_sel, sel_box])
+_shared_rec_eng = W.VBox([r_rec, W.HBox([w_eng])])
 _target_acc = W.Accordion(children=[W.VBox([
     W.HBox([cb_imp, wt_imp]), imp_body,
     W.HBox([cb_pocket, wt_pocket]), pocket_body,
     W.HBox([cb_sim, wt_sim]), sim_body,
     cb_breq, breq_body,
+    cb_creq, creq_body,
     cb_pose_rank,
 ])])
-_target_acc.set_title(0, "Target-specific ranking & binding requirements (optional)")
+_target_acc.set_title(0, "Target-specific ranking & active-site requirements (optional)")
 _target_acc.selected_index = None
-_rank_box = W.VBox([section_header("Ranking (skipped for a single compound)"), w_rank, rank_note,
+_rank_box = W.VBox([section_header("Ranking (skipped for a single compound)"),
+                    W.HBox([w_rank, w_prim]), lex_box, rank_note,
                     row_score, row_eff, row_hb, gnina_box,
                     _target_acc])
 b_switch = W.Button(description="Switch to docking poses", icon="exchange", layout=W.Layout(width="230px"))
 def _switch(_): w_src.value = _SRC_POSES
 b_switch.on_click(_switch)
 def _src_sync(*_):
-    cx = w_src.value == _SRC_CX
-    wshow(r_cx, cx); wshow(_poses_box, not cx); wshow(_rank_box, not cx); wshow(t_rcsv, not cx); wshow(b_rerank, not cx); wshow(b_yaml, not cx)
+    cx  = w_src.value == _SRC_CX
+    csv = w_src.value == _SRC_CSV
+    wshow(cx_box, cx); wshow(csv_in_box, csv); wshow(_shared_rec_eng, not cx); wshow(_poses_box, not cx and not csv)
+    wshow(_rank_box, not cx); wshow(t_rcsv, not cx); wshow(b_rerank, not cx and not csv); wshow(t_icsv, not csv)
     wshow(b_switch, cx and bool(WORKFLOW_STATE.get("poses")))
-    b_run.description = "Analyze" if cx else "Analyze & rank"
-    for _w in keepc_w: wshow(_w, not cx)
-    src_note.value = ("<span style='color:#888'>Interactions only, no ranking file: a complex built in Stage 4 carries no docking score, so Dock2MD cannot rank it. "
-                      "To rank, choose <b>Docking poses from Stage 3</b>: it rebuilds the same complexes from the poses and ranks the compounds.</span>" if cx else
-                      "<span style='color:#888'>Rebuilds each pose's complex, runs PLIP, then ranks the compounds.</span>")
-w_src.observe(_src_sync, names="value")
+    b_run.description = "Analyze" if cx else ("Rank CSV" if csv else "Analyze & rank")
+    for _w in keepc_w: wshow(_w, not cx and not csv)
+    for _w in keepp_w: wshow(_w, not csv)
+    wshow(retain_note, not csv)
+    src_note.value = (
+        "<span style='color:#888'>Interactions only, no ranking file: a complex built in Stage 4 carries no docking score, so Dock2MD cannot rank it. "
+        "To rank, choose <b>Docking poses from Stage 3</b> or <b>Interactions CSV (re-rank)</b>.</span>" if cx else
+        "<span style='color:#888'>Skips reconstruction and PLIP completely to test ranking strategies, weights, curated profiles, and active-site rules on an existing <code>interactions.csv</code>.</span>" if csv else
+        "<span style='color:#888'>Rebuilds each pose's complex, runs PLIP, then ranks the compounds.</span>")
+w_src.observe(_src_sync, names="value"); _src_sync()
 display(W.VBox([
-    form_ready(), section_header("Input"), w_src, src_note, b_switch, r_cx, _poses_box,
+    form_ready(), section_header("Input"), w_src, src_note, b_switch, cx_box, csv_in_box, _shared_rec_eng, _poses_box,
     _rank_box,
     section_header("Keep extra files (optional)"), retain_note, *keepc_w, *keepp_w,
     section_header("Output"), t_icsv, t_rcsv,
-    W.HBox([b_run, b_rerank, b_yaml]), out,
+    W.HBox([b_run, b_rerank, b_val, b_yaml]), out,
 ]))
 _src_sync()
 ''', {"__ENGINES_READ__": pylist(ENGINES_READ)})
