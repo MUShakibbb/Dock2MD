@@ -3197,6 +3197,11 @@ _GREY = "<span style='color:#888'>%s</span>"
 w_rank = W.Dropdown(options=_STRATS, value="single", description="Ranking", style=STY, layout=MW())
 w_prim = W.Dropdown(options=["docking_score", "docking_score_per_heavy_atom"], value="docking_score",
                     description="Primary metric", style=STY, layout=MW())
+b_pre_only = W.Button(description="Affinity only", layout=W.Layout(width="130px"), tooltip="Single-metric docking score")
+b_pre_hb   = W.Button(description="Affinity + H-bonds", layout=W.Layout(width="160px"), tooltip="Weighted 60/40 docking score + H-bonds")
+b_pre_full = W.Button(description="Pocket + Profile", layout=W.Layout(width="150px"), tooltip="Multi-metric pocket coverage + curated profile + penalize")
+presets_row = W.HBox([W.HTML("<span style='color:#888;margin-right:6px;line-height:28px'>Quick presets:</span>"),
+                      b_pre_only, b_pre_hb, b_pre_full])
 t_lex  = W.Text(value="", description="Priority order", placeholder="Optional: comma-separated metric names (blank = form order)",
                 style=STY, layout=TW())
 lex_note = W.HTML(_GREY % "For <code>lexicographic</code>, list ticked metric names in priority order (e.g. <code>important_residue_coverage, docking_score</code>), or leave blank to use the order shown below.")
@@ -3357,6 +3362,42 @@ def _rank_sync(*_):
         "rank_sum": "Averages each compound's rank equally across ≥ 2 ticked criteria.",
         "weighted_rank_sum": "Averages ranks across ≥ 2 ticked criteria weighted by the numbers beside them (ratios only matter)."}[w_rank.value]
 w_rank.observe(_rank_sync, names="value"); _rank_sync()
+
+def _apply_preset(kind):
+    for _k, (_cb, _wt) in _MROWS.items():
+        _cb.value = False
+    cb_imp.value = False; cb_pocket.value = False; cb_sim.value = False
+    cb_breq.value = False; cb_creq.value = False
+    w_prim.value = "docking_score"; t_lex.value = ""
+    if kind == "affinity_only":
+        w_rank.value = "single"
+        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 1.0
+    elif kind == "affinity_hbonds":
+        w_rank.value = "weighted_rank_sum"
+        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.6
+        _MROWS["hydrogen_bonds"][0].value = True; _MROWS["hydrogen_bonds"][1].value = 0.4
+    elif kind == "pocket_profile":
+        w_rank.value = "weighted_rank_sum"
+        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.25
+        _MROWS["docking_score_per_heavy_atom"][0].value = True; _MROWS["docking_score_per_heavy_atom"][1].value = 0.10
+        cb_imp.value = True; wt_imp.value = 0.20; cb_geo_imp.value = True
+        if imp_rows and not imp_rows[0][0].value.strip():
+            imp_rows[0][0].value = "A:PHE295"; imp_rows[0][1].value = "hydrogen_bond"; imp_rows[0][2].value = 2.0
+        if len(imp_rows) > 1 and not imp_rows[1][0].value.strip():
+            imp_rows[1][0].value = "A:TRP86"; imp_rows[1][1].value = "pi_stacking"; imp_rows[1][2].value = 1.0
+        cb_pocket.value = True; wt_pocket.value = 0.15
+        if not t_pocket.value.strip():
+            t_pocket.value = "A:TYR72, A:TRP86, A:TYR124, A:TRP286, A:PHE295, A:TYR337, A:TYR341"
+        cb_sim.value = True; wt_sim.value = 0.15; w_sim_src.value = "profile_csv"
+        cb_breq.value = True; w_bmode.value = "penalize"
+        if not t_bres.value.strip():
+            t_bres.value = "A:PHE295 hydrogen_bond\nA:TRP86 pi_stacking"
+        _MROWS["essential_residue_satisfaction"][0].value = True; _MROWS["essential_residue_satisfaction"][1].value = 0.15
+        _target_acc.selected_index = 0
+b_pre_only.on_click(lambda *_: _apply_preset("affinity_only"))
+b_pre_hb.on_click(lambda *_: _apply_preset("affinity_hbonds"))
+b_pre_full.on_click(lambda *_: _apply_preset("pocket_profile"))
+
 cb_pose_rank = W.Checkbox(value=False, indent=False, layout=W.Layout(width="560px", max_width="100%"),
                           description="Also write a pose-level ranking (pose_level_ranking.csv)")
 t_icsv = W.Text(value=OUT_DIR + "/interactions.csv", description="Interactions CSV", style=STY, layout=TW())
@@ -3698,7 +3739,73 @@ def _show_plip_3d(icsv_path, complexes_dir=None):
                            "fontColor": "#F8FAFC" if w_dark.value else "#14181F",
                            "backgroundColor": "#111827" if w_dark.value else "#FFFFFF", "backgroundOpacity": 0.9})
         v.zoomTo({"hetflag": True}); v.zoom(0.82)
-        with v_out: v.show()
+        present_types = []
+        for r in sub:
+            it = str(r.get("interaction_type", "")).lower()
+            if it and it not in present_types:
+                present_types.append(it)
+        import json as _json
+        legend_items = [{"label": _PLIP_PAL.get(t, (t, "#1D5FD6"))[0], "hex": _PLIP_PAL.get(t, (t, "#1D5FD6"))[1]} for t in present_types]
+        raw_html = v._make_html()
+        m_id = _re.search(r"viewer_(\d+)", raw_html)
+        vid = f"viewer_{m_id.group(1)}" if m_id else ""
+        btn_id = f"d2m_png_{m_id.group(1)}" if m_id else "d2m_png_btn"
+        dark_js = "true" if w_dark.value else "false"
+        export_js = f"""
+        <div style="margin-top:6px">
+          <button id="{btn_id}" style="padding:4px 10px;font-size:12px;border:1px solid #888;border-radius:4px;cursor:pointer;background:{'#1E293B' if w_dark.value else '#F8FAFC'};color:{'#F8FAFC' if w_dark.value else '#14181F'}">
+            ⬇ Download Figure PNG (with legend)
+          </button>
+        </div>
+        <script>
+        (function() {{
+          var btn = document.getElementById("{btn_id}");
+          if (!btn) return;
+          btn.addEventListener("click", function() {{
+            var viewer = window["{vid}"];
+            if (!viewer || !viewer.pngURI) return;
+            var rawUri = viewer.pngURI();
+            var items = {_json.dumps(legend_items)};
+            var dark = {dark_js};
+            if (!items.length) {{
+              var a0 = document.createElement("a"); a0.href = rawUri; a0.download = "dock2md_plip_3d_figure.png"; a0.click(); return;
+            }}
+            var img = new Image();
+            img.onload = function() {{
+              var sc = Math.max(1, window.devicePixelRatio || 1);
+              var legH = Math.round(44 * sc);
+              var c = document.createElement("canvas");
+              c.width = img.width; c.height = img.height + legH;
+              var ctx = c.getContext("2d");
+              ctx.fillStyle = dark ? "#0B0F14" : "#FFFFFF";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0);
+              ctx.strokeStyle = dark ? "#262E39" : "#DDD9CE";
+              ctx.lineWidth = Math.max(1, Math.round(sc));
+              ctx.beginPath(); ctx.moveTo(0, img.height + 0.5); ctx.lineTo(c.width, img.height + 0.5); ctx.stroke();
+              var fs = Math.round(12 * sc);
+              ctx.font = "500 " + fs + "px sans-serif";
+              ctx.textBaseline = "middle";
+              var cy = img.height + legH / 2, cx = Math.round(16 * sc);
+              items.forEach(function(it) {{
+                ctx.strokeStyle = it.hex; ctx.lineWidth = Math.max(2, Math.round(2.5 * sc));
+                ctx.setLineDash([Math.round(5 * sc), Math.round(3 * sc)]);
+                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.round(20 * sc), cy); ctx.stroke();
+                ctx.setLineDash([]);
+                cx += Math.round(26 * sc);
+                ctx.fillStyle = dark ? "#E6E9EE" : "#14181F";
+                ctx.fillText(it.label, cx, cy);
+                cx += ctx.measureText(it.label).width + Math.round(18 * sc);
+              }});
+              var a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "dock2md_plip_3d_figure.png"; a.click();
+            }};
+            img.src = rawUri;
+          }});
+        }})();
+        </script>
+        """
+        from IPython.display import HTML as _IPHTML
+        with v_out: display(_IPHTML(raw_html + export_js))
 
     for _ctl in (w_pick, w_lbl, w_dst, w_rib, w_dark):
         _ctl.observe(_render, names="value")
@@ -3868,13 +3975,81 @@ def _on_rerank(_):
     _do_rank()
 b_rerank.on_click(lambda b: run_with_busy_guard(b, lambda: _on_rerank(b)))
 
+t_yaml_edit = W.Textarea(value="", placeholder="Click 'Sync from form' or a refusal test button to inspect/edit workflow YAML...",
+                         layout=W.Layout(width="98%", height="210px"))
+_yaml_dirty = {"flag": False}
+def _sync_yaml_editor(*_):
+    import yaml
+    doc, p, why = _write_workflow_yaml()
+    if why:
+        t_yaml_edit.value = f"# Form error: {why}\n"
+        _yaml_dirty["flag"] = False
+        return None
+    t_yaml_edit.value = yaml.safe_dump(doc, sort_keys=False)
+    _yaml_dirty["flag"] = False
+    return p
+
+def _inject_fault(kind):
+    import re as _re
+    if _sync_yaml_editor() is None:
+        return
+    txt = t_yaml_edit.value
+    if kind == "complexes_ranking":
+        txt = txt.rstrip() + "\n\nranking:\n  enabled: true\n  strategy: single\n  primary_metric: docking_score\n  metrics:\n    docking_score: {}\n"
+    elif kind == "mistyped_residue":
+        if "A:PHE295" in txt:
+            txt = txt.replace("A:PHE295", "A:ALA295", 1)
+        elif "binding_requirements:" in txt:
+            txt = _re.sub(r"- residue:\s*\S+", "- residue: A:ALA295", txt, count=1)
+        else:
+            txt = txt.replace("\nranking:", "\nbinding_requirements:\n  enabled: true\n  mode: filter\n  essential_residues:\n    - residue: A:ALA295\n      interaction: hydrogen_bond\n\nranking:", 1)
+    elif kind == "placeholder":
+        if "binding_requirements:" in txt:
+            txt = _re.sub(r"- residue:\s*\S+", "- residue: A:***", txt, count=1)
+        else:
+            txt = txt.replace("\nranking:", "\nbinding_requirements:\n  enabled: true\n  mode: filter\n  essential_residues:\n    - residue: A:***\n      interaction: hydrogen_bond\n\nranking:", 1)
+    elif kind == "typo_key":
+        txt = txt.replace("strategy:", "stratgey:", 1) if "strategy:" in txt else txt.replace("enabled:", "enabeld:", 1)
+    t_yaml_edit.value = txt
+    _yaml_dirty["flag"] = True
+    _yaml_acc.selected_index = 0
+
+b_ysync = W.Button(description="Sync from form", icon="refresh", layout=W.Layout(width="145px"))
+b_f_res = W.Button(description="A:ALA295", layout=W.Layout(width="95px"), tooltip="Inject mistyped residue to verify load-time refusal")
+b_f_ph  = W.Button(description="A:***", layout=W.Layout(width="80px"), tooltip="Inject unedited placeholder to verify load-time refusal")
+b_f_key = W.Button(description="stratgey", layout=W.Layout(width="90px"), tooltip="Inject unknown YAML key to verify fail-loud schema check")
+b_f_cxr = W.Button(description="Add ranking:", layout=W.Layout(width="120px"), tooltip="Inject ranking: into complexes: mode to verify refusal")
+b_ysync.on_click(_sync_yaml_editor)
+b_f_res.on_click(lambda *_: _inject_fault("mistyped_residue"))
+b_f_ph.on_click(lambda *_: _inject_fault("placeholder"))
+b_f_key.on_click(lambda *_: _inject_fault("typo_key"))
+b_f_cxr.on_click(lambda *_: _inject_fault("complexes_ranking"))
+def _on_yaml_edit_change(change):
+    if change.get("new") != change.get("old"):
+        _yaml_dirty["flag"] = True
+t_yaml_edit.observe(_on_yaml_edit_change, names="value")
+_yaml_acc = W.Accordion(children=[W.VBox([
+    W.HBox([b_ysync, W.HTML("<span style='color:#888;margin:0 4px 0 10px;line-height:28px'>Test refusal:</span>"),
+            b_f_res, b_f_ph, b_f_key, b_f_cxr]),
+    t_yaml_edit,
+])])
+_yaml_acc.set_title(0, "Workflow YAML preview / edit & contract refusal tests (optional)")
+_yaml_acc.selected_index = None
+
 b_val = W.Button(description="Validate config", icon="check", layout=W.Layout(width="165px"),
-                 tooltip="Run dock2md validate-config --kind interactions before PLIP")
+                 tooltip="Run dock2md validate-config --kind interactions (validates edited YAML if modified)")
 def _on_validate(_):
     out.clear_output()
-    doc, p, why = _write_workflow_yaml()
+    os.makedirs(CONFIG_DIR, exist_ok=True)
+    p = CONFIG_DIR + "/workflow_existing_docking.yaml"
+    if _yaml_dirty["flag"] and t_yaml_edit.value.strip() and not t_yaml_edit.value.lstrip().startswith("# Form error:"):
+        with open(p, "w", encoding="utf-8") as _f:
+            _f.write(t_yaml_edit.value)
+    else:
+        doc, p, why = _write_workflow_yaml()
+        if why:
+            with out: print("✗", why); return
     with out:
-        if why: print("✗", why); return
         rc = sh_stream(DOCK2MD + ["validate-config", "--kind", "interactions", p])
         if rc == 0: print("\n✓ Configuration passed Dock2MD load-time validation:", p)
 b_val.on_click(lambda b: run_with_busy_guard(b, lambda: _on_validate(b)))
@@ -3886,7 +4061,12 @@ def _on_yaml(_):
     doc, p, why = _write_workflow_yaml()
     with out:
         if why: print("✗", why)
-        else: print("Workflow YAML -> " + p + "\n"); print(yaml.safe_dump(doc, sort_keys=False))
+        else:
+            txt = yaml.safe_dump(doc, sort_keys=False)
+            t_yaml_edit.value = txt
+            _yaml_dirty["flag"] = False
+            _yaml_acc.selected_index = 0
+            print("Workflow YAML -> " + p + "\n"); print(txt)
 b_yaml.on_click(_on_yaml)
 
 _poses_box = W.VBox([r_dock, gsc_w, r_ref, ccd_ref, ref_note, w_het, het_note, _build_acc,
@@ -3903,6 +4083,7 @@ _target_acc = W.Accordion(children=[W.VBox([
 _target_acc.set_title(0, "Target-specific ranking & active-site requirements (optional)")
 _target_acc.selected_index = None
 _rank_box = W.VBox([section_header("Ranking (skipped for a single compound)"),
+                    presets_row,
                     W.HBox([w_rank, w_prim]), lex_box, rank_note,
                     row_score, row_eff, row_hb, gnina_box,
                     _target_acc])
@@ -3915,6 +4096,7 @@ def _src_sync(*_):
     wshow(cx_box, cx); wshow(csv_in_box, csv); wshow(_shared_rec_eng, not cx); wshow(_poses_box, not cx and not csv)
     wshow(_rank_box, not cx); wshow(t_rcsv, not cx); wshow(b_rerank, not cx and not csv); wshow(t_icsv, not csv)
     wshow(b_switch, cx and bool(WORKFLOW_STATE.get("poses")))
+    wshow(b_f_cxr, cx); wshow(b_f_res, not cx); wshow(b_f_ph, not cx); wshow(b_f_key, not cx)
     b_run.description = "Analyze" if cx else ("Rank CSV" if csv else "Analyze & rank")
     for _w in keepc_w: wshow(_w, not cx and not csv)
     for _w in keepp_w: wshow(_w, not csv)
@@ -3929,7 +4111,7 @@ display(W.VBox([
     form_ready(), section_header("Input"), w_src, src_note, b_switch, cx_box, csv_in_box, _shared_rec_eng, _poses_box,
     _rank_box,
     section_header("Keep extra files (optional)"), retain_note, *keepc_w, *keepp_w,
-    section_header("Output"), t_icsv, t_rcsv,
+    section_header("Output"), t_icsv, t_rcsv, _yaml_acc,
     W.HBox([b_run, b_rerank, b_val, b_yaml]), out,
 ]))
 _src_sync()

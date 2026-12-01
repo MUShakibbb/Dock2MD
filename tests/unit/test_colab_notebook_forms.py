@@ -700,6 +700,42 @@ def test_stage5_v313_workbench_parity_features_and_validate_config(tmp_path: Pat
     loaded_cx = load_existing_docking_config(Path(cx_path))
     assert loaded_cx.complex_ligand_resname == "JZ4"
 
+    # 7. Quick presets (Affinity only, Affinity + H-bonds, Pocket + Profile)
+    ui["w_src"].value = ui["_SRC_CSV"]
+    ui["_apply_preset"]("affinity_hbonds")
+    assert ui["w_rank"].value == "weighted_rank_sum"
+    assert ui["_MROWS"]["docking_score"][0].value is True
+    assert ui["_MROWS"]["hydrogen_bonds"][0].value is True
+
+    ui["_apply_preset"]("pocket_profile")
+    assert ui["cb_imp"].value is True and ui["cb_pocket"].value is True and ui["cb_sim"].value is True
+    assert ui["cb_breq"].value is True and ui["w_bmode"].value == "penalize"
+    assert ui["_MROWS"]["essential_residue_satisfaction"][0].value is True
+
+    ui["_apply_preset"]("affinity_only")
+    assert ui["w_rank"].value == "single"
+    assert ui["_MROWS"]["docking_score"][0].value is True
+    assert ui["_MROWS"]["hydrogen_bonds"][0].value is False
+
+    # 8. Fault-injection buttons produce YAML refused by real load_existing_docking_config
+    from dock2md.analysis_workflow_config import AnalysisWorkflowConfigError
+    from dock2md.template_placeholders import TemplatePlaceholderError
+    for fault, exc_cls in (("placeholder", TemplatePlaceholderError), ("typo_key", AnalysisWorkflowConfigError)):
+        ui["_inject_fault"](fault)
+        assert ui["_yaml_dirty"]["flag"] is True
+        bad_path = tmp_path / f"fault_{fault}.yaml"
+        bad_path.write_text(ui["t_yaml_edit"].value, encoding="utf-8")
+        with pytest.raises(exc_cls):
+            load_existing_docking_config(bad_path)
+
+    # complexes + ranking fault injection
+    ui["w_src"].value = ui["_SRC_CX"]
+    ui["_inject_fault"]("complexes_ranking")
+    bad_cx = tmp_path / "fault_cx_rank.yaml"
+    bad_cx.write_text(ui["t_yaml_edit"].value, encoding="utf-8")
+    with pytest.raises(AnalysisWorkflowConfigError):
+        load_existing_docking_config(bad_cx)
+
 
 
 def test_stage4_batch_vs_single_guards(tmp_path: Path, monkeypatch):
