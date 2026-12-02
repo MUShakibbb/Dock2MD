@@ -27,7 +27,7 @@ a style change is one edit. Lists of engines, force fields and complex types are
 a new engine usually means editing one constant and regenerating.
 
 `RELEASE_REF` in the builder is the ref §3 clones. It is `main` while the notebook is being developed. In the commit
-that is tagged, set it to the tag name (`v0.5.0`; the name can be written before the tag exists), so the notebook
+that is tagged, set it to the tag name (`v0.5.1`; the name can be written before the tag exists), so the notebook
 installs what it was tested with. Never pin an older tag: `v0.4.0` predates the `md-openmm` fixes (F-33, F-34) and the
 ranking and progress fixes (DD-416, DD-418).
 

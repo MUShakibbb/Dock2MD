@@ -74,7 +74,7 @@ Also: ligand-library preparation with batched Meeko (`dock`, `run`), reference-l
 | Pharmacophore-point export | `export-dataset` | Experimental | A proposed correction (DD-424) failed its pre-specified acceptance test and was not shipped (EV-BENCH-272, DN-039) |
 | Local and SSH transports with an optional Slurm scheduler, from one configuration | `--execution PROFILE.yaml` (templates `execution_local`, `execution_remote_ssh`, `execution_hpc_slurm`) | Stable, limited (infrastructure frozen) | DD-143, EV-BENCH-297, EV-BENCH-298 (local `--detach` run, and SSH and Slurm on a Linux VM with a single-node Slurm, verified; no production cluster, GPU or multi-node run) |
 | Shipped templates, project scaffolding, environment check | `md init`, `init`, `doctor` | Stable | 13 YAML templates, 1 `interaction_profile.csv`, and a README (15 tracked files) in `src/dock2md/templates/` |
-| Colab notebook | `colab/dock2md.ipynb` | Stable on `main` | Tracks `main` / `v0.5.0` (see `colab/README.md`) |
+| Colab notebook | `colab/dock2md.ipynb` | Stable on `main` | Tracks `main` / `v0.5.1` (see `colab/README.md`) |
 
 ## 6. Not provided
 
