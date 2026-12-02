@@ -104,9 +104,11 @@ from .reference_resolution import ensure_reference_fingerprint
 from .rank_engine import reconstruct_ranking_rows, reduce_to_representative
 from .validate_config import resolve_reference_preflight
 from .ranking import (
+    INTERACTION_DERIVED_METRICS,
     METRIC_DOCKING_SCORE,
     CompoundRankingRow,
     build_query_fingerprint,
+    fingerprint_from_records,
     rank_compounds,
     select_pose_cohort,
     write_final_ranking_csv,
@@ -344,10 +346,8 @@ class InteractionsEngine:
         # pose-form reference NOW, before any reconstruction/PLIP begins.
         # Same function `dock2md validate-config` calls explicitly
         # (`validate_config.resolve_reference_preflight`); the result is
-        # cached and reused by `_finalize_ranking` below. A no-op
-        # (`complex_directory` mode always has `ranking_spec is None`,
-        # config-load refuses the combination) when there is nothing to
-        # resolve.
+        # cached and reused by `_finalize_ranking` below. A no-op when
+        # ranking or a reference pose is not configured.
         #
         self._run_reference_preflight()
 
@@ -453,11 +453,11 @@ class InteractionsEngine:
             # restricted to this path.
             #
             if self.config.complex_directory is not None:
-                # DD-183 item 7: skip reconstruction, still run PLIP --
-                # ranking is refused alongside this input at config-load
-                # time (no docking-score data source exists for an
-                # already-built complex), so none of the score-
-                # selection/ranking pre-pass below ever applies here.
+                # DD-183 item 7: skip reconstruction and score selection, still
+                # run PLIP. Score-based ranking metrics are refused at config-
+                # load time (pre-built complexes carry no docking score), while
+                # interaction-only ranking metrics append scoreless ranking rows
+                # directly inside `_run_complex_directory`.
                 self._run_complex_directory(writer)
             elif score_selection_active or self._ranking_active or getattr(
                 self._engine_adapter, "identity_shared_across_units", False,
@@ -526,12 +526,21 @@ class InteractionsEngine:
 
     # ------------------------------------------------------
 
+    def _reference_chemistry_basis(self) -> str:
+        """Chemistry basis matching this run's candidate fingerprints."""
+        if self.config.complex_directory is not None:
+            return ChemistryBasis.HEAVY_ATOM.value
+        return ChemistryBasis.REFERENCE_CHEMISTRY.value
+
     def _run_reference_preflight(self) -> None:
         """DD-183 item 5 follow-up -- see RunEngine's identical method."""
 
         if self._workflow is not None and self._workflow.ranking_spec is not None:
             self._resolved_reference_fingerprint = resolve_reference_preflight(
-                self._workflow, receptor=self.config.receptor, engine=self.config.engine,
+                self._workflow,
+                receptor=self.config.receptor,
+                engine=self.config.engine,
+                chemistry_basis=self._reference_chemistry_basis(),
             )
         self._reference_preflight_done = True
 
@@ -557,6 +566,7 @@ class InteractionsEngine:
                 self._workflow.reference_fingerprint,
                 receptor=self.config.receptor,
                 engine=self.config.engine,
+                chemistry_basis=self._reference_chemistry_basis(),
             )
         ranked = rank_compounds(
             self._ranking_rows, spec,
@@ -1136,12 +1146,11 @@ class InteractionsEngine:
         the identifier, matching the `ligand_dir` matching-by-identifier
         convention used everywhere else in this module.
 
-        No docking score exists for a pre-built complex, so no ranking
-        row is ever appended here -- `docking_score`/GNINA-term ranking
-        metrics have no data source in this mode. Config loading refuses
-        a `ranking` section combined with `complex_directory` for exactly
-        this reason (see `analysis_workflow_config.py`), so
-        `self._ranking_active` is always False whenever this runs.
+        No docking score exists for a pre-built complex, so score-based
+        ranking metrics (`docking_score`, GNINA terms, etc.) are refused at
+        config-load time (`analysis_workflow_config.py`). When `self._ranking_active`
+        is True with interaction-only metrics, each analyzed complex appends a
+        scoreless `CompoundRankingRow` (`docking_score=None`) for `_finalize_ranking`.
         """
 
         complex_files = sorted(
@@ -1220,6 +1229,31 @@ class InteractionsEngine:
             )
             logger.info("'%s' pose 1: %d interaction(s) recorded.", identifier, len(records))
 
+            if self._ranking_active:
+                query_fp = fingerprint_from_records(
+                    identifier, 1, records,
+                    chemistry_basis=ChemistryBasis.HEAVY_ATOM.value,
+                )
+                eligibility_expression = self._workflow.eligibility_expression
+                eligibility_pass = True
+                eligibility_reason = ""
+                if eligibility_expression is not None:
+                    outcome = evaluate_expression_detailed(eligibility_expression, query_fp)
+                    eligibility_pass = outcome.passed
+                    eligibility_reason = outcome.reason
+                self._ranking_rows.append(CompoundRankingRow(
+                    compound_id=identifier,
+                    representative_pose=1,
+                    representative_pose_primary_metric=self._workflow.ranking_spec.primary_metric,
+                    docking_engine="",
+                    docking_score=None,
+                    heavy_atom_count=None,
+                    raw_scores={},
+                    query_fingerprint=query_fp,
+                    interaction_eligibility_pass=eligibility_pass,
+                    interaction_eligibility_failure_reason=eligibility_reason,
+                ))
+
     # ------------------------------------------------------
 
     def _run_interactions_csv_input(self, interactions_csv: Path, summary_csv: Path) -> None:
@@ -1265,10 +1299,15 @@ class InteractionsEngine:
             # DD-507: forward eligibility_expression and reduce multi-pose
             # datasets to one representative row per compound, matching
             # docking mode and `dock2md rank --config` (DD-186 / DD-416).
+            allow_scoreless = all(
+                m in INTERACTION_DERIVED_METRICS
+                for m in self._workflow.ranking_spec.metrics
+            )
             reconstructed_rows, _skipped = reconstruct_ranking_rows(
                 interactions_csv, summary_csv,
                 primary_metric=self._workflow.ranking_spec.primary_metric,
                 eligibility_expression=self._workflow.eligibility_expression,
+                allow_scoreless=allow_scoreless,
             )
             self._ranking_rows = reduce_to_representative(
                 reconstructed_rows,

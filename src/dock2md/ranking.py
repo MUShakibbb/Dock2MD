@@ -522,6 +522,7 @@ def fingerprint_from_records(
     score_name: Optional[str] = None,
     score_direction: Optional[str] = None,
     score_units: Optional[str] = None,
+    chemistry_basis: str = ChemistryBasis.REFERENCE_CHEMISTRY.value,
 ) -> InteractionFingerprint:
     """
     The one place an `InteractionFingerprint` is built from interaction
@@ -559,7 +560,7 @@ def fingerprint_from_records(
     return InteractionFingerprint(
         identifier=identifier, pose=pose,
         score_value=score_value, features=frozenset(features),
-        chemistry_basis=ChemistryBasis.REFERENCE_CHEMISTRY.value,
+        chemistry_basis=chemistry_basis,
         ligand_source="explicit_ligand",
         docking_engine=docking_engine, score_name=score_name,
         score_direction=score_direction, score_units=score_units,
@@ -583,10 +584,10 @@ class CompoundRankingRow:
     representative_pose: int
     representative_pose_primary_metric: str
     docking_engine: str
-    docking_score: DockingScore
-    heavy_atom_count: Optional[int]
-    raw_scores: Optional[dict[str, float]]
-    query_fingerprint: Optional[InteractionFingerprint]
+    docking_score: Optional[DockingScore] = None
+    heavy_atom_count: Optional[int] = None
+    raw_scores: Optional[dict[str, float]] = None
+    query_fingerprint: Optional[InteractionFingerprint] = None
     interaction_eligibility_pass: bool = True
     interaction_eligibility_failure_reason: str = ""
     # Filled by the ranking pass:
@@ -650,6 +651,8 @@ class CompoundRankingRow:
         no engine can be left blank by a forgotten gate.
         """
 
+        if self.docking_score is None:
+            return None
         return self.docking_score.name or None
 
 
@@ -695,7 +698,7 @@ def gnina_term_value(
     return None
 
 
-def metric_direction(metric: str, docking_score: DockingScore) -> ScoreDirection:
+def metric_direction(metric: str, docking_score: Optional[DockingScore]) -> ScoreDirection:
     """
     The direction a metric ranks by. `docking_score` and
     `docking_score_per_heavy_atom` inherit the engine-owned native
@@ -709,6 +712,11 @@ def metric_direction(metric: str, docking_score: DockingScore) -> ScoreDirection
     """
 
     if metric in (METRIC_DOCKING_SCORE, METRIC_DOCKING_SCORE_PER_HEAVY_ATOM):
+        if docking_score is None:
+            raise RankingError(
+                f"Ranking metric {metric!r} requires a docking score to resolve "
+                "its score direction, but this row has no docking score."
+            )
         return docking_score.direction
     try:
         return _FIXED_METRIC_DIRECTIONS[metric]
@@ -756,7 +764,7 @@ def _resolved_metric_directions(
                 # the disagreeing tail): the diagnostic must name the
                 # conflict fully, e.g. engines ['gnina', 'vina'], so the
                 # user knows exactly which populations to split apart.
-                engines = sorted({row.docking_score.engine for row in rows})
+                engines = sorted({row.docking_score.engine for row in rows if row.docking_score is not None})
                 first_direction = directions[metric].value
                 raise RankingError(
                     f"Ranking metric {metric!r} resolves to more than one "
@@ -794,9 +802,13 @@ def compute_metric_value(
     """
 
     if metric == METRIC_DOCKING_SCORE:
+        if row.docking_score is None:
+            return None
         return row.docking_score.value
 
     if metric == METRIC_DOCKING_SCORE_PER_HEAVY_ATOM:
+        if row.docking_score is None:
+            return None
         hac = row.heavy_atom_count
         if hac is None or hac <= 0:
             return None
@@ -977,6 +989,8 @@ def compute_metric_value(
         return row.reference_retention.jaccard_similarity
 
     if metric in GNINA_METRIC_TERMS:
+        if row.docking_score is None:
+            return None
         return gnina_term_value(row.docking_score, row.raw_scores, GNINA_METRIC_TERMS[metric])
 
     raise RankingError(f"Unknown ranking metric {metric!r}.")
@@ -1706,8 +1720,8 @@ def write_final_ranking_csv(
                 "docking_engine": row.docking_engine,
                 "execution_primary_score": row.execution_primary or "",
                 "heavy_atom_count": row.heavy_atom_count if row.heavy_atom_count is not None else "",
-                "docking_score": _fmt(row.docking_score.value),
-                "docking_score_direction": row.docking_score.direction.value,
+                "docking_score": _fmt(row.docking_score.value) if row.docking_score is not None else "",
+                "docking_score_direction": row.docking_score.direction.value if row.docking_score is not None else "",
                 "ranking_strategy": spec.strategy,
                 "ranking_metrics_requested_count": requested_count,
                 "ranking_metrics_available_count": available_count,

@@ -3103,7 +3103,7 @@ md(r"""
 
 - **Three starting points:**
   - **Docking poses from Stage 3:** rebuilds MD-ready complexes, runs PLIP, and ranks compounds.
-  - **Complexes from Stage 4:** runs PLIP directly on pre-built complexes (no docking score, so interactions only without ranking).
+  - **Complexes from Stage 4:** runs PLIP directly on pre-built complexes and supports **interaction-only ranking** (hydrogen bonds, important residue coverage, pocket coverage, contact similarity, and active-site requirements) without score-based metrics.
   - **Interactions CSV (re-rank):** skips reconstruction and PLIP to test ranking strategies, weights, curated profiles, and active-site rules directly on an existing `interactions.csv` + `interactions.summary.csv`.
 - **Multi-criterion ranking & active-site rules:** supports `single`, `lexicographic` (with custom priority order), `rank_sum`, and `weighted_rank_sum`; `important_residue_coverage`, `binding_site_coverage`, `interaction_similarity` (known-binder pose or curated `profile_csv`), `essential_residue_satisfaction`, simple `binding_requirements` (`filter` / `penalize`), nested AND/OR `complex_requirements`, `validate-config` preflight, and an interactive 3D PLIP contact viewer.""")
 
@@ -3113,7 +3113,7 @@ import os, glob
 import ipywidgets as W
 from IPython.display import display
 
-# Input source: Stage 4's complexes (PLIP only; no docking score so no ranking),
+# Input source: Stage 4's complexes (PLIP + interaction-only ranking; no docking score),
 # Stage 3's poses (rebuild + PLIP + ranking), or an existing interactions.csv (instant re-ranking).
 _SRC_CX, _SRC_POSES, _SRC_CSV = "Complexes from Stage 4", "Docking poses from Stage 3", "Interactions CSV (re-rank)"
 w_src  = W.ToggleButtons(options=[_SRC_CX, _SRC_POSES, _SRC_CSV],
@@ -3221,7 +3221,7 @@ row_hb    = _mrow("hydrogen_bonds", "by hydrogen-bond count (from PLIP)")
 gnina_box = W.VBox([_mrow("cnn_score", "by CNN score"), _mrow("cnn_affinity", "by CNN affinity"), _mrow("minimized_affinity", "by minimized affinity")])
 def _eng_rank_sync(*_):
     is_g = w_eng.value == "gnina"
-    wshow(gnina_box, is_g)
+    wshow(gnina_box, is_g and w_src.value != _SRC_CX)
     opts = ["docking_score", "docking_score_per_heavy_atom"] + (["cnn_score", "cnn_affinity", "minimized_affinity"] if is_g else [])
     cur = w_prim.value if w_prim.value in opts else "docking_score"
     w_prim.options = opts
@@ -3364,6 +3364,7 @@ def _rank_sync(*_):
 w_rank.observe(_rank_sync, names="value"); _rank_sync()
 
 def _apply_preset(kind):
+    cx = (w_src.value == _SRC_CX)
     for _k, (_cb, _wt) in _MROWS.items():
         _cb.value = False
     cb_imp.value = False; cb_pocket.value = False; cb_sim.value = False
@@ -3371,15 +3372,23 @@ def _apply_preset(kind):
     w_prim.value = "docking_score"; t_lex.value = ""
     if kind == "affinity_only":
         w_rank.value = "single"
-        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 1.0
+        if cx:
+            _MROWS["hydrogen_bonds"][0].value = True; _MROWS["hydrogen_bonds"][1].value = 1.0
+        else:
+            _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 1.0
     elif kind == "affinity_hbonds":
-        w_rank.value = "weighted_rank_sum"
-        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.6
-        _MROWS["hydrogen_bonds"][0].value = True; _MROWS["hydrogen_bonds"][1].value = 0.4
+        if cx:
+            w_rank.value = "single"
+            _MROWS["hydrogen_bonds"][0].value = True; _MROWS["hydrogen_bonds"][1].value = 1.0
+        else:
+            w_rank.value = "weighted_rank_sum"
+            _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.6
+            _MROWS["hydrogen_bonds"][0].value = True; _MROWS["hydrogen_bonds"][1].value = 0.4
     elif kind == "pocket_profile":
         w_rank.value = "weighted_rank_sum"
-        _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.25
-        _MROWS["docking_score_per_heavy_atom"][0].value = True; _MROWS["docking_score_per_heavy_atom"][1].value = 0.10
+        if not cx:
+            _MROWS["docking_score"][0].value = True; _MROWS["docking_score"][1].value = 0.25
+            _MROWS["docking_score_per_heavy_atom"][0].value = True; _MROWS["docking_score_per_heavy_atom"][1].value = 0.10
         cb_imp.value = True; wt_imp.value = 0.20; cb_geo_imp.value = True
         if imp_rows and not imp_rows[0][0].value.strip():
             imp_rows[0][0].value = "A:PHE295"; imp_rows[0][1].value = "hydrogen_bond"; imp_rows[0][2].value = 2.0
@@ -3413,8 +3422,12 @@ def _build_ranking():
         if weighted and wv <= 0:
             raise ValueError(f"Weight for '{name}' must be > 0 (got {wv}).")
         metrics[name] = ({"weight": wv} if weighted else {}) | body
-    _keys = ["docking_score", "docking_score_per_heavy_atom", "hydrogen_bonds"] + (
-        ["cnn_score", "cnn_affinity", "minimized_affinity"] if w_eng.value == "gnina" else [])
+    cx = (w_src.value == _SRC_CX)
+    _keys = ["hydrogen_bonds"] if cx else (
+        ["docking_score", "docking_score_per_heavy_atom", "hydrogen_bonds"] + (
+            ["cnn_score", "cnn_affinity", "minimized_affinity"] if w_eng.value == "gnina" else []
+        )
+    )
     picked = [k for k in _keys if _MROWS[k][0].value]
     try:
         for k in picked: add(k, _MROWS[k][1])
@@ -3525,6 +3538,8 @@ def _build_ranking():
             return None, "'Require AND/OR active-site rules' is ticked, but no residues were entered."
         req_key, req_val = "complex_requirements", {"enabled": True, "mandatory": {"all_of": all_of}}
 
+    if cx:
+        return ({"strategy": w_rank.value, "metrics": metrics}, req_key, req_val), None
     prim = w_prim.value or "docking_score"
     return ({"strategy": w_rank.value, "primary_metric": prim, "metrics": metrics}, req_key, req_val), None
 
@@ -3546,19 +3561,17 @@ def _write_workflow_yaml():
     os.makedirs(CONFIG_DIR, exist_ok=True)
     p = CONFIG_DIR + "/workflow_existing_docking.yaml"
     doc = {}
+    built, why = _build_ranking()
+    if why: return None, None, why
+    cfg, req_key, req_val = built
     if w_src.value == _SRC_CX:
         cblk = {"enabled": True, "path": t_cx.value}
         if t_cx_resname.value.strip():
             cblk["ligand_resname"] = t_cx_resname.value.strip()
         doc["complexes"] = cblk
-        doc["output"] = {"interactions_csv": t_icsv.value}
-        with open(p, "w") as f: yaml.safe_dump(doc, f, sort_keys=False)
-        return doc, p, None
-
-    built, why = _build_ranking()
-    if why: return None, None, why
-    cfg, req_key, req_val = built
-    if w_src.value == _SRC_CSV:
+        if t_rec.value.strip() and os.path.exists(t_rec.value.strip()):
+            doc["receptor"] = t_rec.value.strip()
+    elif w_src.value == _SRC_CSV:
         if t_rec.value.strip() and os.path.exists(t_rec.value.strip()):
             doc["receptor"] = t_rec.value.strip()
         doc["interactions_csv"] = {"enabled": True, "path": t_in_icsv.value}
@@ -3824,7 +3837,8 @@ out = W.Output()
 b_run = W.Button(description="Analyze & rank", icon="play", button_style="success", layout=W.Layout(width="200px"))
 _PHASES = ["Finding interactions (PLIP)", "Ranking"]
 def _run_complexes():
-    """PLIP directly on Stage 4's complexes (`interactions --complex-dir`)."""
+    """PLIP + interaction-only ranking directly on Stage 4's complexes (`interactions --config`)."""
+    import yaml
     cx = t_cx.value
     pdbs = glob.glob(os.path.join(cx, "*.pdb")) if os.path.isdir(cx) else []
     with out:
@@ -3833,21 +3847,59 @@ def _run_complexes():
         if any(p.endswith("_visual.pdb") for p in pdbs):
             print("✗ This folder holds viewing-only complexes (heavy atoms only), which PLIP cannot analyze\n"
                   "  reliably. Rebuild them in Stage 4 as MD-ready with reference chemistry, or use docking poses."); return
-    prog = Progress("Stage 5 · Interactions", steps=_PHASES[:1])
+        built, why = _build_ranking()
+        if why:
+            print("✗", why); return
+    cfg, req_key, req_val = built
+    os.makedirs(CONFIG_DIR, exist_ok=True)
+    cfg_path = CONFIG_DIR + "/interactions_complexes.yaml"
+    cblk = {"enabled": True, "path": cx}
+    if t_cx_resname.value.strip():
+        cblk["ligand_resname"] = t_cx_resname.value.strip()
+    doc = {
+        "complexes": cblk,
+        "ranking": {"enabled": True, **cfg},
+        "output": {
+            "interactions_csv": t_icsv.value,
+            "final_ranking_csv": t_rcsv.value,
+        },
+    }
+    if req_key and req_val:
+        doc[req_key] = req_val
+    if keepp_dir():
+        doc["output"]["keep_plip_output"] = keepp_dir()
+    if os.path.exists(t_rec.value):
+        doc["receptor"] = t_rec.value
+    with open(cfg_path, "w") as fh:
+        yaml.safe_dump(doc, fh, sort_keys=False)
+    prog = Progress("Stage 5 · Interactions & ranking", steps=_PHASES)
     with out: display(prog.widget())
     prog.start(_PHASES[0])
-    ia = DOCK2MD + ["interactions", "--complex-dir", cx, "-o", t_icsv.value, "--overwrite"]
-    flag(ia, "--ligand-resname", t_cx_resname.value.strip())
-    flag(ia, "--keep-plip-output", keepp_dir())
+    ia = DOCK2MD + ["interactions", "--config", cfg_path, "--overwrite"]
     with out: rc = sh_stream(ia)
     prog.finish(ok=(rc == 0))
     if rc == 0:
         publish("interactions", t_icsv.value)
+        if os.path.exists(t_rcsv.value):
+            publish("ranking", t_rcsv.value)
         with out:
             print(); _show_interactions(t_icsv.value)
             _show_plip_3d(t_icsv.value, complexes_dir=cx)
-            print("\nℹ No ranking file: complexes carry no docking score. Choose 'Docking poses from Stage 3' above to rank the compounds.")
-            display(published_badge(t_icsv.value))
+            if os.path.exists(t_rcsv.value):
+                print()
+                df = _show_table(t_rcsv.value, "Ranking", 20, cols=_RANK_COLS)
+                display(published_badge(t_rcsv.value))
+                try:
+                    if df is not None and len(df) and "compound_id" in df.columns:
+                        tid = str(df.iloc[0]["compound_id"])
+                        hit = complex_for(tid, cx)
+                        if hit:
+                            publish("top_complex", hit)
+                            print("\n✓ The top hit’s complex is ready for MD (Stage 6):", hit)
+                except Exception as exc:
+                    print(f"⚠ Could not carry top hit complex to Stage 6: {exc}")
+            else:
+                display(published_badge(t_icsv.value))
 
 _RANK_COLS = ["final_rank", "compound_id", "docking_score", "representative_pose", "docking_score_per_heavy_atom", "hydrogen_bonds",
               "key_contact_satisfaction", "binding_site_coverage", "fingerprint_similarity", "essential_residue_satisfaction",
@@ -3862,7 +3914,7 @@ def _do_rank(icsv_override=None):
     rk = DOCK2MD + ["rank", "--config", p, "--interactions", in_csv, "-o", t_rcsv.value,
                     "--engine", w_eng.value, "--overwrite"]
     if os.path.exists(t_rec.value): rk += ["--receptor", t_rec.value]
-    if cb_pose_rank.value:
+    if cb_pose_rank.value and w_src.value != _SRC_CX:
         rk += ["--pose-level-ranking-csv", os.path.join(os.path.dirname(t_rcsv.value), "pose_level_ranking.csv")]
     with out: rc = sh_stream(rk)
     if rc != 0: return False
@@ -3995,7 +4047,15 @@ def _inject_fault(kind):
         return
     txt = t_yaml_edit.value
     if kind == "complexes_ranking":
-        txt = txt.rstrip() + "\n\nranking:\n  enabled: true\n  strategy: single\n  primary_metric: docking_score\n  metrics:\n    docking_score: {}\n"
+        import yaml
+        _doc = yaml.safe_load(txt) or {}
+        _doc["ranking"] = {
+            "enabled": True,
+            "strategy": "single",
+            "primary_metric": "docking_score",
+            "metrics": {"docking_score": {}},
+        }
+        txt = yaml.safe_dump(_doc, sort_keys=False)
     elif kind == "mistyped_residue":
         if "A:PHE295" in txt:
             txt = txt.replace("A:PHE295", "A:ALA295", 1)
@@ -4069,9 +4129,10 @@ def _on_yaml(_):
             print("Workflow YAML -> " + p + "\n"); print(txt)
 b_yaml.on_click(_on_yaml)
 
+rec_cx_note = W.HTML(_GREY % "Optional for complexes — needed only for residue, pocket, known-binder, or active-site requirement ranking.")
 _poses_box = W.VBox([r_dock, gsc_w, r_ref, ccd_ref, ref_note, w_het, het_note, _build_acc,
                      section_header("Pose selection"), *pose_w, w_sel, sel_box])
-_shared_rec_eng = W.VBox([r_rec, W.HBox([w_eng])])
+_eng_row = W.HBox([w_eng])
 _target_acc = W.Accordion(children=[W.VBox([
     W.HBox([cb_imp, wt_imp]), imp_body,
     W.HBox([cb_pocket, wt_pocket]), pocket_body,
@@ -4093,22 +4154,31 @@ b_switch.on_click(_switch)
 def _src_sync(*_):
     cx  = w_src.value == _SRC_CX
     csv = w_src.value == _SRC_CSV
-    wshow(cx_box, cx); wshow(csv_in_box, csv); wshow(_shared_rec_eng, not cx); wshow(_poses_box, not cx and not csv)
-    wshow(_rank_box, not cx); wshow(t_rcsv, not cx); wshow(b_rerank, not cx and not csv); wshow(t_icsv, not csv)
+    wshow(cx_box, cx); wshow(csv_in_box, csv); wshow(rec_cx_note, cx)
+    wshow(_eng_row, not cx); wshow(_poses_box, not cx and not csv)
+    wshow(_rank_box, True); wshow(t_rcsv, True); wshow(b_rerank, not csv); wshow(t_icsv, not csv)
+    wshow(w_prim, not cx)
+    wshow(b_pre_only, not cx); wshow(b_pre_hb, not cx)
+    wshow(row_score, not cx); wshow(row_eff, not cx)
+    wshow(gnina_box, (not cx) and (w_eng.value == "gnina"))
+    wshow(cb_pose_rank, not cx)
+    if cx and not any((_MROWS["hydrogen_bonds"][0].value, cb_imp.value, cb_pocket.value, cb_sim.value,
+                       _MROWS["essential_residue_satisfaction"][0].value)):
+        _MROWS["hydrogen_bonds"][0].value = True
     wshow(b_switch, cx and bool(WORKFLOW_STATE.get("poses")))
-    wshow(b_f_cxr, cx); wshow(b_f_res, not cx); wshow(b_f_ph, not cx); wshow(b_f_key, not cx)
-    b_run.description = "Analyze" if cx else ("Rank CSV" if csv else "Analyze & rank")
+    wshow(b_f_cxr, cx); wshow(b_f_res, True); wshow(b_f_ph, True); wshow(b_f_key, True)
+    b_run.description = "Rank CSV" if csv else "Analyze & rank"
     for _w in keepc_w: wshow(_w, not cx and not csv)
     for _w in keepp_w: wshow(_w, not csv)
     wshow(retain_note, not csv)
     src_note.value = (
-        "<span style='color:#888'>Interactions only, no ranking file: a complex built in Stage 4 carries no docking score, so Dock2MD cannot rank it. "
-        "To rank, choose <b>Docking poses from Stage 3</b> or <b>Interactions CSV (re-rank)</b>.</span>" if cx else
+        "<span style='color:#888'>Runs PLIP directly on Stage 4's complexes and ranks by interaction criteria only "
+        "(no docking score is stored in complex PDBs).</span>" if cx else
         "<span style='color:#888'>Skips reconstruction and PLIP completely to test ranking strategies, weights, curated profiles, and active-site rules on an existing <code>interactions.csv</code>.</span>" if csv else
         "<span style='color:#888'>Rebuilds each pose's complex, runs PLIP, then ranks the compounds.</span>")
-w_src.observe(_src_sync, names="value"); _src_sync()
+w_src.observe(_src_sync, names="value")
 display(W.VBox([
-    form_ready(), section_header("Input"), w_src, src_note, b_switch, cx_box, csv_in_box, _shared_rec_eng, _poses_box,
+    form_ready(), section_header("Input"), w_src, src_note, b_switch, cx_box, csv_in_box, r_rec, rec_cx_note, _eng_row, _poses_box,
     _rank_box,
     section_header("Keep extra files (optional)"), retain_note, *keepc_w, *keepp_w,
     section_header("Output"), t_icsv, t_rcsv, _yaml_acc,

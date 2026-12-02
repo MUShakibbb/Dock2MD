@@ -841,9 +841,10 @@ def test_docking_without_receptor_rejected(tmp_path):
 
 
 def test_ranking_combined_with_complexes_rejected(tmp_path):
+    """Score-based ranking metrics are refused in complexes: mode, while interaction-only ranking is accepted."""
     complex_dir = tmp_path / "complexes"
     complex_dir.mkdir()
-    with pytest.raises(AnalysisWorkflowConfigError, match="cannot be combined with 'complexes'"):
+    with pytest.raises(AnalysisWorkflowConfigError, match="pre-built complexes carry no docking score"):
         load_existing_docking_config(_write_config_raw(tmp_path, {
             "complexes": {"enabled": True, "path": str(complex_dir)},
             "output": {
@@ -855,3 +856,18 @@ def test_ranking_combined_with_complexes_rejected(tmp_path):
                 "metrics": {"docking_score": {}},
             },
         }))
+
+    cfg = load_existing_docking_config(_write_config_raw(tmp_path, {
+        "complexes": {"enabled": True, "path": str(complex_dir)},
+        "output": {
+            "interactions_csv": str(tmp_path / "out.csv"),
+            "final_ranking_csv": str(tmp_path / "r.csv"),
+        },
+        "ranking": {
+            "strategy": "single",
+            "metrics": {"hydrogen_bonds": {}},
+        },
+    }))
+    assert cfg.ranking_spec is not None
+    assert cfg.ranking_spec.metrics == ("hydrogen_bonds",)
+    assert cfg.ranking_spec.primary_metric == "hydrogen_bonds"
