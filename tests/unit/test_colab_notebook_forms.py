@@ -97,7 +97,7 @@ def test_every_code_cell_parses_with_zero_duplicate_widget_names():
 
 def test_v312_stage4b_and_clean_references_present():
     nb_text = NOTEBOOK_PATH.read_text(encoding="utf-8")
-    assert "3.12 (2026-11-21)" in nb_text
+    assert "3.13 (2026-12-01)" in nb_text
     assert "Stage 4b · Reconstruct ligand for MD" in nb_text
     assert "count_poses_in_file" in nb_text
     assert "reconstruct-ligand" in nb_text
@@ -642,6 +642,9 @@ def test_stage5_complexes_mode_interaction_only_ranking(tmp_path: Path, monkeypa
     assert ui["row_eff"].layout.display == "none"
     assert ui["gnina_box"].layout.display == "none"
     assert ui["cb_pose_rank"].layout.display == "none"
+    assert ui["w_prim"].layout.display == "none"
+    assert ui["b_pre_only"].layout.display == "none"
+    assert ui["b_pre_hb"].layout.display == "none"
     assert ui["row_hb"].layout.display != "none"
     assert ui["t_rcsv"].layout.display == ""
     assert ui["b_run"].description == "Analyze & rank"
@@ -653,10 +656,10 @@ def test_stage5_complexes_mode_interaction_only_ranking(tmp_path: Path, monkeypa
     ui["_MROWS"]["docking_score"][0].value = True
     built, why = ui["_build_ranking"]()
     assert why is None
-    cfg, breq = built
+    cfg, req_key, req_val = built
     assert "primary_metric" not in cfg
     assert list(cfg["metrics"]) == ["hydrogen_bonds"]
-    assert breq is None
+    assert req_key is None and req_val is None
 
     # Running in complexes mode writes interactions_complexes.yaml and calls `interactions --config`
     ui["t_cx"].value = str(cx_dir)
@@ -672,6 +675,129 @@ def test_stage5_complexes_mode_interaction_only_ranking(tmp_path: Path, monkeypa
     assert "primary_metric" not in doc["ranking"]
     assert list(doc["ranking"]["metrics"]) == ["hydrogen_bonds"]
     assert doc["output"]["final_ranking_csv"] == ui["t_rcsv"].value
+
+
+def test_stage5_v313_workbench_parity_features_and_validate_config(tmp_path: Path, monkeypatch):
+    """Verify all 8 Stage 5 parity upgrades emit canonical YAML accepted by real analysis_workflow_config."""
+    pytest.importorskip("ipywidgets")
+    from dock2md.analysis_workflow_config import load_existing_docking_config
+
+    h = _Harness(tmp_path, monkeypatch)
+    ui = h.open_form("▶ Stage 5 ·")
+
+    # 1. Mutual exclusivity: enabling complex_requirements unchecks binding_requirements
+    ui["cb_breq"].value = True
+    ui["cb_creq"].value = True
+    assert ui["cb_breq"].value is False
+    assert ui["cb_creq"].value is True
+
+    # 2. essential_residue_satisfaction gated on binding_requirements.mode == penalize
+    ui["cb_creq"].value = False
+    ui["cb_breq"].value = True
+    ui["w_bmode"].value = "penalize"
+    ui["t_bres"].value = "A:ALA1 hydrogen_bond"
+    ui["w_rank"].value = "weighted_rank_sum"
+    ui["_MROWS"]["essential_residue_satisfaction"][0].value = True
+    ui["cb_sim"].value = True
+    ui["w_sim_src"].value = "profile_csv"
+    ui["t_prof_txt"].value = "chain,residue,interaction_type,distance,angle,comment\nA,ALA1,hydrogen_bond,<=3.5,,test\n"
+
+    # 3. Curated profile_csv forces geometry.enabled = False
+    doc, path, why = ui["_write_ranking"]()
+    assert why is None, why
+    assert "essential_residue_satisfaction" in doc["ranking"]["metrics"]
+    sim_cfg = doc["ranking"]["metrics"]["interaction_similarity"]
+    assert "profile_csv" in sim_cfg["reference_compound"]
+    assert sim_cfg["geometry"] == {"enabled": False}
+
+    # 4. Lexicographic custom priority order + primary_metric
+    ui["w_rank"].value = "lexicographic"
+    ui["w_prim"].value = "docking_score_per_heavy_atom"
+    ui["t_lex"].value = "interaction_similarity, docking_score"
+    doc_lex, _, why_lex = ui["_write_ranking"]()
+    assert why_lex is None, why_lex
+    assert doc_lex["ranking"]["primary_metric"] == "docking_score_per_heavy_atom"
+    assert list(doc_lex["ranking"]["metrics"].keys())[:2] == ["interaction_similarity", "docking_score"]
+
+    # 5. interactions_csv mode + complex_requirements -> real load_analysis_workflow_config passes
+    rec_pdb = _write_minimal_receptor_pdb(tmp_path / "receptor.pdb")
+    icsv = tmp_path / "interactions.csv"
+    scsv = tmp_path / "interactions.summary.csv"
+    icsv.write_text("identifier,pose,interaction_type,protein_chain,protein_resname,protein_resnum,distance,angle,score_name,score_value\n", encoding="utf-8")
+    scsv.write_text("identifier,pose,status,docking_engine,score_name,score_value,score_direction,heavy_atom_count\n", encoding="utf-8")
+
+    ui["w_src"].value = ui["_SRC_CSV"]
+    ui["t_in_icsv"].value = str(icsv)
+    ui["t_rec"].value = str(rec_pdb)
+    ui["cb_creq"].value = True
+    ui["creq_clauses"][0][1].value = "A:ALA1"
+    ui["creq_clauses"][1][1][0][0].value = "A:ALA1"
+    ui["creq_clauses"][1][1][1][0].value = "A:GLY2"
+    ui["w_rank"].value = "rank_sum"
+    ui["w_prim"].value = "docking_score"
+    ui["t_lex"].value = ""
+
+    wf_doc, wf_path, why_wf = ui["_write_workflow_yaml"]()
+    assert why_wf is None, why_wf
+    assert wf_doc["interactions_csv"]["enabled"] is True
+    assert "complex_requirements" in wf_doc
+    loaded = load_existing_docking_config(Path(wf_path))
+    assert loaded.interactions_csv_input == icsv
+
+    # 6. complexes mode emits optional ligand_resname and interaction-only ranking
+    cdir = tmp_path / "cx_in"
+    cdir.mkdir()
+    _write_minimal_receptor_pdb(cdir / "cmpd1.pdb", with_bound_lig=True)
+    ui["w_src"].value = ui["_SRC_CX"]
+    ui["t_cx"].value = str(cdir)
+    ui["t_cx_resname"].value = "JZ4"
+    ui["_MROWS"]["hydrogen_bonds"][0].value = True
+    cx_doc, cx_path, why_cx = ui["_write_workflow_yaml"]()
+    assert why_cx is None, why_cx
+    assert cx_doc["complexes"]["ligand_resname"] == "JZ4"
+    assert cx_doc["ranking"]["enabled"] is True
+    assert "primary_metric" not in cx_doc["ranking"]
+    assert "docking_score" not in cx_doc["ranking"]["metrics"]
+    assert "hydrogen_bonds" in cx_doc["ranking"]["metrics"]
+    loaded_cx = load_existing_docking_config(Path(cx_path))
+    assert loaded_cx.complex_ligand_resname == "JZ4"
+    assert loaded_cx.ranking_spec is not None
+
+    # 7. Quick presets (Affinity only, Affinity + H-bonds, Pocket + Profile)
+    ui["w_src"].value = ui["_SRC_CSV"]
+    ui["_apply_preset"]("affinity_hbonds")
+    assert ui["w_rank"].value == "weighted_rank_sum"
+    assert ui["_MROWS"]["docking_score"][0].value is True
+    assert ui["_MROWS"]["hydrogen_bonds"][0].value is True
+
+    ui["_apply_preset"]("pocket_profile")
+    assert ui["cb_imp"].value is True and ui["cb_pocket"].value is True and ui["cb_sim"].value is True
+    assert ui["cb_breq"].value is True and ui["w_bmode"].value == "penalize"
+    assert ui["_MROWS"]["essential_residue_satisfaction"][0].value is True
+
+    ui["_apply_preset"]("affinity_only")
+    assert ui["w_rank"].value == "single"
+    assert ui["_MROWS"]["docking_score"][0].value is True
+    assert ui["_MROWS"]["hydrogen_bonds"][0].value is False
+
+    # 8. Fault-injection buttons produce YAML refused by real load_existing_docking_config
+    from dock2md.analysis_workflow_config import AnalysisWorkflowConfigError
+    from dock2md.template_placeholders import TemplatePlaceholderError
+    for fault, exc_cls in (("placeholder", TemplatePlaceholderError), ("typo_key", AnalysisWorkflowConfigError)):
+        ui["_inject_fault"](fault)
+        assert ui["_yaml_dirty"]["flag"] is True
+        bad_path = tmp_path / f"fault_{fault}.yaml"
+        bad_path.write_text(ui["t_yaml_edit"].value, encoding="utf-8")
+        with pytest.raises(exc_cls):
+            load_existing_docking_config(bad_path)
+
+    # complexes + score-based ranking fault injection
+    ui["w_src"].value = ui["_SRC_CX"]
+    ui["_inject_fault"]("complexes_ranking")
+    bad_cx = tmp_path / "fault_cx_rank.yaml"
+    bad_cx.write_text(ui["t_yaml_edit"].value, encoding="utf-8")
+    with pytest.raises(AnalysisWorkflowConfigError):
+        load_existing_docking_config(bad_cx)
 
 
 def test_stage4_batch_vs_single_guards(tmp_path: Path, monkeypatch):
