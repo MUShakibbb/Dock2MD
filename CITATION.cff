@@ -23,12 +23,14 @@ version: 0.5.1
 date-released: 2026-11-30
 license: MIT
 repository-code: "https://github.com/MUShakibbb/Dock2MD"
-url: "https://github.com/MUShakibbb/Dock2MD"
-# Add after the archive is minted (Zenodo gives a version DOI and a concept DOI):
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.0000000"
-#     description: "Archived release"
+url: "https://dock2md.pages.dev"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24650807"
+    description: "Concept DOI representing all Zenodo software releases of Dock2MD"
+  - type: doi
+    value: "10.5281/zenodo.24650808"
+    description: "Frozen v0.5.0 manuscript software archive"
 keywords:
   - molecular docking
   - molecular dynamics
@@ -40,3 +42,17 @@ keywords:
   - provenance
   - computer-aided drug design
   - auditable workflows
+preferred-citation:
+  type: article
+  title: "Dock2MD: a declarative workflow enforcing chemical contracts across molecular docking, interaction triage, molecular dynamics, and dataset export"
+  authors:
+    - family-names: "Shakib"
+      given-names: "Md Misbah Uddin"
+      orcid: "https://orcid.org/0009-0007-6921-2211"
+      affiliation: "Department of Biochemistry and Molecular Biology, Mawlana Bhashani Science and Technology University"
+  doi: "10.21203/rs.3.rs-11917977/v1"
+  url: "https://doi.org/10.21203/rs.3.rs-11917977/v1"
+  year: 2026
+  month: 12
+  journal: "Research Square"
+  notes: "Preprint"

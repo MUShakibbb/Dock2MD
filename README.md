@@ -117,4 +117,19 @@ In the author's experience the assistants reported failures and their own errors
 
 ## Testing, status, citation
 
-`python -m pytest -m "not slow"` runs the fast suite used in CI; a bare `pytest tests/` also runs the slow tier, which invokes real GROMACS and ACPYPE and takes hours. Pre-1.0: the API and output schemas may still change. Cite via [CITATION.cff](CITATION.cff); each run also writes a `CITATION.txt` listing the software it used. MIT licence ([LICENSE](LICENSE)); PLIP and Open Babel are installed separately, so read [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) before redistributing an environment that bundles them.
+`python -m pytest -m "not slow"` runs the fast suite used in CI; a bare `pytest tests/` also runs the slow tier, which invokes real GROMACS and ACPYPE and takes hours. Pre-1.0: the API and output schemas may still change. MIT licence ([LICENSE](LICENSE)); PLIP and Open Babel are installed separately, so read [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) before redistributing an environment that bundles them.
+
+Cite Dock2MD via [CITATION.cff](CITATION.cff) or the companion Research Square preprint ([doi:10.21203/rs.3.rs-11917977/v1](https://doi.org/10.21203/rs.3.rs-11917977/v1)); software releases are archived on Zenodo ([Concept DOI: 10.5281/zenodo.24650807](https://doi.org/10.5281/zenodo.24650807), frozen `v0.5.0` manuscript archive: [10.5281/zenodo.24650808](https://doi.org/10.5281/zenodo.24650808)). Each run also writes a `CITATION.txt` listing the external software it used.
+
+```bibtex
+@article{shakib_dock2md_2026,
+  author  = {Shakib, Md Misbah Uddin},
+  title   = {Dock2MD: a declarative workflow enforcing chemical contracts across molecular docking, interaction triage, molecular dynamics, and dataset export},
+  journal = {Research Square},
+  year    = {2026},
+  month   = dec,
+  doi     = {10.21203/rs.3.rs-11917977/v1},
+  url     = {https://doi.org/10.21203/rs.3.rs-11917977/v1},
+  note    = {Preprint}
+}
+```

@@ -23,8 +23,8 @@ import json, pathlib, re
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 NOTEBOOK_VERSION = "3.13 (2026-12-01)"
-# The Dock2MD ref the notebook installs (§3 clones it). `main` until the first release tag exists
-# (no release has been tagged yet); then set this to that tag, so the notebook installs what it was tested with.
+# The Dock2MD ref the notebook installs (§3 clones it). `main` while developing; in a tagged release
+# commit, set this to that tag (e.g. `v0.5.1`), so the notebook installs what it was tested with.
 # Do not leave a name here on `main` before that tag exists: a ref that does not exist makes every §3 run fail.
 RELEASE_REF = "main"
 REF_NOTE = ("the Dock2MD version to install: `main` (the development version, the default until a release is tagged), "
@@ -5140,8 +5140,11 @@ AutoDock Vina, Smina, GNINA, rDock and AutoDock4 (docking) · Meeko (ligand prep
 (chemistry) · PLIP (interactions) · GROMACS and OpenMM (MD) · ACPYPE with AmberTools, and OpenFF (ligand
 parameters) · ADMET-AI (property prediction) · PyMOL (overlay figure) · condacolab (Colab setup).
 
-ChEMBL data from Stage 2 are licensed CC BY-SA 3.0: credit ChEMBL when you share them. To cite Dock2MD itself, use
-`CITATION.cff` in the repository.""")
+ChEMBL data from Stage 2 are licensed CC BY-SA 3.0: credit ChEMBL when you share them. To cite Dock2MD itself, cite
+the [Research Square preprint (doi:10.21203/rs.3.rs-11917977/v1)](https://doi.org/10.21203/rs.3.rs-11917977/v1),
+archived software releases on [Zenodo (Concept DOI: 10.5281/zenodo.24650807)](https://doi.org/10.5281/zenodo.24650807),
+or use [`CITATION.cff`](https://github.com/MUShakibbb/Dock2MD/blob/main/CITATION.cff). Documentation and browser
+workbenches are at [https://dock2md.pages.dev](https://dock2md.pages.dev).""")
 
 md(r"""
 ---

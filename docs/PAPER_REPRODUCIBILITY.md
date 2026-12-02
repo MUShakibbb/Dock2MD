@@ -1,6 +1,11 @@
 # Reproducing Manuscript Benchmarks (`Dock2MD v0.5.0`)
 
-This guide maps every benchmark, table, and figure reported in the companion *Dock2MD* *Journal of Cheminformatics* Software manuscript (`7` Main Figures, `5` Supplementary Figures, `5` Main Tables) to the exact command or script in this `v0.5.0` repository and its companion Zenodo benchmark data bundle.
+This guide maps every benchmark, table, and figure reported in the companion *Dock2MD* preprint (*Dock2MD: a declarative workflow enforcing chemical contracts across molecular docking, interaction triage, molecular dynamics, and dataset export*, Research Square, [doi:10.21203/rs.3.rs-11917977/v1](https://doi.org/10.21203/rs.3.rs-11917977/v1); `7` Main Figures, `5` Supplementary Figures, `5` Main Tables) to the exact command or script in this `v0.5.0` repository and its companion Zenodo archives:
+
+- **Preprint (Research Square):** [doi:10.21203/rs.3.rs-11917977/v1](https://doi.org/10.21203/rs.3.rs-11917977/v1)
+- **Frozen `v0.5.0` manuscript code archive (Zenodo):** [doi:10.5281/zenodo.24650808](https://doi.org/10.5281/zenodo.24650808) (Concept DOI for all software releases: [doi:10.5281/zenodo.24650807](https://doi.org/10.5281/zenodo.24650807))
+- **Benchmarks & tables archive (Zenodo):** [doi:10.5281/zenodo.24582762](https://doi.org/10.5281/zenodo.24582762)
+- **UOX `4 × 100 ns` MD trajectories archive (Zenodo):** [doi:10.5281/zenodo.24614485](https://doi.org/10.5281/zenodo.24614485)
 
 ## 1. Environment Setup
 
