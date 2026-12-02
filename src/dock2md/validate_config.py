@@ -106,10 +106,10 @@ def resolve_reference_preflight(
     reference = getattr(workflow, "reference_fingerprint", None)
     if reference is None:
         return None
-    fingerprint, _resolved_from = ensure_reference_fingerprint(
-        reference, receptor=receptor, engine=engine,
-        chemistry_basis=chemistry_basis,
-    )
+    kwargs: dict[str, Any] = {"receptor": receptor, "engine": engine}
+    if chemistry_basis != ChemistryBasis.REFERENCE_CHEMISTRY.value:
+        kwargs["chemistry_basis"] = chemistry_basis
+    fingerprint, _resolved_from = ensure_reference_fingerprint(reference, **kwargs)
     return fingerprint
 
 
