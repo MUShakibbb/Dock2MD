@@ -67,11 +67,16 @@ from typing import Any, Optional
 from .exceptions import Dock2MDError
 from .fingerprint import InteractionFingerprint
 from .reference_resolution import ensure_reference_fingerprint
+from .utils import ChemistryBasis
 from .workflow_config import WorkflowConfigError, load_workflow_config
 
 
 def resolve_reference_preflight(
-    workflow: Any, *, receptor: Optional[Path], engine: str,
+    workflow: Any,
+    *,
+    receptor: Optional[Path],
+    engine: str,
+    chemistry_basis: str = ChemistryBasis.REFERENCE_CHEMISTRY.value,
 ) -> Optional[InteractionFingerprint]:
     """
     The ONE reusable preflight step (DD-183 item 5): resolve `workflow`'s
@@ -103,6 +108,7 @@ def resolve_reference_preflight(
         return None
     fingerprint, _resolved_from = ensure_reference_fingerprint(
         reference, receptor=receptor, engine=engine,
+        chemistry_basis=chemistry_basis,
     )
     return fingerprint
 

@@ -73,6 +73,7 @@ from typing import Any, Optional
 from .template_placeholders import reject_placeholders
 from .exceptions import Dock2MDError
 from .parser import parse_pose_expression as _parse_pose_expression
+from .rank_engine import _ranking_names_residues
 from .ranking import KeyContact, KeyContactSet, RankingSpec
 from .requirement_expression import AllOf, Expression, describe_expression
 from .utils import InteractionsConfig, _validate_score_selection_options
@@ -225,11 +226,10 @@ _TOP_LEVEL_KEYS = {
     # --config (no CLI flag exists for either), reusing `ranking.py`'s/
     # `requirement_expression.py`'s/`workflow_config.py`'s own compile
     # functions unchanged (see imports above) -- never a second
-    # implementation. Only reachable via the score-selection pre-pass
-    # (`selection:`'s own code path); ranking.enabled implicitly routes
-    # there even with no population `selection:` policy active, since
-    # that pass is also where one ranking-representative pose per
-    # compound is resolved (`_run_with_score_selection`).
+    # implementation. In `docking:` mode, `ranking.enabled` routes through
+    # the score-selection pre-pass (`_run_with_score_selection`) to resolve
+    # one ranking-representative pose per compound; `complexes:` (interaction-
+    # only metrics) and `interactions_csv:` rank directly without score selection.
     "ranking", "binding_requirements", "complex_requirements",
 }
 _OUTPUT_KEYS = {
@@ -472,15 +472,6 @@ def load_existing_docking_config(
             "'docking' is enabled but has no 'receptor' -- PLIP needs it "
             "to reconstruct against."
         )
-    if mode_name == "complexes" and "ranking" in document:
-        raise AnalysisWorkflowConfigError(
-            "'ranking' cannot be combined with 'complexes' -- an "
-            "already-built complex carries no docking score, so ranking "
-            "metrics (docking_score and every GNINA-only term) have no data "
-            "source in this input mode. Use 'docking' or 'interactions_csv' "
-            "(the latter carries whatever score the original interactions.csv "
-            "recorded) if ranking is needed."
-        )
 
     # pose: 1 (or omitted entirely) means the docking engine's own
     # first-ranked pose -- never described as "the best pose" (Dock2MD
@@ -627,7 +618,7 @@ def load_existing_docking_config(
                     "a residue-referencing requirement/ranking metric needs "
                     "'receptor' to resolve residues against, but no "
                     "'receptor' was given (only valid to omit alongside "
-                    "'interactions_csv' input with no residue-based metric)."
+                    "'complexes'/'interactions_csv' input with no residue-based metric)."
                 )
             residue_index = _read_receptor_residue_index(Path(receptor))
         return residue_index
@@ -682,10 +673,10 @@ def load_existing_docking_config(
         raise AnalysisWorkflowConfigError(str(exc)) from exc
 
     # DD-166: ranking -- reuses workflow_config.py's own `_build_ranking`
-    # unchanged (imported above). Reachable ONLY through the score-
-    # selection pre-pass (`InteractionsEngine._run_with_score_selection`);
-    # `ranking.enabled` routes there even with no `selection:` policy
-    # active (see `interactions_engine.py`'s dispatch).
+    # unchanged (imported above). In `docking:` mode, `ranking.enabled`
+    # routes through `_run_with_score_selection` even with no `selection:`
+    # policy active; `complexes:` (interaction-only metrics) and
+    # `interactions_csv:` rank directly without score selection.
     ranking_spec = None
     key_contacts = None
     key_contacts_text = None
@@ -698,12 +689,17 @@ def load_existing_docking_config(
         ranking_enabled = _require_bool("ranking.enabled", ranking_doc.get("enabled", True))
         if ranking_enabled:
             ranking_compile = {k: v for k, v in ranking_doc.items() if k != "enabled"}
+            ranking_residue_index = (
+                _residue_index() if _ranking_names_residues(ranking_compile) else {}
+            )
             try:
                 (ranking_spec, key_contacts, key_contacts_text,
                  reference_fp, reference_source, binding_site, binding_site_text,
                  _vocabulary, _deprecation_warnings) = _build_ranking(
-                    ranking_compile, str(engine_value), True, _residue_index(),
+                    ranking_compile, str(engine_value), True, ranking_residue_index,
                     essential_residues=essential_residues,
+                    allow_scoreless=(mode_name == "complexes"),
+                    allow_interaction_only_primary=(mode_name == "interactions_csv"),
                 )
             except WorkflowConfigError as exc:
                 raise AnalysisWorkflowConfigError(str(exc)) from exc

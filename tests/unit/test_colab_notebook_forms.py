@@ -619,6 +619,61 @@ def test_stage5_pre_plip_metric_count_guard_and_binding_requirements(tmp_path: P
     }
 
 
+def test_stage5_complexes_mode_interaction_only_ranking(tmp_path: Path, monkeypatch):
+    pytest.importorskip("ipywidgets")
+    import yaml
+
+    h = _Harness(tmp_path, monkeypatch)
+    cx_dir = Path(h.ns["OUT_DIR"]) / "complexes"
+    cx_dir.mkdir(parents=True, exist_ok=True)
+    _write_minimal_receptor_pdb(cx_dir / "cmpA.pdb", with_bound_lig=True)
+    _write_minimal_receptor_pdb(cx_dir / "cmpB.pdb", with_bound_lig=True)
+
+    captured = []
+    h.ns["sh_stream"] = lambda args, **kw: captured.append(list(args)) or 0
+
+    ui = h.open_form("▶ Stage 5 ·")
+    ui["w_eng"].value = "gnina"
+    ui["w_src"].value = ui["_SRC_CX"]
+
+    # Score-based rows hidden; ranking box and interaction-only controls visible
+    assert ui["_rank_box"].layout.display == ""
+    assert ui["row_score"].layout.display == "none"
+    assert ui["row_eff"].layout.display == "none"
+    assert ui["gnina_box"].layout.display == "none"
+    assert ui["cb_pose_rank"].layout.display == "none"
+    assert ui["row_hb"].layout.display != "none"
+    assert ui["t_rcsv"].layout.display == ""
+    assert ui["b_run"].description == "Analyze & rank"
+
+    # Auto-ticks hydrogen_bonds when switching to complexes with no interaction metric ticked
+    assert ui["_MROWS"]["hydrogen_bonds"][0].value is True
+
+    # _build_ranking omits primary_metric and excludes score-based metrics even if checked
+    ui["_MROWS"]["docking_score"][0].value = True
+    built, why = ui["_build_ranking"]()
+    assert why is None
+    cfg, breq = built
+    assert "primary_metric" not in cfg
+    assert list(cfg["metrics"]) == ["hydrogen_bonds"]
+    assert breq is None
+
+    # Running in complexes mode writes interactions_complexes.yaml and calls `interactions --config`
+    ui["t_cx"].value = str(cx_dir)
+    ui["_on_run"](None)
+    assert captured
+    cmd = captured[-1]
+    assert "interactions" in cmd and "--config" in cmd
+    cfg_path = Path(cmd[cmd.index("--config") + 1])
+    assert cfg_path.is_file()
+    doc = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    assert doc["complexes"]["enabled"] is True
+    assert doc["ranking"]["enabled"] is True
+    assert "primary_metric" not in doc["ranking"]
+    assert list(doc["ranking"]["metrics"]) == ["hydrogen_bonds"]
+    assert doc["output"]["final_ranking_csv"] == ui["t_rcsv"].value
+
+
 def test_stage4_batch_vs_single_guards(tmp_path: Path, monkeypatch):
     pytest.importorskip("ipywidgets")
     h = _Harness(tmp_path, monkeypatch)

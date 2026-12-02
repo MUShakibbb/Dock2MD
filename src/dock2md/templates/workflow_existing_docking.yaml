@@ -23,8 +23,8 @@ docking:
 
 # 2. Already-reconstructed complex PDBs (one file per compound) -- skips
 #    reconstruction, still runs PLIP directly on each file. No receptor
-#    needed: each file already IS the complex. Cannot be combined with
-#    `ranking:` below (no docking score in a pre-built complex).
+#    needed: each file already IS the complex. Interaction-only `ranking:`
+#    is supported (no docking score in a pre-built complex PDB).
 complexes:
   enabled: false
   path: complexes/

@@ -76,6 +76,7 @@ def ensure_reference_fingerprint(
     receptor: Optional[Path],
     engine: str = "vina",
     ligand_resname: Optional[str] = None,
+    chemistry_basis: str = ChemistryBasis.REFERENCE_CHEMISTRY.value,
 ):
     """
     Resolve-or-pass-through, called by each engine just before ranking.
@@ -110,7 +111,7 @@ def ensure_reference_fingerprint(
         )
     return resolve_reference_compound(
         reference, receptor=Path(receptor), engine=engine,
-        ligand_resname=ligand_resname,
+        ligand_resname=ligand_resname, chemistry_basis=chemistry_basis,
     )
 
 
@@ -120,6 +121,7 @@ def resolve_reference_compound(
     receptor: Path,
     engine: str = "vina",
     ligand_resname: Optional[str] = None,
+    chemistry_basis: str = ChemistryBasis.REFERENCE_CHEMISTRY.value,
 ) -> tuple[InteractionFingerprint, str]:
     """
     Build the reference fingerprint for a `pose:`-form spec.
@@ -150,7 +152,7 @@ def resolve_reference_compound(
             spec, receptor=receptor, parse_engine=parse_engine,
             ligand_resname=ligand_resname, work_dir=tmp_path,
         )
-        records = _analyze(complex_obj, tmp_path, spec)
+        records = _analyze(complex_obj, tmp_path, spec, chemistry_basis=chemistry_basis)
 
     if not records:
         raise ReferenceResolutionError(
@@ -170,6 +172,7 @@ def resolve_reference_compound(
     # fabricated docking score would flow straight into provenance.
     fingerprint = fingerprint_from_records(
         _reference_identifier(spec), 1, records,
+        chemistry_basis=chemistry_basis,
     )
     logger.info(
         "Reference '%s': %d interactions against the workflow receptor.",
@@ -231,7 +234,13 @@ def _reconstruct_reference_complex(
         ) from exc
 
 
-def _analyze(complex_obj, work_dir: Path, spec) -> list:
+def _analyze(
+    complex_obj,
+    work_dir: Path,
+    spec,
+    *,
+    chemistry_basis: str = ChemistryBasis.REFERENCE_CHEMISTRY.value,
+) -> list:
     """PLIP on the reference complex, through the candidates' own path."""
 
     try:
@@ -256,5 +265,5 @@ def _analyze(complex_obj, work_dir: Path, spec) -> list:
         pose=1,
         docking_score=None,
         ligand_source="explicit_ligand",
-        chemistry_basis=ChemistryBasis.REFERENCE_CHEMISTRY.value,
+        chemistry_basis=chemistry_basis,
     ))

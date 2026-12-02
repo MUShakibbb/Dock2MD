@@ -14,7 +14,9 @@ from .schema import _BINDING_SITE_KEYS, _MULTI_METRIC_STRATEGIES, _NEW_RANKING_S
 from .types import WorkflowConfigError
 
 
-def _parse_metrics(raw_metrics: Any, engine: str) -> tuple[str, ...]:
+def _parse_metrics(
+    raw_metrics: Any, engine: str, *, allow_scoreless: bool = False
+) -> tuple[str, ...]:
     if not isinstance(raw_metrics, list) or not raw_metrics:
         raise WorkflowConfigError("ranking.metrics must be a non-empty list.")
 
@@ -44,8 +46,9 @@ def _parse_metrics(raw_metrics: Any, engine: str) -> tuple[str, ...]:
         seen.add(name)
         metrics.append(name)
 
-    # GNINA-only metric under a non-GNINA engine -> hard error.
-    if engine != "gnina":
+    # GNINA-only metric under a non-GNINA engine -> hard error (skipped when
+    # allow_scoreless=True so all score metrics get the unified scoreless refusal).
+    if not allow_scoreless and engine != "gnina":
         gnina_used = [m for m in metrics if m in GNINA_ONLY_METRICS]
         if gnina_used:
             raise WorkflowConfigError(
@@ -419,7 +422,7 @@ def _binding_site_residue(entry: Any, path: str) -> str:
 
 
 def _parse_metrics_new_vocabulary(
-    raw_metrics: Any, engine: str, strategy: str,
+    raw_metrics: Any, engine: str, strategy: str, *, allow_scoreless: bool = False,
 ) -> tuple[tuple[str, ...], Optional[tuple[float, ...]], Optional[tuple[float, ...]], Optional[str]]:
     """
     DD-074A: parses the new nested 'metrics: {name: {weight: N}}'
@@ -480,7 +483,7 @@ def _parse_metrics_new_vocabulary(
 
         old_names.append(old_name)
 
-    if engine != "gnina":
+    if not allow_scoreless and engine != "gnina":
         gnina_used = [m for m in old_names if m in GNINA_ONLY_METRICS]
         if gnina_used:
             raise WorkflowConfigError(
@@ -506,6 +509,8 @@ def _build_ranking(
     *,
     essential_residues: Optional[KeyContactSet] = None,
     curated_site: Any = None,
+    allow_scoreless: bool = False,
+    allow_interaction_only_primary: bool = False,
 ) -> tuple[
     RankingSpec, Optional[KeyContactSet], Optional[str], Any, Optional[str],
     Optional[KeyContactSet], Optional[str], str, list[str],
@@ -561,7 +566,7 @@ def _build_ranking(
         # strategy", so the user should see it first.
         _check_metric_count(strategy, tuple(ranking["metrics"]), disabled_metrics)
         metrics, weights, written_weights, weight_warning = _parse_metrics_new_vocabulary(
-            ranking.get("metrics"), engine, strategy
+            ranking.get("metrics"), engine, strategy, allow_scoreless=allow_scoreless,
         )
         # DD-183 item 4 refinement: a disabled metric's weight dropping out
         # of the sum is DD-178's own intended, everyday mechanism ("switch
@@ -581,7 +586,9 @@ def _build_ranking(
         # block, so it never scores geometry -- an existing config keeps
         # behaving exactly as it did without having to opt out of anything.
         geometry = GEOMETRY_OFF
-        metrics = _parse_metrics(ranking.get("metrics"), engine)
+        metrics = _parse_metrics(
+            ranking.get("metrics"), engine, allow_scoreless=allow_scoreless,
+        )
         _check_metric_count(strategy, metrics, ())
         weights = None
         written_weights = None
@@ -617,26 +624,92 @@ def _build_ranking(
                 "`run`, or rank on docking-derived metrics only.)"
             )
 
-    # primary_metric (representative-pose selector) -- default docking_score.
+    # Pre-built complexes carry no docking score: refuse any score-based metric
+    # and allow interaction-only metrics cleanly.
+    _SCORELESS_SUPPORTED = (
+        "hydrogen_bonds, important_residue_coverage, binding_site_coverage, "
+        "interaction_similarity, essential_residue_satisfaction"
+    )
+    if allow_scoreless:
+        score_metrics = [m for m in metrics if m in POSE_SELECTABLE_METRICS]
+        if score_metrics:
+            raise WorkflowConfigError(
+                f"Score-based ranking metric(s) {score_metrics} cannot be used "
+                "with pre-built complexes because pre-built complexes carry no "
+                "docking score. Supported interaction-only metrics: "
+                f"{_SCORELESS_SUPPORTED}."
+            )
+
+    # primary_metric (representative-pose selector) -- default docking_score,
+    # or the first enabled interaction metric when allow_scoreless=True (or
+    # when allow_interaction_only_primary=True and every enabled metric is
+    # interaction-derived, e.g. standalone `rank` / `interactions_csv:` on a
+    # scoreless dataset).
     # Unchanged across vocabularies -- 'docking_score'/'cnn_score'/etc. are
     # spelled identically in both (docs/RANKING_REDESIGN_PROPOSAL.md §12: no
     # rename recommended for engine-native score metrics).
-    primary_metric = ranking.get("primary_metric", "docking_score")
-    if primary_metric not in ALL_METRICS:
-        raise WorkflowConfigError(
-            f"ranking.primary_metric '{primary_metric}' is not a known metric."
-        )
-    if primary_metric not in POSE_SELECTABLE_METRICS:
-        raise WorkflowConfigError(
-            f"ranking.primary_metric '{primary_metric}' is interaction-derived "
-            "and cannot select a representative pose (that would require "
-            "per-pose PLIP). Use a score-based metric as primary_metric."
-        )
-    if primary_metric in GNINA_ONLY_METRICS and engine != "gnina":
-        raise WorkflowConfigError(
-            f"ranking.primary_metric '{primary_metric}' is GNINA-only but the "
-            f"engine is '{engine}'."
-        )
+    all_interaction_derived = all(m in INTERACTION_DERIVED_METRICS for m in metrics)
+    if allow_scoreless:
+        if "primary_metric" in ranking:
+            raw_pm = ranking["primary_metric"]
+            if not isinstance(raw_pm, str):
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric must be a string, got {raw_pm!r}."
+                )
+            primary_metric = _NEW_METRIC_ALIASES.get(raw_pm, raw_pm)
+            if primary_metric not in ALL_METRICS:
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric '{raw_pm}' is not a known metric."
+                )
+            if primary_metric in POSE_SELECTABLE_METRICS:
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric '{raw_pm}' is a score-based metric "
+                    "and cannot be used with pre-built complexes because pre-built "
+                    "complexes carry no docking score. Omit 'primary_metric' or use "
+                    f"an interaction-only metric ({_SCORELESS_SUPPORTED})."
+                )
+        else:
+            primary_metric = metrics[0]
+    elif allow_interaction_only_primary and all_interaction_derived:
+        if "primary_metric" in ranking:
+            raw_pm = ranking["primary_metric"]
+            if not isinstance(raw_pm, str):
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric must be a string, got {raw_pm!r}."
+                )
+            primary_metric = _NEW_METRIC_ALIASES.get(raw_pm, raw_pm)
+            if primary_metric not in ALL_METRICS:
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric '{raw_pm}' is not a known metric."
+                )
+            if primary_metric in GNINA_ONLY_METRICS and engine != "gnina":
+                raise WorkflowConfigError(
+                    f"ranking.primary_metric '{primary_metric}' is GNINA-only but the "
+                    f"engine is '{engine}'."
+                )
+        else:
+            primary_metric = metrics[0]
+    else:
+        primary_metric = ranking.get("primary_metric", "docking_score")
+        if not isinstance(primary_metric, str):
+            raise WorkflowConfigError(
+                f"ranking.primary_metric must be a string, got {primary_metric!r}."
+            )
+        if primary_metric not in ALL_METRICS:
+            raise WorkflowConfigError(
+                f"ranking.primary_metric '{primary_metric}' is not a known metric."
+            )
+        if primary_metric not in POSE_SELECTABLE_METRICS:
+            raise WorkflowConfigError(
+                f"ranking.primary_metric '{primary_metric}' is interaction-derived "
+                "and cannot select a representative pose (that would require "
+                "per-pose PLIP). Use a score-based metric as primary_metric."
+            )
+        if primary_metric in GNINA_ONLY_METRICS and engine != "gnina":
+            raise WorkflowConfigError(
+                f"ranking.primary_metric '{primary_metric}' is GNINA-only but the "
+                f"engine is '{engine}'."
+            )
 
     # key_contacts / important_residues (required iff key_contact_satisfaction
     # / important_residue_coverage is a metric -- same real formula either

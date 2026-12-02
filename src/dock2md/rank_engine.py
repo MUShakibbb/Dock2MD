@@ -74,6 +74,7 @@ from .requirement_expression import (
 )
 from .curated_site_score import CuratedSite
 from .ranking import (
+    INTERACTION_DERIVED_METRICS,
     CompoundRankingRow,
     KeyContact,
     KeyContactSet,
@@ -83,6 +84,7 @@ from .ranking import (
     select_representative_record,
     write_final_ranking_csv,
 )
+from .utils import ChemistryBasis
 
 logger = logging.getLogger(__name__)
 
@@ -205,6 +207,7 @@ def reconstruct_ranking_rows(
     *,
     primary_metric: str,
     eligibility_expression: Optional[Expression] = None,
+    allow_scoreless: bool = False,
 ) -> tuple[list[CompoundRankingRow], list[str]]:
     """
     Rebuild one `CompoundRankingRow` per compound from persisted
@@ -254,18 +257,21 @@ def reconstruct_ranking_rows(
             # build_fingerprints, never reaching this branch). The
             # interaction rows' per-pose score is then the only artifact
             # left. Zero-interaction compounds have no interaction rows, so
-            # they stay skipped here -- the documented pre-M5 population,
-            # now reduced to genuinely score-less legacy rows.
+            # they stay skipped here -- unless allow_scoreless=True (every
+            # declared ranking metric is interaction-derived, e.g. complexes:
+            # output).
             if fp.score_value is None or fp.docking_engine is None or fp.score_direction is None:
-                skipped.append(fp.identifier)
-                continue
-            score = DockingScore(
-                engine=fp.docking_engine,
-                name=fp.score_name or "",
-                value=fp.score_value,
-                direction=ScoreDirection(fp.score_direction),
-                units=fp.score_units,
-            )
+                if not allow_scoreless:
+                    skipped.append(fp.identifier)
+                    continue
+            else:
+                score = DockingScore(
+                    engine=fp.docking_engine,
+                    name=fp.score_name or "",
+                    value=fp.score_value,
+                    direction=ScoreDirection(fp.score_direction),
+                    units=fp.score_units,
+                )
         eligibility_pass, eligibility_reason = True, ""
         if eligibility_expression is not None:
             outcome = evaluate_expression_detailed(eligibility_expression, fp)
@@ -275,7 +281,7 @@ def reconstruct_ranking_rows(
                 compound_id=fp.identifier,
                 representative_pose=fp.pose,
                 representative_pose_primary_metric=primary_metric,
-                docking_engine=score.engine,
+                docking_engine=score.engine if score is not None else "",
                 docking_score=score,
                 heavy_atom_count=heavy.get((fp.identifier, fp.pose)),
                 raw_scores=raw_scores,
@@ -334,6 +340,22 @@ def reduce_to_representative(
 
     reduced: list[CompoundRankingRow] = []
     for group in by_compound.values():
+        if len(group) == 1:
+            reduced.append(group[0])
+            continue
+        if any(r.docking_score is None for r in group):
+            if primary_metric in INTERACTION_DERIVED_METRICS:
+                reduced.append(min(group, key=lambda r: r.representative_pose))
+                continue
+            raise RankingError(
+                f"Compound '{group[0].compound_id}' has multiple poses without docking "
+                f"scores and cannot select a representative pose by {primary_metric!r}."
+            )
+        if primary_metric in INTERACTION_DERIVED_METRICS:
+            records = [_as_score_record(r, source_path) for r in group]
+            winner = select_representative_record(records, "docking_score")
+            reduced.append(by_key[winner.key])
+            continue
         records = [_as_score_record(r, source_path) for r in group]
         winner = select_representative_record(records, primary_metric)
         reduced.append(by_key[winner.key])
@@ -419,9 +441,13 @@ class RankEngine:
                 "overwrite the previous ranking)."
             )
 
+        allow_scoreless = all(
+            m in INTERACTION_DERIVED_METRICS for m in cfg.spec.metrics
+        )
         rows, skipped = reconstruct_ranking_rows(
             cfg.interactions_csv, cfg.summary_csv, primary_metric=cfg.spec.primary_metric,
             eligibility_expression=cfg.eligibility_expression,
+            allow_scoreless=allow_scoreless,
         )
         if cfg.eligibility_expression is not None:
             logger.info(
@@ -450,8 +476,18 @@ class RankEngine:
         # no receptor at all; `ensure_reference_fingerprint` refuses a pose
         # reference in that case with a message saying so, rather than
         # failing later inside a complex build.
+        ref_basis = (
+            ChemistryBasis.HEAVY_ATOM.value
+            if allow_scoreless and all(
+                r.query_fingerprint is not None
+                and r.query_fingerprint.chemistry_basis == ChemistryBasis.HEAVY_ATOM.value
+                for r in rows
+            )
+            else ChemistryBasis.REFERENCE_CHEMISTRY.value
+        )
         reference_fingerprint, _resolved_from = ensure_reference_fingerprint(
             cfg.reference_fingerprint, receptor=cfg.receptor,
+            chemistry_basis=ref_basis,
         )
 
         # DD-186: `write_final_ranking_csv` documents "exactly one row per
@@ -715,6 +751,7 @@ def load_rank_config(
         ranking_dict, engine, True, receptor_residue_index,
         essential_residues=essential_residues,
         curated_site=curated_site,
+        allow_interaction_only_primary=True,
     )
 
     config = RankConfig(
