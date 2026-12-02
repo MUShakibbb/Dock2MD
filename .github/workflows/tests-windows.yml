@@ -8,32 +8,22 @@ name: tests-windows
 # --profile docking` from both PowerShell and cmd.exe, runs the fast test suite,
 # and executes real Windows Vina/Smina/multi-worker-spawn docking integration
 # tests.
+# Trigger policy:
+#   - pull_request (code/packaging paths only): runs on PRs touching package,
+#     tests, environment-windows.yml, or this workflow; skips docs/README/Colab.
+#   - schedule (weekly) & workflow_dispatch: full scheduled/on-demand verification.
+#   - No unfiltered `push: main` trigger (avoids duplicate PR+merge runs).
 "on":
   pull_request:
     branches:
       - main
     paths:
-      - '**'
-      - '!docs/**'
-      - '!**.md'
-      - '!colab/**'
-      - 'docs/USAGE.md'
-      - 'docs/INSTALL.md'
-      - 'docs/QUICKSTART.md'
-      - 'README.md'
-      - 'CHANGELOG.md'
-      - 'THIRD_PARTY_LICENSES.md'
-      - 'docs/BENCHMARK_DESIGN.md'
-      - 'docs/DESIGN_DECISIONS.md'
-      - 'docs/decisions/**'
-      - 'docs/DESIGN_NOTES.md'
-      - 'docs/EVIDENCE_LEDGER.md'
-      - 'docs/evidence/**'
-      - 'docs/examples/**'
-      - 'Dock2MD Command Reference.md'
-  push:
-    branches:
-      - main
+      - 'src/**'
+      - 'tests/**'
+      - 'environment-windows.yml'
+      - 'pyproject.toml'
+      - 'examples/**'
+      - '.github/workflows/tests-windows.yml'
   schedule:
     - cron: "30 4 * * 0"
   workflow_dispatch:
