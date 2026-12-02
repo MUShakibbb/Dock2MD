@@ -351,11 +351,6 @@ def reduce_to_representative(
                 f"Compound '{group[0].compound_id}' has multiple poses without docking "
                 f"scores and cannot select a representative pose by {primary_metric!r}."
             )
-        if primary_metric in INTERACTION_DERIVED_METRICS:
-            records = [_as_score_record(r, source_path) for r in group]
-            winner = select_representative_record(records, "docking_score")
-            reduced.append(by_key[winner.key])
-            continue
         records = [_as_score_record(r, source_path) for r in group]
         winner = select_representative_record(records, primary_metric)
         reduced.append(by_key[winner.key])
@@ -500,8 +495,18 @@ class RankEngine:
         # Reducing here, always, is the fix -- not a new mode with a
         # default, since the un-reduced state was never a documented,
         # supported behaviour to begin with.
+        from dataclasses import replace as _dc_replace
+
+        if allow_scoreless and all(r.docking_score is None for r in rows):
+            effective_spec = _dc_replace(cfg.spec, primary_metric=cfg.spec.metrics[0])
+            rows = [
+                _dc_replace(r, representative_pose_primary_metric=effective_spec.primary_metric)
+                for r in rows
+            ]
+        else:
+            effective_spec = cfg.spec
         reduced_rows = reduce_to_representative(
-            rows, cfg.spec.primary_metric, cfg.interactions_csv,
+            rows, effective_spec.primary_metric, cfg.interactions_csv,
         )
         if len(reduced_rows) != len(rows):
             logger.info(
@@ -509,12 +514,12 @@ class RankEngine:
                 "%d compound row(s) (%d pose(s) eliminated) via "
                 "primary_metric=%r.",
                 len(rows), len(reduced_rows), len(rows) - len(reduced_rows),
-                cfg.spec.primary_metric,
+                effective_spec.primary_metric,
             )
 
         try:
             ranked = rank_compounds(
-                reduced_rows, cfg.spec,
+                reduced_rows, effective_spec,
                 key_contacts=cfg.key_contacts,
                 reference_fingerprint=reference_fingerprint,
                 essential_residues=cfg.essential_residues,
@@ -525,7 +530,7 @@ class RankEngine:
             raise RankError(f"Ranking failed: {exc}") from exc
 
         ineligible = [r for r in reduced_rows if not r.interaction_eligibility_pass]
-        write_final_ranking_csv(ranked, ineligible, cfg.spec, cfg.final_ranking_csv)
+        write_final_ranking_csv(ranked, ineligible, effective_spec, cfg.final_ranking_csv)
         logger.info(
             "Wrote final_ranking.csv (%s): %d ranked, %d ineligible.",
             cfg.final_ranking_csv, len(ranked), len(ineligible),
@@ -543,7 +548,7 @@ class RankEngine:
                 )
             try:
                 ranked_pose_level = rank_compounds(
-                    rows, cfg.spec,
+                    rows, effective_spec,
                     key_contacts=cfg.key_contacts,
                     reference_fingerprint=reference_fingerprint,
                     essential_residues=cfg.essential_residues,
@@ -554,7 +559,7 @@ class RankEngine:
                 raise RankError(f"Pose-level ranking failed: {exc}") from exc
             ineligible_pose_level = [r for r in rows if not r.interaction_eligibility_pass]
             write_final_ranking_csv(
-                ranked_pose_level, ineligible_pose_level, cfg.spec,
+                ranked_pose_level, ineligible_pose_level, effective_spec,
                 cfg.pose_level_ranking_csv,
             )
             logger.info(
@@ -751,7 +756,6 @@ def load_rank_config(
         ranking_dict, engine, True, receptor_residue_index,
         essential_residues=essential_residues,
         curated_site=curated_site,
-        allow_interaction_only_primary=True,
     )
 
     config = RankConfig(

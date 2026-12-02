@@ -408,7 +408,8 @@ def test_rank_engine_refuses_score_metric_on_scoreless_csv(tmp_path: Path):
 
 def test_rank_engine_scoreless_csv_primary_metric_omitted_and_explicit(tmp_path: Path):
     """BUG-2 regression: scoreless RankEngine must stamp hydrogen_bonds (not docking_score)
-    when primary_metric is omitted, and accept explicit primary_metric: hydrogen_bonds."""
+    when primary_metric is omitted, while load_rank_config preserves DD-186's refusal of
+    explicit interaction-derived primary_metric."""
     icsv, scsv = _write_scoreless_dataset(tmp_path)
 
     out_omitted = tmp_path / "reranked_omitted.csv"
@@ -422,29 +423,25 @@ def test_rank_engine_scoreless_csv_primary_metric_omitted_and_explicit(tmp_path:
         },
         overwrite=True,
     )
-    assert cfg_omitted.spec.primary_metric == "hydrogen_bonds"
     RankEngine(cfg_omitted).run()
     with out_omitted.open("r", encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     assert all(r["representative_pose_primary_metric"] == "hydrogen_bonds" for r in rows)
 
-    out_explicit = tmp_path / "reranked_explicit.csv"
-    cfg_explicit, _ = load_rank_config(
-        interactions_csv=icsv,
-        summary_csv=scsv,
-        final_ranking_csv=out_explicit,
-        ranking_dict={
-            "strategy": "single",
-            "primary_metric": "hydrogen_bonds",
-            "metrics": {"hydrogen_bonds": {}},
-        },
-        overwrite=True,
-    )
-    assert cfg_explicit.spec.primary_metric == "hydrogen_bonds"
-    RankEngine(cfg_explicit).run()
-    with out_explicit.open("r", encoding="utf-8", newline="") as fh:
-        rows_exp = list(csv.DictReader(fh))
-    assert all(r["representative_pose_primary_metric"] == "hydrogen_bonds" for r in rows_exp)
+    from dock2md.workflow_config import WorkflowConfigError
+
+    with pytest.raises(WorkflowConfigError, match="interaction-derived"):
+        load_rank_config(
+            interactions_csv=icsv,
+            summary_csv=scsv,
+            final_ranking_csv=tmp_path / "reranked_explicit.csv",
+            ranking_dict={
+                "strategy": "single",
+                "primary_metric": "hydrogen_bonds",
+                "metrics": {"hydrogen_bonds": {}},
+            },
+            overwrite=True,
+        )
 
 
 def test_complexes_interaction_similarity_with_reference_pose_matches_chemistry_basis(tmp_path: Path):
