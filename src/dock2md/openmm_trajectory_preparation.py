@@ -61,7 +61,11 @@ from typing import Optional
 from .exceptions import AnalysisError
 from .preparation_engine import PreparedSystem
 from .simulation_engine import SimulationRun
-from .trajectory_preparation import PreparedTrajectory, require_analysable_frames
+from .trajectory_preparation import (
+    PreparedTrajectory,
+    clear_stale_xtc_offsets,
+    require_analysable_frames,
+)
 
 _log = logging.getLogger(__name__)
 
@@ -317,9 +321,11 @@ def prepare_openmm_trajectory(
         out_dir = Path(workspace) if workspace is not None else dcd_path.parent
         out_dir.mkdir(parents=True, exist_ok=True)
         trajectory_path = out_dir / "production_chains_whole.xtc"
+        clear_stale_xtc_offsets(trajectory_path)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")
             frames = _write_chains_whole(structure_path, dcd_path, trajectory_path, ligand_selection)
+        clear_stale_xtc_offsets(trajectory_path)
         _log.info(
             "Placed the %d protein chain(s)%s of %s at their minimum images in %d frames (%s); "
             "OpenMM wraps each chain and the ligand as separate molecules.",

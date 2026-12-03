@@ -149,6 +149,19 @@ class PreparedTrajectory:
 MIN_ANALYSIS_FRAMES = 2
 
 
+def clear_stale_xtc_offsets(xtc_path: Path) -> None:
+    """Remove MDAnalysis sidecar offset caches (`.<name>_offsets.npz`/`.lock`)
+    before/after regenerating an `.xtc` so an interrupted prior analysis cannot
+    poison a resumed run with `EOFError: No data left in file`."""
+    xtc_path = Path(xtc_path)
+    for suffix in ("_offsets.npz", "_offsets.lock"):
+        sidecar = xtc_path.parent / f".{xtc_path.name}{suffix}"
+        try:
+            sidecar.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
 def count_trajectory_frames(trajectory_path: Path) -> int:
     """
     DD-356: the number of frames in a production `.xtc` or `.dcd`, read with MDAnalysis's low-level
@@ -511,6 +524,9 @@ def prepare_trajectory(
     # derived from the CLUSTERED trajectory, so the reference structure
     # and the frames it is compared against cannot disagree about which
     # image the complex occupies.
+    # Clear any stale MDAnalysis offset caches before and after overwriting
+    # `whole.xtc` so an analysis interrupted while indexing cannot poison resume.
+    clear_stale_xtc_offsets(whole_xtc)
     run_gmx_command(
         gmx,
         [
@@ -520,6 +536,7 @@ def prepare_trajectory(
         ],
         cwd=workspace, timeout=timeout, input_text=whole_stdin,
     )
+    clear_stale_xtc_offsets(whole_xtc)
     run_gmx_command(
         gmx,
         [
@@ -667,6 +684,7 @@ def prepare_water_trajectory(
         cwd=workspace, timeout=timeout,
         input_text=f"{solute_num}\n0\n",
     )
+    clear_stale_xtc_offsets(whole_xtc)
     for out, extra in ((whole_xtc, []), (whole_gro, ["-dump", "0"])):
         run_gmx_command(
             gmx,
@@ -676,6 +694,7 @@ def prepare_water_trajectory(
             cwd=workspace, timeout=timeout,
             input_text=f"{solute_num}\n{output_num}\n",
         )
+    clear_stale_xtc_offsets(whole_xtc)
 
     n_atoms = int(whole_gro.read_text(encoding="utf-8").splitlines()[1].strip())
     return PreparedWaterTrajectory(
