@@ -104,9 +104,11 @@ import math
 import re
 import time
 import xml.etree.ElementTree as ET
+from collections.abc import Mapping
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Optional
 
 import numpy as np
@@ -511,10 +513,11 @@ _CHARMM_FFXML_DEDUP_VERSION = "charmm_ffxml_dedup_v1"
 def _resolve_charmm_nonbonded_policy(cutoff_nm: float) -> tuple[Optional[float], bool]:
     """Return `(switch_distance_nm, use_dispersion_correction)` from `ForceFieldPolicy["CHARMM"]`.
 
-    Enables OpenMM's C2 potential-switching LJ function (`switchDistance=1.0 nm` at `1.2 nm` cutoff,
-    matching OpenMM / CHARMM-GUI `ForceField` conventions, distinct from GROMACS's `Force-switch`
-    modifier) only when `cutoff_nm > rvdw_switch_nm` so direct-API callers using smaller cutoffs do
-    not trigger OpenMM's `switchDistance < cutoff` error, alongside `DispCorr=no`.
+    Enables OpenMM's built-in `ForceField.createSystem(..., switchDistance=...)` C2 potential-
+    switching function (`1.0–1.2 nm`, distinct from GROMACS's `Force-switch` and CHARMM-GUI's
+    `vfswitch` custom expression) only when `cutoff_nm > rvdw_switch_nm` so direct-API callers
+    using smaller cutoffs do not trigger OpenMM's `switchDistance < cutoff` error, alongside
+    `DispCorr=no`.
     """
 
     policy = get_receptor_policy("CHARMM", require_ff_dir=False)
@@ -667,17 +670,17 @@ class _SolventRadiusForceFieldProxy:
 @functools.lru_cache(maxsize=4)
 def _load_base_charmm_ub_and_nbfix_keys(
     base_xml_name: str = "charmm/charmm36.xml",
-) -> tuple[dict[tuple[str, str, str], tuple[float, float]], dict[frozenset[str], tuple[float, float]]]:
-    """Return base UreyBradley `(d, k)` and NBFixPair `(sigma, epsilon)` parameter maps from `openmmforcefields`."""
+) -> tuple[Mapping[tuple[str, str, str], tuple[float, float]], Mapping[frozenset[str], tuple[float, float]]]:
+    """Return immutable base UreyBradley `(d, k)` and NBFixPair `(sigma, epsilon)` parameter maps from `openmmforcefields`."""
 
     spec = importlib.util.find_spec("openmmforcefields")
     if spec is None or spec.origin is None:
         _log.warning("openmmforcefields package not found; skipping CHARMM ligand ffxml deduplication against %s.", base_xml_name)
-        return {}, {}
+        return MappingProxyType({}), MappingProxyType({})
     root_xml = Path(spec.origin).parent / "ffxml" / base_xml_name
     if not root_xml.exists():
         _log.warning("Base CHARMM ffxml '%s' not found; skipping CHARMM ligand ffxml deduplication.", root_xml)
-        return {}, {}
+        return MappingProxyType({}), MappingProxyType({})
 
     ub_map: dict[tuple[str, str, str], tuple[float, float]] = {}
     nbfix_map: dict[frozenset[str], tuple[float, float]] = {}
@@ -711,7 +714,7 @@ def _load_base_charmm_ub_and_nbfix_keys(
                     nbfix_map.setdefault(frozenset((c1, c2)), params)
 
     _walk(root_xml)
-    return ub_map, nbfix_map
+    return MappingProxyType(ub_map), MappingProxyType(nbfix_map)
 
 
 def _deduplicate_charmm_ligand_ffxml(
