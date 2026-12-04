@@ -100,6 +100,7 @@ import hashlib
 import importlib.util
 import json
 import logging
+import math
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -510,8 +511,10 @@ _CHARMM_FFXML_DEDUP_VERSION = "charmm_ffxml_dedup_v1"
 def _resolve_charmm_nonbonded_policy(cutoff_nm: float) -> tuple[Optional[float], bool]:
     """Return `(switch_distance_nm, use_dispersion_correction)` from `ForceFieldPolicy["CHARMM"]`.
 
-    Enables OpenMM's LJ switching function only when `cutoff_nm > rvdw_switch_nm` (1.0 nm) so
-    direct-API callers using smaller cutoffs do not trigger OpenMM's `switchDistance < cutoff` error.
+    Enables OpenMM's C2 potential-switching LJ function (`switchDistance=1.0 nm` at `1.2 nm` cutoff,
+    matching OpenMM / CHARMM-GUI `ForceField` conventions, distinct from GROMACS's `Force-switch`
+    modifier) only when `cutoff_nm > rvdw_switch_nm` so direct-API callers using smaller cutoffs do
+    not trigger OpenMM's `switchDistance < cutoff` error, alongside `DispCorr=no`.
     """
 
     policy = get_receptor_policy("CHARMM", require_ff_dir=False)
@@ -526,6 +529,9 @@ def _resolve_charmm_nonbonded_policy(cutoff_nm: float) -> tuple[Optional[float],
 
 def _apply_charmm_dispersion_correction(system: Any, *, use_dispersion_correction: bool) -> None:
     """Propagate CHARMM's `DispCorr=no` setting to both `NonbondedForce` and NBFIX `CustomNonbondedForce`."""
+
+    if not hasattr(system, "getForces"):
+        return
 
     for force in system.getForces():
         if isinstance(force, NonbondedForce):
@@ -551,6 +557,18 @@ def _hydrate_solute_vdw_radii_from_custom_nonbonded(system: Any) -> Any:
     nb_forces = [f for f in forces if isinstance(f, NonbondedForce)]
     cnb_forces = [f for f in forces if isinstance(f, CustomNonbondedForce)]
     if not nb_forces or not cnb_forces:
+        return system
+
+    has_zero_eps = False
+    all_zero_eps = True
+    for nb in nb_forces:
+        for idx in range(nb.getNumParticles()):
+            _, _, eps = nb.getParticleParameters(idx)
+            if eps.value_in_unit(unit.kilojoule_per_mole) == 0.0:
+                has_zero_eps = True
+            else:
+                all_zero_eps = False
+    if not has_zero_eps:
         return system
 
     matched_cnb: Optional[CustomNonbondedForce] = None
@@ -587,7 +605,7 @@ def _hydrate_solute_vdw_radii_from_custom_nonbonded(system: Any) -> Any:
         break
 
     if matched_cnb is None:
-        if any(
+        if all_zero_eps and any(
             cnb.getName() == "LennardJones"
             or "acoef" in cnb.getEnergyFunction()
             or "bcoef" in cnb.getEnergyFunction()
@@ -641,24 +659,28 @@ class _SolventRadiusForceFieldProxy:
         return _hydrate_solute_vdw_radii_from_custom_nonbonded(self._ff.createSystem(*args, **kwargs))
 
     def __getattr__(self, name: str) -> Any:
+        if name == "_ff":
+            raise AttributeError(name)
         return getattr(self._ff, name)
 
 
 @functools.lru_cache(maxsize=4)
 def _load_base_charmm_ub_and_nbfix_keys(
     base_xml_name: str = "charmm/charmm36.xml",
-) -> tuple[frozenset[tuple[str, str, str]], frozenset[frozenset[str]]]:
-    """Return base UreyBradley `(c1, c2, c3)` and NBFixPair `frozenset((c1, c2))` keys from `openmmforcefields`."""
+) -> tuple[dict[tuple[str, str, str], tuple[float, float]], dict[frozenset[str], tuple[float, float]]]:
+    """Return base UreyBradley `(d, k)` and NBFixPair `(sigma, epsilon)` parameter maps from `openmmforcefields`."""
 
     spec = importlib.util.find_spec("openmmforcefields")
     if spec is None or spec.origin is None:
-        return frozenset(), frozenset()
+        _log.warning("openmmforcefields package not found; skipping CHARMM ligand ffxml deduplication against %s.", base_xml_name)
+        return {}, {}
     root_xml = Path(spec.origin).parent / "ffxml" / base_xml_name
     if not root_xml.exists():
-        return frozenset(), frozenset()
+        _log.warning("Base CHARMM ffxml '%s' not found; skipping CHARMM ligand ffxml deduplication.", root_xml)
+        return {}, {}
 
-    ub_keys: set[tuple[str, str, str]] = set()
-    nbfix_keys: set[frozenset[str]] = set()
+    ub_map: dict[tuple[str, str, str], tuple[float, float]] = {}
+    nbfix_map: dict[frozenset[str], tuple[float, float]] = {}
     visited: set[Path] = set()
 
     def _walk(xml_path: Path) -> None:
@@ -677,17 +699,19 @@ def _load_base_charmm_ub_and_nbfix_keys(
                 c2 = ub.attrib.get("class2")
                 c3 = ub.attrib.get("class3")
                 if c1 and c2 and c3:
-                    ub_keys.add((c1, c2, c3))
-                    ub_keys.add((c3, c2, c1))
+                    params = (float(ub.attrib.get("d", 0.0)), float(ub.attrib.get("k", 0.0)))
+                    ub_map.setdefault((c1, c2, c3), params)
+                    ub_map.setdefault((c3, c2, c1), params)
         for lj_force in root.findall("LennardJonesForce"):
             for nbfix in lj_force.findall("NBFixPair"):
                 c1 = nbfix.attrib.get("class1")
                 c2 = nbfix.attrib.get("class2")
                 if c1 and c2:
-                    nbfix_keys.add(frozenset((c1, c2)))
+                    params = (float(nbfix.attrib.get("sigma", 0.0)), float(nbfix.attrib.get("epsilon", 0.0)))
+                    nbfix_map.setdefault(frozenset((c1, c2)), params)
 
     _walk(root_xml)
-    return frozenset(ub_keys), frozenset(nbfix_keys)
+    return ub_map, nbfix_map
 
 
 def _deduplicate_charmm_ligand_ffxml(
@@ -700,35 +724,71 @@ def _deduplicate_charmm_ligand_ffxml(
     `CLGR1`/`BRGR1` pairs) crash `LennardJonesGenerator.getNBFIX` on halogenated ligands.
     """
 
-    ub_keys, nbfix_keys = _load_base_charmm_ub_and_nbfix_keys(base_xml_name)
-    if not ub_keys and not nbfix_keys:
-        return
+    ub_map, nbfix_map = _load_base_charmm_ub_and_nbfix_keys(base_xml_name)
 
     tree = ET.parse(ligand_ffxml_path)
     root = tree.getroot()
     changed = False
 
-    if ub_keys:
-        for ub_force in list(root.findall("AmoebaUreyBradleyForce")):
-            for ub in list(ub_force.findall("UreyBradley")):
-                key = (ub.attrib.get("class1", ""), ub.attrib.get("class2", ""), ub.attrib.get("class3", ""))
-                if key in ub_keys:
-                    ub_force.remove(ub)
-                    changed = True
-            if len(ub_force) == 0:
-                root.remove(ub_force)
+    seen_local_ub: set[tuple[str, str, str]] = set()
+    for ub_force in list(root.findall("AmoebaUreyBradleyForce")):
+        for ub in list(ub_force.findall("UreyBradley")):
+            c1 = ub.attrib.get("class1", "")
+            c2 = ub.attrib.get("class2", "")
+            c3 = ub.attrib.get("class3", "")
+            key = (c1, c2, c3)
+            rev_key = (c3, c2, c1)
+            if key in ub_map:
+                base_d, base_k = ub_map[key]
+                lig_d = float(ub.attrib.get("d", 0.0))
+                lig_k = float(ub.attrib.get("k", 0.0))
+                if not (
+                    math.isclose(lig_d, base_d, rel_tol=1e-4, abs_tol=1e-7)
+                    and math.isclose(lig_k, base_k, rel_tol=1e-4, abs_tol=1e-7)
+                ):
+                    _log.warning(
+                        "Stripping base-duplicated CHARMM UreyBradley %s-%s-%s whose ligand parameters "
+                        "(d=%g, k=%g) differ from base charmm36.xml (d=%g, k=%g).",
+                        c1, c2, c3, lig_d, lig_k, base_d, base_k,
+                    )
+                ub_force.remove(ub)
                 changed = True
+            elif key in seen_local_ub:
+                ub_force.remove(ub)
+                changed = True
+            else:
+                seen_local_ub.add(key)
+                seen_local_ub.add(rev_key)
+        if len(ub_force) == 0:
+            root.remove(ub_force)
+            changed = True
 
-    if nbfix_keys:
-        seen_local_nbfix: set[frozenset[str]] = set()
-        for lj_force in list(root.findall("LennardJonesForce")):
-            for nbfix in list(lj_force.findall("NBFixPair")):
-                pair_key = frozenset((nbfix.attrib.get("class1", ""), nbfix.attrib.get("class2", "")))
-                if pair_key in nbfix_keys or pair_key in seen_local_nbfix:
-                    lj_force.remove(nbfix)
-                    changed = True
-                else:
-                    seen_local_nbfix.add(pair_key)
+    seen_local_nbfix: set[frozenset[str]] = set()
+    for lj_force in list(root.findall("LennardJonesForce")):
+        for nbfix in list(lj_force.findall("NBFixPair")):
+            c1 = nbfix.attrib.get("class1", "")
+            c2 = nbfix.attrib.get("class2", "")
+            pair_key = frozenset((c1, c2))
+            if pair_key in nbfix_map:
+                base_sig, base_eps = nbfix_map[pair_key]
+                lig_sig = float(nbfix.attrib.get("sigma", 0.0))
+                lig_eps = float(nbfix.attrib.get("epsilon", 0.0))
+                if not (
+                    math.isclose(lig_sig, base_sig, rel_tol=1e-4, abs_tol=1e-7)
+                    and math.isclose(lig_eps, base_eps, rel_tol=1e-4, abs_tol=1e-7)
+                ):
+                    _log.warning(
+                        "Stripping base-duplicated CHARMM NBFixPair %s-%s whose ligand parameters "
+                        "(sigma=%g, epsilon=%g) differ from base charmm36.xml (sigma=%g, epsilon=%g).",
+                        c1, c2, lig_sig, lig_eps, base_sig, base_eps,
+                    )
+                lj_force.remove(nbfix)
+                changed = True
+            elif pair_key in seen_local_nbfix:
+                lj_force.remove(nbfix)
+                changed = True
+            else:
+                seen_local_nbfix.add(pair_key)
 
     if changed:
         tree.write(ligand_ffxml_path, encoding="utf-8")
@@ -1153,11 +1213,16 @@ class OpenMMPreparationBackend:
 
         from rdkit import Chem
 
+        charmm_fp_parts = (
+            (_SOLVENT_VDW_FIX_VERSION,)
+            if any("charmm" in str(ff).lower() for ff in self.protein_forcefield_files)
+            else ()
+        )
         fingerprint = self._input_fingerprint(
             "complex", _file_digest(receptor_path), Chem.MolToMolBlock(docked_ligand_mol),
             ligand_topology.force_field_family, ligand_topology.net_charge,
             _resolve_small_molecule_forcefield(ligand_topology, self.small_molecule_forcefield_overrides),
-            solvation_record, realisation.provenance(),
+            solvation_record, realisation.provenance(), *charmm_fp_parts,
         )
         reused = self._reuse_prepared_system(
             workspace, fingerprint, receptor_path=receptor_path, ligand_topology=ligand_topology,

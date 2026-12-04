@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import copy
+import json
+import logging
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -12,8 +15,9 @@ pytest.importorskip("openmm")
 pytest.importorskip("openmmforcefields")
 pytest.importorskip("parmed")
 
-from openmm import CustomNonbondedForce, Discrete2DFunction, NonbondedForce, System, XmlSerializer, unit  # noqa: E402
+from openmm import CustomNonbondedForce, Discrete2DFunction, HarmonicBondForce, NonbondedForce, System, XmlSerializer, unit  # noqa: E402
 from openmm.app import ForceField as RealForceField  # noqa: E402
+from openmm.app import Modeller, PDBFile, PME, Topology, element  # noqa: E402
 from rdkit import Chem  # noqa: E402
 from rdkit.Chem import AllChem  # noqa: E402
 
@@ -21,7 +25,10 @@ from dock2md import openmm_backend as omm_mod  # noqa: E402
 from dock2md.charmm_gui_project import CharmmGuiProject  # noqa: E402
 from dock2md.exceptions import PreparationError  # noqa: E402
 from dock2md.openmm_backend import (  # noqa: E402
+    _CHARMM_FFXML_DEDUP_VERSION,
+    _SOLVENT_VDW_FIX_VERSION,
     OpenMMPreparationBackend,
+    _SolventRadiusForceFieldProxy,
     _apply_charmm_dispersion_correction,
     _deduplicate_charmm_ligand_ffxml,
     _hydrate_solute_vdw_radii_from_custom_nonbonded,
@@ -167,9 +174,10 @@ def test_prepare_charmm_applies_lj_switching_and_disables_dispersion_correction(
 
 
 def test_apply_charmm_dispersion_correction_toggles_both_forces():
+    assert _apply_charmm_dispersion_correction("SYSTEM", use_dispersion_correction=False) is None
+
     nb = NonbondedForce()
     cnb = CustomNonbondedForce("a/r^12 - b/r^6")
-    from openmm import System
     sys_obj = System()
     sys_obj.addForce(nb)
     sys_obj.addForce(cnb)
@@ -177,13 +185,85 @@ def test_apply_charmm_dispersion_correction_toggles_both_forces():
     assert nb.getUseDispersionCorrection() is False
     assert cnb.getUseLongRangeCorrection() is False
 
+    _apply_charmm_dispersion_correction(sys_obj, use_dispersion_correction=True)
+    assert nb.getUseDispersionCorrection() is True
+    assert cnb.getUseLongRangeCorrection() is True
 
-def test_prepare_charmm_fingerprint_distinguishes_cutoff_and_switching_policy():
-    b10 = OpenMMPreparationBackend(cutoff_nm=1.0)
-    b12 = OpenMMPreparationBackend(cutoff_nm=1.2)
-    fp10 = b10._input_fingerprint("charmm", *_resolve_charmm_nonbonded_policy(1.0))
-    fp12 = b12._input_fingerprint("charmm", *_resolve_charmm_nonbonded_policy(1.2))
-    assert fp10 != fp12
+
+def test_prepare_charmm_fingerprint_invalidates_stale_prefix_workspace_at_same_cutoff(tmp_path):
+    proj = _build_minimal_charmm_project(tmp_path / "cg")
+    backend = OpenMMPreparationBackend(cutoff_nm=1.2)
+    solv = SolvationConfig(
+        box_type="cubic",
+        box_distance_nm=0.6,
+        ion_concentration_m=0.0,
+        ion_positive="NA",
+        ion_negative="CL",
+    )
+    realisation, solv_rec = backend._resolve_solvation(solv)
+    switch_dist, disp_corr = _resolve_charmm_nonbonded_policy(1.2)
+    digests = [
+        omm_mod._file_digest(p)
+        for p in (
+            proj.complex_pdb, proj.ligand_sdf, proj.ligand_rtf,
+            proj.ligand_prm, proj.cgenff_rtf, proj.cgenff_prm,
+        )
+    ]
+
+    pre_fix_fp = backend._input_fingerprint(
+        "charmm", *digests, solv_rec, realisation.provenance(), switch_dist, disp_corr,
+    )
+    post_fix_fp = backend._input_fingerprint(
+        "charmm", *digests, solv_rec, realisation.provenance(), switch_dist, disp_corr,
+        _SOLVENT_VDW_FIX_VERSION, _CHARMM_FFXML_DEDUP_VERSION,
+    )
+    assert pre_fix_fp != post_fix_fp
+
+    ws = tmp_path / "prep_cache"
+    ws.mkdir()
+    sys_xml = ws / "system.xml"
+    sys_pdb = ws / "system.pdb"
+    sys_xml.write_text("<System/>", encoding="utf-8")
+    sys_pdb.write_text("END\n", encoding="utf-8")
+    (ws / "prepared.json").write_text(
+        json.dumps({
+            "input_fingerprint": pre_fix_fp,
+            "receptor_force_field": "charmm/charmm36.xml (openmmforcefields bundled)",
+            "ions_added": {"NA": 0, "CL": 0},
+            "gmx_version": omm_mod._openmm_version_string(),
+            "resolved_solvation": solv_rec,
+            "force_field_family": "CHARMM",
+            "water_model": "tip3p",
+            "net_charge": 0.0,
+        }),
+        encoding="utf-8",
+    )
+    assert backend._reuse_prepared_system(ws, post_fix_fp, receptor_path=proj.complex_pdb) is None
+
+    (ws / "prepared.json").write_text(
+        json.dumps({
+            "input_fingerprint": post_fix_fp,
+            "receptor_force_field": "charmm/charmm36.xml (openmmforcefields bundled)",
+            "ions_added": {"NA": 0, "CL": 0},
+            "gmx_version": omm_mod._openmm_version_string(),
+            "resolved_solvation": solv_rec,
+            "force_field_family": "CHARMM",
+            "water_model": "tip3p",
+            "net_charge": 0.0,
+        }),
+        encoding="utf-8",
+    )
+    assert backend._reuse_prepared_system(ws, post_fix_fp, receptor_path=proj.complex_pdb) is not None
+
+
+def test_prepare_apo_fingerprint_adds_solvent_fix_token_only_for_charmm():
+    b_amber = OpenMMPreparationBackend(protein_forcefield_files=("amber14-all.xml", "amber14/tip3p.xml"))
+    b_charmm = OpenMMPreparationBackend(protein_forcefield_files=("charmm/charmm36_protein.xml", "charmm/waters_ions_default.xml"))
+    fp_a = b_amber._input_fingerprint("apo", "GAFF2", "digest")
+    fp_a_with = b_amber._input_fingerprint("apo", "GAFF2", "digest", _SOLVENT_VDW_FIX_VERSION)
+    assert fp_a != fp_a_with
+    assert any("charmm" in f.lower() for f in b_charmm.protein_forcefield_files)
+    assert not any("charmm" in f.lower() for f in b_amber.protein_forcefield_files)
 
 
 def test_hydrate_solute_vdw_radii_recovers_exact_sigma_and_eps_preserving_charge():
@@ -299,6 +379,50 @@ def test_hydrate_solute_vdw_radii_refuses_unreadable_custom_lj_tables():
         _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
 
 
+def test_hydrate_solute_vdw_radii_does_not_refuse_native_lj_with_custom_nonbonded_force():
+    sys_obj = System()
+    nb = NonbondedForce()
+    sys_obj.addParticle(12.0)
+    nb.addParticle(0.1, 0.34, 0.36)
+    sys_obj.addForce(nb)
+
+    cnb = CustomNonbondedForce("4*eps*((sig/r)^12 - (sig/r)^6)")
+    cnb.setName("LennardJones")
+    cnb.addParticle([])
+    sys_obj.addForce(cnb)
+
+    out = _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+    assert out is sys_obj
+
+
+def test_hydrate_solute_vdw_radii_refuses_out_of_range_type_index():
+    sys_obj = System()
+    nb = NonbondedForce()
+    cnb = CustomNonbondedForce("acoef(type1, type2)/r^12 - bcoef(type1, type2)/r^6;")
+    cnb.setName("LennardJones")
+    cnb.addPerParticleParameter("type")
+    cnb.addTabulatedFunction("acoef", Discrete2DFunction(1, 1, [1.0e-6]))
+    cnb.addTabulatedFunction("bcoef", Discrete2DFunction(1, 1, [1.0e-3]))
+    sys_obj.addParticle(12.0)
+    nb.addParticle(0.0, 1.0, 0.0)
+    cnb.addParticle([5.0])
+    sys_obj.addForce(nb)
+    sys_obj.addForce(cnb)
+
+    with pytest.raises(PreparationError, match="outside \\[0, 1\\)"):
+        _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+
+
+def test_solvent_radius_proxy_copy_does_not_recurse():
+    class _DummyFF:
+        custom_attr = "ok"
+
+    proxy = _SolventRadiusForceFieldProxy(_DummyFF())
+    assert proxy.custom_attr == "ok"
+    copied = copy.copy(proxy)
+    assert copied.custom_attr == "ok"
+
+
 def test_prepare_charmm_solvation_clearance_and_final_system_nonbonded_untouched(tmp_path, monkeypatch):
     proj = _build_minimal_charmm_project(tmp_path / "cg")
 
@@ -371,7 +495,7 @@ def test_prepare_charmm_solvation_clearance_and_final_system_nonbonded_untouched
     assert float(dists.min()) >= 2.9
 
 
-def test_deduplicate_charmm_ligand_ffxml_strips_base_ub_and_nbfix_and_loads_with_clgr1(tmp_path):
+def test_deduplicate_charmm_ligand_ffxml_strips_base_ub_nbfix_local_dupes_and_builds_system(tmp_path, caplog):
     xml_path = tmp_path / "ligand.xml"
     xml_path.write_text(
         "<ForceField>\n"
@@ -380,20 +504,29 @@ def test_deduplicate_charmm_ligand_ffxml_strips_base_ub_and_nbfix_and_loads_with
         '    <Type element="Cl" name="CLGR1" class="CLGR1" mass="35.45"/>\n'
         "  </AtomTypes>\n"
         "  <AmoebaUreyBradleyForce>\n"
+        # Forward + reversed base keys, local duplicate pair (forward + reversed), and one novel term.
         '    <UreyBradley class1="CG2R61" class2="CG2R61" class3="CG2R61" d="0.24162" k="14644.0"/>\n'
+        '    <UreyBradley class1="HGR61" class2="CG2R61" class3="CG2R61" d="0.21525" k="9999.0"/>\n'
         '    <UreyBradley class1="NOVEL1" class2="NOVEL2" class3="NOVEL3" d="0.25" k="1000.0"/>\n'
+        '    <UreyBradley class1="NOVEL3" class2="NOVEL2" class3="NOVEL1" d="0.25" k="1000.0"/>\n'
         "  </AmoebaUreyBradleyForce>\n"
         "  <LennardJonesForce lj14scale=\"1.0\">\n"
         '    <Atom class="CG2R61" sigma="0.355005" epsilon="0.29288"/>\n'
         '    <Atom class="CLGR1" sigma="0.340" epsilon="1.0"/>\n'
-        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.3456687" epsilon="1.6736"/>\n'
+        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.999" epsilon="9.999"/>\n'
         '    <NBFixPair class1="CLGR1" class2="NOVELX" sigma="0.35" epsilon="1.2"/>\n'
+        '    <NBFixPair class1="NOVELX" class2="CLGR1" sigma="0.35" epsilon="1.2"/>\n'
         "  </LennardJonesForce>\n"
         "</ForceField>\n",
         encoding="utf-8",
     )
 
-    _deduplicate_charmm_ligand_ffxml(xml_path)
+    with caplog.at_level(logging.WARNING, logger="dock2md.openmm_backend"):
+        _deduplicate_charmm_ligand_ffxml(xml_path)
+
+    # Value-mismatch warnings logged when stripped entries differ from base charmm36.xml parameters.
+    assert "CHARMM UreyBradley" in caplog.text
+    assert "CHARMM NBFixPair" in caplog.text
 
     root = ET.parse(xml_path).getroot()
     ub_entries = root.findall("AmoebaUreyBradleyForce/UreyBradley")
@@ -404,28 +537,56 @@ def test_deduplicate_charmm_ligand_ffxml_strips_base_ub_and_nbfix_and_loads_with
     assert len(nbfix_entries) == 1
     assert nbfix_entries[0].attrib["class2"] == "NOVELX"
 
-    # Now test stripping all base duplicates produces an XML that loads cleanly beside charmm/charmm36.xml!
-    cl_only_xml = tmp_path / "cl_only.xml"
-    cl_only_xml.write_text(
+    # Real createSystem() check: combine deduplicated chlorinated aromatic ligand with charmm36_nowaters.xml
+    # (which already contains CLGR1-NG2S2 NBFixPair and CG2R61-CG2R61-CG2R61 UB) on a topology that
+    # exercises BOTH CG2R61-CG2R61-CG2R61 angle (assert 3 bonds, NOT 4 with doubled UB) and CLGR1!
+    cl_lig_xml = tmp_path / "cl_lig.xml"
+    cl_lig_xml.write_text(
         "<ForceField>\n"
         "  <AtomTypes>\n"
         '    <Type element="C" name="CG2R61" class="CG2R61" mass="12.011"/>\n'
         '    <Type element="Cl" name="CLGR1" class="CLGR1" mass="35.45"/>\n'
         "  </AtomTypes>\n"
+        "  <Residues>\n"
+        '    <Residue name="CLL">\n'
+        '      <Atom name="C1" type="CG2R61" charge="0.0"/>\n'
+        '      <Atom name="C2" type="CG2R61" charge="0.0"/>\n'
+        '      <Atom name="C3" type="CG2R61" charge="0.0"/>\n'
+        '      <Atom name="CL1" type="CLGR1" charge="0.0"/>\n'
+        '      <Bond atomName1="C1" atomName2="C2"/>\n'
+        '      <Bond atomName1="C2" atomName2="C3"/>\n'
+        '      <Bond atomName1="C2" atomName2="CL1"/>\n'
+        "    </Residue>\n"
+        "  </Residues>\n"
         "  <AmoebaUreyBradleyForce>\n"
         '    <UreyBradley class1="CG2R61" class2="CG2R61" class3="CG2R61" d="0.24162" k="14644.0"/>\n'
         "  </AmoebaUreyBradleyForce>\n"
         "  <LennardJonesForce lj14scale=\"1.0\">\n"
-        '    <Atom class="CG2R61" sigma="0.355005" epsilon="0.29288"/>\n'
+        '    <Atom class="CG2R61" sigma="0.3550053212045624" epsilon="0.29288"/>\n'
         '    <Atom class="CLGR1" sigma="0.340" epsilon="1.0"/>\n'
-        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.3456687" epsilon="1.6736"/>\n'
+        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.3456687026384517" epsilon="1.6736"/>\n'
         "  </LennardJonesForce>\n"
         "</ForceField>\n",
         encoding="utf-8",
     )
-    _deduplicate_charmm_ligand_ffxml(cl_only_xml)
-    cl_root = ET.parse(cl_only_xml).getroot()
+    _deduplicate_charmm_ligand_ffxml(cl_lig_xml)
+    cl_root = ET.parse(cl_lig_xml).getroot()
     assert cl_root.find("AmoebaUreyBradleyForce") is None
     assert cl_root.findall("LennardJonesForce/NBFixPair") == []
-    ff = RealForceField("charmm/charmm36.xml", str(cl_only_xml))
-    assert ff is not None
+
+    top = Topology()
+    chain = top.addChain("L")
+    res = top.addResidue("CLL", chain)
+    c1 = top.addAtom("C1", element.carbon, res)
+    c2 = top.addAtom("C2", element.carbon, res)
+    c3 = top.addAtom("C3", element.carbon, res)
+    cl1 = top.addAtom("CL1", element.chlorine, res)
+    top.addBond(c1, c2)
+    top.addBond(c2, c3)
+    top.addBond(c2, cl1)
+
+    ff = RealForceField("charmm/charmm36_nowaters.xml", str(cl_lig_xml))
+    sys_obj = ff.createSystem(top)
+    hb = next(f for f in sys_obj.getForces() if isinstance(f, HarmonicBondForce))
+    # 3 covalent bonds (C1-C2, C2-C3, C2-CL1) + 1 base CG2R61-CG2R61-CG2R61 UB (C1-C3) = 4, NOT 5 (2x UB).
+    assert hb.getNumBonds() == 4
