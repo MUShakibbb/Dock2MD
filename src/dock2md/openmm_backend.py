@@ -95,19 +95,31 @@ constructor's `padding_nm`/`ionic_strength_m` apply only when no
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import importlib.util
 import json
 import logging
 import re
 import time
+import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
 import numpy as np
-from openmm import CustomNonbondedForce, LangevinMiddleIntegrator, MonteCarloBarostat, NonbondedForce, Platform, Vec3, XmlSerializer, unit
+from openmm import (
+    CustomNonbondedForce,
+    Discrete2DFunction,
+    LangevinMiddleIntegrator,
+    MonteCarloBarostat,
+    NonbondedForce,
+    Platform,
+    Vec3,
+    XmlSerializer,
+    unit,
+)
 from openmm.app import (
     AllBonds, DCDReporter, ForceField, HAngles, HBonds,
     Modeller, PDBFile, PME, Simulation, StateDataReporter, Topology, element,
@@ -491,6 +503,10 @@ def _resolve_small_molecule_forcefield(
     return _SMALL_MOLECULE_FORCEFIELD[family]
 
 
+_SOLVENT_VDW_FIX_VERSION = "solvent_vdw_v1"
+_CHARMM_FFXML_DEDUP_VERSION = "charmm_ffxml_dedup_v1"
+
+
 def _resolve_charmm_nonbonded_policy(cutoff_nm: float) -> tuple[Optional[float], bool]:
     """Return `(switch_distance_nm, use_dispersion_correction)` from `ForceFieldPolicy["CHARMM"]`.
 
@@ -516,6 +532,206 @@ def _apply_charmm_dispersion_correction(system: Any, *, use_dispersion_correctio
             force.setUseDispersionCorrection(use_dispersion_correction)
         elif isinstance(force, CustomNonbondedForce):
             force.setUseLongRangeCorrection(use_dispersion_correction)
+
+
+def _hydrate_solute_vdw_radii_from_custom_nonbonded(system: Any) -> Any:
+    """Populate `NonbondedForce` (sigma, epsilon) from a LennardJones `CustomNonbondedForce` for `Modeller.addSolvent`.
+
+    OpenMM's `Modeller.addSolvent` reads solute vdW radii solely from `NonbondedForce` and treats any
+    atom with `epsilon == 0` as having zero vdW radius (`waterRadius` only, ~1.77 A). CHARMM36 /
+    CGenFF ffxml files store all LJ interactions in `CustomNonbondedForce` (`acoef/r^12 - bcoef/r^6`)
+    and set `NonbondedForce` `epsilon = 0` for every atom, which otherwise floods buried pockets with
+    clashing waters. Preserves atomic charges verbatim and leaves AMBER/GAFF2/OpenFF systems untouched.
+    """
+
+    if not hasattr(system, "getForces"):
+        return system
+
+    forces = list(system.getForces())
+    nb_forces = [f for f in forces if isinstance(f, NonbondedForce)]
+    cnb_forces = [f for f in forces if isinstance(f, CustomNonbondedForce)]
+    if not nb_forces or not cnb_forces:
+        return system
+
+    matched_cnb: Optional[CustomNonbondedForce] = None
+    type_param_idx = -1
+    nx = 0
+    a_vals: Any = ()
+    b_vals: Any = ()
+
+    for cnb in cnb_forces:
+        funcs = {
+            cnb.getTabulatedFunctionName(i): cnb.getTabulatedFunction(i)
+            for i in range(cnb.getNumTabulatedFunctions())
+        }
+        acoef = funcs.get("acoef")
+        bcoef = funcs.get("bcoef")
+        if not (isinstance(acoef, Discrete2DFunction) and isinstance(bcoef, Discrete2DFunction)):
+            continue
+        type_indices = [
+            i for i in range(cnb.getNumPerParticleParameters()) if cnb.getPerParticleParameterName(i) == "type"
+        ]
+        if len(type_indices) != 1:
+            continue
+        ax, ay, av = acoef.getFunctionParameters()
+        bx, by, bv = bcoef.getFunctionParameters()
+        if ax <= 0 or ax != ay or bx != ax or by != ax:
+            continue
+        if any(cnb.getNumParticles() != nb.getNumParticles() for nb in nb_forces):
+            continue
+        matched_cnb = cnb
+        type_param_idx = type_indices[0]
+        nx = ax
+        a_vals = av
+        b_vals = bv
+        break
+
+    if matched_cnb is None:
+        if any(
+            cnb.getName() == "LennardJones"
+            or "acoef" in cnb.getEnergyFunction()
+            or "bcoef" in cnb.getEnergyFunction()
+            for cnb in cnb_forces
+        ):
+            raise PreparationError(
+                "CHARMM/LennardJones CustomNonbondedForce detected alongside all-zero NonbondedForce "
+                "epsilons, but 'acoef'/'bcoef' Discrete2DFunction tables could not be read for "
+                "Modeller.addSolvent vdW radius hydration."
+            )
+        return system
+
+    radii_table: list[tuple[float, float]] = []
+    for t in range(nx):
+        diag_idx = t + nx * t
+        a_ii = float(a_vals[diag_idx])
+        b_ii = float(b_vals[diag_idx])
+        if a_ii > 0.0 and b_ii > 0.0:
+            sigma_nm = (a_ii / b_ii) ** (1.0 / 6.0)
+            eps_kj = (b_ii * b_ii) / (4.0 * a_ii)
+            radii_table.append((sigma_nm, eps_kj))
+        else:
+            radii_table.append((1.0, 0.0))
+
+    for nb in nb_forces:
+        for idx in range(nb.getNumParticles()):
+            charge, _, eps = nb.getParticleParameters(idx)
+            if eps.value_in_unit(unit.kilojoule_per_mole) != 0.0:
+                continue
+            type_val = matched_cnb.getParticleParameters(idx)[type_param_idx]
+            type_idx = int(round(type_val))
+            if not 0 <= type_idx < nx:
+                raise PreparationError(
+                    f"LennardJones CustomNonbondedForce particle {idx} type index {type_val!r} is outside "
+                    f"[0, {nx}); cannot hydrate Modeller.addSolvent radii."
+                )
+            sigma_nm, eps_kj = radii_table[type_idx]
+            if eps_kj > 0.0:
+                nb.setParticleParameters(idx, charge, sigma_nm * unit.nanometer, eps_kj * unit.kilojoule_per_mole)
+
+    return system
+
+
+class _SolventRadiusForceFieldProxy:
+    """Scoped ForceField proxy for `Modeller.addSolvent` that exposes CustomNonbondedForce vdW radii."""
+
+    def __init__(self, forcefield: Any) -> None:
+        self._ff = forcefield
+
+    def createSystem(self, *args: Any, **kwargs: Any) -> Any:
+        return _hydrate_solute_vdw_radii_from_custom_nonbonded(self._ff.createSystem(*args, **kwargs))
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._ff, name)
+
+
+@functools.lru_cache(maxsize=4)
+def _load_base_charmm_ub_and_nbfix_keys(
+    base_xml_name: str = "charmm/charmm36.xml",
+) -> tuple[frozenset[tuple[str, str, str]], frozenset[frozenset[str]]]:
+    """Return base UreyBradley `(c1, c2, c3)` and NBFixPair `frozenset((c1, c2))` keys from `openmmforcefields`."""
+
+    spec = importlib.util.find_spec("openmmforcefields")
+    if spec is None or spec.origin is None:
+        return frozenset(), frozenset()
+    root_xml = Path(spec.origin).parent / "ffxml" / base_xml_name
+    if not root_xml.exists():
+        return frozenset(), frozenset()
+
+    ub_keys: set[tuple[str, str, str]] = set()
+    nbfix_keys: set[frozenset[str]] = set()
+    visited: set[Path] = set()
+
+    def _walk(xml_path: Path) -> None:
+        resolved = xml_path.resolve()
+        if resolved in visited or not resolved.exists():
+            return
+        visited.add(resolved)
+        root = ET.parse(resolved).getroot()
+        for inc in root.findall("Include"):
+            inc_file = inc.attrib.get("file")
+            if inc_file:
+                _walk(resolved.parent / inc_file)
+        for ub_force in root.findall("AmoebaUreyBradleyForce"):
+            for ub in ub_force.findall("UreyBradley"):
+                c1 = ub.attrib.get("class1")
+                c2 = ub.attrib.get("class2")
+                c3 = ub.attrib.get("class3")
+                if c1 and c2 and c3:
+                    ub_keys.add((c1, c2, c3))
+                    ub_keys.add((c3, c2, c1))
+        for lj_force in root.findall("LennardJonesForce"):
+            for nbfix in lj_force.findall("NBFixPair"):
+                c1 = nbfix.attrib.get("class1")
+                c2 = nbfix.attrib.get("class2")
+                if c1 and c2:
+                    nbfix_keys.add(frozenset((c1, c2)))
+
+    _walk(root_xml)
+    return frozenset(ub_keys), frozenset(nbfix_keys)
+
+
+def _deduplicate_charmm_ligand_ffxml(
+    ligand_ffxml_path: Path, base_xml_name: str = "charmm/charmm36.xml",
+) -> None:
+    """Strip base-CHARMM36 `<UreyBradley>` and `<NBFixPair>` duplicates emitted by ParmEd.
+
+    When combined with `charmm/charmm36.xml`, duplicated `<AmoebaUreyBradleyForce>` entries double
+    ligand 1-3 springs (`HarmonicBondForce`), and duplicated `<NBFixPair>` entries (notably CGenFF
+    `CLGR1`/`BRGR1` pairs) crash `LennardJonesGenerator.getNBFIX` on halogenated ligands.
+    """
+
+    ub_keys, nbfix_keys = _load_base_charmm_ub_and_nbfix_keys(base_xml_name)
+    if not ub_keys and not nbfix_keys:
+        return
+
+    tree = ET.parse(ligand_ffxml_path)
+    root = tree.getroot()
+    changed = False
+
+    if ub_keys:
+        for ub_force in list(root.findall("AmoebaUreyBradleyForce")):
+            for ub in list(ub_force.findall("UreyBradley")):
+                key = (ub.attrib.get("class1", ""), ub.attrib.get("class2", ""), ub.attrib.get("class3", ""))
+                if key in ub_keys:
+                    ub_force.remove(ub)
+                    changed = True
+            if len(ub_force) == 0:
+                root.remove(ub_force)
+                changed = True
+
+    if nbfix_keys:
+        seen_local_nbfix: set[frozenset[str]] = set()
+        for lj_force in list(root.findall("LennardJonesForce")):
+            for nbfix in list(lj_force.findall("NBFixPair")):
+                pair_key = frozenset((nbfix.attrib.get("class1", ""), nbfix.attrib.get("class2", "")))
+                if pair_key in nbfix_keys or pair_key in seen_local_nbfix:
+                    lj_force.remove(nbfix)
+                    changed = True
+                else:
+                    seen_local_nbfix.add(pair_key)
+
+    if changed:
+        tree.write(ligand_ffxml_path, encoding="utf-8")
 
 
 def _openmm_version_string() -> str:
@@ -557,6 +773,7 @@ def _convert_charmm_ligand_to_ffxml(
     omm_params = OpenMMParameterSet.from_parameterset(charmm_params)
     omm_params.residues = {resname: omm_params.residues[resname]}
     omm_params.write(str(output_path), write_unused=False)
+    _deduplicate_charmm_ligand_ffxml(output_path)
 
     ligand_text = charmm_gui_project.ligand_rtf.read_text(encoding="utf-8") + "\n" + charmm_gui_project.ligand_prm.read_text(encoding="utf-8")
 
@@ -797,7 +1014,7 @@ class OpenMMPreparationBackend:
         # never counted as added.
         before = _count_residues_named(modeller.topology, {pos_res, neg_res})
         modeller.addSolvent(
-            forcefield, model="tip3p",
+            _SolventRadiusForceFieldProxy(forcefield), model="tip3p",
             padding=realisation.padding_nm * unit.nanometer,
             boxShape=realisation.box_shape,
             positiveIon=realisation.positive_ion,
@@ -831,8 +1048,14 @@ class OpenMMPreparationBackend:
         declared_pos = solvation_config.ion_positive if solvation_config is not None else "NA"
         declared_neg = solvation_config.ion_negative if solvation_config is not None else "CL"
 
+        charmm_fp_parts = (
+            (_SOLVENT_VDW_FIX_VERSION,)
+            if any("charmm" in str(ff).lower() for ff in self.protein_forcefield_files)
+            else ()
+        )
         fingerprint = self._input_fingerprint(
             "apo", force_field_family, _file_digest(receptor_path), solvation_record, realisation.provenance(),
+            *charmm_fp_parts,
         )
         reused = self._reuse_prepared_system(workspace, fingerprint, receptor_path=receptor_path)
         if reused is not None:
@@ -1059,6 +1282,7 @@ class OpenMMPreparationBackend:
                 charmm_gui_project.ligand_prm, charmm_gui_project.cgenff_rtf, charmm_gui_project.cgenff_prm,
             )),
             solvation_record, realisation.provenance(), switch_distance_nm, use_dispersion_correction,
+            _SOLVENT_VDW_FIX_VERSION, _CHARMM_FFXML_DEDUP_VERSION,
         )
         reused = self._reuse_prepared_system(
             workspace, fingerprint, receptor_path=charmm_gui_project.complex_pdb,

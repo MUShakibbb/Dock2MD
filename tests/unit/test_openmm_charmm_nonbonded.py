@@ -2,24 +2,29 @@
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 pytest.importorskip("openmm")
 pytest.importorskip("openmmforcefields")
 pytest.importorskip("parmed")
 
-from openmm import CustomNonbondedForce, NonbondedForce, XmlSerializer, unit  # noqa: E402
+from openmm import CustomNonbondedForce, Discrete2DFunction, NonbondedForce, System, XmlSerializer, unit  # noqa: E402
 from openmm.app import ForceField as RealForceField  # noqa: E402
 from rdkit import Chem  # noqa: E402
 from rdkit.Chem import AllChem  # noqa: E402
 
 from dock2md import openmm_backend as omm_mod  # noqa: E402
 from dock2md.charmm_gui_project import CharmmGuiProject  # noqa: E402
+from dock2md.exceptions import PreparationError  # noqa: E402
 from dock2md.openmm_backend import (  # noqa: E402
     OpenMMPreparationBackend,
     _apply_charmm_dispersion_correction,
+    _deduplicate_charmm_ligand_ffxml,
+    _hydrate_solute_vdw_radii_from_custom_nonbonded,
     _resolve_charmm_nonbonded_policy,
 )
 from dock2md.solvation import SolvationConfig  # noqa: E402
@@ -179,3 +184,248 @@ def test_prepare_charmm_fingerprint_distinguishes_cutoff_and_switching_policy():
     fp10 = b10._input_fingerprint("charmm", *_resolve_charmm_nonbonded_policy(1.0))
     fp12 = b12._input_fingerprint("charmm", *_resolve_charmm_nonbonded_policy(1.2))
     assert fp10 != fp12
+
+
+def test_hydrate_solute_vdw_radii_recovers_exact_sigma_and_eps_preserving_charge():
+    sys_obj = System()
+    nb = NonbondedForce()
+    cnb = CustomNonbondedForce("acoef(type1, type2)/r^12 - bcoef(type1, type2)/r^6;")
+    cnb.setName("LennardJones")
+    cnb.addPerParticleParameter("type")
+
+    # Two real non-zero types (e.g. C and O) and one zero-LJ H type (index 2).
+    sigmas = [0.3550053212045624, 0.3144872475035398, 1.0]
+    epsilons = [0.29288, 0.8037464, 0.0]
+    n_types = 3
+    a_flat = [0.0] * (n_types * n_types)
+    b_flat = [0.0] * (n_types * n_types)
+    for t in range(n_types):
+        idx = t + n_types * t
+        s, e = sigmas[t], epsilons[t]
+        b_flat[idx] = 4.0 * e * (s ** 6)
+        a_flat[idx] = 4.0 * e * (s ** 12)
+    cnb.addTabulatedFunction("acoef", Discrete2DFunction(n_types, n_types, a_flat))
+    cnb.addTabulatedFunction("bcoef", Discrete2DFunction(n_types, n_types, b_flat))
+
+    charges = [0.094, -0.537, 0.421]
+    for q, t_idx in zip(charges, (0, 1, 2)):
+        sys_obj.addParticle(12.0)
+        nb.addParticle(q, 1.0, 0.0)
+        cnb.addParticle([float(t_idx)])
+    sys_obj.addForce(nb)
+    sys_obj.addForce(cnb)
+
+    _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+
+    for i, (exp_q, exp_s, exp_e) in enumerate(zip(charges, sigmas, epsilons)):
+        got_q, got_s, got_e = nb.getParticleParameters(i)
+        assert got_q.value_in_unit(unit.elementary_charge) == pytest.approx(exp_q, abs=1e-12)
+        assert got_e.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(exp_e, abs=1e-12)
+        if exp_e > 0.0:
+            assert got_s.value_in_unit(unit.nanometer) == pytest.approx(exp_s, abs=1e-12)
+
+
+def test_hydrate_solute_vdw_radii_leaves_amber_and_mock_systems_untouched():
+    assert _hydrate_solute_vdw_radii_from_custom_nonbonded("SYSTEM") == "SYSTEM"
+
+    sys_obj = System()
+    nb = NonbondedForce()
+    sys_obj.addParticle(12.0)
+    nb.addParticle(-0.25, 0.34, 0.36)
+    sys_obj.addForce(nb)
+    cnb = CustomNonbondedForce("acoef(type1, type2)/r^12 - bcoef(type1, type2)/r^6;")
+    cnb.addPerParticleParameter("type")
+    cnb.addTabulatedFunction("acoef", Discrete2DFunction(1, 1, [0.0]))
+    cnb.addTabulatedFunction("bcoef", Discrete2DFunction(1, 1, [0.0]))
+    cnb.addParticle([0.0])
+    sys_obj.addForce(cnb)
+
+    _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+    q, s, e = nb.getParticleParameters(0)
+    assert q.value_in_unit(unit.elementary_charge) == pytest.approx(-0.25, abs=1e-12)
+    assert s.value_in_unit(unit.nanometer) == pytest.approx(0.34, abs=1e-12)
+    assert e.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(0.36, abs=1e-12)
+
+
+def test_hydrate_solute_vdw_radii_handles_mixed_native_and_custom_lj_particles():
+    sys_obj = System()
+    nb = NonbondedForce()
+    cnb = CustomNonbondedForce("acoef(type1, type2)/r^12 - bcoef(type1, type2)/r^6;")
+    cnb.setName("LennardJones")
+    cnb.addPerParticleParameter("type")
+    sig1, eps1 = 0.30290556, 0.50208
+    n_types = 2
+    a_flat = [0.0, 0.0, 0.0, 4.0 * eps1 * (sig1 ** 12)]
+    b_flat = [0.0, 0.0, 0.0, 4.0 * eps1 * (sig1 ** 6)]
+    cnb.addTabulatedFunction("acoef", Discrete2DFunction(n_types, n_types, a_flat))
+    cnb.addTabulatedFunction("bcoef", Discrete2DFunction(n_types, n_types, b_flat))
+
+    # Particle 0 uses native NonbondedForce LJ; particle 1 uses CustomNonbondedForce LJ.
+    sys_obj.addParticle(12.0)
+    nb.addParticle(-0.27, 0.3635, 0.3264)
+    cnb.addParticle([0.0])
+    sys_obj.addParticle(16.0)
+    nb.addParticle(-0.55, 1.0, 0.0)
+    cnb.addParticle([1.0])
+    sys_obj.addForce(nb)
+    sys_obj.addForce(cnb)
+
+    _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+
+    q0, s0, e0 = nb.getParticleParameters(0)
+    assert q0.value_in_unit(unit.elementary_charge) == pytest.approx(-0.27, abs=1e-12)
+    assert s0.value_in_unit(unit.nanometer) == pytest.approx(0.3635, abs=1e-12)
+    assert e0.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(0.3264, abs=1e-12)
+
+    q1, s1, e1 = nb.getParticleParameters(1)
+    assert q1.value_in_unit(unit.elementary_charge) == pytest.approx(-0.55, abs=1e-12)
+    assert s1.value_in_unit(unit.nanometer) == pytest.approx(sig1, abs=1e-6)
+    assert e1.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(eps1, abs=1e-6)
+
+
+def test_hydrate_solute_vdw_radii_refuses_unreadable_custom_lj_tables():
+    sys_obj = System()
+    nb = NonbondedForce()
+    sys_obj.addParticle(12.0)
+    nb.addParticle(0.1, 1.0, 0.0)
+    sys_obj.addForce(nb)
+
+    cnb = CustomNonbondedForce("4*eps*((sig/r)^12 - (sig/r)^6)")
+    cnb.setName("LennardJones")
+    cnb.addParticle([])
+    sys_obj.addForce(cnb)
+
+    with pytest.raises(PreparationError, match="acoef.*bcoef"):
+        _hydrate_solute_vdw_radii_from_custom_nonbonded(sys_obj)
+
+
+def test_prepare_charmm_solvation_clearance_and_final_system_nonbonded_untouched(tmp_path, monkeypatch):
+    proj = _build_minimal_charmm_project(tmp_path / "cg")
+
+    def _fast_charmm_forcefield(*files):
+        mapped = []
+        for f in files:
+            if f == "charmm/charmm36.xml":
+                mapped.extend(("charmm/charmm36_protein.xml", "charmm/waters_ions_default.xml"))
+            else:
+                mapped.append(f)
+        return RealForceField(*mapped)
+
+    monkeypatch.setattr(omm_mod, "ForceField", _fast_charmm_forcefield)
+
+    solv = SolvationConfig(
+        box_type="cubic",
+        box_distance_nm=0.8,
+        ion_concentration_m=0.0,
+        ion_positive="NA",
+        ion_negative="CL",
+    )
+    backend = OpenMMPreparationBackend(cutoff_nm=1.2, constraints="h-bonds")
+    prepared = backend.prepare_charmm(proj, tmp_path / "prep", solvation_config=solv)
+
+    assert prepared.actual_net_charge == pytest.approx(0.0, abs=1e-6)
+
+    # Final production System must match unwrapped ForceField.createSystem particle-for-particle
+    # (SER/HOH keep NonbondedForce epsilon == 0; proxy never leaks beyond addSolvent).
+    from openmm.app import PDBFile, PME
+
+    pdb = PDBFile(str(prepared.coordinate_path))
+    system = XmlSerializer.deserialize(prepared.topology_path.read_text(encoding="utf-8"))
+    nb = next(f for f in system.getForces() if isinstance(f, NonbondedForce))
+    ref_ff = RealForceField(
+        "charmm/charmm36_protein.xml",
+        "charmm/waters_ions_default.xml",
+        str(tmp_path / "prep" / "charmm_ligand.xml"),
+    )
+    ref_sys = ref_ff.createSystem(
+        pdb.topology,
+        nonbondedMethod=PME,
+        nonbondedCutoff=1.2 * unit.nanometer,
+        switchDistance=1.0 * unit.nanometer,
+    )
+    ref_nb = next(f for f in ref_sys.getForces() if isinstance(f, NonbondedForce))
+    for i in range(nb.getNumParticles()):
+        q, sig, eps = nb.getParticleParameters(i)
+        rq, rsig, reps = ref_nb.getParticleParameters(i)
+        assert q.value_in_unit(unit.elementary_charge) == pytest.approx(rq.value_in_unit(unit.elementary_charge), abs=1e-12)
+        assert sig.value_in_unit(unit.nanometer) == pytest.approx(rsig.value_in_unit(unit.nanometer), abs=1e-12)
+        assert eps.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(reps.value_in_unit(unit.kilojoule_per_mole), abs=1e-12)
+    for atom in pdb.topology.atoms():
+        if atom.residue.name in ("SER", "HOH"):
+            _, _, eps = nb.getParticleParameters(atom.index)
+            assert eps.value_in_unit(unit.kilojoule_per_mole) == pytest.approx(0.0, abs=1e-12)
+
+    # Verify water-O to solute heavy-atom minimum distance has zero clashes (< 2.5 A / 0.25 nm).
+    pos = np.array([[p.x, p.y, p.z] for p in pdb.positions.value_in_unit(unit.angstrom)])
+    solute_idx = [
+        a.index for a in pdb.topology.atoms()
+        if a.residue.name not in ("HOH", "NA", "CL") and a.element.symbol != "H"
+    ]
+    wat_idx = [
+        a.index for a in pdb.topology.atoms()
+        if a.residue.name == "HOH" and a.element.symbol == "O"
+    ]
+    assert len(wat_idx) > 0
+    dists = np.linalg.norm(pos[wat_idx, None, :] - pos[None, solute_idx, :], axis=2).min(axis=1)
+    assert int((dists < 2.5).sum()) == 0
+    assert float(dists.min()) >= 2.9
+
+
+def test_deduplicate_charmm_ligand_ffxml_strips_base_ub_and_nbfix_and_loads_with_clgr1(tmp_path):
+    xml_path = tmp_path / "ligand.xml"
+    xml_path.write_text(
+        "<ForceField>\n"
+        "  <AtomTypes>\n"
+        '    <Type element="C" name="CG2R61" class="CG2R61" mass="12.011"/>\n'
+        '    <Type element="Cl" name="CLGR1" class="CLGR1" mass="35.45"/>\n'
+        "  </AtomTypes>\n"
+        "  <AmoebaUreyBradleyForce>\n"
+        '    <UreyBradley class1="CG2R61" class2="CG2R61" class3="CG2R61" d="0.24162" k="14644.0"/>\n'
+        '    <UreyBradley class1="NOVEL1" class2="NOVEL2" class3="NOVEL3" d="0.25" k="1000.0"/>\n'
+        "  </AmoebaUreyBradleyForce>\n"
+        "  <LennardJonesForce lj14scale=\"1.0\">\n"
+        '    <Atom class="CG2R61" sigma="0.355005" epsilon="0.29288"/>\n'
+        '    <Atom class="CLGR1" sigma="0.340" epsilon="1.0"/>\n'
+        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.3456687" epsilon="1.6736"/>\n'
+        '    <NBFixPair class1="CLGR1" class2="NOVELX" sigma="0.35" epsilon="1.2"/>\n'
+        "  </LennardJonesForce>\n"
+        "</ForceField>\n",
+        encoding="utf-8",
+    )
+
+    _deduplicate_charmm_ligand_ffxml(xml_path)
+
+    root = ET.parse(xml_path).getroot()
+    ub_entries = root.findall("AmoebaUreyBradleyForce/UreyBradley")
+    assert len(ub_entries) == 1
+    assert ub_entries[0].attrib["class1"] == "NOVEL1"
+
+    nbfix_entries = root.findall("LennardJonesForce/NBFixPair")
+    assert len(nbfix_entries) == 1
+    assert nbfix_entries[0].attrib["class2"] == "NOVELX"
+
+    # Now test stripping all base duplicates produces an XML that loads cleanly beside charmm/charmm36.xml!
+    cl_only_xml = tmp_path / "cl_only.xml"
+    cl_only_xml.write_text(
+        "<ForceField>\n"
+        "  <AtomTypes>\n"
+        '    <Type element="C" name="CG2R61" class="CG2R61" mass="12.011"/>\n'
+        '    <Type element="Cl" name="CLGR1" class="CLGR1" mass="35.45"/>\n'
+        "  </AtomTypes>\n"
+        "  <AmoebaUreyBradleyForce>\n"
+        '    <UreyBradley class1="CG2R61" class2="CG2R61" class3="CG2R61" d="0.24162" k="14644.0"/>\n'
+        "  </AmoebaUreyBradleyForce>\n"
+        "  <LennardJonesForce lj14scale=\"1.0\">\n"
+        '    <Atom class="CG2R61" sigma="0.355005" epsilon="0.29288"/>\n'
+        '    <Atom class="CLGR1" sigma="0.340" epsilon="1.0"/>\n'
+        '    <NBFixPair class1="CLGR1" class2="NG2S2" sigma="0.3456687" epsilon="1.6736"/>\n'
+        "  </LennardJonesForce>\n"
+        "</ForceField>\n",
+        encoding="utf-8",
+    )
+    _deduplicate_charmm_ligand_ffxml(cl_only_xml)
+    cl_root = ET.parse(cl_only_xml).getroot()
+    assert cl_root.find("AmoebaUreyBradleyForce") is None
+    assert cl_root.findall("LennardJonesForce/NBFixPair") == []
+    ff = RealForceField("charmm/charmm36.xml", str(cl_only_xml))
+    assert ff is not None
