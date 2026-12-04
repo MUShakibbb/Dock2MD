@@ -76,6 +76,7 @@ Dock2MD
 
 from __future__ import annotations
 
+import logging
 import re
 import subprocess
 from dataclasses import dataclass
@@ -88,6 +89,8 @@ from .preparation_engine import PreparedSystem
 from .simulation_engine import SimulationRun
 from .topology_merge import extract_ligand_residue_name
 from .optional_imports import optional_dependency
+
+_log = logging.getLogger(__name__)
 
 _NDX_GROUP_LINE_RE = re.compile(r"^\s*(\d+)\s+(\S+)\s*:\s*(\d+)\s+atoms\s*$", re.MULTILINE)
 
@@ -147,6 +150,20 @@ class PreparedTrajectory:
 # DD-356 (DN-036): the fewest frames a production trajectory may have and still be analysed. Two is
 # what the fluctuation analyses need; one frame gives RMSF 0.0 everywhere and no covariance.
 MIN_ANALYSIS_FRAMES = 2
+
+
+def clear_stale_xtc_offsets(xtc_path: Path) -> None:
+    """Remove MDAnalysis sidecar offset caches (`.<name>_offsets.npz`/`.lock`)
+    before/after regenerating an `.xtc` so an interrupted prior analysis cannot
+    poison a resumed run with `EOFError: No data left in file`."""
+    xtc_path = Path(xtc_path)
+    # Single-writer-per-workspace is assumed when regenerating trajectories, so clearing `.lock` is safe.
+    for suffix in ("_offsets.npz", "_offsets.lock"):
+        sidecar = xtc_path.parent / f".{xtc_path.name}{suffix}"
+        try:
+            sidecar.unlink(missing_ok=True)
+        except OSError as exc:
+            _log.warning("Could not remove stale MDAnalysis XTC offset sidecar %s: %s", sidecar, exc)
 
 
 def count_trajectory_frames(trajectory_path: Path) -> int:
@@ -511,6 +528,9 @@ def prepare_trajectory(
     # derived from the CLUSTERED trajectory, so the reference structure
     # and the frames it is compared against cannot disagree about which
     # image the complex occupies.
+    # Clear any stale MDAnalysis offset caches before and after overwriting
+    # `whole.xtc` so an analysis interrupted while indexing cannot poison resume.
+    clear_stale_xtc_offsets(whole_xtc)
     run_gmx_command(
         gmx,
         [
@@ -520,6 +540,7 @@ def prepare_trajectory(
         ],
         cwd=workspace, timeout=timeout, input_text=whole_stdin,
     )
+    clear_stale_xtc_offsets(whole_xtc)
     run_gmx_command(
         gmx,
         [
@@ -667,6 +688,7 @@ def prepare_water_trajectory(
         cwd=workspace, timeout=timeout,
         input_text=f"{solute_num}\n0\n",
     )
+    clear_stale_xtc_offsets(whole_xtc)
     for out, extra in ((whole_xtc, []), (whole_gro, ["-dump", "0"])):
         run_gmx_command(
             gmx,
@@ -676,6 +698,7 @@ def prepare_water_trajectory(
             cwd=workspace, timeout=timeout,
             input_text=f"{solute_num}\n{output_num}\n",
         )
+    clear_stale_xtc_offsets(whole_xtc)
 
     n_atoms = int(whole_gro.read_text(encoding="utf-8").splitlines()[1].strip())
     return PreparedWaterTrajectory(
