@@ -76,6 +76,7 @@ Dock2MD
 
 from __future__ import annotations
 
+import logging
 import re
 import subprocess
 from dataclasses import dataclass
@@ -88,6 +89,8 @@ from .preparation_engine import PreparedSystem
 from .simulation_engine import SimulationRun
 from .topology_merge import extract_ligand_residue_name
 from .optional_imports import optional_dependency
+
+_log = logging.getLogger(__name__)
 
 _NDX_GROUP_LINE_RE = re.compile(r"^\s*(\d+)\s+(\S+)\s*:\s*(\d+)\s+atoms\s*$", re.MULTILINE)
 
@@ -154,12 +157,13 @@ def clear_stale_xtc_offsets(xtc_path: Path) -> None:
     before/after regenerating an `.xtc` so an interrupted prior analysis cannot
     poison a resumed run with `EOFError: No data left in file`."""
     xtc_path = Path(xtc_path)
+    # Single-writer-per-workspace is assumed when regenerating trajectories, so clearing `.lock` is safe.
     for suffix in ("_offsets.npz", "_offsets.lock"):
         sidecar = xtc_path.parent / f".{xtc_path.name}{suffix}"
         try:
             sidecar.unlink(missing_ok=True)
-        except OSError:
-            pass
+        except OSError as exc:
+            _log.warning("Could not remove stale MDAnalysis XTC offset sidecar %s: %s", sidecar, exc)
 
 
 def count_trajectory_frames(trajectory_path: Path) -> int:
