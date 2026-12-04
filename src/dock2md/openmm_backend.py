@@ -107,7 +107,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 import numpy as np
-from openmm import LangevinMiddleIntegrator, MonteCarloBarostat, NonbondedForce, Platform, Vec3, XmlSerializer, unit
+from openmm import CustomNonbondedForce, LangevinMiddleIntegrator, MonteCarloBarostat, NonbondedForce, Platform, Vec3, XmlSerializer, unit
 from openmm.app import (
     AllBonds, DCDReporter, ForceField, HAngles, HBonds,
     Modeller, PDBFile, PME, Simulation, StateDataReporter, Topology, element,
@@ -489,6 +489,33 @@ def _resolve_small_molecule_forcefield(
         # used -- not assumed to be Dock2MD's own shipped default).
         return ligand_topology.force_field_version[: -len(".offxml")]
     return _SMALL_MOLECULE_FORCEFIELD[family]
+
+
+def _resolve_charmm_nonbonded_policy(cutoff_nm: float) -> tuple[Optional[float], bool]:
+    """Return `(switch_distance_nm, use_dispersion_correction)` from `ForceFieldPolicy["CHARMM"]`.
+
+    Enables OpenMM's LJ switching function only when `cutoff_nm > rvdw_switch_nm` (1.0 nm) so
+    direct-API callers using smaller cutoffs do not trigger OpenMM's `switchDistance < cutoff` error.
+    """
+
+    policy = get_receptor_policy("CHARMM", require_ff_dir=False)
+    switch_distance_nm = (
+        policy.rvdw_switch_nm
+        if policy.rvdw_switch_nm is not None and cutoff_nm > policy.rvdw_switch_nm
+        else None
+    )
+    use_dispersion_correction = policy.dispersion_correction.lower() != "no"
+    return switch_distance_nm, use_dispersion_correction
+
+
+def _apply_charmm_dispersion_correction(system: Any, *, use_dispersion_correction: bool) -> None:
+    """Propagate CHARMM's `DispCorr=no` setting to both `NonbondedForce` and NBFIX `CustomNonbondedForce`."""
+
+    for force in system.getForces():
+        if isinstance(force, NonbondedForce):
+            force.setUseDispersionCorrection(use_dispersion_correction)
+        elif isinstance(force, CustomNonbondedForce):
+            force.setUseLongRangeCorrection(use_dispersion_correction)
 
 
 def _openmm_version_string() -> str:
@@ -1004,6 +1031,8 @@ class OpenMMPreparationBackend:
         declared_pos = solvation_config.ion_positive if solvation_config is not None else "NA"
         declared_neg = solvation_config.ion_negative if solvation_config is not None else "CL"
 
+        switch_distance_nm, use_dispersion_correction = _resolve_charmm_nonbonded_policy(self.cutoff_nm)
+
         ligand_ffxml_path = workspace / "charmm_ligand.xml"
         ligand_resname, ligand_native_parameters = _convert_charmm_ligand_to_ffxml(
             charmm_gui_project, ligand_ffxml_path, workspace,
@@ -1029,7 +1058,7 @@ class OpenMMPreparationBackend:
                 charmm_gui_project.complex_pdb, charmm_gui_project.ligand_sdf, charmm_gui_project.ligand_rtf,
                 charmm_gui_project.ligand_prm, charmm_gui_project.cgenff_rtf, charmm_gui_project.cgenff_prm,
             )),
-            solvation_record, realisation.provenance(),
+            solvation_record, realisation.provenance(), switch_distance_nm, use_dispersion_correction,
         )
         reused = self._reuse_prepared_system(
             workspace, fingerprint, receptor_path=charmm_gui_project.complex_pdb,
@@ -1156,11 +1185,17 @@ class OpenMMPreparationBackend:
 
         ions_added = self._add_solvent(modeller, forcefield, realisation, declared_pos, declared_neg)
 
+        create_kwargs: dict[str, Any] = {
+            "nonbondedMethod": PME,
+            "nonbondedCutoff": self.cutoff_nm * unit.nanometer,
+            "constraints": self.constraints,
+            "rigidWater": True,
+        }
+        if switch_distance_nm is not None:
+            create_kwargs["switchDistance"] = switch_distance_nm * unit.nanometer
         with _explain_receptor_template_failures(modeller):
-            system = forcefield.createSystem(
-                modeller.topology, nonbondedMethod=PME, nonbondedCutoff=self.cutoff_nm * unit.nanometer,
-                constraints=self.constraints, rigidWater=True,
-            )
+            system = forcefield.createSystem(modeller.topology, **create_kwargs)
+        _apply_charmm_dispersion_correction(system, use_dispersion_correction=use_dispersion_correction)
 
         return self._write_prepared_system(
             modeller, system, workspace, force_field_family="CHARMM",
