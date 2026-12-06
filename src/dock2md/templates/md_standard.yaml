@@ -141,8 +141,8 @@ protocol:
   v2:                               # read ONLY when version: v2 above
 # Inert under v1: editing these changes nothing until `version` changes.
 # Values are the tested defaults, so switching to v2 alone is safe.
-    opening_force_constant_kj_mol_nm2: 4000.0   # restraint strength, stages 0-3
-    restraint_release_ks: [2000.0, 1000.0, 0.0] # release ladder; must decrease
+    opening_force_constant_kj_mol_nm2: 1000.0   # restraint strength, stages 0-3
+    restraint_release_ks: [400.0, 100.0, 0.0]   # release ladder; must decrease
     rmsd_tolerance_nm: [0.2, 0.3]               # [min, max] progression gate
     stage_sequence: 6stage_canonical            # the only sequence run (DN-012)
     solvent_relax_length_ps: 250.0              # stage 1

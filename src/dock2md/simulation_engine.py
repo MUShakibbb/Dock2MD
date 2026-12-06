@@ -1291,20 +1291,24 @@ def _check_em_convergence_v2(stage: str, log_text: str, run: SimulationRunV2) ->
 
 def _ligand_heavy_atom_rmsd_nm(reference_gro: Path, current_gro: Path, ligand_resname: str) -> float:
     """
-    DD-157 §5's restraint-release gate: raw (no re-superposition)
+    DD-157 §5's restraint-release gate: receptor-aligned, PBC-unwrapped
     ligand heavy-atom RMSD between two static `.gro` snapshots -- the
     restraint-release window's starting pose vs. its ending pose.
-    Deliberately NOT best-fit-superposed (unlike `RMSDAnalyzer` in
-    `structural_analysis.py`, which fits a whole trajectory to one
-    reference frame for a different question): DD-157's question is
-    "does the pose stay in the pocket once nothing is holding it", so a
-    global rigid-body drift of the ligand relative to the box is itself
-    part of what this gate must catch, not something to fit away.
+
+    Receptor C-alpha atoms (falling back to receptor heavy atoms) are
+    superposed via Kabsch alignment so whole-box Brownian translation and
+    rotation of the complex do not produce false-positive drift flags
+    when restraints release to k = 0, while the ligand itself is NEVER
+    independently superposed so genuine pocket escape or binding-mode
+    rearrangement still fails the tolerance check.
     """
 
     try:
+        import numpy as np
         import MDAnalysis as mda
+        from MDAnalysis.analysis import align
         from MDAnalysis.analysis.rms import rmsd as mda_rmsd
+        from MDAnalysis.lib.distances import minimize_vectors
     except ImportError as exc:
         raise SimulationError(
             "MDAnalysis is not installed -- required for the v2 "
@@ -1312,8 +1316,10 @@ def _ligand_heavy_atom_rmsd_nm(reference_gro: Path, current_gro: Path, ligand_re
         ) from exc
 
     selection = f"resname {ligand_resname} and not name H*"
-    reference = mda.Universe(str(reference_gro)).select_atoms(selection)
-    current = mda.Universe(str(current_gro)).select_atoms(selection)
+    ref_u = mda.Universe(str(reference_gro))
+    cur_u = mda.Universe(str(current_gro))
+    reference = ref_u.select_atoms(selection)
+    current = cur_u.select_atoms(selection)
 
     if len(reference) == 0 or len(current) == 0:
         raise SimulationError(
@@ -1326,7 +1332,69 @@ def _ligand_heavy_atom_rmsd_nm(reference_gro: Path, current_gro: Path, ligand_re
             f"{len(reference)} (reference) vs {len(current)} (current).",
         )
 
-    rmsd_angstrom = mda_rmsd(current.positions, reference.positions, superposition=False)
+    def _unwrap_coords(lig_pos: "np.ndarray", prot_pos: "np.ndarray", box: "np.ndarray | None") -> tuple["np.ndarray", "np.ndarray"]:
+        lig = lig_pos.astype(np.float64, copy=True)
+        prot = prot_pos.astype(np.float64, copy=True)
+        if box is None or len(box) < 3 or not np.all(box[:3] > 0):
+            return lig, prot
+        if len(lig) > 1:
+            lig[1:] = lig[0] + minimize_vectors(lig[1:] - lig[0], box)
+        # `.gro` carries no chain IDs; split on large sequential CA jumps (> 8 A)
+        # so multi-chain receptors unwrap per chain, then anchor each chain via
+        # its minimum-image closest contact to the placed cluster (avoiding L/2
+        # COM flips when a second chain's COM sits near half the box length).
+        if len(prot) > 1:
+            diffs = minimize_vectors(prot[1:] - prot[:-1], box)
+            jumps = np.linalg.norm(diffs, axis=1) > 8.0
+            split_idx = np.flatnonzero(jumps) + 1
+            starts = np.concatenate(([0], split_idx))
+            ends = np.concatenate((split_idx, [len(prot)]))
+            placed = lig
+            for start, end in zip(starts, ends):
+                if end - start > 1:
+                    seg_diffs = diffs[start : end - 1]
+                    prot[start + 1 : end] = prot[start] + np.cumsum(seg_diffs, axis=0)
+                seg = prot[start:end]
+                # Pairwise minimum-image vectors between this segment and placed cluster
+                pair_vecs = minimize_vectors(
+                    (seg[:, None, :] - placed[None, :, :]).reshape(-1, 3),
+                    box,
+                ).reshape(len(seg), len(placed), 3)
+                d2 = np.sum(pair_vecs ** 2, axis=2)
+                i_min, j_min = np.unravel_index(int(np.argmin(d2)), d2.shape)
+                raw_vec = seg[i_min] - placed[j_min]
+                shift = pair_vecs[i_min, j_min] - raw_vec
+                prot[start:end] = seg + shift
+                placed = np.vstack([placed, prot[start:end]])
+        elif len(prot) == 1:
+            d_vecs = minimize_vectors(prot[0] - lig, box)
+            j_min = int(np.argmin(np.sum(d_vecs ** 2, axis=1)))
+            prot[0] = lig[j_min] + d_vecs[j_min]
+        return lig, prot
+
+    ref_align = ref_u.select_atoms("protein and name CA")
+    cur_align = cur_u.select_atoms("protein and name CA")
+    if len(ref_align) < 3 or len(ref_align) != len(cur_align):
+        ref_align = ref_u.select_atoms("protein and not name H*")
+        cur_align = cur_u.select_atoms("protein and not name H*")
+
+    if len(ref_align) >= 3 and len(ref_align) == len(cur_align):
+        ref_lig, ref_prot = _unwrap_coords(reference.positions, ref_align.positions, ref_u.dimensions)
+        cur_lig, cur_prot = _unwrap_coords(current.positions, cur_align.positions, cur_u.dimensions)
+        ref_prot_c = ref_prot.mean(axis=0)
+        cur_prot_c = cur_prot.mean(axis=0)
+        rot, _ = align.rotation_matrix(cur_prot - cur_prot_c, ref_prot - ref_prot_c)
+        aligned_lig = (cur_lig - cur_prot_c) @ rot.T + ref_prot_c
+        rmsd_angstrom = float(np.sqrt(np.mean(np.sum((aligned_lig - ref_lig) ** 2, axis=1))))
+    else:
+        print(
+            f"Warning: v2 RMSD gate falling back to unaligned ligand RMSD "
+            f"(receptor alignment atoms: ref={len(ref_align)}, cur={len(cur_align)}).",
+            file=sys.stderr,
+            flush=True,
+        )
+        rmsd_angstrom = mda_rmsd(current.positions, reference.positions, superposition=False)
+
     # `mda_rmsd` returns a numpy scalar (numpy.float64), not a plain
     # Python float -- left as-is, `held = rmsd_nm > tolerance_max`
     # (this function's caller) produces `numpy.bool_`, which
