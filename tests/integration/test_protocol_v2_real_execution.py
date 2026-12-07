@@ -158,7 +158,7 @@ def test_md_run_real_protocol_v2_end_to_end(repo_root, real_gmx_bin, real_acpype
             assert "-DPOSRES_LIG" in define_per_stage[stage]
 
     restraint_k = md_stage["restraint_k_per_stage"]
-    assert restraint_k["minimize"] == pytest.approx(4000.0)
+    assert restraint_k["minimize"] == pytest.approx(1000.0)
     assert restraint_k["restraint_release_w3"] == pytest.approx(0.0)
 
     assert md_stage["posres_lig"] is True
@@ -181,19 +181,17 @@ def test_md_run_real_protocol_v2_end_to_end(repo_root, real_gmx_bin, real_acpype
     assert restrained_indices, "posre_Ligand.itp has no restraint rows"
     assert max(restrained_indices) <= 22  # JZ4's total atom count
 
-    # DD-157 amendment (2026-08-10): the real, real-CLI-generated
-    # solvent_relax.mdp must carry gen-vel=yes -- not just the
-    # pure-Python resolve_stage_settings_v2 output the unit tests check
-    # (test_protocol_v2_shape.py), but what actually reached real
-    # grompp for this real run.
+    # Refined Protocol v2: solvent_relax generates initial velocities at
+    # 100 K (cold start), while thermalize continues cleanly (gen-vel=no,
+    # continuation=yes) and ramps temperature via 3-point annealing; all
+    # restrained NPT stages stay gen-vel=no as well.
     solvent_relax_mdp_text = (sim_dir / "solvent_relax.mdp").read_text()
     assert "gen-vel                 = yes" in solvent_relax_mdp_text
-    # thermalize unaffected by the amendment (already gen-vel=yes);
-    # every restrained NPT stage stays gen-vel=no (inherits velocities
-    # from the prior stage), confirming the amendment's scope didn't
-    # drift beyond solvent_relax through the real path either.
+    assert "ref-t                   = 100.0 100.0" in solvent_relax_mdp_text
     thermalize_mdp_text = (sim_dir / "thermalize.mdp").read_text()
-    assert "gen-vel                 = yes" in thermalize_mdp_text
+    assert "gen-vel                 = no" in thermalize_mdp_text
+    assert "continuation            = yes" in thermalize_mdp_text
+    assert "annealing               = single single" in thermalize_mdp_text
     density_relax_mdp_text = (sim_dir / "density_relax.mdp").read_text()
     assert "gen-vel                 = yes" not in density_relax_mdp_text
 

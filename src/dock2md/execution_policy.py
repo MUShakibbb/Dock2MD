@@ -907,11 +907,11 @@ _STAGES_V2_FALLBACK_5 = (
     "production_v2",
 )
 
-# DD-151's force-constant survey: ~4000 kJ/mol/nm^2 is the cross-package
-# opening consensus (CHARMM-GUI 4000, AMBER/BioSimSpace ~4184), held
-# through stages 1-4; DD-157 §5's monotonic release ladder.
-_V2_DEFAULT_OPENING_K_KJ_MOL_NM2 = 4000.0
-_V2_DEFAULT_RELEASE_LADDER_KJ_MOL_NM2 = (2000.0, 1000.0, 0.0)
+# Opening backbone/ligand heavy-atom restraint strength (~1000 kJ/mol/nm^2,
+# matching CHARMM-GUI/GROMACS restrained-equilibration consensus), followed
+# by a gradual low-k release tail (400 -> 100 -> 0 kJ/mol/nm^2).
+_V2_DEFAULT_OPENING_K_KJ_MOL_NM2 = 1000.0
+_V2_DEFAULT_RELEASE_LADDER_KJ_MOL_NM2 = (400.0, 100.0, 0.0)
 _V2_DEFAULT_RMSD_TOLERANCE_NM = (0.2, 0.3)
 
 

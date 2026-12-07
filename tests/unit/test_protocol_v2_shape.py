@@ -86,15 +86,15 @@ def test_restraint_release_ladder_is_monotonic_decreasing():
     plan = _v2_plan()
     ks = [w.force_constant_kj_mol_nm2 for w in plan.plan.restraint_release]
     assert ks == sorted(ks, reverse=True)
-    assert ks == [2000.0, 1000.0, 0.0]
+    assert ks == [400.0, 100.0, 0.0]
 
 
-def test_opening_force_constant_is_the_cross_package_consensus():
+def test_opening_force_constant_matches_refined_default():
     plan = _v2_plan()
-    assert plan.plan.minimize.force_constant_kj_mol_nm2 == 4000.0
-    assert plan.plan.solvent_relax.force_constant_kj_mol_nm2 == 4000.0
-    assert plan.plan.thermalize.force_constant_kj_mol_nm2 == 4000.0
-    assert plan.plan.density_relax.force_constant_kj_mol_nm2 == 4000.0
+    assert plan.plan.minimize.force_constant_kj_mol_nm2 == 1000.0
+    assert plan.plan.solvent_relax.force_constant_kj_mol_nm2 == 1000.0
+    assert plan.plan.thermalize.force_constant_kj_mol_nm2 == 1000.0
+    assert plan.plan.density_relax.force_constant_kj_mol_nm2 == 1000.0
 
 
 @pytest.mark.parametrize("stage", ["minimize", "solvent_relax", "thermalize", "density_relax",
@@ -121,36 +121,26 @@ def test_define_block_absent_for_production():
     assert "define" not in text
 
 
-@pytest.mark.parametrize("stage", ["solvent_relax", "thermalize"])
+@pytest.mark.parametrize("stage", ["solvent_relax"])
 def test_gen_vel_stages_generate_initial_velocities(stage):
-    """
-    DD-157 amendment (2026-08-10): solvent_relax now generates initial
-    velocities too, not just thermalize -- real DD-151 campaign finding
-    (VAL-002's first real v2 run failed solvent_relax with a LINCS
-    blow-up under the original gen-vel=no cold-start recipe; an
-    isolated diagnostic confirmed gen-vel=yes alone rescues it, and a
-    second diagnostic on a chemically/topologically distinct system
-    confirmed the change doesn't disturb one that was already stable).
-    See docs/DESIGN_DECISIONS.md's DD-157 amendment addendum for the
-    full evidence.
-    """
+    """solvent_relax generates initial velocities at 100 K; thermalize continues and heats."""
     plan = _v2_plan()
     text = generate_mdp_v2(stage, resolve_stage_settings_v2(plan, stage))
     assert "gen-vel                 = yes" in text
+    assert "continuation            = no" in text
 
 
 @pytest.mark.parametrize("stage", [
-    "minimize", "density_relax",
+    "minimize", "thermalize", "density_relax",
     "restraint_release_w1", "restraint_release_w2", "restraint_release_w3", "production_v2",
 ])
 def test_gen_vel_stays_no_for_every_other_stage(stage):
-    """The amendment is scoped to solvent_relax alone -- every other
-    stage's gen-vel handling is unchanged (minimize/production_v2 never
-    had a gen-vel line at all; the restrained NPT stages stay gen-vel=no,
-    inheriting velocities from the prior stage as before)."""
+    """Every MD stage after solvent_relax preserves prior velocities with gen-vel=no."""
     plan = _v2_plan()
     text = generate_mdp_v2(stage, resolve_stage_settings_v2(plan, stage))
     assert "gen-vel                 = yes" not in text
+    if stage != "minimize":
+        assert "continuation            = yes" in text
 
 
 def test_v1_stage_names_are_rejected_by_v2_functions():
@@ -163,8 +153,9 @@ def test_v1_stage_names_are_rejected_by_v2_functions():
 
 def test_v2_force_constant_for_stage_matches_the_plan():
     plan = _v2_plan()
-    assert _v2_force_constant_for_stage(plan, "minimize") == 4000.0
-    assert _v2_force_constant_for_stage(plan, "restraint_release_w2") == 1000.0
+    assert _v2_force_constant_for_stage(plan, "minimize") == 1000.0
+    assert _v2_force_constant_for_stage(plan, "restraint_release_w1") == 400.0
+    assert _v2_force_constant_for_stage(plan, "restraint_release_w2") == 100.0
     assert _v2_force_constant_for_stage(plan, "production_v2") == 0.0
 
 
@@ -211,9 +202,9 @@ def test_refcoord_scaling_absent_for_every_other_stage(stage):
     """
     The amendment is scoped to stages that actually combine restraints
     with pressure coupling, and this test is what keeps that scope
-    honest. `minimize` and `production_v2` never had `pcoupl`;
-    `solvent_relax`/`thermalize` (DD-157's `gen-vel` stages) are
-    NVT-only -- pressure coupling first turns on at `density_relax`.
+    `minimize` and `production_v2` never had `pcoupl`; `solvent_relax`
+    and `thermalize` are NVT-only -- pressure coupling first turns on at
+    `density_relax`.
     """
     plan = _v2_plan()
     text = generate_mdp_v2(stage, resolve_stage_settings_v2(plan, stage))

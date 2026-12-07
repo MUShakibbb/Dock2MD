@@ -76,8 +76,8 @@ if _TEMPLATES_IN_THIS_CHECKOUT.is_dir() and TEMPLATES_DIR != _TEMPLATES_IN_THIS_
 # `md_apo.yaml` deliberately does not carry it -- v2 is refused for apo
 # systems, so shipping it there would advertise a config that cannot run.
 _SHIPPED_V2_BLOCK = {
-    "opening_force_constant_kj_mol_nm2": 4000.0,
-    "restraint_release_ks": [2000.0, 1000.0, 0.0],
+    "opening_force_constant_kj_mol_nm2": 1000.0,
+    "restraint_release_ks": [400.0, 100.0, 0.0],
     "rmsd_tolerance_nm": [0.2, 0.3],
     "stage_sequence": "6stage_canonical",
     "solvent_relax_length_ps": 250.0,
@@ -579,7 +579,7 @@ def test_a_v2_block_under_v1_is_accepted_rather_than_refused(tmp_path):
 
     path = _copy_with_placeholders("md_standard.yaml", tmp_path)
     path.write_text(path.read_text().replace(
-        "    opening_force_constant_kj_mol_nm2: 4000.0",
+        "    opening_force_constant_kj_mol_nm2: 1000.0",
         "    opening_force_constant_kj_mol_nm2: 1234.0",
     ))
 
@@ -607,8 +607,8 @@ def test_editing_the_v2_block_has_no_effect_on_the_v1_execution_plan(tmp_path):
     edited = tmp_path / "edited.yaml"
     text = (tmp_path / "md_standard.yaml").read_text()
     for original, wild in (
-        ("opening_force_constant_kj_mol_nm2: 4000.0", "opening_force_constant_kj_mol_nm2: 99.0"),
-        ("restraint_release_ks: [2000.0, 1000.0, 0.0]", "restraint_release_ks: [9.0, 8.0, 0.0]"),
+        ("opening_force_constant_kj_mol_nm2: 1000.0", "opening_force_constant_kj_mol_nm2: 99.0"),
+        ("restraint_release_ks: [400.0, 100.0, 0.0]", "restraint_release_ks: [9.0, 8.0, 0.0]"),
         ("rmsd_tolerance_nm: [0.2, 0.3]", "rmsd_tolerance_nm: [0.01, 0.02]"),
         ("solvent_relax_length_ps: 250.0", "solvent_relax_length_ps: 7.0"),
         ("thermalize_length_ps: 250.0", "thermalize_length_ps: 7.0"),
@@ -635,7 +635,7 @@ def test_v2_is_selected_only_by_version_and_then_uses_the_supplied_values(tmp_pa
     path = _copy_with_placeholders("md_standard.yaml", tmp_path)
     path.write_text(path.read_text()
                     .replace("  version: v1", "  version: v2")
-                    .replace("    opening_force_constant_kj_mol_nm2: 4000.0",
+                    .replace("    opening_force_constant_kj_mol_nm2: 1000.0",
                              "    opening_force_constant_kj_mol_nm2: 3500.0"))
 
     cfg = load_md_workflow_config(path)
@@ -656,8 +656,8 @@ def test_v2_without_a_block_falls_back_to_the_standard_defaults(tmp_path):
     text = (
         path.read_text()
         .replace("  version: v1", "  version: v2")
-        .replace("    opening_force_constant_kj_mol_nm2: 4000.0", "")
-        .replace("    restraint_release_ks: [2000.0, 1000.0, 0.0]", "")
+        .replace("    opening_force_constant_kj_mol_nm2: 1000.0", "")
+        .replace("    restraint_release_ks: [400.0, 100.0, 0.0]", "")
         .replace("    rmsd_tolerance_nm: [0.2, 0.3]", "")
         .replace("    stage_sequence: 6stage_canonical", "")
         .replace("    solvent_relax_length_ps: 250.0", "")
@@ -711,8 +711,8 @@ def test_a_non_monotonic_ladder_is_still_refused_under_v1(tmp_path):
 
     path = _copy_with_placeholders("md_standard.yaml", tmp_path)
     path.write_text(path.read_text().replace(
-        "    restraint_release_ks: [2000.0, 1000.0, 0.0]",
-        "    restraint_release_ks: [1000.0, 2000.0, 0.0]",
+        "    restraint_release_ks: [400.0, 100.0, 0.0]",
+        "    restraint_release_ks: [100.0, 400.0, 0.0]",
     ))
 
     with pytest.raises(MDWorkflowConfigError, match="monotonic decreasing"):

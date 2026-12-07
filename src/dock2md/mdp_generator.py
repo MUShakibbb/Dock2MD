@@ -444,30 +444,14 @@ _STAGE_RESOURCE_NAMES_V2: dict[str, str] = {
 _PBC_LINE = "pbc                     = xyz\n"
 _DEFINE_LINE_TEMPLATE = "define                  = {flags}\n"
 
-# DD-157 amendment (2026-08-10): solvent_relax now generates initial
-# velocities too, not just thermalize. Real DD-151 campaign finding,
-# not a design preference -- VAL-002's first real v2 run failed
-# solvent_relax with a LINCS blow-up ~0.46 ps in (cold start: near-zero
-# velocities inherited from EM, integrated at the full 2 fs step
-# against real post-EM residual force under hard restraints). An
-# isolated single-variable diagnostic (gen-vel=no -> yes, nothing else
-# changed) ran the full 250 ps stage cleanly; a second diagnostic on
-# VAL-005 (chemically/topologically distinct: multi-moleculetype
-# receptor, catalytic Zn2+) confirmed the change doesn't disturb a
-# system that was already stable under gen-vel=no. See
-# docs/DESIGN_DECISIONS.md's DD-157 amendment addendum for the full
-# evidence -- this is not a claim that gen-vel=no is universally
-# unstable, VAL-005 disproves that broader claim directly.
-#
-# thermalize remains its own stage, not made redundant by this change:
-# it is DD-157's dedicated temperature-convergence/equilibration
-# window under the thermostat with restraints still active, not merely
-# the point where velocities first exist. Both stages carry
-# continuation=no (no prior-stage velocities to preserve across either
-# boundary), mirroring v1's own nvt (continuation=no, gen-vel=yes)
-# pattern.
-_V2_GEN_VEL_STAGES = frozenset({"solvent_relax", "thermalize"})
-_V2_CONTINUATION_NO_STAGES = frozenset({"solvent_relax", "thermalize"})
+# `solvent_relax` generates initial velocities at 100 K (capped at target
+# temperature) so cold post-EM atoms thermalize smoothly without LINCS blow-up,
+# and `thermalize` preserves those velocities (`continuation=yes`, `gen-vel=no`)
+# while ramping temperature linearly via GROMACS simulated annealing over 80% of
+# the stage before holding a 20% plateau at the target temperature.
+_V2_GEN_VEL_STAGES = frozenset({"solvent_relax"})
+_V2_CONTINUATION_NO_STAGES = frozenset({"solvent_relax"})
+_V2_SOLVENT_RELAX_START_TEMP_K = 100.0
 
 
 def _load_stage_template_v2(stage: str) -> str:
@@ -642,6 +626,16 @@ def generate_mdp_v2(stage: str, settings: dict[str, Any]) -> str:
         energy_output_block = _ENERGY_OUTPUT_BLOCK_TEMPLATE.format(nstenergy=nstenergy)
 
     gen_seed = int(settings.get("seed", -1))
+    effective_temp_k = (
+        min(_V2_SOLVENT_RELAX_START_TEMP_K, float(settings["temperature_k"]))
+        if stage == "solvent_relax"
+        else settings["temperature_k"]
+    )
+    coupling_settings = (
+        {**settings, "temperature_k": effective_temp_k}
+        if stage == "solvent_relax"
+        else settings
+    )
 
     template = _load_stage_template_v2(stage)
     text = template.format(
@@ -653,9 +647,9 @@ def generate_mdp_v2(stage: str, settings: dict[str, Any]) -> str:
         vdw_modifier=settings["vdw_modifier"],
         dispersion_correction=settings["dispersion_correction"],
         tcoupl=settings["tcoupl"],
-        temperature_k=settings["temperature_k"],
+        temperature_k=effective_temp_k,
         cutoff_nm=settings["cutoff_nm"],
-        **_coupling_group_fields(settings),
+        **_coupling_group_fields(coupling_settings),
         pressure_block=pressure_block,
         trajectory_block=trajectory_block,
         gen_vel=gen_vel,
@@ -664,6 +658,7 @@ def generate_mdp_v2(stage: str, settings: dict[str, Any]) -> str:
         rvdw_switch_line=_rvdw_switch_line(settings),
     )
     text = _splice_define_line(text, stage, settings)
+    text = _splice_annealing_block(text, stage, settings)
     return _splice_refcoord_scaling_line(text, stage)
 
 
@@ -731,6 +726,32 @@ _V2_REFCOORD_SCALING_COM_STAGES = frozenset({
     "restraint_release_w3",
 })
 _REFCOORD_SCALING_LINE = "refcoord-scaling        = com\n"
+
+
+def _splice_annealing_block(text: str, stage: str, settings: dict[str, Any]) -> str:
+    if stage != "thermalize":
+        return text
+    end_t = float(settings["temperature_k"])
+    start_t = _V2_SOLVENT_RELAX_START_TEMP_K
+    if end_t <= start_t:
+        return text
+    if _PBC_LINE not in text:
+        raise PackagingError(
+            f"v2 template for this stage does not contain the expected "
+            f"{_PBC_LINE.strip()!r} splice point -- cannot insert annealing block.",
+        )
+    stage_len = float(settings["stage_length_ps"])
+    ramp_end = round(0.8 * stage_len, 6)
+    n_grps = len(_TC_GRPS)
+    time_pts = f"0 {_format_mdp_number(ramp_end)} {_format_mdp_number(stage_len)}"
+    temp_pts = f"{_format_mdp_number(start_t)} {_format_mdp_number(end_t)} {_format_mdp_number(end_t)}"
+    anneal_lines = (
+        f"annealing               = {' '.join('single' for _ in range(n_grps))}\n"
+        f"annealing-npoints       = {' '.join('3' for _ in range(n_grps))}\n"
+        f"annealing-time          = {' '.join(time_pts for _ in range(n_grps))}\n"
+        f"annealing-temp          = {' '.join(temp_pts for _ in range(n_grps))}\n"
+    )
+    return text.replace(_PBC_LINE, _PBC_LINE + anneal_lines, 1)
 
 
 def _splice_refcoord_scaling_line(text: str, stage: str) -> str:
