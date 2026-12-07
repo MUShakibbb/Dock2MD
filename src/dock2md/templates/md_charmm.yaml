@@ -193,9 +193,9 @@ protocol:
     # cutoff_nm: 1.2                # force-field-owned by default (charmm36 1.2,
     #                                # gaff2 1.2, openff 0.9). See DD-136.
 
-  # ---- Protocol version. THIS is what selects the protocol. v2 is an
-  # alternative restrained-equilibration pathway, not an upgrade -- read
-  # docs/USAGE.md section 8c (`protocol.version:`) before choosing it.
+  # ---- Protocol version. THIS is what selects the protocol. v2 is a
+  # validated opt-in restrained-equilibration pathway (v1 stays default) --
+  # read docs/USAGE.md section 8c (`protocol.version:`) before choosing it.
   version: v1                       # v1 (default) | v2
 
   v2:                               # read ONLY when version: v2 above

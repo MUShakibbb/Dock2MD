@@ -90,3 +90,49 @@ Through `v0.5.0`, Dock2MD only verified Linux (`Ubuntu 24.04` native/WSL2) on a 
   - **macOS Apple Silicon (`macos-15`, macOS `15.8.2`, `arm64`, run `46303630646` — all 4 parallel jobs green):** `pymol available: True`, `spawn`, OpenMM `['Reference', 'CPU', 'OpenCL']`, GROMACS `2026.3-conda_forge` (`ARM_NEON_ASIMD`), all 3 `doctor` profiles pass; Stage 1 fast suite `7,863 passed, 65 skipped, 0 failed` (`4m22s`); Stage 2 real Vina/Smina/`spawn`/retention `14 passed` (`2m12s`); Stage 3a real ACPYPE/GROMACS-prep/OpenMM `19 passed, 3 deselected` (`22m10s`); Stage 3b end-to-end GROMACS apo MD `exit 0` (`25m22s` MD + `18.4s` analysis); Stage 3c end-to-end GROMACS protein-ligand GAFF2 MD + PLIP persistence `exit 0` (`2.6s` ACPYPE + `26m13s` MD + `21.7s` analysis).
   - **Native Windows (`windows-latest`, `win-64`, run `46303630723`):** `environment-windows.yml`, PowerShell + `cmd.exe` `doctor --profile docking` pass; fast suite `7,815 passed, 111 skipped, 0 failed` (`5m19s`); real Vina `1.2.5`/Smina `2020.12.10`/`spawn`/retention `14 passed` (`1m24s`); real OpenMM `8.5.2` apo MD + resume `3 passed, 6 deselected` (`1m58s`).
 - Independent cross-model portability audit (`Claude Sonnet 5.5 High`, swarm worker `xplat-auditor`) verified 64-bit Win32 `PROCESSENTRY32W` layout, zero frozen files touched, and caught four pre-push test/workflow edge cases, all resolved prior to `EV-BENCH-319`. Related: `DN-023`, `DD-245`, `DD-280`, `DD-297`, `DD-317`, `EV-BENCH-319`.
+
+## DD-510 — [IMPLEMENTED] OpenMM CHARMM36 nonbonded/solvation parity fixes, stale XTC offset clearing, and promotion of OpenMM from Experimental to Stable
+
+**Date:** 2026-12-07. **Status: IMPLEMENTED.** PR `#7` (squash-merged at `356cd71192f35af421b88e149be1ca13dafd7161`), PR `#8` (squash-merged at `c84f7fad1b7a72a1ffea3622a5c383e9deb9968a`), docs promotion PR `#10`. Evidence: `EV-BENCH-320`. **0 frozen MD Protocol v1 files touched.**
+
+### Context & Defects Resolved
+
+During a 25-run Colab T4 CUDA GPU validation campaign across `VAL-002` (`GAFF2` and `OpenFF`), `VAL-004` (`GAFF2`), `VAL-006` (`GAFF2` homodimer), `VAL-001` (`apo`), `VAL-002` CUDA `SIGTERM` resume, and `VAL-007` (`CHARMM36`), all non-CHARMM arms matched GROMACS Protocol v1, while `VAL-007` (`CHARMM36`) lost the diagnostic `P:GLN102` H-bond (`0.6600, 0.0200, 0.0000`, median `0.0200` vs GROMACS v1 `0.9802`). Seed-matched ablation isolated four root causes:
+
+1. **CHARMM36 nonbonded mismatch (`openmm_backend.py`):** `prepare_charmm()` omitted `switchDistance=1.0 * unit.nanometer` and left `useDispersionCorrection=True` and `CustomNonbondedForce.useLongRangeCorrection=True`, whereas GROMACS CGenFF (`ForceFieldPolicy["CGenFF"]`) uses `Force-switch` (`1.0–1.2 nm`) and `DispCorr=no`. Switching nonbonded settings alone (`Arm 1`, `6c3305b5`) did not restore `P:GLN102` (`0.0000, 0.0000, 0.0800`).
+2. **CHARMM36 `Modeller.addSolvent` exclusion-radius collapse (`openmm_backend.py`):** OpenMM's `Modeller.addSolvent` reads solute vdW radii solely from `NonbondedForce` (`eps != 0`), whereas `charmm/charmm36.xml` places all LJ parameters on `CustomNonbondedForce` (`NonbondedForce eps == 0` for `0/2,636` solute atoms). `addSolvent` fell back to `waterRadius = 1.768 A`, packing ~90 waters `<2.5 A` from solute atoms and 3–4 waters inside the dry `3HTB` binding pocket (`2.35 A` from `JZ4`).
+3. **CHARMM36 `<UreyBradley>`/`<NBFixPair>` duplications & stale XTC resume offsets:** Duplicated `AmoebaUreyBradleyForce` terms on `JZ4` (`68` vs `39` bonds), 73 duplicated base `CLGR1`/`BRGR1` `NBFixPair` entries, and stale `.xtc` frame offsets on resumed runs corrupted concatenated trajectory timing.
+
+### Decision
+
+1. Align CHARMM36 OpenMM system creation with GROMACS (`switchDistance=1.0 nm`, `useDispersionCorrection=False`, `CustomNonbondedForce.useLongRangeCorrection=False`).
+2. Wrap `_add_solvent` with a scoped `_SolventRadiusForceFieldProxy` supplying valid solute vdW exclusion radii for CHARMM36 without mutating the production force field, deduplicate base CHARMM36 `<UreyBradley>`/`<NBFixPair>` terms, and invalidate prep fingerprint caches cleanly (PR `#8`, `c84f7fad`).
+3. Clear stale `.xtc` offsets cleanly during resume regeneration (PR `#7`, `356cd711`).
+4. Promote **OpenMM** (`md run --engine openmm`) from `Experimental` to **`Stable`** in `README.md`, `docs/FEATURES.md`, `docs/MD_OVERVIEW.md`, and `CHANGELOG.md` (superseding `DN-034`'s earlier provisional `Experimental` label based on `EV-BENCH-320`).
+
+### Consequences
+
+- Causal `Arm 2` (`eb13bf36` / PR `#8`) cleared all interior water overlaps (`0` waters `<3.0 A` of solute or `<5.0 A` of `JZ4`) and restored `VAL-007` `P:GLN102` H-bond parity to **`0.9800`** (`[0.9800, 0.9800, 0.9900]`) vs GROMACS v1 **`0.9802`** (`p = 0.7609`). Related: `DN-034`, `DD-488`, `EV-BENCH-233`, `EV-BENCH-263`, `EV-BENCH-320`.
+
+## DD-511 — [IMPLEMENTED] Protocol v2 refinement (receptor-aligned RMSD gate, 100->target_T annealing, 1000->400->100->0 ladder) and promotion from Experimental to Stable (opt-in)
+
+**Date:** 2026-12-07. **Status: IMPLEMENTED.** PR `#9` (`fix/protocol-v2-refinement`, squash-merged at `57677a32bb1df0a3ee91053f3ec7c0356608fb6b`), docs promotion PR `#10`. Evidence: `EV-BENCH-321`. **0 frozen MD Protocol v1 files touched (`generate_mdp`, `resolve_stage_settings`, `build_plan`, `*.mdp.j2`, and `test_protocol_v1_frozen.py` remain unchanged).**
+
+### Context & Defects Resolved
+
+A 22-run pre-refinement Colab GPU revalidation campaign (`VAL-013`, `VAL-004`, `VAL-003`, `VAL-006`) after the `refcoord-scaling=com` fix (`DD-358`) passed all technical checks (`22/22` `rc=0`) but yielded `0/4` DD-348 `supports`, `3/4` `not_shown`, `1/4` `worse` (`VAL-013`, `+0.0563 nm`, `p=0.0317`), and `11/15` false `w3` gate alerts. Inspection uncovered three concrete Protocol v2 engineering defects:
+
+1. **False-positive `w3` raw-frame RMSD gate (`simulation_engine.py`):** `_ligand_heavy_atom_rmsd_nm` compared unaligned raw `.gro` coordinates after PBC jumps/tumbling without receptor alignment or multi-chain unwrapping (`11/15` false alarms).
+2. **Duplicate `300 K` `gen-vel=yes` bypassing gradual heating (`mdp_generator.py`):** Both `solvent_relax` and `thermalize` drew fresh `300 K` Maxwell velocities (`continuation=no`), discarding `solvent_relax` velocities instead of warming smoothly.
+3. **Overly steep `4000 -> 2000 -> 1000 -> 0` restraint release (`execution_policy.py`, `md_standard.yaml`, `md_charmm.yaml`):** Created sudden restraint relaxation shocks.
+
+### Decision
+
+1. **Receptor-aligned PBC-unwrapped `w3` RMSD gate (`simulation_engine.py`):** Rewrite `_ligand_heavy_atom_rmsd_nm` to unwrap receptor chains sequentially via minimum-image continuity and nearest-contact cluster linking (`> 8.0 A` split guard), Kabsch-align the receptor (`CA` with heavy-atom fallback), and measure ligand heavy-atom RMSD without fitting the ligand onto itself.
+2. **True `100 K -> target_T` annealing (`mdp_generator.py`):** Restrict `_V2_GEN_VEL_STAGES` / `_V2_CONTINUATION_NO_STAGES` to `{"solvent_relax"}`, hold `solvent_relax` at `min(100.0, target_T)`, and splice a 3-point GROMACS annealing ramp (`0 -> 0.8*len -> len`, `100.0 -> target_T -> target_T`) with `continuation=yes`, `gen-vel=no` into `thermalize` (`generate_mdp` v1 path untouched).
+3. **Softened default ladder (`execution_policy.py`, `md_standard.yaml`, `md_charmm.yaml`):** Update defaults to `opening_force_constant_kj_mol_nm2 = 1000.0` and `restraint_release_ks = (400.0, 100.0, 0.0)`.
+4. **Promote Protocol v2 to `Stable (opt-in)` while preserving v1 as frozen default:** Update `README.md`, `CONTRIBUTING.md`, `docs/FEATURES.md`, `docs/USAGE.md`, `CHANGELOG.md`, and template header comments (`EV-BENCH-321`). Do **not** change `protocol.version: v1` in any shipped template or CLI default.
+
+### Consequences
+
+- Refined 12-run Colab GPU validation (`EV-BENCH-321`) eliminated all `w3` false positives (`0/12`), verified smooth `100 -> 300 K` annealing (`12/12`), raised DD-348 `supports` from `0/4` to **`2/4`** (`VAL-004` SD ratio `0.145`, `VAL-003` SD ratio `0.297`), cleared `VAL-013`'s `worse` verdict (`0/4` `worse`), and raised mechanistic `clearly_improves` from `0/4` to **`2/4`**. Protocol v1 remains untouched and default. Related: `DD-151`, `DD-157`, `DD-348`, `DD-358`, `EV-BENCH-247`, `EV-BENCH-321`.

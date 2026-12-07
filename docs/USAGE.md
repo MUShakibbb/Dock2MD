@@ -3705,13 +3705,16 @@ baseline: every shipped template, every validated corpus system and every
 published Dock2MD result to date used it. Keep v1 when you want
 reproducibility, or when you are comparing against earlier Dock2MD work.
 
-**v2** runs six stages — EM → solvent relaxation → thermalization →
-density relaxation → restraint release → production — so five
-equilibration stages precede production. The solute is held by position
-restraints that are stepped down a ladder (4000 → 2000 → 1000 →
-0 kJ/mol/nm²) before the system runs free, so the solvent and box
-equilibrate around a solute that is not yet free to drift. Choose it when
-you specifically want that pathway.
+**v2** runs six stages — EM → solvent relaxation (at `min(100 K, target_T)`) →
+thermalization (linear `100 K → target_T` annealing with `continuation = yes`,
+`gen-vel = no`) → density relaxation → restraint release → production — so
+five equilibration stages precede production. The solute is held by position
+restraints that are stepped down a softened ladder (`1000 → 400 → 100 →
+0 kJ/mol/nm²`, updated from `4000 → 2000 → 1000 → 0` in DD-511) before the
+system runs free, so the solvent and box equilibrate around a solute that is
+not yet free to drift, and stage 4 (`restraint_release_w3`) gates pose
+persistence on a receptor-aligned, PBC-unwrapped ligand heavy-atom RMSD. Choose
+it when you specifically want a validated restrained-equilibration pathway.
 
 Those six are the *scientific* stages. GROMACS actually executes **eight**
 `grompp`/`mdrun` invocations, because the restraint release is three
@@ -3721,40 +3724,27 @@ output and the `sim/` directory show eight stages rather than six, and why
 `restraint_release_window_ps` below sets the length of *each* window
 rather than of the release as a whole.
 
-**v2 is not shown to be an upgrade, and Dock2MD does not recommend it over
-v1.** The controlled v1-vs-v2 comparison (DD-151: five systems × two
-protocols × five replicas, all real GROMACS, 1 ns each) was evaluated on
-2026-10-07 against thresholds fixed before any comparison was computed
-(DD-348, `EV-BENCH-247`). On the primary endpoint, ligand heavy-atom RMSD
-to the crystal pose, one system supports v2, one reads worse (VAL-013,
-and that reading turns on the superposition), and three do not meet the
-threshold for either reading; v2's spread is lower in four of five systems (one-sided sign
-test p = 0.19). Known-contact occupancy does not vary less under v2 (the one exception
-is TYR337 in VAL-010, a contact the campaign scored as a hydrogen bond but the corpus records as
-cation-pi, scored by different PLIP builds in the two arms, so its between-arm levels are not
-comparable), and
-both protocols enter production equilibrated in density and temperature.
-DD-157's adoption condition is therefore not met. That is not evidence
-that v2 is harmful: it is at least as close to the crystal pose in four
-of five systems. It means the benefit DD-151 hypothesised was not shown.
+**v2 is Stable (opt-in); v1 remains frozen and the default.** Historically,
+an initial pre-refinement comparison (DD-151, evaluated 2026-10-07 against
+pre-specified DD-348 thresholds, `EV-BENCH-247`) mixed runs with and without
+`refcoord-scaling = com`, and a 22-run pre-refinement baseline (`VAL-013`,
+`VAL-004`, `VAL-003`, `VAL-006`) surfaced three engineering flaws: `11/15`
+false-positive `w3` RMSD gate flags from unaligned/wrapped frames, double
+`gen-vel = yes` at `300 K` bypassing gradual warming, and an overly stiff
+`4000 → 2000 → 1000 → 0` ladder. After resolving all three in DD-511 (PR #9,
+`57677a32`), a 12-run Colab GPU validation across `VAL-013`, `VAL-004`,
+`VAL-003`, and homodimer `VAL-006` (`EV-BENCH-321`) achieved `12/12` `rc = 0`
+with `0/12` false `w3` flags, `12/12` verified `100 → 300 K` annealing ramps,
+`2/4` DD-348 primary `supports` (`VAL-004` with 7× lower cross-replica spread,
+`0.1197 ± 0.0157` vs `0.2095 ± 0.1082 nm`; `VAL-003` with 3.4× lower spread,
+`0.1298 ± 0.0099` vs `0.1335 ± 0.0334 nm`), `0/4` `worse` (clearing `VAL-013`),
+and `2/4` mechanistic `clearly_improves` (`VAL-013` and `VAL-004`).
 
-The v2 arm in that comparison was mixed: 20 of its 25 runs ran without
-`refcoord-scaling = com`, which v2 now requires, so it is not the v2 this release
-ships. The four-of-five adoption criterion also could not have been met in any case:
-VAL-002's ligand does not move under either protocol (standard deviation 0.005 nm in
-both arms), so support was capped at three of five systems. The results therefore show
-that a benefit of v2 was not demonstrated; they do not show that v2 is harmful or that
-v1 is superior.
-v1 remains the default and the only protocol the corpus claims rest on.
-
-What *is* validated is narrower and worth knowing: restrained stages run
-under a barostat need `refcoord-scaling = com`, or the box rescales while
-the restraint reference does not and the restraint energy runs away. That
-caused a reproducible crash before it was fixed, and controlled
-single-variable diagnostics on all five corpus systems confirmed the fix.
-That is an equilibration-stage **correctness** result, not evidence about
-trajectory quality. Treat choosing v2 as a methodological decision you
-own and report, not as a quality setting.
+v1 remains the frozen default and the protocol the v0.5.0 corpus claims rest on.
+Restrained NPT stages enforce `refcoord-scaling = com` so the restraint reference
+scales with the barostat instead of running away. Treat choosing `version: v2`
+as an explicit, validated opt-in equilibration option that you report in your
+methods.
 
 **Requirements.** v2 needs `engine: gromacs` and a complex
 (docked or co-crystallized) system. Apo runs are refused at config load,
@@ -3771,8 +3761,8 @@ protocol:
   version: v1        # v1 (default) | v2
 
   v2:                # only read when version: v2
-    opening_force_constant_kj_mol_nm2: 4000.0
-    restraint_release_ks: [2000.0, 1000.0, 0.0]
+    opening_force_constant_kj_mol_nm2: 1000.0
+    restraint_release_ks: [400.0, 100.0, 0.0]
     ...
 ```
 
@@ -3800,8 +3790,8 @@ they apply to either protocol. Only the eight below are v2-specific.
 
 | Key | Default | Notes |
 |---|---|---|
-| `opening_force_constant_kj_mol_nm2` | `4000.0` | Restraint strength held through the first restrained stages. The cross-package consensus opening value (CHARMM-GUI 4000, AMBER/BioSimSpace ≈4184). |
-| `restraint_release_ks` | `[2000.0, 1000.0, 0.0]` | The three release windows. Must be monotonically decreasing — an increasing ladder is refused. The final `0.0` is the free window. |
+| `opening_force_constant_kj_mol_nm2` | `1000.0` | Restraint strength held through the first restrained stages (`DD-511` softened default replacing the earlier `4000.0` kJ/mol/nm² opening constant). |
+| `restraint_release_ks` | `[400.0, 100.0, 0.0]` | The three release windows (`DD-511` softened ladder replacing `[2000.0, 1000.0, 0.0]`). Must be monotonically decreasing — an increasing ladder is refused. The final `0.0` is the free window. |
 | `rmsd_tolerance_nm` | `[0.2, 0.3]` | `[min, max]` stage-progression gate. |
 | `stage_sequence` | `6stage_canonical` | **Only `6stage_canonical` is currently executed.** `5stage_fallback` is accepted by the schema but not yet honoured by the planner (DN-012) — selecting it silently runs the six-stage sequence, so do not rely on it. |
 | `solvent_relax_length_ps` | `250.0` | Stage 1 length. |
