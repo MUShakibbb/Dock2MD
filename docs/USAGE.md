@@ -3728,8 +3728,9 @@ rather than of the release as a whole.
 an initial pre-refinement comparison (DD-151, evaluated 2026-10-07 against
 pre-specified DD-348 thresholds, `EV-BENCH-247`) mixed runs with and without
 `refcoord-scaling = com`, and a 22-run pre-refinement baseline (`VAL-013`,
-`VAL-004`, `VAL-003`, `VAL-006`) surfaced three engineering flaws: `11/15`
-false-positive `w3` RMSD gate flags from unaligned/wrapped frames, double
+`VAL-004`, `VAL-003`, `VAL-006`) surfaced three engineering flaws: `11/16`
+false-positive `w3` RMSD gate flags (`V2_VAL003`: `1/3`, `V2_VAL004`: `5/5`,
+`V2_VAL006`: `1/3`, `V2_VAL013`: `4/5`) from unaligned/wrapped frames, double
 `gen-vel = yes` at `300 K` bypassing gradual warming, and an overly stiff
 `4000 → 2000 → 1000 → 0` ladder. After resolving all three in DD-511 (PR #9,
 `57677a32`), a 12-run Colab GPU validation across `VAL-013`, `VAL-004`,
