@@ -20,7 +20,7 @@ Dock2MD is a research package maintained by one author. This file records the wo
 ## Frozen areas
 
 - **MD Protocol v1** is frozen: `mdp_generator.py`, every `*.mdp.j2` template, topology generation, restraint generation and `validation/protocol_identity*.py`. Changing them needs the maintainer's explicit sign-off, including for v2 purposes.
-- **Protocol v2** is experimental and not adopted (DD-157, DD-348, `EV-BENCH-247`); v1 stays the default. Do not add a shipped template, CLI default or example that sets `protocol: version: v2`.
+- **Protocol v2** is **Stable (opt-in)** after its PR #9 refinement and validation (DD-511, `EV-BENCH-321`); **Protocol v1 stays frozen and the default**. Do not add a shipped template, CLI default or example that sets `protocol: version: v2`.
 - **Execution and dispatch infrastructure** is frozen (for example `simulation_engine.py`, `execution_policy.py`, `md_resume.py`): changes need validation evidence, not argument.
 - **Completed experiment records and checksummed datasets are provenance**, not working files: supersede them with a new labelled run, or amend them in a commit that states what changed, why and on whose authority. Never edit them in place.
 - If a real defect surfaces in a protocol while a campaign is running, stop and report it as a new finding instead of fixing it forward.

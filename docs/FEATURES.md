@@ -57,12 +57,12 @@ Also: ligand-library preparation with batched Meeko (`dock`, `run`), reference-l
 |---|---|---|---|
 | Parameterisation: GAFF2 (ACPYPE/AmberTools), CHARMM36/CGenFF (including CHARMM-GUI project directories), OpenFF/SMIRNOFF | `md run`, `md prepare` | Stable | EV-BENCH-230/231 (GAFF2 route), EV-UOX-001 (CGenFF hazard) |
 | GROMACS engine: preparation, EM/NVT/NPT/production, analysis | `md run` | Stable | Corpus runs (`validation/corpus.yaml`); EV-BENCH-276 |
-| OpenMM engine | `md run --engine openmm` | Experimental | EV-BENCH-233 (consistency with GROMACS at n = 5 on two systems, not equivalence) |
+| OpenMM engine | `md run --engine openmm` | Stable | DD-510; EV-BENCH-233, EV-BENCH-320 (25-run Colab GPU parity across VAL-002/004/006 GAFF2, VAL-007 CHARMM36 4-arm fix restoring P:GLN102 to 0.9800 vs GROMACS v1 0.9802, p = 0.7609, VAL-002 OpenFF 0.9 nm, VAL-001 apo, and CUDA SIGTERM resume; PR #7/#8) |
 | Execution policy refuses setups that violate documented scientific constraints before simulation | `md run` | Stable | DD-063A onward; membrane pressure coupling and covalent linkage are refused; other out-of-scope setups are documented but not all verified as refusals |
 | Ledger-based resume with refusal on a configuration mismatch; independent replicas; batches; read-only progress | `md run --resume`, `md batch`, `md progress` | Stable | DD-133, DD-139 |
 | Analysis: RMSD, RMSF, radius of gyration, SASA, secondary structure, per-frame interaction occupancy, clustering, PCA/covariance, report and figures | `md run`, `md plot` | Stable | EV-BENCH-276, EV-UOX-009 |
 | Protocol v1 (default) | — | Stable, frozen | Frozen-area list in `CONTRIBUTING.md` |
-| Protocol v2 (restrained staged equilibration) | `protocol.version: v2` | Experimental | Not shown to be better than v1 (EV-BENCH-247, DD-358); never a shipped default |
+| Protocol v2 (restrained staged equilibration) | `protocol.version: v2` | Stable (opt-in) | DD-511; EV-BENCH-247 (pre-refinement baseline), EV-BENCH-321 (refined PR #9: 0/12 false w3 flags, 12/12 100→300 K annealing, 2/4 DD-348 supports, 0/4 worse, 2/4 mechanistic clearly_improves); Protocol v1 remains the frozen shipped default |
 
 ## 5. Data, provenance and execution
 

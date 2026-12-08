@@ -14,6 +14,11 @@ authorities above remain the source of truth for anything earlier.
 
 ## [Unreleased]
 
+### Changed
+
+- **OpenMM engine promoted to Stable (`DD-510`, `EV-BENCH-320`):** Validated across 25 Colab GPU runs (`VAL-002`/`VAL-004`/`VAL-006` GAFF2, `VAL-007` CHARMM36, `VAL-002` OpenFF at 0.9 nm, `VAL-001` apo, and CUDA `SIGTERM` + resume). Fixes in PR `#7` (`356cd711`) and PR `#8` (`c84f7fad`) aligned CHARMM36 switching (`1.0–1.2 nm`) and `DispCorr=no`, fixed `Modeller.addSolvent` CHARMM vdW exclusion radii via `_SolventRadiusForceFieldProxy`, deduplicated base CHARMM36 `<UreyBradley>`/`<NBFixPair>` entries, and restored `VAL-007` `P:GLN102` H-bond parity (`0.9800` vs GROMACS v1 `0.9802`, `p = 0.7609`).
+- **MD Protocol v2 promoted to Stable (opt-in) (`DD-511`, `EV-BENCH-321`):** Refined in PR `#9` (`57677a32`) and validated across 12 Colab GPU runs (`VAL-013`, `VAL-004`, `VAL-003`, `VAL-006`): receptor-aligned PBC-unwrapped `w3` gate (`0/12` false flags), true `100 K -> target_T` linear annealing (`12/12` verified), and softened `1000 -> 400 -> 100 -> 0 kJ/mol/nm²` restraint ladder (`2/4` DD-348 `supports`, `0/4` `worse`, `2/4` mechanistic `clearly_improves`). **MD Protocol v1 remains strictly frozen and the shipped default.**
+
 ## [0.5.1] - 2026-11-30
 
 Patch release adding experimental **macOS (Apple Silicon)** and **native Windows CLI** support and migrating CI to GitHub-hosted multi-OS runners (`DD-509`, `EV-BENCH-319`). **Zero scientific, algorithmic, MD Protocol v1, execution/resume infrastructure, or benchmark changes relative to `v0.5.0`** (manuscript archive: tag `v0.5.0`, `doi:10.5281/zenodo.24650808`).

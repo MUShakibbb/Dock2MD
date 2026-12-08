@@ -39,7 +39,7 @@ Every stage reads the previous stage's files, so you can start or stop at any st
 | **2 Dock** | run Vina, Smina, GNINA, AutoDock4 or rDock; read Glide and GOLD output; find the site; check a protocol by redocking | `dock`, `run`, `box`, `detect-ligand`, `expand-assembly`, `validate-docking` |
 | **3 Reconstruct** | pose + reference chemistry to a complex; stereo and E/Z gate on the output geometry; refuse on contradiction | `build`, `batch`, `prepare-complex`, `reconstruct-ligand`, `compare` |
 | **4 Analyse and rank** | PLIP interactions per pose without storing per-pose complexes; fingerprints; required-feature gates; explainable ranking; dataset export | `interactions`, `fingerprint`, `screen`, `rank`, `export-dataset`, `profile-template` |
-| **5 Simulate** | parameterise (GAFF2, CHARMM36/CGenFF, OpenFF); EM, NVT, NPT, production on GROMACS (OpenMM experimental); analysis and report; resume | `md run`, `md prepare`, `md batch`, `md progress`, `md plot` |
+| **5 Simulate** | parameterise (GAFF2, CHARMM36/CGenFF, OpenFF); EM, NVT, NPT, production on GROMACS and OpenMM; analysis and report; resume | `md run`, `md prepare`, `md batch`, `md progress`, `md plot` |
 | **Project** | scaffold, validate configuration, check the environment | `init`, `validate-config`, `doctor` |
 
 ## Design discipline
@@ -87,7 +87,7 @@ dock2md md run --complex complex.pdb --ligand ligand.sdf --forcefield gaff2 --ti
 - The stereo gate runs on the reference-chemistry path (a reference ligand supplied with `build -l`, `batch`, `prepare-complex` or `reconstruct-ligand`). A pose from an engine that carries its own chemistry (rDock/rxDock, GOLD) built without a separate reference skips atom mapping, coordinate transfer and this gate, and only hydrogen optimisation runs. No check is possible there because the pose's stereochemistry is read from its own coordinates (DN-042); pass the molecule that was docked as the reference (`-l`) to get the gate.
 - The ligand keeps the protonation state of the reference you supply; no pH-dependent ionisation is assigned.
 - Metal sites are detected and refused or acknowledged, not modelled. Membranes, nucleic acids, covalent ligands and free-energy methods are out of scope.
-- OpenMM and MD Protocol v2 are experimental; Glide and GOLD are read-only.
+- Glide and GOLD are read-only; MD Protocol v2 is opt-in (Protocol v1 remains the frozen default); pharmacophore-point export is experimental.
 - Ranking is explainable and configurable; no claim is made that it improves virtual-screening enrichment.
 - A few choices are automatic, documented or logged rather than refused. Alternate-location residues take conformer `A` (logged, and recorded in the manifest with the per-residue occupancies; `run` and `dock` cannot choose another conformer; issue #504). Ranking weights are renormalised over the enabled metrics; `run` and `dock` print the effective weights in their `Ranking:` line, and a warning appears only when no metric is switched off and the weights you wrote still do not sum to 1 (switching a metric off redistributes its share silently, by design). Recording the versions of the software a run invoked is best effort, so a field can be empty.
 
