@@ -691,6 +691,21 @@ def run_md_workflow(
     if config.resume:
         check_replica_layout_for_resume(config.replicas, config.workspace)
         for replica_spec in replica_plan:
+            # DD-512: refuse `md run --resume` on a workspace that already has
+            # extension legs (`md.extensions.json`) -- extending/resuming an
+            # extended trajectory belongs to `dock2md md extend`.
+            ext_record_path = replica_spec.workspace / "md.extensions.json"
+            if ext_record_path.exists():
+                raise MDResumeError(
+                    f"'{replica_spec.workspace}' has already been extended via `dock2md md extend` "
+                    f"({ext_record_path.name} is present); `md run --resume` cannot resume an extended workspace.",
+                    expected="an unextended workspace for `md run --resume`",
+                    found=f"extension record '{ext_record_path}'",
+                    fix_suggestion=(
+                        f"Use `dock2md md extend --resume {replica_spec.workspace}` to finish an interrupted "
+                        f"extension, or `dock2md md extend +<NS> {replica_spec.workspace}` to extend further."
+                    ),
+                )
             replica_provenance_path = md_run_provenance_path(replica_spec.workspace / "md.ledger.csv")
             if replica_provenance_path.exists():
                 MDRunProvenance.read(replica_provenance_path).check_compatible(config)
@@ -1064,6 +1079,90 @@ def run_md_workflow(
             write_analysis_report_markdown(
                 analysis_dir / "report.md", result,
                 figures=[f"{FIGURES_DIRNAME}/{path.name}" for path in figures_written.values()],
+            )
+
+        # DD-512: best-effort self-contained continuation metadata (`sim/CONTINUATION.json`)
+        # so both `dock2md md extend` and manual HPC/Colab continuations have exact
+        # parameters, digests, and commands without ever failing a completed MD run.
+        try:
+            from .md_extend import write_continuation_record
+            from .md_progress import read_planned_stage_extent
+
+            prod_stage_name = "production_v2" if protocol_version == "v2" else "production"
+            base_plan = getattr(replica_plan_obj, "plan", replica_plan_obj)
+            prod_proto = getattr(base_plan, "production", None)
+            dt_ps = (
+                float(prod_proto.timestep_fs) / 1000.0
+                if prod_proto is not None and getattr(prod_proto, "timestep_fs", None) is not None
+                else float(config.protocol.get("timestep_fs", 2.0)) / 1000.0
+            )
+            prod_ns = (
+                float(prod_proto.production_length_ns)
+                if prod_proto is not None and getattr(prod_proto, "production_length_ns", None) is not None
+                else float(config.protocol.get("production_length_ns", 10.0))
+            )
+            planned_prod_steps = max(1, int(round((prod_ns * 1000.0) / dt_ps)))
+            if config.engine == "gromacs":
+                prod_mdp = replica_spec.workspace / "sim" / f"{prod_stage_name}.mdp"
+                if prod_mdp.is_file():
+                    extent = read_planned_stage_extent(prod_mdp.read_text(encoding="utf-8", errors="replace"))
+                    if extent is not None and extent[0] > 0:
+                        planned_prod_steps = extent[0]
+                        if extent[1] is not None and extent[1] > 0:
+                            dt_ps = extent[1]
+            pressure_bar_val = (
+                prod_proto.pressure_bar
+                if prod_proto is not None
+                else (config.protocol.get("pressure_bar") if "pressure_bar" in config.protocol else 1.0)
+            )
+            traj_int_val = (
+                prod_proto.trajectory_interval_ps
+                if prod_proto is not None
+                else (config.protocol.get("trajectory_interval_ps") if "trajectory_interval_ps" in config.protocol else 10.0)
+            )
+            temp_val = (
+                float(prod_proto.temperature_k)
+                if prod_proto is not None and getattr(prod_proto, "temperature_k", None) is not None
+                else float(config.protocol.get("temperature_k", 300.0))
+            )
+            lig_itp_path = getattr(getattr(prepared.provenance, "ligand_topology", None), "itp_path", None)
+            write_continuation_record(
+                replica_spec.workspace,
+                shared_root=config.workspace,
+                engine=config.engine,
+                protocol_version=protocol_version,
+                production_stage=prod_stage_name,
+                mode=config.mode,
+                identifier=config.identifier,
+                force_field_family=config.force_field_family,
+                dt_ps=dt_ps,
+                current_steps=planned_prod_steps,
+                temperature_k=temp_val,
+                pressure_bar=float(pressure_bar_val) if pressure_bar_val is not None else None,
+                trajectory_interval_ps=float(traj_int_val) if traj_int_val is not None else None,
+                seed=replica_spec.seed if replica_spec.seed != -1 else None,
+                friction_per_ps=float(config.openmm_friction_per_ps if config.openmm_friction_per_ps is not None else 1.0),
+                state_report_interval_steps=int(
+                    config.openmm_state_report_interval_steps
+                    if config.openmm_state_report_interval_steps is not None
+                    else 500
+                ),
+                checkpoint_interval_steps=int(
+                    config.openmm_checkpoint_interval_steps
+                    if config.openmm_checkpoint_interval_steps is not None
+                    else 5000
+                ),
+                analysis_capabilities=sorted(config.analysis_capabilities) if config.analysis_capabilities else None,
+                analysis_expected_interactions=config.analysis_expected_interactions,
+                analysis_water_site_reference=config.analysis_water_site_reference,
+                analysis_water_site_atoms=config.analysis_water_site_atoms,
+                analysis_water_site_cutoff_nm=config.analysis_water_site_cutoff_nm,
+                ligand_itp_path=lig_itp_path,
+            )
+        except Exception:
+            logger.warning(
+                "Could not write sim/CONTINUATION.json -- MD run outputs are unaffected.",
+                exc_info=True,
             )
 
         if protocol_version == "v2":

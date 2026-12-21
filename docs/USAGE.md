@@ -4691,6 +4691,26 @@ Prints every ChEMBL target record matching the given UniProt accession -- target
 
 - `--uniprot` -- UniProt accession, e.g. 'P00533'.
 
+### `dock2md md extend`
+
+DD-512: extend a completed Dock2MD MD trajectory cleanly in place (for example 50 ns -> 100 ns, and repeatedly 100 -> 150 -> 200 ns) across GROMACS (Protocol v1 and v2) and OpenMM, then atomically re-run trajectory analysis and refresh `run_manifest.json` and `PROVENANCE.md`. Also writes self-contained continuation metadata (`sim/CONTINUATION.json`) and can export standalone manual continuation bundles (`--export-handoff <DIR>`) for HPC or Google Colab runs.
+
+- `[+NS] [WORKSPACE]` -- Optional additive duration (`+50` adds 50 ns) and/or workspace path (defaults to current directory `.`; also works from inside `sim/`, on multi-replica roots, or on `md batch` roots). Bare unsigned numbers such as `dock2md md extend 50` are refused with a hint to avoid confusing additive (`+50` / `--by 50`) with target total length (`--to 100`).
+- `--by NS` -- Explicit additive duration in nanoseconds beyond the currently completed length.
+- `--to NS` -- Target total simulation length in nanoseconds (must exceed the currently completed length).
+- `--resume` -- Resume an interrupted or failed extension leg from its checkpoint using its recorded target length (no duration needed).
+- `--replicas LIST` -- Comma-separated replica indices or labels (e.g. `1,3` or `replica_01,replica_03`) for multi-replica workspaces.
+- `--items LIST` -- Comma-separated batch item IDs or indices for `md batch` roots.
+- `--no-analyze` -- Extend the trajectory without re-running `AnalysisEngine`, figures, or `report.md`.
+- `--analyze-only` -- Re-run trajectory analysis and refresh manifest/provenance on an already-extended workspace without running MD.
+- `--dry-run` -- Preflight the workspace and print the planned continuation without modifying any files.
+- `--print-commands` -- Print exact manual continuation commands without running MD.
+- `--export-handoff DIR` -- Export minimal continuation files (`tpr`/`cpt`/`mdp` or `system.xml`/`system.pdb`/`state.xml`), `CONTINUATION.json`, `EXTEND_README.md`, and a runnable standalone script (`extend_manual.sh` or `extend_manual.py`) into `DIR`.
+- `--device {auto,cpu,gpu}` -- Execution device preference, matching `md run`.
+- `--threads` / `--nt` -- GROMACS `mdrun -nt` thread count (`--nt` is the deprecated alias).
+- `--gmx-bin` -- Explicit `gmx` binary path override.
+- `--quiet` -- Suppress per-stage progress lines and INFO logs.
+
 ### `dock2md md prepare`
 
 Runs the SAME parameterization -> topology-merge -> solvation -> neutralization pipeline `dock2md md run` does, then stops -- no execution plan, no `gmx mdrun`, no analysis. Emits a ready-to-simulate topology (.top) and solvated/neutralized coordinates (.gro) under '<workspace>/prep/', for users who want Dock2MD's parameterization discipline but run production MD themselves (their own HPC cluster, their own mdrun invocation) -- the local, offline, scriptable equivalent of what CHARMM-GUI offers only as a queued web service. Accepts the exact same inputs as `md run`: a YAML config, or the Quick MD CLI (--complex/--ligand/--forcefield). 'apo' (protein-only, YAML 'system.mode: apo') is supported; CHARMM-GUI-via-OpenMM is not yet -- use `md run` for that combination. Example: dock2md md prepare --complex complex.pdb --ligand ligand.sdf --forcefield gaff2 --workspace prepared/
