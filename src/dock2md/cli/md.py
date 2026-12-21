@@ -89,6 +89,7 @@ class _MdMixin:
         )
         md_subparsers = parser.add_subparsers(dest="md_command", required=True)
         self._md_run_command(md_subparsers)
+        self._md_extend_command(md_subparsers)
         self._md_prepare_command(md_subparsers)
         self._md_init_command(md_subparsers)
         self._md_progress_command(md_subparsers)
@@ -286,6 +287,181 @@ class _MdMixin:
                  "Warnings, errors and the final manifest/report/provenance "
                  "paths are always printed.",
         )
+
+    def _md_extend_command(self, subparsers):
+        parser = subparsers.add_parser(
+            "extend",
+            help="Extend a completed MD trajectory (GROMACS v1/v2 or OpenMM), or export manual continuation files.",
+            description=(
+                "DD-512: extend a completed Dock2MD MD trajectory cleanly in place "
+                "(e.g. 50 ns -> 100 ns, and repeatedly 100 -> 150 -> 200 ns) across "
+                "GROMACS (Protocol v1 and v2) and OpenMM, then atomically re-run "
+                "trajectory analysis and update run_manifest.json / PROVENANCE.md.\n\n"
+                "Examples:\n"
+                "  dock2md md extend +50                      # add 50 ns in current directory\n"
+                "  dock2md md extend +50 ./run_output         # add 50 ns to ./run_output\n"
+                "  dock2md md extend --by 50 ./run_output     # explicit additive form\n"
+                "  dock2md md extend --to 100 ./run_output    # extend to 100 ns total\n"
+                "  dock2md md extend +50 --replicas 1,3 .     # extend specific replicas\n"
+                "  dock2md md extend --resume ./run_output    # finish an interrupted extension\n"
+                "  dock2md md extend +50 --print-commands .   # print exact manual commands\n"
+                "  dock2md md extend +50 --export-handoff ./handoff ./run_output\n\n"
+                "Bare unsigned numbers (e.g. `dock2md md extend 50`) are intentionally "
+                "refused to avoid confusing additive (+50 ns) with total (--to 50 ns)."
+            ),
+            formatter_class=argparse.RawDescriptionHelpFormatter,
+        )
+        parser.add_argument(
+            "positionals",
+            nargs="*",
+            metavar="[+NS] [WORKSPACE]",
+            help="Optional `+NS` additive duration (e.g. `+50`) and/or target MD workspace "
+                 "(defaults to current directory `.`; accepts workspace root, `sim/`, "
+                 "multi-replica root, or `md batch` root).",
+        )
+        parser.add_argument(
+            "--by", type=float, default=None, dest="by_ns", metavar="NS",
+            help="Add NS nanoseconds beyond the currently completed simulation length.",
+        )
+        parser.add_argument(
+            "--to", type=float, default=None, dest="to_ns", metavar="NS",
+            help="Extend to a target TOTAL length of NS nanoseconds (must exceed current length).",
+        )
+        parser.add_argument(
+            "--resume", action="store_true",
+            help="Resume an interrupted or failed extension leg from its checkpoint using its "
+                 "recorded target length (no duration needed).",
+        )
+        parser.add_argument(
+            "--replicas", default=None, metavar="LIST",
+            help="Comma-separated replica indices or labels (e.g. `1,3` or `replica_01,replica_03`) "
+                 "when targeting a multi-replica workspace.",
+        )
+        parser.add_argument(
+            "--items", default=None, metavar="LIST",
+            help="Comma-separated batch item IDs or indices when targeting an `md batch` root.",
+        )
+        parser.add_argument(
+            "--no-analyze", action="store_true",
+            help="Extend the trajectory without re-running `AnalysisEngine`, figures, or `report.md`.",
+        )
+        parser.add_argument(
+            "--analyze-only", action="store_true",
+            help="Re-run trajectory analysis and refresh manifest/provenance on an already-extended "
+                 "workspace without running MD.",
+        )
+        parser.add_argument(
+            "--dry-run", action="store_true",
+            help="Preflight workspace and print the planned continuation without modifying any files.",
+        )
+        parser.add_argument(
+            "--print-commands", action="store_true",
+            help="Print exact manual continuation commands for this workspace without running MD.",
+        )
+        parser.add_argument(
+            "--export-handoff", type=Path, default=None, dest="export_handoff", metavar="DIR",
+            help="Export minimal continuation files (`tpr`/`cpt`/`mdp` or `system.xml`/`system.pdb`/"
+                 "`state.xml`), `CONTINUATION.json`, and a standalone manual script into DIR.",
+        )
+        parser.add_argument(
+            "--device", choices=["auto", "cpu", "gpu"], default="auto",
+            help="Execution device preference (`auto`, `cpu`, or `gpu`), matching `md run`.",
+        )
+        parser.add_argument(
+            "--threads", type=int, default=None,
+            help="GROMACS thread count (`-nt`) for this machine. Omit to let mdrun choose.",
+        )
+        parser.add_argument(
+            "--nt", type=int, default=None,
+            help="Deprecated alias for --threads. Cannot be combined with --threads.",
+        )
+        parser.add_argument(
+            "--gmx-bin", default=None,
+            help="Explicit `gmx` binary path override (GROMACS workspaces).",
+        )
+        self._add_quiet_argument(parser)
+
+    def _run_md_extend(self, args: argparse.Namespace) -> int:
+        from ..execution_preferences import DevicePreference
+        from ..md_extend import _fmt_number, extend_md_workspace, parse_extend_arguments
+        from ..progress import set_quiet
+
+        set_quiet(getattr(args, "quiet", False))
+
+        if args.threads is not None and args.nt is not None:
+            self.parser.error("Cannot specify both --threads and --nt. Use only --threads.")
+        effective_nt = args.threads if args.threads is not None else args.nt
+
+        allow_unspecified = bool(args.print_commands or args.export_handoff is not None)
+        spec, workspace = parse_extend_arguments(
+            args.positionals,
+            by_ns=args.by_ns,
+            to_ns=args.to_ns,
+            resume=args.resume,
+            analyze_only=args.analyze_only,
+            allow_unspecified=allow_unspecified,
+        )
+
+        outcomes = extend_md_workspace(
+            workspace,
+            spec,
+            replicas=args.replicas,
+            items=args.items,
+            no_analyze=args.no_analyze,
+            dry_run=args.dry_run,
+            print_commands=args.print_commands,
+            export_handoff_dir=args.export_handoff,
+            device_preference=DevicePreference(args.device),
+            nt=effective_nt,
+            gmx_bin=args.gmx_bin,
+        )
+
+        for outcome in outcomes:
+            label = f" [{outcome.target.display_label}]" if len(outcomes) > 1 else ""
+            if args.export_handoff is not None and outcome.handoff_dir is not None:
+                print(
+                    f"Exported manual continuation bundle{label} ({outcome.engine}, "
+                    f"{_fmt_number(outcome.from_ns)} ns): {outcome.handoff_dir}"
+                )
+            elif args.print_commands:
+                print(
+                    f"# Manual continuation commands{label} ({outcome.engine}, "
+                    f"{outcome.production_stage}, current={_fmt_number(outcome.from_ns)} ns):"
+                )
+                for cmd in outcome.commands:
+                    print(cmd)
+            elif args.dry_run:
+                print(
+                    f"Dry run{label}: {outcome.engine} {outcome.production_stage} "
+                    f"{_fmt_number(outcome.from_ns)} ns ({outcome.from_steps} steps) -> "
+                    f"{_fmt_number(outcome.to_ns)} ns ({outcome.to_steps} steps) "
+                    f"[{outcome.ext_stage}]"
+                )
+                for cmd in outcome.commands:
+                    print(f"  cmd: {cmd}")
+            elif spec.mode == "analyze_only":
+                print(
+                    f"Re-analysis complete{label} ({outcome.engine}, {_fmt_number(outcome.to_ns)} ns): "
+                    f"{outcome.target.workspace / 'analysis' / 'report.md'}"
+                )
+            else:
+                mode_bit = f" ({outcome.continuation_mode})" if outcome.continuation_mode else ""
+                print(
+                    f"MD extend complete{label}: {outcome.production_stage} "
+                    f"{_fmt_number(outcome.from_ns)} -> {_fmt_number(outcome.to_ns)} ns "
+                    f"[{outcome.ext_stage}{mode_bit}]"
+                )
+                if outcome.analyzed:
+                    report_path = outcome.target.workspace / "analysis" / "report.md"
+                    if report_path.exists():
+                        print(f"  Analysis report: {report_path}")
+                manifest_path = outcome.target.shared_root / "run_manifest.json"
+                if manifest_path.exists():
+                    print(f"  Manifest:        {manifest_path}")
+                prov_path = outcome.target.shared_root / "PROVENANCE.md"
+                if prov_path.exists():
+                    print(f"  Provenance:      {prov_path}")
+        return 0
 
     def _md_prepare_command(self, subparsers):
         parser = subparsers.add_parser(
@@ -603,6 +779,8 @@ class _MdMixin:
     def _run_md(self, args: argparse.Namespace) -> int:
         if args.md_command == "run":
             return self._run_md_run(args)
+        if args.md_command == "extend":
+            return self._run_md_extend(args)
         if args.md_command == "prepare":
             return self._run_md_prepare(args)
         if args.md_command == "init":
@@ -700,7 +878,11 @@ class _MdMixin:
         """
 
         from ..md_progress import (
-            compute_stage_progress, detect_active_stage, format_stage_progress, openmm_workspace_evidence,
+            compute_stage_progress,
+            detect_active_stage,
+            format_stage_progress,
+            openmm_workspace_evidence,
+            read_extended_planned_steps,
         )
         from ..simulation_engine import _STAGE_ORDER, _STAGE_ORDER_V2
 
@@ -744,9 +926,11 @@ class _MdMixin:
             print(f"Stage '{active_stage}' has a log but no '{mdp_path.name}' yet -- too early to report.")
             return 0
 
+        extended_steps = read_extended_planned_steps(args.workspace, active_stage)
         progress = compute_stage_progress(
             active_stage, log_path.read_text(encoding="utf-8", errors="replace"), mdp_path.read_text(encoding="utf-8"),
             pid=args.pid,
+            planned_steps_override=extended_steps,
         )
         print(format_stage_progress(progress))
         return 0

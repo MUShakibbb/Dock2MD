@@ -706,6 +706,16 @@ class MDResumeError(Dock2MDError):
     """
 
 
+class MDExtendError(Dock2MDError):
+    """
+    `dock2md md extend` refused (DD-512): invalid duration syntax or
+    target length, incomplete initial production run, missing or
+    unusable continuation checkpoint/topology files, an unfinished
+    prior extension leg requiring `--resume`, or a failed continuation
+    subprocess. Never silently falls back to restarting from scratch.
+    """
+
+
 # ==========================================================
 # ADMET Prediction Errors (admet_prediction, DD-056/DD-056A/DD-056B)
 # ==========================================================

@@ -518,6 +518,11 @@ class MDStageDetail:
     # on a resumed run they describe only `stages_executed`; this says so. `None`
     # (dropped from JSON) for every run that was not resumed, whose manifests are unchanged.
     resume: Optional[dict] = None
+    # DD-512: present only when this run was extended via `dock2md md extend`.
+    # List of extension leg dicts (ext_index, stage, status, from_ns, to_ns,
+    # continuation_mode, dock2md_version, ...). `None` (dropped from JSON) for
+    # unextended runs, preserving byte-identical manifests.
+    extensions: Optional[list] = None
 
 
 # ==========================================================
@@ -1016,6 +1021,8 @@ class MDStageDetailV2:
     replicas: Optional[list] = None
     # DD-327 (b): same record `MDStageDetail.resume` carries, for a resumed v2 run.
     resume: Optional[dict] = None
+    # DD-512: extension legs for an extended v2 run (`None` when unextended).
+    extensions: Optional[list] = None
     # DD-157: always "v2" -- the field's own presence is what lets a
     # manifest reader tell a v2 run apart from v1 without inspecting
     # anything else (DD-153's "protocol version lives in the type").

@@ -593,7 +593,14 @@ def parse_log_energy_blocks(path: Path) -> list[dict[str, Any]]:
     while index < len(lines):
         line = lines[index]
         if _AVERAGES_MARKER in line:
-            break
+            # DD-512: appended `-cpi` continuation logs contain an earlier leg's
+            # `<==== A V E R A G E S ====>` summary followed by a later leg's
+            # `Step / Time` energy blocks. Skip the averages summary rather than
+            # stopping at the first one (averages tables never carry `Step Time`).
+            index += 1
+            while index < len(lines) and lines[index].split() != ["Step", "Time"]:
+                index += 1
+            continue
         if line.split() == ["Step", "Time"] and index + 1 < len(lines):
             header_values = lines[index + 1].split()
             if len(header_values) != 2:
@@ -614,7 +621,11 @@ def parse_log_energy_blocks(path: Path) -> list[dict[str, Any]]:
             if cursor < len(lines) and lines[cursor].strip() == "Energies (kJ/mol)":
                 terms, cursor = _parse_energy_table(lines, cursor + 1)
                 if terms:
-                    blocks.append({"step": step, "time_ps": time_ps, **terms})
+                    block = {"step": step, "time_ps": time_ps, **terms}
+                    if blocks and step == blocks[-1]["step"]:
+                        blocks[-1] = block
+                    elif not blocks or step > blocks[-1]["step"]:
+                        blocks.append(block)
                 index = cursor
                 continue
         index += 1
@@ -630,7 +641,8 @@ def parse_log_averages(path: Path) -> dict[str, Any]:
     blocks matters -- the periodic blocks are `nstlog` samples, while
     the averages are accumulated every `nstcalcenergy` step, so they are
     not the same quantity and the log's own value is the defensible one
-    to publish.
+    to publish. When a log holds multiple legs (appended `-cpi`
+    continuation, DD-512), returns the FINAL averages block.
     """
 
     try:
@@ -638,6 +650,7 @@ def parse_log_averages(path: Path) -> dict[str, Any]:
     except OSError:
         return {}
 
+    last_record: dict[str, Any] = {}
     for index, line in enumerate(lines):
         if _AVERAGES_MARKER not in line:
             continue
@@ -658,8 +671,9 @@ def parse_log_averages(path: Path) -> dict[str, Any]:
                 record.update(terms)
                 break
             cursor += 1
-        return record
-    return {}
+        if record:
+            last_record = record
+    return last_record
 
 
 # ---------------------------------------------------------------------------

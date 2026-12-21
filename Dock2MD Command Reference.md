@@ -88,6 +88,7 @@ Every command supports `-h/--help` — e.g. `dock2md dock --help` — which is a
 | `validate-config` | Check a `run --config` or `md run` YAML without running it (plus one PLIP call on a pose reference) | workflow or MD YAML → report |
 | `compare` | Ligand **RMSD** between two finished complexes | 2 complex PDBs → RMSD |
 | `md run` | **Molecular dynamics** (GROMACS or OpenMM) | complex/apo → trajectory + analysis |
+| `md extend` | **Extend a completed MD trajectory** (GROMACS v1/v2 or OpenMM), or export manual continuation files | workspace + `+NS`/`--by`/`--to` → extended trajectory + refreshed analysis |
 | `md batch` | **Several MD runs, one after another**, from one YAML | `md_batch.yaml` + setup file(s) → `batch_output/` |
 | `md prepare` | Parameterize and prepare an MD system, then **stop** (no simulation) | complex or YAML → ready-to-simulate system |
 | `md progress` | Read-only progress and ETA of a running or finished `md run` | workspace → stage, progress, ETA |
@@ -839,6 +840,30 @@ dock2md md run project.yaml
 | `--resume` | Resume an interrupted run against the same workspace; completed stages (em/nvt/npt/production) are skipped, and a mid-stage interruption continues from its own checkpoint. |
 
 > **Apo (protein-only) runs and per-analysis selection require a YAML config** (`system.mode: apo`) — use `dock2md md init --template apo`. In apo mode there's no ligand parameterization, and ligand-dependent analyses (SASA, interaction persistence) are automatically dropped.
+
+**Extending a completed simulation — `md extend`:**
+
+```bash
+dock2md md extend +50                              # add 50 ns in current directory
+dock2md md extend +50 run_out/                     # add 50 ns to run_out/
+dock2md md extend --to 100 run_out/                # extend to 100 ns total
+dock2md md extend +50 --replicas 1,3 multi_out/    # extend selected replicas
+dock2md md extend --resume run_out/                # finish an interrupted extension
+dock2md md extend +50 --export-handoff handoff/ run_out/  # standalone HPC/Colab bundle
+```
+
+Extends completed GROMACS (Protocol v1 and v2) and OpenMM runs in place without re-equilibrating, backs up checkpoints before appending, leaves `sim/<stage>.mdp` and `md.ledger.run_provenance.json` byte-for-byte untouched, atomically re-runs trajectory analysis, and records every continuation leg in `md.extensions.json`, `sim/CONTINUATION.json`, `run_manifest.json`, and `PROVENANCE.md` (DD-512). Bare unsigned durations (`dock2md md extend 50`) are refused with a hint (`+50` / `--by 50` vs `--to 100`).
+
+| Flag | Description |
+|---|---|
+| `[+NS] [WORKSPACE]` | Optional `+NS` additive duration and/or workspace path (defaults to `.`; also works inside `sim/`, on multi-replica roots, or on `md batch` roots). |
+| `--by NS` / `--to NS` | Explicit additive nanoseconds (`--by`) or target total nanoseconds (`--to`). |
+| `--resume` | Continue an interrupted or failed extension leg from its checkpoint. |
+| `--replicas LIST` / `--items LIST` | Select specific replicas (`1,3`) or batch items to extend. |
+| `--no-analyze` / `--analyze-only` | Skip re-analysis after extending, or re-run analysis/manifest/provenance only. |
+| `--dry-run` / `--print-commands` | Preview target length and exact manual commands without modifying files. |
+| `--export-handoff DIR` | Copy minimal continuation files + `CONTINUATION.json` + standalone `extend_manual.sh` / `extend_manual.py` + `EXTEND_README.md` into `DIR`. |
+| `--device {auto,cpu,gpu}` / `--threads` / `--gmx-bin` / `--quiet` | Execution preferences matching `md run`. |
 
 **Checking a run without touching it — `md progress`:**
 
