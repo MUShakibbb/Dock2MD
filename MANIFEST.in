@@ -7,6 +7,7 @@ include environment*.yml
 # README links these four files; an sdist that omits them has dead links.
 # colab/ is not grafted: colab/dev/ and build_notebook.py are maintainer tooling.
 include CONTRIBUTING.md
+include AI_AGENT_GUIDE.md
 # (MANIFEST.in does not support quoting: `?` stands for the two spaces in the name)
 include Dock2MD?Command?Reference.md
 include colab/README.md

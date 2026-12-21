@@ -18,6 +18,11 @@ constrain the code).
   that are exceptions to the discipline, section 8).
 - **Installing/using Dock2MD for the first time** →
   [`INSTALL.md`](INSTALL.md), then [`QUICKSTART.md`](QUICKSTART.md).
+- **Using Dock2MD from AI coding agents or automated pipelines** →
+  [`../AI_AGENT_GUIDE.md`](../AI_AGENT_GUIDE.md) (single-file technical
+  manual: workflow decision trees, force-field × engine × OS matrix,
+  all 29 commands, all 13 YAML templates, output schemas, error/remediation
+  table, and validated recipes).
 - **Learning the full CLI/YAML surface** → [`USAGE.md`](USAGE.md).
 - **Contributing code** → [`../CONTRIBUTING.md`](../CONTRIBUTING.md)
   first, then [`DESIGN_DECISIONS.md`](DESIGN_DECISIONS.md) for the
@@ -128,6 +133,7 @@ here because the evidence ledger defers to it for its exact results.
 
 | Document | What it's for |
 |---|---|
+| [`../AI_AGENT_GUIDE.md`](../AI_AGENT_GUIDE.md) | Single-file AI-agent & pipeline manual: workflow decision trees, force-field × engine × OS compatibility matrix, complete CLI/YAML/output/error reference, and validated recipes. |
 | [`INSTALL.md`](INSTALL.md) | Verified install steps, platform support, dev/test setup. |
 | [`QUICKSTART.md`](QUICKSTART.md) | First docking run and first real MD run, ~5 minutes to ~25 minutes respectively. |
 

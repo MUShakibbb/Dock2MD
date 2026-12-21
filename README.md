@@ -10,7 +10,7 @@
 
 - **[Interactions & Ranking](https://dock2md.pages.dev/playground/existing-docking/).** Upload docked poses, pre-built complexes, or `interactions.csv` (up to 150 poses) for PLIP 3.0.0 profiling, active-site ranking, and 3D interaction PNG export.
 - **[Ligand Reconstruction](https://dock2md.pages.dev/playground/reconstruct/) & [Complex Generation](https://dock2md.pages.dev/playground/complex/).** Turn bond-lossy `.pdbqt`/`.pdb` poses into verified MD-ready `.sdf` ligands (ACPYPE/CGenFF/CHARMM-GUI/OpenFF) and `complex.pdb` files (GROMACS/OpenMM/PLIP), or trigger a live stereochemical refusal.
-- **AI coding agents.** [`/llms.txt`](https://dock2md.pages.dev/llms.txt) and [`/llms-full.txt`](https://dock2md.pages.dev/llms-full.txt) provide a single-file CLI, YAML, and exception reference.
+- **AI coding agents.** [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) (in this repository; mirrored on the website at [`/llms.txt`](https://dock2md.pages.dev/llms.txt) and [`/llms-full.txt`](https://dock2md.pages.dev/llms-full.txt)) provides a single-file workflow decision tree, force-field compatibility matrix, and complete CLI, YAML, output-schema, and exception reference.
 - **No hosted docking or MD execution.** Use Colab or the local CLI for full runs.
 
 ## Colab notebook
@@ -97,6 +97,7 @@ Every design decision (`DD-n`) and measured result (`EV-…`) is recorded with i
 
 | | |
 |---|---|
+| [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) | single-file AI-agent & automation manual: decision trees, force-field matrix, all 29 commands, 13 YAMLs, outputs, errors, and recipes |
 | [docs/FEATURES.md](docs/FEATURES.md) | every feature with its maturity and evidence |
 | [docs/QUICKSTART.md](docs/QUICKSTART.md), [docs/INSTALL.md](docs/INSTALL.md) | first run, installation |
 | [docs/USAGE.md](docs/USAGE.md), [Dock2MD Command Reference.md](Dock2MD%20Command%20Reference.md) | every command, flag and output |
