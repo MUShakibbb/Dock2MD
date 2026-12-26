@@ -2,8 +2,8 @@
 
 ## A. Verified platforms
 
-Dock2MD is verified in CI across three operating systems (`DD-509`,
-`EV-BENCH-319`):
+Dock2MD is verified across three operating systems (`DD-509`, `DD-513`,
+`EV-BENCH-319`, `EV-BENCH-322`):
 
 - **Linux (`Ubuntu 24.04 LTS`, native and WSL2) — primary full-stack
   platform.** All benchmark campaigns, validation studies, CUDA GPU runs,
@@ -20,20 +20,24 @@ Dock2MD is verified in CI across three operating systems (`DD-509`,
   before `CPU`, so pass `--device cpu` to force CPU explicitly), no
   `gnina` binary, and Intel Macs (`osx-64`), AutoDock4, and rDock are
   unverified.
-- **Native Windows (`win-64`, PowerShell and `cmd.exe`, verified on
-  `windows-latest`) — experimental CLI support.** Verified with
-  `environment-windows.yml`, separate conda-forge `smina=2020.12.10`, and
-  the official AutoDock Vina 1.2.5 Windows executable (`vina.exe`),
-  covering the full fast test suite, multi-worker `spawn` docking,
-  chemistry-preserving reconstruction, PLIP 3.0.0 + Open Babel 3.1.1
-  interaction analysis, ranking, filtering, ChEMBL, ADMET-AI, PyMOL
-  figures, MDAnalysis trajectory analysis, and OpenMM 8.5.2 apo MD.
-  **Boundary:** upstream AmberTools has no `win-64` conda-forge build, so
-  `ambertools`, `acpype`, and `openmmforcefields` (as well as `gmx`,
-  `gnina`, `autodock4`, and `rdock`) are omitted from
-  `environment-windows.yml`. For GAFF2/ACPYPE parameterization, GROMACS
-  MD, or OpenMM complex-mode preparation on Windows, use **WSL2 (Ubuntu
-  24.04)** with `environment.yml`.
+- **Native Windows (`win-64`, PowerShell 5.1+ and `cmd.exe`, verified on
+  physical Windows 11 Pro and `windows-latest`) — verified native Windows
+  CLI support (scoped to the `win-64` boundary; `DD-509`, `DD-513`,
+  `EV-BENCH-319`, `EV-BENCH-322`).** Verified as a standard non-admin
+  user with `environment-windows.yml`, separate conda-forge
+  `smina=2020.12.10`, and the official AutoDock Vina 1.2.5 Windows
+  executable (`vina.exe`), covering the full fast test suite,
+  multi-worker `spawn` docking and interrupt/resume, chemistry-preserving
+  reconstruction, PLIP 3.0.0 + Open Babel 3.1.1 interaction analysis,
+  ranking, filtering, ChEMBL, ADMET-AI, PyMOL figures, dataset export,
+  MDAnalysis trajectory analysis, and OpenMM 8.5.2 apo MD on CPU and
+  OpenCL (`--device auto`). **Boundary:** upstream AmberTools has no
+  `win-64` conda-forge build, so `ambertools`, `acpype`, and
+  `openmmforcefields` (as well as `gmx`, `gnina`, `autodock4`, and
+  `rdock`) are omitted from `environment-windows.yml`. For GAFF2/ACPYPE
+  parameterization, OpenFF AM1-BCC ligand parameterization, GROMACS MD,
+  OpenMM complex-mode preparation, or CUDA GPU MD on Windows, use **WSL2
+  (Ubuntu 24.04)** with `environment.yml`.
 
 Other Linux distributions may work since the scientific stack resolves
 through conda-forge, but Ubuntu 24.04 is the verified baseline.
@@ -135,11 +139,15 @@ Because macOS has no NVIDIA GPU, pass `--device cpu` to run GROMACS and
 OpenMM explicitly on CPU (OpenMM `--device auto` probes `OpenCL` before
 falling back to `CPU`; conda-forge GROMACS runs on CPU).
 
-### D.3 Native Windows CLI (PowerShell / Command Prompt, experimental)
+### D.3 Native Windows CLI (PowerShell 5.1+ / Command Prompt, verified within `win-64` scope)
 
 Install [Miniforge](https://github.com/conda-forge/miniforge) for
 `Windows-x86_64`, clone the repo (with LF line endings preserved via
-`.gitattributes`), and create `environment-windows.yml`:
+`.gitattributes`), and create `environment-windows.yml`. If Windows
+PowerShell blocks the conda profile hook on first launch
+(`ExecutionPolicy`), enable local profile scripts once with
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or run from
+**Miniforge Prompt** (`cmd.exe`) / `conda run -n dock2md ...`:
 
 ```powershell
 conda env create -f environment-windows.yml
@@ -164,10 +172,13 @@ dock2md doctor --profile docking
 In `cmd.exe`, append the same directories with `set "PATH=%PATH%;..."`
 (using quotes so no trailing space is added to `PATH`). Native Windows
 supports docking, chemistry-preserving reconstruction, PLIP interaction
-analysis, ranking, filtering, ChEMBL, ADMET-AI, PyMOL figures, MDAnalysis
-trajectory analysis, and OpenMM apo MD. For ACPYPE/GAFF2 parameterization,
-GROMACS MD, or OpenMM complex-mode preparation, run inside **WSL2 (Ubuntu
-24.04)** with `environment.yml`.
+analysis, ranking, filtering, ChEMBL, ADMET-AI, PyMOL figures, dataset
+export, MDAnalysis trajectory analysis, and OpenMM apo MD on CPU and
+OpenCL (`--device auto`, falling back cleanly to CPU when no GPU OpenCL
+device is available; pass `--device cpu` to force CPU explicitly). For
+ACPYPE/GAFF2 parameterization, OpenFF AM1-BCC ligand parameterization,
+GROMACS MD, OpenMM complex-mode preparation, or CUDA GPU MD, run inside
+**WSL2 (Ubuntu 24.04)** with `environment.yml`.
 
 ## E. Install Dock2MD
 
