@@ -47,7 +47,9 @@ Dock2MD
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -283,9 +285,12 @@ def insert_posres_lig_include(
     files. Fixed generally, not by hardcoding "receptor_*.itp": every
     bare-relative-filename `#include` this topology references that
     resolves to a real file in `topology_path`'s own directory gets a
-    symlink placed into `workspace` (never copied -- same "reference,
-    never duplicate" discipline `PreparedSystem` itself already
-    follows). An absolute-path include (the ligand's own -- always
+    symlink placed into `workspace` (same "reference, never duplicate"
+    discipline `PreparedSystem` itself already follows; on `win32`,
+    DD-513 falls back to `shutil.copy2` when `Path.symlink_to` fails
+    with a privilege error (`PermissionError` or `WinError 1314`) and
+    refreshes existing `win32` copies on re-runs sharing a workspace).
+    An absolute-path include (the ligand's own -- always
     written as a full path) or a forcefield-relative include (e.g.
     "amber14sb.ff/forcefield.itp", resolved via GROMACS's own installed
     library path) never matches this pattern, so neither is touched.
@@ -320,10 +325,27 @@ def insert_posres_lig_include(
         candidate = source_dir / bare_filename
         if not candidate.is_file():
             continue
+        candidate_resolved = candidate.resolve()
         link_path = workspace / bare_filename
-        if link_path.exists() or link_path.is_symlink():
+        if link_path.is_symlink():
+            if link_path.resolve() == candidate_resolved:
+                continue
+            link_path.unlink()
+        elif link_path.exists():
+            if link_path.resolve() == candidate_resolved:
+                continue
+            if sys.platform == "win32":
+                shutil.copy2(candidate_resolved, link_path)
             continue
-        link_path.symlink_to(candidate.resolve())
+        try:
+            link_path.symlink_to(candidate_resolved)
+        except OSError as exc:
+            if sys.platform != "win32" or (
+                not isinstance(exc, PermissionError)
+                and getattr(exc, "winerror", None) != 1314
+            ):
+                raise
+            shutil.copy2(candidate_resolved, link_path)
 
     out_path = workspace / "system_v2.top"
     out_path.write_text(new_text)

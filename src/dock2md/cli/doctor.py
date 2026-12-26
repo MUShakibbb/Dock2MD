@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import importlib.metadata
 import importlib.util
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -240,31 +241,67 @@ def _openbabel_backend_row() -> tuple[str, str]:
     from ..plip_environment import (
         OPENBABEL_DECLARED_SELF_REPORT,
         OPENBABEL_DECLARED_VERSION,
+        _is_openbabel_datadir,
         _openbabel_backend,
+        ensure_win32_openbabel_datadir,
     )
 
+    ensure_win32_openbabel_datadir()
     version, _path, _notes = _openbabel_backend()
     if version is None:
         return "UNKNOWN", "Open Babel's Python library is not importable here."
     if version == OPENBABEL_DECLARED_SELF_REPORT:
-        return "OK", (
+        status = "OK"
+        detail = (
             f"reports {version}, which is what the declared "
             f"openbabel={OPENBABEL_DECLARED_VERSION} package reports."
         )
-    return "DIFFERS", (
-        f"reports {version}; the environment files declare "
-        f"openbabel={OPENBABEL_DECLARED_VERSION}, which reports itself as "
-        f"{OPENBABEL_DECLARED_SELF_REPORT}. PLIP results are recorded with the "
-        "backend version that produced them (plip_openbabel_backend in "
-        "run_manifest.json); EV-UOX-007 shows the declared package and "
-        "3.2.1 protonating the same input differently. See DN-014."
-    )
+    else:
+        status = "DIFFERS"
+        detail = (
+            f"reports {version}; the environment files declare "
+            f"openbabel={OPENBABEL_DECLARED_VERSION}, which reports itself as "
+            f"{OPENBABEL_DECLARED_SELF_REPORT}. PLIP results are recorded with the "
+            "backend version that produced them (plip_openbabel_backend in "
+            "run_manifest.json); EV-UOX-007 shows the declared package and "
+            "3.2.1 protonating the same input differently. See DN-014."
+        )
+    if sys.platform == "win32":
+        babel_datadir = os.environ.get("BABEL_DATADIR")
+        if not (
+            babel_datadir
+            and babel_datadir.strip()
+            and _is_openbabel_datadir(Path(babel_datadir))
+        ):
+            detail += (
+                " WARNING (DD-513): BABEL_DATADIR is unset or invalid on "
+                "Windows; Open Babel data tables (atomtyp.txt, bondtyp.txt) "
+                "may not load and PLIP may silently drop contacts."
+            )
+    return status, detail
+
+
+# DD-513: CUDA/HIP failure substrings indicating no CUDA/HIP-capable GPU
+# hardware is present (e.g. non-NVIDIA Windows host with the OpenMM CUDA
+# plugin installed), as distinct from toolkit/driver mismatches such as
+# CUDA_ERROR_UNSUPPORTED_PTX_VERSION (222), insufficient driver version, or
+# hipErrorInvalidDeviceFunction.
+_NO_CUDA_DEVICE_MARKERS: tuple[str, ...] = (
+    "cuda error (801)",
+    "cuda error (100)",
+    "no cuda-capable device",
+    "cuda_error_no_device",
+    "cuda_error_not_supported",
+    "hip error (100)",
+    "hiperrornodevice",
+    "no hip-capable device",
+)
 
 
 def _openmm_gpu_row() -> "tuple[str, str] | None":
     """
-    DD-304 (campaign F-6): does OpenMM's GPU platform actually work? Returns
-    (status, detail), or None when there is nothing to report.
+    DD-304 (campaign F-6) & DD-513: does OpenMM's GPU platform actually work?
+    Returns (status, detail), or None when there is nothing to report.
 
     The `openmm` row above only proves the package imports. On a GPU host the
     shipped `environment-md-openmm.yml` can resolve a CUDA toolkit newer than
@@ -272,6 +309,11 @@ def _openmm_gpu_row() -> "tuple[str, str] | None":
     create a context (`CUDA_ERROR_UNSUPPORTED_PTX_VERSION`), and `--device gpu`
     is refused (DD-261) while `doctor` said everything was fine. Creating a real
     context is the only check that catches it.
+
+    DD-513: on a non-NVIDIA host where CUDA/HIP plugins are registered but no
+    CUDA-capable hardware exists (e.g. CUDA error 801 / 100), report `INFO`
+    (checking whether OpenCL is usable) instead of a misleading CUDA toolkit
+    `BROKEN` message.
 
     None when OpenMM is not importable (the `openmm` row reports that) or when no
     CUDA/HIP platform is registered (a CPU host, where there is nothing to check).
@@ -296,9 +338,46 @@ def _openmm_gpu_row() -> "tuple[str, str] | None":
                 device = platform.getPropertyValue(context, "DeviceName")
             except Exception:  # the property is informational only
                 device = "device name unavailable"
+            finally:
+                del context
             return "OK", f"{name} platform usable ({device})."
         except Exception as exc:
             failures.append(f"{name}: {' '.join(str(exc).split())[:200]}")
+    if failures and all(
+        any(marker in failure.lower() for marker in _NO_CUDA_DEVICE_MARKERS)
+        for failure in failures
+    ):
+        if "OpenCL" in registered:
+            try:
+                ocl_platform = openmm.Platform.getPlatformByName("OpenCL")
+                ocl_system = openmm.System()
+                ocl_system.addParticle(1.0)
+                ocl_context = openmm.Context(
+                    ocl_system, openmm.VerletIntegrator(0.001), ocl_platform,
+                )
+                try:
+                    ocl_device = ocl_platform.getPropertyValue(ocl_context, "DeviceName")
+                except Exception:  # the property is informational only
+                    ocl_device = "device name unavailable"
+                finally:
+                    del ocl_context
+                return (
+                    "INFO",
+                    f"No CUDA/HIP GPU detected ({'; '.join(failures)}); "
+                    f"OpenCL platform usable ({ocl_device}) via `--device auto` "
+                    "(note: OpenCL may run on a CPU driver such as pocl and is not "
+                    "accepted for `--device gpu`; if an NVIDIA/AMD GPU is installed, "
+                    "verify driver/WSL2/container GPU visibility), and `--device cpu` "
+                    "works regardless.",
+                )
+            except Exception:
+                pass
+        return (
+            "INFO",
+            f"No CUDA/HIP GPU detected ({'; '.join(failures)}) "
+            "(if an NVIDIA/AMD GPU is installed, verify driver/WSL2/container "
+            "GPU visibility); `--device cpu` works regardless.",
+        )
     return "BROKEN", (
         f"{'; '.join(failures)}. The installed OpenMM was probably built for a newer CUDA toolkit than "
         "your driver supports (CUDA_ERROR_UNSUPPORTED_PTX_VERSION is the usual sign). Check `nvidia-smi` for "
@@ -358,7 +437,7 @@ def run_doctor(*, verbose: bool = False, profile: str = "all") -> int:
             print(f"          fix: {_platform_hint(name, hint)}")
     ob_status, ob_detail = _openbabel_backend_row()
     print(f"[{ob_status:<7}] env: PLIP's Open Babel backend is the declared version (DN-014)")
-    if verbose or ob_status != "OK":
+    if verbose or ob_status != "OK" or "WARNING (DD-513):" in ob_detail:
         print(f"          note: {ob_detail}")
     gpu_row = _openmm_gpu_row()
     if gpu_row is not None:

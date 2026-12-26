@@ -132,7 +132,9 @@ from .cgenff_backend import (
     _CGENFF_FF_VERSION_RE, _CGENFF_PROGRAM_VERSION_RE, _PARAM_PENALTY_LINE_RE, _RESI_LINE_RE,
 )
 from .charmm_gui_project import CharmmGuiProject
-from .exceptions import DependencyMissingError, PreparationError, SimulationError
+from .exceptions import (
+    DependencyMissingError, PreparationError, SimulationError, UnsupportedResidueError,
+)
 from .execution_policy import ExecutionPlan
 from .force_field_policy import get_receptor_policy
 from .parameterization_backend import NativeLigandParameters, ParameterSource
@@ -277,7 +279,9 @@ _TEMPLATE_FAILURE = re.compile(
 
 
 @contextmanager
-def _explain_receptor_template_failures(modeller: Modeller, force_field: str = "amber14"):
+def _explain_receptor_template_failures(
+    modeller: Modeller, force_field: str = "amber14", *, catch_zero_division: bool = False,
+):
     """
     DD-302 (campaign F-5): turns OpenMM's "No template found for residue N"
     into a refusal that names the residue and the likely cause.
@@ -292,6 +296,12 @@ def _explain_receptor_template_failures(modeller: Modeller, force_field: str = "
     The index OpenMM reports is the residue's position in the topology handed
     to the failing call. Protein residues come first in every topology built
     here (ligand and solvent are added after), so it indexes the receptor.
+
+    DD-513: when `catch_zero_division=True` (scoped to `Modeller.addHydrogens`),
+    also catches `ZeroDivisionError` (e.g. `0.0 cannot be raised to a negative
+    power` on overlapping, degenerate, or incomplete coordinates) and converts
+    it into a typed `PreparationError`. Left disabled on `createSystem` /
+    `create_system` calls so unrelated internal errors are never misclassified.
     """
 
     try:
@@ -318,6 +328,107 @@ def _explain_receptor_template_failures(modeller: Modeller, force_field: str = "
             "input (DD-154). Complete the receptor with a modelling tool, or remove the incomplete "
             "chain, and run again."
         ) from exc
+    except ZeroDivisionError as exc:
+        if not catch_zero_division:
+            raise
+        raise PreparationError(
+            f"The receptor cannot be prepared for OpenMM ({force_field}): OpenMM failed while "
+            f"placing hydrogens or computing atomic geometry ({exc}). This usually means the "
+            "receptor contains degenerate, overlapping (zero-distance), or incomplete residue "
+            "atom coordinates.",
+            expected="a receptor structure with complete residues and non-overlapping 3D atom coordinates",
+            found=f"ZeroDivisionError: {exc}",
+            fix_suggestion=(
+                "Inspect the receptor PDB for overlapping/zero-distance atoms, missing heavy atoms "
+                "(REMARK 470), or partial non-protein residues, repair or remove the defective "
+                "residues, and run again."
+            ),
+        ) from exc
+
+
+# DD-513: Dock2MD's MD scope is a soluble protein with one small-molecule ligand (or none),
+# excluding nucleic acids (`README.md`). GROMACS refuses DNA/RNA names before `pdb2gmx` via
+# `md_residue_scope.py` (`UnsupportedResidueError`); OpenMM's bundled `amber14-all.xml` and
+# `charmm36.xml` define nucleic-acid templates, so without an explicit receptor gate a DNA/RNA
+# receptor either enters out-of-scope preparation or crashes inside `Modeller.addHydrogens`.
+_NUCLEIC_ACID_RESNAMES: frozenset[str] = frozenset({
+    "DA", "DT", "DC", "DG", "DI", "DU",
+    "DA3", "DA5", "DAN",
+    "DT3", "DT5", "DTN",
+    "DC3", "DC5", "DCN",
+    "DG3", "DG5", "DGN",
+    "RA", "RU", "RC", "RG",
+    "RA3", "RA5", "RAN",
+    "RU3", "RU5", "RUN",
+    "RC3", "RC5", "RCN",
+    "RG3", "RG5", "RGN",
+    "A", "U", "C", "G",
+    "A3", "A5", "U3", "U5", "C3", "C5", "G3", "G5",
+    "ADE", "THY", "CYT", "GUA", "URA", "PSU",
+})
+
+
+def _refuse_nucleic_acid_residues(modeller: Modeller) -> None:
+    """
+    DD-513: refuse nucleic-acid residues (DNA/RNA) in a receptor-only `Modeller`
+    before `Modeller.addHydrogens(...)` runs.
+
+    Matches `md_residue_scope.refuse_unsupported_residues`'s `UnsupportedResidueError`
+    contract (DD-471 / NEG-011) so both GROMACS and OpenMM refuse nucleic-acid
+    systems loudly and actionably at Dock2MD's declared MD scope boundary.
+    Distinguishes monatomic Uranium ions (`U`, DD-202 `constants.METALS`) from
+    RNA uridine (`U`) by atom composition when `res.atoms()` is available.
+    Call only on the receptor-only modeller (before merging any ligand in `prepare()`,
+    or after removing the ligand in `prepare_charmm()`).
+    """
+
+    grouped: dict[str, list[str]] = {}
+    for res in modeller.topology.residues():
+        name = (getattr(res, "name", "") or "").strip().upper()
+        if name not in _NUCLEIC_ACID_RESNAMES:
+            continue
+        if name == "U":
+            atoms_fn = getattr(res, "atoms", None)
+            if callable(atoms_fn):
+                res_atoms = list(atoms_fn())
+                if len(res_atoms) == 1:
+                    atom = res_atoms[0]
+                    elem = getattr(atom, "element", None)
+                    symbol = (
+                        getattr(elem, "symbol", None)
+                        if elem is not None
+                        else None
+                    ) or getattr(atom, "name", "")
+                    if str(symbol).strip().upper() == "U":
+                        continue
+        chain_obj = getattr(res, "chain", None)
+        raw_chain_id = getattr(chain_obj, "id", None)
+        chain_id = str(raw_chain_id).strip() if raw_chain_id is not None else ""
+        chain_id = chain_id or "-"
+        raw_res_id = getattr(res, "id", None)
+        res_id = str(raw_res_id).strip() if raw_res_id is not None else ""
+        res_id = res_id or "?"
+        grouped.setdefault(name, []).append(f"{chain_id}:{res_id}")
+
+    if not grouped:
+        return
+
+    listed = "; ".join(
+        f"{name} (nucleic acid, {len(places)} residue(s), first {places[0]})"
+        for name, places in grouped.items()
+    )
+    raise UnsupportedResidueError(
+        f"The receptor holds {len(grouped)} nucleic-acid residue name(s) outside Dock2MD's "
+        f"MD scope: {listed}. Dock2MD's MD scope is a soluble protein with one small-molecule "
+        "ligand (or none) and excludes nucleic acids (DNA/RNA).",
+        expected="only soluble-protein residues (plus water and supported ions), with no DNA/RNA residues",
+        found=listed,
+        fix_suggestion=(
+            "If the study does not depend on these residues, remove them from the receptor "
+            "file yourself and run again; Dock2MD will not drop them silently. Otherwise this "
+            "system needs a tool or workflow that supports nucleic-acid MD."
+        ),
+    )
 
 
 # A real peptide C-N bond is ~0.133 nm; this is the cut-off above which an
@@ -392,9 +503,10 @@ def _prepare_charmm_receptor(modeller: Modeller, forcefield: ForceField) -> list
 
     hydrogens = [atom for atom in modeller.topology.atoms() if atom.element == element.hydrogen]
     modeller.delete(hydrogens)
+    _refuse_nucleic_acid_residues(modeller)
     _refuse_bridged_chain_gaps(modeller, route_note=_CHARMM_GUI_GAP_NOTE)
     terminal_caps = _cap_missing_c_terminal_oxt(modeller)
-    with _explain_receptor_template_failures(modeller, force_field="CHARMM36"):
+    with _explain_receptor_template_failures(modeller, force_field="CHARMM36", catch_zero_division=True):
         modeller.addHydrogens(forcefield, pH=7.0)
     return terminal_caps
 
@@ -1142,9 +1254,10 @@ class OpenMMPreparationBackend:
         # a known limitation, not silently resolved as equivalent.
         hydrogens = [atom for atom in modeller.topology.atoms() if atom.element == element.hydrogen]
         modeller.delete(hydrogens)
+        _refuse_nucleic_acid_residues(modeller)
         _refuse_bridged_chain_gaps(modeller)
         terminal_caps = _cap_missing_c_terminal_oxt(modeller)
-        with _explain_receptor_template_failures(modeller):
+        with _explain_receptor_template_failures(modeller, catch_zero_division=True):
             modeller.addHydrogens(forcefield, pH=7.0)
         ions_added = self._add_solvent(modeller, forcefield, realisation, declared_pos, declared_neg)
         # PME + periodic box: a solvated system needs periodic boundary
@@ -1271,9 +1384,10 @@ class OpenMMPreparationBackend:
         # after the ligand is merged in below.
         hydrogens = [atom for atom in modeller.topology.atoms() if atom.element == element.hydrogen]
         modeller.delete(hydrogens)
+        _refuse_nucleic_acid_residues(modeller)
         _refuse_bridged_chain_gaps(modeller)
         terminal_caps = _cap_missing_c_terminal_oxt(modeller)
-        with _explain_receptor_template_failures(modeller):
+        with _explain_receptor_template_failures(modeller, catch_zero_division=True):
             modeller.addHydrogens(system_generator.forcefield, pH=7.0)
 
         modeller.add(ligand_omm_topology, ligand_positions)
@@ -1485,7 +1599,7 @@ class OpenMMPreparationBackend:
         }
         if switch_distance_nm is not None:
             create_kwargs["switchDistance"] = switch_distance_nm * unit.nanometer
-        with _explain_receptor_template_failures(modeller):
+        with _explain_receptor_template_failures(modeller, force_field="CHARMM36"):
             system = forcefield.createSystem(modeller.topology, **create_kwargs)
         _apply_charmm_dispersion_correction(system, use_dispersion_correction=use_dispersion_correction)
 

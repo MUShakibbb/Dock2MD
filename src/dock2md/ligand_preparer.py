@@ -716,6 +716,11 @@ def _run_obabel_bounded(cmd: list[str], *, timeout: Optional[float], what: str):
     """
 
     import subprocess
+    from .plip_environment import ensure_win32_openbabel_datadir
+
+    # DD-513: resolve BABEL_DATADIR on Windows before spawning obabel so
+    # Open Babel data tables load under PowerShell conda activation.
+    ensure_win32_openbabel_datadir()
 
     try:
         return subprocess.run(

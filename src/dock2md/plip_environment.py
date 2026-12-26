@@ -68,7 +68,9 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass, asdict
+from pathlib import Path
 from typing import Any, Optional
 
 from .exceptions import PLIPError
@@ -105,6 +107,118 @@ OPENBABEL_DECLARED_SELF_REPORT = "3.1.0"
 CONTRACT_TRUE = "true"
 CONTRACT_FALSE = "false"
 CONTRACT_UNKNOWN = "unknown"
+
+# DD-513: latch so Windows BABEL_DATADIR auto-resolution logs at DEBUG once
+# per process rather than repeating on every PLIP / obabel boundary call.
+_WIN32_BABEL_DATADIR_LOGGED = False
+
+
+def _is_openbabel_datadir(path: Path) -> bool:
+    """Return True iff *path* is an Open Babel data directory (DD-513)."""
+
+    try:
+        return (
+            path.is_dir()
+            and (path / "atomtyp.txt").is_file()
+            and (path / "bondtyp.txt").is_file()
+        )
+    except OSError:
+        return False
+
+
+def resolve_win32_openbabel_datadir(
+    *,
+    env: Optional[Mapping[str, str]] = None,
+    sys_prefix: Optional[str] = None,
+    sys_executable: Optional[str] = None,
+) -> Optional[Path]:
+    """
+    DD-513: locate Open Babel's data directory in the active Windows
+    Python/conda environment.
+
+    For each environment root in order -- ``sys_prefix``, ``CONDA_PREFIX``,
+    and ``Path(sys_executable).resolve().parent`` -- searches (deduplicated):
+    1. ``<root> / "share" / "openbabel"``
+    2. ``<root> / "Library" / "share" / "openbabel"``
+
+    Returns the first directory passing ``_is_openbabel_datadir``, or
+    ``None`` when no valid data directory is found.
+    """
+
+    env_map = os.environ if env is None else env
+    prefix = sys.prefix if sys_prefix is None else sys_prefix
+    executable = sys.executable if sys_executable is None else sys_executable
+
+    roots: list[Path] = []
+    if prefix:
+        roots.append(Path(prefix))
+    conda_prefix = env_map.get("CONDA_PREFIX")
+    if conda_prefix:
+        roots.append(Path(conda_prefix))
+    if executable:
+        try:
+            exec_parent = Path(executable).resolve().parent
+        except OSError:
+            exec_parent = Path(executable).parent
+        roots.append(exec_parent)
+
+    candidates: list[Path] = []
+    for root in roots:
+        candidates.append(root / "share" / "openbabel")
+        candidates.append(root / "Library" / "share" / "openbabel")
+
+    seen: set[str] = set()
+    for candidate in candidates:
+        key = os.path.normcase(os.path.normpath(str(candidate)))
+        if key in seen:
+            continue
+        seen.add(key)
+        if _is_openbabel_datadir(candidate):
+            return candidate
+    return None
+
+
+def ensure_win32_openbabel_datadir() -> Optional[str]:
+    """
+    DD-513: ensure ``BABEL_DATADIR`` points to a valid Open Babel data
+    directory on Windows before Open Babel / PLIP initializes.
+
+    conda-forge's ``openbabel=3.1.1`` on ``win-64`` ships an activation
+    hook for ``cmd.exe`` (``etc/conda/activate.d/openbabel_activate-env_vars.bat``)
+    with no ``.ps1`` script. Under PowerShell ``conda activate``,
+    ``BABEL_DATADIR`` stays unset and Open Babel silently fails to load
+    ``share/openbabel`` data tables (``atomtyp.txt``, ``bondtyp.txt``),
+    causing PLIP to silently drop contacts with exit code 0.
+
+    No-op returning ``None`` when ``sys.platform != "win32"``. On
+    ``win32``, preserves an existing valid ``BABEL_DATADIR``; otherwise
+    resolves from the active environment and sets
+    ``os.environ["BABEL_DATADIR"]`` if found.
+    """
+
+    global _WIN32_BABEL_DATADIR_LOGGED
+
+    if sys.platform != "win32":
+        return None
+
+    existing = os.environ.get("BABEL_DATADIR")
+    if existing and existing.strip() and _is_openbabel_datadir(Path(existing)):
+        return existing
+
+    found = resolve_win32_openbabel_datadir()
+    if found is None:
+        return None
+
+    resolved = str(found)
+    os.environ["BABEL_DATADIR"] = resolved
+    if not _WIN32_BABEL_DATADIR_LOGGED:
+        logger.debug(
+            "DD-513: auto-resolved BABEL_DATADIR=%s on Windows "
+            "(PowerShell conda activation omits Open Babel's .bat env hook).",
+            resolved,
+        )
+        _WIN32_BABEL_DATADIR_LOGGED = True
+    return resolved
 
 
 class PLIPContractViolation(PLIPError):
@@ -195,6 +309,8 @@ def _plip_version() -> tuple[Optional[str], list[str]]:
 def _openbabel_backend() -> tuple[Optional[str], Optional[str], list[str]]:
     """PLIP's Open Babel backend, as the library reports itself."""
 
+    ensure_win32_openbabel_datadir()
+
     notes: list[str] = []
     try:
         from openbabel import openbabel as ob
@@ -222,6 +338,19 @@ def probe_plip_environment() -> PLIPEnvironment:
     plip_version, notes = _plip_version()
     ob_version, ob_path, ob_notes = _openbabel_backend()
     notes = notes + ob_notes
+
+    if sys.platform == "win32":
+        babel_datadir = os.environ.get("BABEL_DATADIR")
+        if not (
+            babel_datadir
+            and babel_datadir.strip()
+            and _is_openbabel_datadir(Path(babel_datadir))
+        ):
+            notes.append(
+                "DD-513: BABEL_DATADIR is unset or invalid on Windows; "
+                "Open Babel data tables (atomtyp.txt, bondtyp.txt) may not "
+                "load and PLIP interaction perception may silently drop contacts."
+            )
 
     if plip_version is None:
         contract = CONTRACT_UNKNOWN
