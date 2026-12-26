@@ -413,27 +413,53 @@ def test_normalizing_after_addhs_would_report_a_false_defect(manifest):
     assert "HYDROGEN.EXCESS" in {f.taxonomy_class for f in chemistry_result.findings}
 
 
+def _filter_val002_complex_bytes(raw: bytes) -> bytes:
+    """
+    DD-513: byte-equivalent pure-Python implementation of VAL-002's recorded
+    `awk` filter (`/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ &&
+    substr($0,18,3)=="JZ4") || /^END/'`) for clean Windows hosts without `awk`.
+    """
+
+    return b"".join(
+        line for line in raw.splitlines(keepends=True)
+        if line.startswith((b"CRYST1", b"ATOM  ", b"TER", b"END"))
+        or (line.startswith(b"HETATM") and line[17:20] == b"JZ4")
+    )
+
+
 def test_the_complex_asset_is_reproducible_from_its_recorded_command(manifest):
     """
     VALIDATION_STRATEGY.md §4.2: a generated fixture should be a cache
     of a recorded operation, not an unreproducible one-off. Here the
     command is re-run and required to reproduce the declared hash.
+
+    DD-513: when `awk` is on PATH (POSIX / MSYS2), execute the recorded
+    `awk` command verbatim (normalizing CRLF only if a native `win32` awk
+    emits it); when `awk` is absent (clean Windows without MSYS2), run
+    `_filter_val002_complex_bytes` so the SHA-256 verification executes
+    unconditionally without skipping.
     """
 
     import hashlib
+    import shutil
     import subprocess
 
     complex_asset = next(a for a in manifest.assets if a.role == "complex")
     structure = manifest.by_id(manifest.canonical_reference.structure_asset)
 
-    produced = subprocess.run(
-        [
-            "awk",
-            '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ && substr($0,18,3)=="JZ4") || /^END/',
-            str(structure.path),
-        ],
-        capture_output=True, check=True,
-    ).stdout
+    if shutil.which("awk") is not None:
+        produced = subprocess.run(
+            [
+                "awk",
+                '/^CRYST1/ || /^ATOM  / || /^TER/ || (/^HETATM/ && substr($0,18,3)=="JZ4") || /^END/',
+                str(structure.path),
+            ],
+            capture_output=True, check=True,
+        ).stdout
+        if sys.platform == "win32":
+            produced = produced.replace(b"\r\n", b"\n")
+    else:
+        produced = _filter_val002_complex_bytes(structure.path.read_bytes())
 
     assert hashlib.sha256(produced).hexdigest() == complex_asset.sha256
 

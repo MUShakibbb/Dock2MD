@@ -287,6 +287,7 @@ def probe_binary_version(binary_path: str, timeout: float = 5.0) -> Optional[str
         result = subprocess.run(
             [binary_path, "--version"], capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=timeout,
+            env=external_engine_env(),
         )
     except Exception:
         return None

@@ -105,6 +105,11 @@ jobs:
           # Also verify invocation through Windows Command Prompt (cmd.exe) without trailing space on PATH
           cmd /c 'set "PATH=%PATH%;%DOCK2MD_EXTRA_PATH%" && conda run --no-capture-output -n dock2md dock2md doctor --profile docking'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # DD-513 guard: simulate PowerShell `conda activate dock2md` where conda-forge
+          # openbabel's .bat hook does not run and BABEL_DATADIR is absent at process start.
+          Remove-Item Env:BABEL_DATADIR -ErrorAction SilentlyContinue
+          conda run --no-capture-output -n dock2md python -c "import os, subprocess, sys; env = dict(os.environ); env.pop('BABEL_DATADIR', None); raise SystemExit(subprocess.call([sys.executable, '-m', 'pytest', 'tests/integration/test_dd361_plip_coordinates_real.py', '-q', '-p', 'no:cacheprovider'], env=env))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Run the fast test suite (excludes "slow")
         shell: pwsh

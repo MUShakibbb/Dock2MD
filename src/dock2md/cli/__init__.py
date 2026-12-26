@@ -65,6 +65,7 @@ from ..ranking import (
 from ..rank_engine import RankConfig, RankEngine, RankError, load_rank_config
 from ..run_engine import RunEngine
 from ..screen_engine import ScreenEngine
+from ..plip_environment import ensure_win32_openbabel_datadir
 from ..third_party_logging import install_third_party_log_filters
 from ..matplotlib_environment import replace_unloadable_inherited_mplbackend
 
@@ -280,6 +281,11 @@ def main() -> int:
     # DD-419: before the first matplotlib import, which a third-party chain
     # (openff -> torchmetrics) can trigger inside `md run`.
     replace_unloadable_inherited_mplbackend()
+
+    # DD-513: on Windows PowerShell, conda activate omits Open Babel's .bat
+    # env hook; resolve BABEL_DATADIR once at CLI startup so both in-process
+    # PLIP/Open Babel and Windows `spawn` worker pools inherit it.
+    ensure_win32_openbabel_datadir()
 
     # Prevent UnicodeEncodeError on legacy Windows cp1252/cp437 consoles when
     # output contains symbols such as Angstrom or em-dash.

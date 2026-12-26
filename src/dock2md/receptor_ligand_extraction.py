@@ -222,6 +222,12 @@ def _biolip_exclusion_sets() -> tuple[set, set, set]:
     the audit's exclusion data.
     """
 
+    from .plip_environment import ensure_win32_openbabel_datadir
+
+    # DD-513: importing any `plip.*` submodule triggers Open Babel
+    # initialization; resolve BABEL_DATADIR on Windows first.
+    ensure_win32_openbabel_datadir()
+
     try:
         from plip.basic import config as plip_config
     except ModuleNotFoundError as exc:

@@ -45,6 +45,7 @@ from .plip_environment import (
     OPENBABEL_DECLARED_VERSION,
     PLIPEnvironment,
     enforce_plip_contract,
+    ensure_win32_openbabel_datadir,
     probe_plip_environment,
 )
 from .writer import PDBFormatter
@@ -414,6 +415,10 @@ class PLIPRunner:
         justifies the broader catch.
         """
 
+        # DD-513: resolve BABEL_DATADIR on Windows before PLIP imports Open
+        # Babel and initializes its global data tables.
+        ensure_win32_openbabel_datadir()
+
         try:
             from plip.structure.preparation import PDBComplex
         except ImportError as exc:
@@ -491,6 +496,10 @@ def plip_id_to_file_serial(pdb_path: Path) -> dict[int, int]:
     no atom, or several atoms, in the file is left OUT of the map, and
     `remap_atom_ids` refuses a record that needs it -- never a guess.
     """
+
+    # DD-513: resolve BABEL_DATADIR on Windows before PLIP imports Open
+    # Babel and initializes its global data tables.
+    ensure_win32_openbabel_datadir()
 
     try:
         from plip.structure.preparation import PDBParser
@@ -748,6 +757,10 @@ def normalize_interactions(
     build its own reports -- rather than reaching into `PLInteraction`
     internals directly.
     """
+
+    # DD-513: resolve BABEL_DATADIR on Windows before PLIP imports Open
+    # Babel and initializes its global data tables.
+    ensure_win32_openbabel_datadir()
 
     try:
         from plip.exchange.report import BindingSiteReport
