@@ -112,6 +112,9 @@ class WaterSiteAnalyzer:
             import MDAnalysis as mda  # imported here: optional-analysis dependency
         import numpy as np
 
+        from .dependency_tracking import record_use
+
+        record_use("mdanalysis", detail="water-site analysis")
         universe = mda.Universe(str(structure_path), str(trajectory_path))
 
         # Order matters. A trajectory with NO solvent fails the reference

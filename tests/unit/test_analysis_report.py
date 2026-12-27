@@ -95,3 +95,36 @@ def test_render_analysis_report_omits_unrequested_sections(tmp_path):
     assert "## Radius of Gyration" not in report
     assert "## Solvent-Accessible Surface Area" not in report
     assert "## Interaction Persistence" not in report
+    assert "## Structured Water Site" not in report
+
+
+def test_render_analysis_report_includes_water_site_section_separating_occupancy_and_retention(tmp_path):
+    from dock2md.water_analysis import WaterSiteSeries
+
+    series = WaterSiteSeries(
+        times_ps=[0.0, 1.0, 2.0, 3.0],
+        site_occupied=[True, True, True, False],
+        occupant_resid=[900, 901, 901, None],
+        occupant_distance_nm=[0.18, 0.22, 0.25, 0.60],
+        reference_present=[True, False, False, False],
+        reference_distance_nm=[0.18, 1.10, 1.50, 2.00],
+        anchor_atom_count=6,
+        cutoff_nm=0.35,
+    )
+    result = AnalysisResult(
+        identifier="cid3152",
+        prepared_trajectory=_prepared_trajectory(tmp_path),
+        water_site=series,
+    )
+    report = render_analysis_report(result)
+
+    assert "## Summary" in report
+    assert "## Structured Water Site (DD-224)" in report
+    assert "75.0%" in report  # site occupancy: 3/4 frames
+    assert "25.0%" in report  # reference retention: 1/4 frames (kept separate from site occupancy)
+    assert "6 anchor atom(s)" in report
+    assert "0.350 nm" in report
+    assert "2 distinct occupant(s)" in report
+    assert "1 exchange event(s)" in report
+    assert "3/4 frames" in report
+    assert "1/4 frames" in report

@@ -152,6 +152,17 @@ def _render_observational_summary(result: AnalysisResult) -> list[str]:
             f"with {top.residue} ({top.occupancy_fraction * 100:.1f}% of analyzed frames).",
         )
 
+    if result.water_site is not None and result.water_site.times_ps:
+        ws = result.water_site
+        lines.append(
+            f"- Structured water site (cutoff {_fmt(ws.cutoff_nm)} nm, "
+            f"{ws.anchor_atom_count} anchor atom(s)) was occupied in "
+            f"{ws.site_occupancy_fraction * 100:.1f}% of analyzed frames "
+            f"(reference-water retention {ws.reference_retention_fraction * 100:.1f}%, "
+            f"{ws.distinct_occupants} distinct occupant(s), "
+            f"{ws.exchange_events} exchange event(s)).",
+        )
+
     return lines
 
 
@@ -394,6 +405,40 @@ def render_analysis_report(result: AnalysisResult, figures: Sequence[str] = ()) 
                 f"{entry.occupancy_fraction * 100:.1f}% "
                 f"({entry.frame_count} frame(s)) |",
             )
+        lines.append("")
+
+    if result.water_site is not None and result.water_site.times_ps:
+        ws = result.water_site
+        lines.append("## Structured Water Site (DD-224)")
+        lines.append("")
+        lines.append(
+            f"- Anchor: {ws.anchor_atom_count} atom(s), occupancy cutoff "
+            f"{_fmt(ws.cutoff_nm)} nm (n={len(ws.times_ps)} frames)",
+        )
+        lines.append(
+            f"- Site occupancy (any water): {ws.site_occupancy_fraction * 100:.1f}% "
+            f"({sum(ws.site_occupied)}/{len(ws.site_occupied)} frames)",
+        )
+        lines.append(
+            f"- Reference-water retention: {ws.reference_retention_fraction * 100:.1f}% "
+            f"({sum(ws.reference_present)}/{len(ws.reference_present)} frames)",
+        )
+        lines.append(
+            f"- Distinct occupants: {ws.distinct_occupants}, "
+            f"exchange events: {ws.exchange_events}",
+        )
+        lines.append(
+            f"- Nearest-water distance to site centre: "
+            f"mean {_fmt(mean(ws.occupant_distance_nm))} nm, "
+            f"min {_fmt(min(ws.occupant_distance_nm))} nm, "
+            f"max {_fmt(max(ws.occupant_distance_nm))} nm",
+        )
+        lines.append(
+            f"- Reference-water distance to site centre: "
+            f"mean {_fmt(mean(ws.reference_distance_nm))} nm, "
+            f"min {_fmt(min(ws.reference_distance_nm))} nm, "
+            f"max {_fmt(max(ws.reference_distance_nm))} nm",
+        )
         lines.append("")
 
     if figures:
