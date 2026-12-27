@@ -148,7 +148,7 @@ implementation).
 | Net-charge declared-vs-actual reporting | Implemented | `declared_net_charge`/`actual_net_charge` on both `PreparedSystem` and `MDStageDetail` |
 | Publication-provenance package integration | Implemented (DD-098) | `PROVENANCE.md`/`CITATION.txt` (methods-section-ready summary + software/version/homepage list), generalized from the docking `run` command's existing `publication_provenance.py` renderer rather than a second, parallel format. New "## Molecular Dynamics" section in `write_provenance_markdown`, guarded on `manifest.md_stage is not None`; written alongside `run_manifest.json`, best-effort (a write failure here never fails an otherwise-successful MD run) |
 | Automatic run-fact capture in `PROVENANCE.md` | Implemented (DD-137) | System composition (realized box vectors/volume, total atoms, water and solute molecule counts) read from the solvated `.gro`/`.top`; effective per-stage `.mdp` settings read from `gmx grompp`'s own `mdout.mdp`, which captures the GROMACS defaults Dock2MD never writes explicitly (`fourierspacing`, `pme-order`, `lincs-order`, `nstcomm`, `nstenergy`, ...); starting-structure path + SHA-256 + resolved receptor force field; equilibration/production split with production frame count. Capture only — adds no configuration surface, and degrades to omitting a section rather than failing a completed run |
-| EVIDENCE_LEDGER.md EV-entries for MD subsystem | Deferred, real gap | See `docs/MD_VALIDATION_EVIDENCE.md` §6 — zero EV-entries exist for MD as of this writing; not yet backfilled |
+| `EVIDENCE_LEDGER.md` EV-entries for MD subsystem | Implemented | Backfilled in `docs/EVIDENCE_LEDGER.md`: `EV-MD-001`–`EV-MD-031` (`docs/evidence/EVIDENCE_LEDGER_part3.md`, see `docs/MD_VALIDATION_EVIDENCE.md` §6), plus MD benchmark/validation entries including `EV-BENCH-276` (`part4`), `EV-BENCH-320`, and `EV-BENCH-321` (`part5`) |
 
 ## Reporting
 
@@ -201,7 +201,7 @@ form each force field and engine can consume.
 | Real, bundled, executed apo example (GAFF2) | Implemented | `examples/protein-only-apo/`, includes full real `run_output/` |
 | Documented (non-bundled) CHARMM36/CGenFF walkthrough | Implemented | `examples/protein-ligand-basic/charmm/README.md` — licensing prevents bundling output, not a capability gap |
 | Mid-stage `.cpt` continuation (finer-grained than per-stage resume) | Implemented | DD-076: `mdrun -cpi` against the interrupted stage's own `.tpr`, automatic when `dock2md` itself was interrupted (the ledger row is `running`) or when only `mdrun` was killed by a signal (the row is `failed` with a negative exit code, e.g. -9 from an out-of-memory kill; DD-396), with disclosed fallback to a full stage restart if the checkpoint is missing or unusable; real-verified with a killed-mid-production integration test and a SIGKILL of `mdrun` followed by `--resume`. A failure `mdrun` reports itself (positive exit code, including its graceful stop after SIGTERM) restarts the stage |
-| `EVIDENCE_LEDGER.md` backfill for MD subsystem | Deferred, open question | See `docs/MD_VALIDATION_EVIDENCE.md` §6 |
+| `EVIDENCE_LEDGER.md` backfill for MD subsystem | Implemented | Backfilled in `docs/EVIDENCE_LEDGER.md` (`EV-MD-001`–`EV-MD-031` in `part3`, plus `EV-BENCH-276` in `part4` and `EV-BENCH-320`/`EV-BENCH-321` in `part5`; see `docs/MD_VALIDATION_EVIDENCE.md` §6) |
 
 ---
 
