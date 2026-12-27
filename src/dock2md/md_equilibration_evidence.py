@@ -124,6 +124,7 @@ _STAGE_OBJECTIVES: dict[str, frozenset[str]] = {
     # Nothing should still be equilibrating in production -- that is
     # what makes the frames analyzable.
     "production": frozenset({"temperature_k", "potential_energy_kj_mol"}),
+    "production_v2": frozenset({"temperature_k", "potential_energy_kj_mol"}),
 }
 
 _NOT_ACCOUNTABLE_NOTE = (

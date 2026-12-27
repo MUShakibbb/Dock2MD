@@ -39,6 +39,10 @@ _STEP_TIME_RE = re.compile(
     re.MULTILINE,
 )
 _FINISHED_RE = re.compile(r"Finished mdrun on rank")
+_LOG_OPENED_RE = re.compile(
+    r"^(?:Log file opened on\b|Restarting from checkpoint\b|.*:-\)\s+GROMACS\s+-\s+gmx mdrun\b)",
+    re.MULTILINE,
+)
 _PERFORMANCE_RE = re.compile(r"^Performance:\s+(?P<ns_per_day>[-+0-9.eE]+)", re.MULTILINE)
 _NSTEPS_RE = re.compile(r"^nsteps\s*=\s*(?P<nsteps>-?\d+)", re.MULTILINE)
 _DT_RE = re.compile(r"^dt\s*=\s*(?P<dt>[-+0-9.eE]+)", re.MULTILINE)
@@ -69,20 +73,68 @@ def parse_last_step_time(log_text: str) -> Optional[tuple[int, float]]:
 
 
 def is_stage_finished(log_text: str) -> bool:
-    """GROMACS's own real completion marker, not an inferred one."""
+    """
+    GROMACS's own real completion marker, not an inferred one.
 
-    return bool(_FINISHED_RE.search(log_text))
+    DD-512: an appended continuation log (e.g. `dock2md md extend` running
+    `mdrun -cpi` in append mode) retains an earlier leg's `Finished mdrun on
+    rank` line near the top while a new leg is actively writing below it.
+    A stage is finished only if a `Finished mdrun on rank` marker appears
+    AFTER both the last `Step / Time` block and the last `Log file opened on`
+    header.
+    """
+
+    finished_matches = list(_FINISHED_RE.finditer(log_text))
+    if not finished_matches:
+        return False
+    last_finished_pos = finished_matches[-1].start()
+
+    step_matches = list(_STEP_TIME_RE.finditer(log_text))
+    if step_matches and step_matches[-1].start() > last_finished_pos:
+        return False
+
+    opened_matches = list(_LOG_OPENED_RE.finditer(log_text))
+    if opened_matches and opened_matches[-1].start() > last_finished_pos:
+        return False
+
+    return True
 
 
 def parse_reported_performance_ns_per_day(log_text: str) -> Optional[float]:
     """The real, measured `Performance: ... ns/day` line mdrun writes
-    at the end of a finished stage -- used in place of an estimate
-    whenever it's available."""
+    at the end of a finished stage (the last match when a log has been
+    appended by `-cpi` continuation)."""
 
-    match = _PERFORMANCE_RE.search(log_text)
-    if match is None:
+    matches = list(_PERFORMANCE_RE.finditer(log_text))
+    if not matches:
         return None
-    return float(match.group("ns_per_day"))
+    return float(matches[-1].group("ns_per_day"))
+
+
+def read_extended_planned_steps(workspace: Path, stage: str) -> Optional[int]:
+    """
+    DD-512: if `md.extensions.json` records extension leg(s) for `stage`,
+    return the target total step count (`to_steps`) of the latest leg so
+    `md progress` reports honest progress against the extended target while
+    leaving the frozen `sim/<stage>.mdp` untouched.
+    """
+
+    ext_path = Path(workspace) / "md.extensions.json"
+    if not ext_path.is_file():
+        return None
+    try:
+        doc = json.loads(ext_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(doc, dict) or doc.get("production_stage") != stage:
+        return None
+    legs = doc.get("legs")
+    if not isinstance(legs, list) or not legs:
+        return None
+    last_leg = legs[-1]
+    if isinstance(last_leg, dict) and isinstance(last_leg.get("to_steps"), int):
+        return int(last_leg["to_steps"])
+    return None
 
 
 def read_planned_stage_extent(mdp_text: str) -> Optional[tuple[int, Optional[float]]]:
@@ -198,6 +250,7 @@ def compute_stage_progress(
     prior_sample: Optional[tuple[float, float]] = None,  # (time_ps, wall_clock_seconds)
     wall_clock_now: Optional[float] = None,
     pid: Optional[int] = None,
+    planned_steps_override: Optional[int] = None,
 ) -> StageProgress:
     """
     One honest snapshot of a single stage's progress. Never fabricates
@@ -214,6 +267,8 @@ def compute_stage_progress(
 
     extent = read_planned_stage_extent(mdp_text)
     planned_steps, dt_ps = extent if extent is not None else (None, None)
+    if planned_steps_override is not None and planned_steps_override > 0:
+        planned_steps = planned_steps_override
     planned_time_ps = (
         planned_steps * dt_ps if planned_steps is not None and dt_ps is not None else None
     )

@@ -375,6 +375,140 @@ def _resumed_methods_sentence(md_stage) -> Optional[str]:
     )
 
 
+def _format_ext_ns(value) -> str:
+    try:
+        text = f"{float(value):.6f}".rstrip("0").rstrip(".")
+        return text if text and text != "-0" else "0"
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def _escape_md_cell(value) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def _extensions_section_lines(md_stage) -> list[str]:
+    """
+    DD-512: disclose trajectory continuation legs recorded by `dock2md md extend`.
+    Empty list for every unextended run so pre-existing PROVENANCE.md files stay
+    byte-identical.
+    """
+
+    replicas = getattr(md_stage, "replicas", None) or []
+    replica_ext_rows = [
+        (r.get("label", f"replica_{r.get('index')}"), r.get("extensions"))
+        for r in replicas
+        if isinstance(r, dict) and r.get("extensions")
+    ]
+    top_legs = getattr(md_stage, "extensions", None) or []
+
+    if not top_legs and not replica_ext_rows:
+        return []
+
+    lines: list[str] = ["### Extended run", ""]
+    lines.append(
+        "This trajectory was extended after initial production completion using "
+        "`dock2md md extend`. The original protocol files (`sim/<stage>.mdp` and "
+        "`md.ledger.run_provenance.json`) and initial stage records remain unmodified; "
+        "full continuation lineage is recorded in `md.extensions.json`."
+    )
+    lines.append("")
+
+    stale_analysis = False
+    if replica_ext_rows:
+        lines.append("| Replica | Leg | Stage | From (ns) | To (ns) | Continuation mode | Dock2MD version | Analysis | Status |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
+        for label, legs in replica_ext_rows:
+            for leg in legs:
+                if not isinstance(leg, dict):
+                    continue
+                an_cur = leg.get("analysis_current")
+                an_label = "current" if an_cur is True else ("stale (`--no-analyze`)" if an_cur is False else "unknown")
+                if an_cur is False:
+                    stale_analysis = True
+                lines.append(
+                    f"| {_escape_md_cell(label)} | {_escape_md_cell(leg.get('ext_index', ''))} | "
+                    f"`{_escape_md_cell(leg.get('stage', ''))}` | "
+                    f"{_format_ext_ns(leg.get('from_ns'))} | {_format_ext_ns(leg.get('to_ns'))} | "
+                    f"`{_escape_md_cell(leg.get('continuation_mode') or 'unknown')}` | "
+                    f"{_escape_md_cell(leg.get('dock2md_version') or 'unknown')} | "
+                    f"{an_label} | {_escape_md_cell(leg.get('status') or 'unknown')} |"
+                )
+        lines.append("")
+    else:
+        lines.append("| Leg | Stage | From (ns) | To (ns) | Continuation mode | Dock2MD version | Analysis | Status |")
+        lines.append("|---|---|---|---|---|---|---|---|")
+        for leg in top_legs:
+            if not isinstance(leg, dict):
+                continue
+            an_cur = leg.get("analysis_current")
+            an_label = "current" if an_cur is True else ("stale (`--no-analyze`)" if an_cur is False else "unknown")
+            if an_cur is False:
+                stale_analysis = True
+            lines.append(
+                f"| {_escape_md_cell(leg.get('ext_index', ''))} | "
+                f"`{_escape_md_cell(leg.get('stage', ''))}` | "
+                f"{_format_ext_ns(leg.get('from_ns'))} | {_format_ext_ns(leg.get('to_ns'))} | "
+                f"`{_escape_md_cell(leg.get('continuation_mode') or 'unknown')}` | "
+                f"{_escape_md_cell(leg.get('dock2md_version') or 'unknown')} | "
+                f"{an_label} | {_escape_md_cell(leg.get('status') or 'unknown')} |"
+            )
+        lines.append("")
+
+    if stale_analysis:
+        lines.append(
+            "Note: one or more extension legs were run with `--no-analyze` (or analysis has not yet "
+            "been re-run); run `dock2md md extend --analyze-only <workspace>` to refresh `analysis/` "
+            "and `report.md` on the extended trajectory."
+        )
+        lines.append("")
+    return lines
+
+
+def _extended_methods_sentence(md_stage) -> Optional[str]:
+    """DD-512: one concise Methods sentence disclosing continuation legs when present."""
+
+    replicas = getattr(md_stage, "replicas", None) or []
+    replica_ext = [
+        (r.get("label", f"replica_{r.get('index')}"), [l for l in (r.get("extensions") or []) if isinstance(l, dict) and l.get("status") == "completed"])
+        for r in replicas
+        if isinstance(r, dict) and r.get("extensions")
+    ]
+    replica_ext = [(lbl, legs) for lbl, legs in replica_ext if legs]
+    if replica_ext:
+        parts = [
+            f"{lbl}: {_format_ext_ns(legs[0].get('from_ns'))} to {_format_ext_ns(legs[-1].get('to_ns'))} ns "
+            f"({len(legs)} leg{'s' if len(legs) != 1 else ''})"
+            for lbl, legs in replica_ext
+        ]
+        stale = any(legs[-1].get("analysis_current") is False for _, legs in replica_ext)
+        stale_note = " Trajectory analysis has not yet been re-run on every extended replica." if stale else ""
+        return (
+            "Production sampling was subsequently extended via checkpoint continuation ("
+            + "; ".join(parts)
+            + ")." + stale_note
+        )
+
+    top_legs = [
+        l for l in (getattr(md_stage, "extensions", None) or [])
+        if isinstance(l, dict) and l.get("status") == "completed"
+    ]
+    if not top_legs:
+        return None
+    modes = sorted({str(l.get("continuation_mode")) for l in top_legs if l.get("continuation_mode")})
+    mode_text = f" via {', '.join(modes)}" if modes else ""
+    stale_note = (
+        " Trajectory analysis has not yet been re-run on the extended trajectory."
+        if top_legs[-1].get("analysis_current") is False
+        else ""
+    )
+    return (
+        f"Production sampling was subsequently extended in {len(top_legs)} continuation "
+        f"leg{'s' if len(top_legs) != 1 else ''} from {_format_ext_ns(top_legs[0].get('from_ns'))} ns "
+        f"to {_format_ext_ns(top_legs[-1].get('to_ns'))} ns total{mode_text}.{stale_note}"
+    )
+
+
 # DD-172: `md_stage.ligand_parameterization.backend_identity` is real
 # per-run execution evidence -- `NativeLigandParameters` is only ever
 # populated by whichever parameterization backend actually ran
@@ -1291,6 +1425,7 @@ def write_provenance_markdown(
         lines.append("")
 
         lines.extend(_resume_section_lines(md_stage))
+        lines.extend(_extensions_section_lines(md_stage))
 
         replicas = md_stage.replicas
         if replicas:
@@ -1726,6 +1861,9 @@ def write_provenance_markdown(
         resumed_sentence = _resumed_methods_sentence(md_stage)
         if resumed_sentence is not None:
             summary_parts.append(resumed_sentence)
+        extended_sentence = _extended_methods_sentence(md_stage)
+        if extended_sentence is not None:
+            summary_parts.append(extended_sentence)
 
     if not summary_parts:
         summary_parts.append(
