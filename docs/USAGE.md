@@ -3593,12 +3593,16 @@ solvation:                        # optional -- entirely omittable, see
 
 analysis:
   capabilities: [rmsd, rmsf, radius_of_gyration, sasa, interaction_persistence,
-                 thermodynamics, pca, covariance, dccm, ligand_com, dssp]
-  # the current DEFAULT_CAPABILITIES set (analysis_engine.py, through
-  # DD-100 Slice 5). "clustering" is real and implemented but NOT
-  # default-on -- add it explicitly if wanted (see the capability
-  # matrix below); "mmpbsa" remains DEFERRED (raises a clear error, not
-  # a silent no-op). See §8e for the full capability matrix.
+                 thermodynamics, pca, covariance, dccm, ligand_com, ligand_rmsd, dssp]
+  # the current DEFAULT_CAPABILITIES set (analysis_engine.py). Opt-in
+  # capabilities (`clustering`, `reference_interactions`, and GROMACS-only
+  # `water_site`) are off by default -- add them explicitly if wanted (see
+  # the capability matrix and `analysis.water_site:` reference below);
+  # `mmpbsa` remains DEFERRED (raises a clear error, not a silent no-op).
+  # water_site:                  # required when `water_site` is enabled (GROMACS only, DD-224/DD-346)
+  #   reference: "resname SOL and resid 900"
+  #   site_atoms: "protein and resid 102 and name OG"  # optional; default auto-anchors within 0.50 nm
+  #   cutoff_nm: 0.35                                  # optional; default 0.35 nm
 
 output:
   workspace: run_output          # everything this run writes goes here
@@ -4022,6 +4026,8 @@ run_output/
     analysis/
         rmsd.csv, rmsf.csv, radius_of_gyration.csv, sasa.csv
         frame_interactions.csv, retention.csv
+        water_site.csv       # opt-in only (`water_site` capability, GROMACS only, DD-224/DD-346)
+        water_trajectory/    # opt-in only: solvent-retaining `water_whole.gro`/`.xtc`
         figures/             # DD-313: one PNG per analysis CSV present (rmsd, ligand_rmsd,
                              # radius_of_gyration, sasa, rmsf, pca, dssp, interactions)
         report.md            # human-readable summary of everything above, with a Figures list
@@ -4223,21 +4229,24 @@ example (reuses the same verified receptor as
 ### Analysis capability matrix (DD-100)
 
 Source of truth: `analysis_engine.py`'s `DEFAULT_CAPABILITIES`/
-`DEFAULT_APO_CAPABILITIES`/`_LIGAND_REQUIRED_CAPABILITIES`/
-`_OPT_IN_CAPABILITIES`/`_DEFERRED_CAPABILITIES` -- this table
-transcribes those sets, not an independent judgment.
+`DEFAULT_APO_CAPABILITIES`/`LIGAND_REQUIRED_CAPABILITIES`/
+`GROMACS_ONLY_CAPABILITIES`/`_OPT_IN_CAPABILITIES`/`_DEFERRED_CAPABILITIES` --
+this table transcribes those sets, not an independent judgment.
 
-**Engine column (DD-124):** the trajectory-analysis stage now runs for
+**Engine column (DD-124, DD-346):** the trajectory-analysis stage now runs for
 BOTH engines -- no PBC-rewrapping subprocess turned out to be needed
 for OpenMM (its own `DCDReporter` already wraps by molecule at write
 time for a periodic system, confirmed directly against real
-trajectories). `thermodynamics` and `sasa` both orchestrate a real
+trajectories). `thermodynamics`, `sasa`, and `water_site` all orchestrate a real
 GROMACS subprocess directly (`gmx energy` against a real `.edr`;
-`gmx sasa`/`gmx make_ndx` against the prepared structure) with no
-OpenMM-native equivalent yet -- requesting either under `engine:
-openmm` is refused with a clear, structured error at config-load time
-(`DEFAULT_OPENMM_CAPABILITIES` excludes both from the default set),
-never silently skipped or attempted.
+`gmx sasa`/`gmx make_ndx` against the prepared structure; or `gmx make_ndx`/
+`gmx trjconv` against the production `.tpr`/`.xtc` to build a solvent-retaining
+companion trajectory for `water_site`) with no OpenMM-native equivalent yet --
+requesting any of them under `engine: openmm` is refused with a clear,
+structured error at config-load time (`GROMACS_ONLY_CAPABILITIES` is shared
+between `analysis_engine.py` and `md_workflow_config.py`;
+`DEFAULT_OPENMM_CAPABILITIES` excludes the default-on ones), never silently
+skipped or attempted.
 
 | Analysis | Apo | Protein–ligand | Engine | Default |
 |---|:---:|:---:|:---:|:---:|
@@ -4253,7 +4262,10 @@ never silently skipped or attempted.
 | Interaction persistence (PLIP) | No — refused | Yes | GROMACS + OpenMM | Yes |
 | Interaction occupancy (derived) | No — refused | Yes | GROMACS + OpenMM | Yes (whenever interaction persistence runs) |
 | Ligand COM displacement | No — refused | Yes | GROMACS + OpenMM | Yes |
+| Ligand RMSD (receptor-aligned) | No — refused | Yes | GROMACS + OpenMM | Yes |
 | Hierarchical RMSD clustering | Yes | Yes | GROMACS + OpenMM | **No — opt-in** (`rmsd_cutoff` has no universal default; add `clustering` explicitly) |
+| Reference interactions (`reference_interactions`) | No — refused | Yes | GROMACS + OpenMM | **No — opt-in** (requires `interaction_persistence` and `analysis.expected_interactions`, DD-204) |
+| Structured water site (`water_site`) | Yes | Yes | GROMACS only (builds solvent-retaining `.gro`/`.xtc` from production `.tpr`/`.xtc`) -- refused at config load under `engine: openmm` (DD-346) | **No — opt-in** (requires `analysis.water_site.reference`; builds a second, solvent-retaining trajectory, DD-224) |
 | Ligand dihedral evolution | No | No | — | **Not implemented** — deferred to DD-101 (chemistry-aware ligand analyses; a provenance/atom-correspondence gap, not a scheduling delay) |
 | MM/PBSA | — | — | — | **Deferred**, out of DD-100's scope entirely (own future DD) |
 
@@ -4261,7 +4273,72 @@ never silently skipped or attempted.
 trajectory fails immediately and clearly (`AnalysisError`/
 `MDWorkflowConfigError`) rather than silently skipping or producing an
 undefined result. The same applies to requesting `thermodynamics`/
-`sasa` under `engine: openmm`.
+`sasa`/`water_site` under `engine: openmm`.
+
+#### Structured-water site analysis (`analysis.water_site`, DD-224, DD-346)
+
+A structured water is tracked as a **protein-anchored site**, not as a single
+water molecule: bulk solvent exchanges freely, so `water_site` reports
+**site occupancy** (whether *any* water oxygen is within `cutoff_nm` of the site
+centre) separately from **reference-water retention** (whether the *original*
+molecule is still present), alongside `occupant_resid` and exchange counts.
+
+Because the standard prepared trajectory (`analysis/trajectory/whole.{gro,xtc}`)
+strips solvent, `water_site` is **opt-in** and builds a separate
+solvent-retaining companion trajectory only when requested.
+
+```yaml
+analysis:
+  capabilities: [rmsd, rmsf, radius_of_gyration, thermodynamics, pca, covariance, dccm, dssp, water_site]
+  water_site:
+    reference: "resname SOL and resid 900"         # required when `water_site` is enabled
+    site_atoms: "protein and resid 102 and name OG"  # optional; see default below
+    cutoff_nm: 0.35                                  # optional; default 0.35 nm
+```
+
+**`analysis.water_site:` key reference** (closed key set; unknown keys such as
+`cutoff:` are refused at config-load time with `MDWorkflowConfigError`):
+
+| Key | Requirement | Type / Default | Behavior and validation |
+|---|---|---|---|
+| `reference` | **Required** when `water_site` is in `analysis.capabilities` | Non-empty string (MDAnalysis selection); **no default** | Must identify **exactly one** water residue with **exactly one** oxygen atom (`name OW or name O`), e.g. `"resname HOH and resid 900"` or `"resname SOL and resid 900"`. Omitting `reference` when `water_site` is enabled is refused at config-load time (`MDWorkflowConfigError`). Matching 0 or >1 residues (or !=1 oxygen atom) is refused at analysis time (`AnalysisError`). |
+| `site_atoms` | Optional | Non-empty string (MDAnalysis selection); default `None` (auto-anchored) | Solute atoms whose center of geometry moves with the protein as the site centre. When omitted, Dock2MD auto-anchors the site in frame 0 to all solute heavy atoms matching `(protein or nucleic) and not name H*` within `0.50 nm` (`DEFAULT_ANCHOR_CUTOFF_NM = 0.50`) of the reference water oxygen. Refused with `AnalysisError` if the selection (or automatic 0.50 nm shell) matches no atoms. |
+| `cutoff_nm` | Optional | Positive number (nm); default `0.35` (`DEFAULT_SITE_CUTOFF_NM`) | Distance cutoff from the site centre within which a water oxygen (`name OW or (resname HOH SOL WAT TIP3 and name O)`) counts as occupying the site. Non-numeric or `<= 0` values are refused at config-load time (`MDWorkflowConfigError`). |
+
+**Inert block and engine behavior (DD-346):**
+
+- **Block without capability:** declaring `analysis.water_site:` without
+  including `water_site` in `analysis.capabilities` is accepted and inert — no
+  solvent-retaining trajectory is built and `WaterSiteAnalyzer` does not run
+  (its keys are still type-checked when the YAML is read).
+- **Apo and complex modes:** `water_site` works in both `system.mode: apo` and
+  `system.mode: complex` whenever the system was simulated with explicit solvent
+  (a system without a GROMACS `SOL`/`Water` index group is refused with
+  `AnalysisError`).
+- **GROMACS only (`engine: openmm` refused):** `water_site` is in
+  `GROMACS_ONLY_CAPABILITIES` because `prepare_water_trajectory` builds its
+  solvent-retaining trajectory from GROMACS's production `.tpr` and `.xtc` via
+  `gmx make_ndx` and `gmx trjconv` (`-pbc cluster` on the solute, then
+  `-pbc mol -ur compact -center` outputting solute + water). Requesting
+  `water_site` with `engine: openmm` is refused at config-load time with
+  `MDWorkflowConfigError` (and guarded independently in `AnalysisEngine.run`
+  with `AnalysisError`). If an OpenMM config enables `water_site` without
+  `analysis.water_site.reference`, the missing-reference refusal fires first.
+
+**Outputs written when `water_site` is enabled:**
+
+- `<workspace>/analysis/water_trajectory/water_whole.gro` and
+  `<workspace>/analysis/water_trajectory/water_whole.xtc` — PBC-corrected
+  companion trajectory retaining solute + water (the standard
+  `analysis/trajectory/whole.{gro,xtc}` stays solvent-stripped).
+- `<workspace>/analysis/water_site.csv` — one row per frame with columns:
+  `time_ps`, `site_occupied` (`0`/`1`), `occupant_resid` (residue ID of the
+  nearest occupying water, empty when unoccupied), `occupant_distance_nm`,
+  `reference_present` (`0`/`1`), and `reference_distance_nm`.
+- `<workspace>/analysis/report.md` — observational summary line under
+  `## Summary` and a `## Structured Water Site (DD-224)` section reporting site
+  occupancy, reference-water retention, distinct occupants, exchange events, and
+  nearest/reference distance statistics.
 
 ## 8c2. `md batch` — several MD runs from one file (DD-085)
 

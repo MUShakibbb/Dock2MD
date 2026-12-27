@@ -838,7 +838,7 @@ dock2md md run project.yaml
 | `--device {auto,cpu,gpu}` | Device preference (default `auto`). `gpu` requires a GPU-capable GROMACS build; OpenMM uses its own GPU platforms. |
 | `--resume` | Resume an interrupted run against the same workspace; completed stages (em/nvt/npt/production) are skipped, and a mid-stage interruption continues from its own checkpoint. |
 
-> **Apo (protein-only) runs and per-analysis selection require a YAML config** (`system.mode: apo`) — use `dock2md md init --template apo`. In apo mode there's no ligand parameterization, and ligand-dependent analyses (SASA, interaction persistence) are automatically dropped.
+> **Apo (protein-only) runs and per-analysis selection require a YAML config** (`system.mode: apo`) — use `dock2md md init --template apo`. In apo mode there's no ligand parameterization, and ligand-dependent analyses (SASA, interaction persistence) are automatically dropped. Opt-in analyses (`clustering`, `reference_interactions` with `analysis.expected_interactions`, and GROMACS-only `water_site` with `analysis.water_site: {reference, site_atoms, cutoff_nm}`) are also configured via YAML — see `docs/USAGE.md` §8c.
 
 **Checking a run without touching it — `md progress`:**
 
