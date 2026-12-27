@@ -100,7 +100,7 @@ record of the decision itself.
 
 | Document | Status |
 |---|---|
-| [`RANKING_REDESIGN_PROPOSAL.md`](RANKING_REDESIGN_PROPOSAL.md) | **Architecturally frozen, implementation still in progress** — check current state before assuming this reflects shipped behavior. |
+| [`RANKING_REDESIGN_PROPOSAL.md`](RANKING_REDESIGN_PROPOSAL.md) | **Implemented and shipped** (`DD-074A`–`DD-074D`: schema/parser, eligibility layer, metric vocabulary, documentation and templates; legacy-key cleanup `DD-074E` deferred to a later major release). |
 
 ## Design research (cited background for a frozen DD)
 

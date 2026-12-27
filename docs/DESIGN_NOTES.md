@@ -2036,6 +2036,8 @@ So the first error names a block the second refuses; there is no YAML a user can
 
 **Promotion.** To a DD when the owner approves the vocabulary change. Related: `DN-027`, DD-224, DD-069, DD-336 (the `CONFIG_KINDS` drift), DD-322, `EV-BENCH-244`.
 
+**Update (2026-12-27):** Both remaining open items under **DD-346** are now closed: (1) a real end-to-end GROMACS 2026.3 integration test (`tests/integration/test_dd346_water_site_real.py`) exercises the full YAML → `run_md_workflow` → `prepare_water_trajectory` → `WaterSiteAnalyzer` → `water_site.csv` / `report.md` / `run_manifest.json` path (covering both explicit `site_atoms` and default protein auto-anchoring, plus fixing two non-frozen omissions surfaced during live execution: `analysis_report.py` now renders `result.water_site`, and `water_analysis.py` now calls `dependency_tracking.record_use("mdanalysis", ...)` per DD-172/DD-173); (2) `analysis.water_site` (`reference`, `site_atoms`, `cutoff_nm`), its GROMACS-only / OpenMM refusal behavior, and its outputs are now documented in `docs/USAGE.md` (with a pointer in `Dock2MD Command Reference.md`).
+
 ---
 
 ## DN-029 — Backbone φ/ψ analysis is not added before submission

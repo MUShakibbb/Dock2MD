@@ -162,6 +162,18 @@ def test_dssp_analysis_records_mdanalysis_before_failing(tmp_path):
     assert "mdanalysis" in get_used_dependencies()
 
 
+def test_water_site_analysis_records_mdanalysis_before_failing(tmp_path):
+    from dock2md.water_analysis import WaterSiteAnalyzer
+
+    with pytest.raises(Exception):
+        WaterSiteAnalyzer().run(
+            tmp_path / "nonexistent.gro",
+            tmp_path / "nonexistent.xtc",
+            reference_water_selection="resname SOL and resid 900",
+        )
+    assert "mdanalysis" in get_used_dependencies()
+
+
 # ==========================================================
 # CLI dispatcher: every command lacking its own citation-report infra
 # gets the generic summary print; 'run'/'md'/'dock'/'interactions'/
