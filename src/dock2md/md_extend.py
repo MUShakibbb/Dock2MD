@@ -226,7 +226,7 @@ def _atomic_write_json(path: Path, payload: Any) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
-    with tmp_path.open("w", encoding="utf-8") as handle:
+    with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, indent=2, sort_keys=False)
         handle.write("\n")
     os.replace(tmp_path, path)
@@ -302,6 +302,7 @@ def _workspace_extend_lock(sim_dir: Path) -> Iterator[Path]:
     my_host = socket.gethostname()
     my_pid = os.getpid()
 
+    acquired = False
     for _attempt in range(2):
         try:
             fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
@@ -310,16 +311,25 @@ def _workspace_extend_lock(sim_dir: Path) -> Iterator[Path]:
             holder_pid = holder.get("pid")
             holder_host = holder.get("host")
             if (
-                holder_host == my_host
+                _attempt == 0
+                and holder_host == my_host
                 and isinstance(holder_pid, int)
+                and not isinstance(holder_pid, bool)
                 and holder_pid > 0
                 and not is_process_alive(holder_pid)
             ):
                 # Confirmed dead process on this same host: reclaim stale lock once.
                 try:
                     lock_path.unlink(missing_ok=True)
-                except OSError:
-                    pass
+                except OSError as exc:
+                    raise MDExtendError(
+                        f"Failed to reclaim stale extend lock '{lock_path}' "
+                        f"(dead pid={holder_pid}, host={holder_host!r}): {exc}.",
+                        fix_suggestion=(
+                            f"Check permissions on '{lock_path}', remove it manually, "
+                            "and re-run with `--resume`."
+                        ),
+                    ) from exc
                 continue
             raise MDExtendError(
                 f"Another `dock2md md extend` process appears active on '{sim_dir.parent}' "
@@ -330,25 +340,48 @@ def _workspace_extend_lock(sim_dir: Path) -> Iterator[Path]:
                 ),
             ) from None
         else:
+            acquired = True
+            fh = None
             try:
-                payload = json.dumps(
-                    {"pid": my_pid, "host": my_host, "started_at_utc": _utc_now()},
-                    indent=2,
-                ) + "\n"
-                with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                    fh.write(payload)
+                fh = os.fdopen(fd, "w", encoding="utf-8", newline="\n")
+                with fh:
+                    fh.write(
+                        json.dumps(
+                            {"pid": my_pid, "host": my_host, "started_at_utc": _utc_now()},
+                            indent=2,
+                        )
+                        + "\n"
+                    )
             except Exception:
-                lock_path.unlink(missing_ok=True)
+                if fh is None:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+                try:
+                    lock_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                acquired = False
                 raise
             break
+
+    if not acquired:
+        raise MDExtendError(
+            f"Could not acquire extend lock '{lock_path}' on '{sim_dir.parent}'.",
+            fix_suggestion=(
+                f"Wait for any concurrent extension to finish or inspect '{lock_path}' before retrying."
+            ),
+        )
 
     try:
         yield lock_path
     finally:
-        try:
-            lock_path.unlink(missing_ok=True)
-        except OSError:
-            pass
+        if acquired:
+            try:
+                lock_path.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 def _fmt_number(value: float) -> str:
@@ -2542,6 +2575,7 @@ Usage:
   python extend_manual.py                          # runs to {_fmt_number(default_target_ns)} ns total
   python extend_manual.py --by-ns 50               # adds 50 ns beyond loaded state
   python extend_manual.py --to-ns 100 --platform CUDA
+  python extend_manual.py --to-ns 100 --device gpu
 """
 
 from __future__ import annotations
@@ -2552,10 +2586,13 @@ import sys
 from pathlib import Path
 
 from openmm import (
+    Context,
     LangevinMiddleIntegrator,
     MonteCarloBarostat,
     OpenMMException,
     Platform,
+    System,
+    VerletIntegrator,
     XmlSerializer,
     unit,
 )
@@ -2571,14 +2608,74 @@ CHECKPOINT_INTERVAL_STEPS = {info.checkpoint_interval_steps!r}
 DEFAULT_TARGET_NS = {default_target_ns!r}
 
 
-def pick_platform(requested: str | None) -> str:
-    if requested:
-        return requested
+def pick_platform(requested: str | None = None, device: str = "auto") -> str:
     names = [Platform.getPlatform(i).getName() for i in range(Platform.getNumPlatforms())]
-    for pref in ("CUDA", "HIP", "OpenCL", "CPU"):
-        if pref in names:
-            return pref
-    return names[0]
+
+    def _probe(name: str) -> str | None:
+        ctx = None
+        try:
+            probe_sys = System()
+            probe_sys.addParticle(1.0)
+            ctx = Context(
+                probe_sys,
+                VerletIntegrator(0.001),
+                Platform.getPlatformByName(name),
+            )
+            return None
+        except Exception as exc:
+            msg = str(exc).strip()
+            return msg.splitlines()[0] if msg else type(exc).__name__
+        finally:
+            if ctx is not None:
+                del ctx
+
+    dev = (device or "auto").strip().lower()
+    if dev not in ("auto", "gpu", "cpu"):
+        raise RuntimeError(f"Unsupported --device value {{device!r}} (expected 'auto', 'gpu', or 'cpu').")
+
+    if requested:
+        if dev == "gpu" and requested not in ("CUDA", "HIP", "OpenCL"):
+            raise RuntimeError(
+                f"--device gpu conflicts with --platform {{requested!r}} (expected CUDA, HIP, or OpenCL)."
+            )
+        if dev == "cpu" and requested not in ("CPU", "Reference"):
+            raise RuntimeError(
+                f"--device cpu conflicts with --platform {{requested!r}} (expected CPU or Reference)."
+            )
+        if requested not in names:
+            raise RuntimeError(
+                f"Requested OpenMM platform {{requested!r}} is not registered "
+                f"(available: {{', '.join(names) or 'none'}})."
+            )
+        err = _probe(requested)
+        if err is not None:
+            raise RuntimeError(
+                f"Requested OpenMM platform {{requested!r}} could not create a Context: {{err}}"
+            )
+        return requested
+
+    if dev == "gpu":
+        candidates = [p for p in ("CUDA", "HIP", "OpenCL") if p in names]
+    elif dev == "cpu":
+        candidates = [p for p in ("CPU", "Reference") if p in names]
+    else:
+        preferred = ("CUDA", "HIP", "OpenCL", "CPU")
+        candidates = [p for p in preferred if p in names] + [n for n in names if n not in preferred]
+
+    failures: list[str] = []
+    for cand in candidates:
+        err = _probe(cand)
+        if err is None:
+            return cand
+        failures.append(f"{{cand}}: {{err}}")
+
+    if dev == "gpu":
+        detail = f" ({{'; '.join(failures)}})" if failures else " (none registered)"
+        raise RuntimeError(
+            f"Requested --device gpu, but no GPU OpenMM platform (CUDA/HIP/OpenCL) could create a Context{{detail}}."
+        )
+    detail = f" ({{'; '.join(failures)}})" if failures else " (no platforms registered)"
+    raise RuntimeError(f"No usable OpenMM platform could create a Context{{detail}}.")
 
 
 def main() -> int:
@@ -2586,6 +2683,12 @@ def main() -> int:
     parser.add_argument("--by-ns", type=float, default=None, help="Add this many nanoseconds.")
     parser.add_argument("--to-ns", type=float, default=None, help="Target total length in nanoseconds.")
     parser.add_argument("--platform", type=str, default=None, help="OpenMM platform (CUDA/HIP/OpenCL/CPU).")
+    parser.add_argument(
+        "--device",
+        choices=("auto", "gpu", "cpu"),
+        default="auto",
+        help="Device preference when --platform is not specified (default: auto).",
+    )
     args = parser.parse_args()
     if args.by_ns is not None and args.to_ns is not None:
         print("ERROR: specify only one of --by-ns or --to-ns.", file=sys.stderr)
@@ -2607,7 +2710,11 @@ def main() -> int:
         if not has_barostat:
             system.addForce(MonteCarloBarostat(PRESSURE_BAR * unit.bar, temperature))
 
-    platform_name = pick_platform(args.platform)
+    try:
+        platform_name = pick_platform(args.platform, args.device)
+    except RuntimeError as exc:
+        print(f"ERROR: {{exc}}", file=sys.stderr)
+        return 1
     simulation = Simulation(topology, system, integrator, Platform.getPlatformByName(platform_name))
 
     chk_path = here / "{info.production_stage}.chk"
@@ -2659,7 +2766,9 @@ def main() -> int:
     while simulation.currentStep < target_steps:
         step_now = min(CHECKPOINT_INTERVAL_STEPS, target_steps - simulation.currentStep)
         simulation.step(step_now)
-        simulation.saveCheckpoint(str(out_chk))
+        tmp_chk = out_chk.with_suffix(".chk.tmp")
+        simulation.saveCheckpoint(str(tmp_chk))
+        os.replace(tmp_chk, out_chk)
         tmp_xml = out_xml.with_suffix(".xml.tmp")
         simulation.saveState(str(tmp_xml))
         os.replace(tmp_xml, out_xml)
@@ -2725,6 +2834,7 @@ def export_manual_handoff(
                 default_target_steps=default_target_steps,
             ),
             encoding="utf-8",
+            newline="\n",
         )
         script_path.chmod(script_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         run_cmd = "bash extend_manual.sh"
@@ -2743,6 +2853,7 @@ def export_manual_handoff(
         script_path.write_text(
             _render_openmm_handoff_script(info, default_target_ns),
             encoding="utf-8",
+            newline="\n",
         )
         script_path.chmod(script_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         run_cmd = "python extend_manual.py"
@@ -2798,7 +2909,7 @@ def export_manual_handoff(
         f"dock2md md extend --to {_fmt_number(default_target_ns)} <original_workspace>\n"
         f"```\n"
     )
-    (out_dir / "EXTEND_README.md").write_text(readme, encoding="utf-8")
+    (out_dir / "EXTEND_README.md").write_text(readme, encoding="utf-8", newline="\n")
     return out_dir
 
 

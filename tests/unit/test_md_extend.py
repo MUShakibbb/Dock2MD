@@ -1030,3 +1030,298 @@ def test_dry_run_cannot_combine_with_export_handoff_and_bad_plus_tokens_refused(
     with pytest.raises(MDExtendError):
         parse_extend_arguments(["./a", "./b"], resume=True)
 
+
+def test_workspace_extend_lock_stale_unlink_failure_never_yields_or_deletes(tmp_path, monkeypatch):
+    import socket
+    from dock2md.md_extend import _workspace_extend_lock
+
+    sim_dir = tmp_path / "sim"
+    sim_dir.mkdir()
+    lock_path = sim_dir / ".extend.lock"
+    original_payload = json.dumps({"pid": 2**30, "host": socket.gethostname()})
+    lock_path.write_text(original_payload, encoding="utf-8")
+
+    real_unlink = Path.unlink
+    unlink_attempts = 0
+
+    def fail_first_unlink(self, *args, **kwargs):
+        nonlocal unlink_attempts
+        if self == lock_path:
+            unlink_attempts += 1
+            if unlink_attempts == 1:
+                raise PermissionError("simulated unlink failure")
+        return real_unlink(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_first_unlink)
+
+    yielded = False
+    with pytest.raises(MDExtendError) as exc_info:
+        with _workspace_extend_lock(sim_dir):
+            yielded = True
+
+    assert yielded is False
+    assert "reclaim" in str(exc_info.value).lower()
+    # Must fail on the first reclaim error without retrying or unlinking in finally.
+    assert unlink_attempts == 1
+    assert lock_path.is_file()
+    assert lock_path.read_text(encoding="utf-8") == original_payload
+
+
+def test_workspace_extend_lock_concurrent_recreation_on_retry_never_yields_or_clobbers(
+    tmp_path, monkeypatch,
+):
+    import socket
+    from dock2md.md_extend import _workspace_extend_lock
+
+    sim_dir = tmp_path / "sim"
+    sim_dir.mkdir()
+    lock_path = sim_dir / ".extend.lock"
+    my_host = socket.gethostname()
+    lock_path.write_text(json.dumps({"pid": 2**30, "host": my_host}), encoding="utf-8")
+
+    # Even if a concurrent writer's lock happens to carry a dead/non-running PID,
+    # attempt 1 MUST NOT reclaim a second time, fall through to yield, or delete it.
+    racer_payload = json.dumps({"pid": 2**30 + 1, "host": my_host, "owner": "concurrent-writer"})
+    real_unlink = Path.unlink
+    recreated = False
+
+    def unlink_then_race(self, *args, **kwargs):
+        nonlocal recreated
+        res = real_unlink(self, *args, **kwargs)
+        if self == lock_path and not recreated:
+            recreated = True
+            lock_path.write_text(racer_payload, encoding="utf-8")
+        return res
+
+    monkeypatch.setattr(Path, "unlink", unlink_then_race)
+
+    yielded = False
+    with pytest.raises(MDExtendError) as exc_info:
+        with _workspace_extend_lock(sim_dir):
+            yielded = True
+
+    assert yielded is False
+    assert recreated is True
+    assert ".extend.lock" in str(exc_info.value)
+    assert lock_path.is_file()
+    assert lock_path.read_text(encoding="utf-8") == racer_payload
+
+
+def test_exported_openmm_handoff_probes_context_and_writes_chk_atomically(tmp_path, monkeypatch):
+    import os
+    import sys
+    import types
+
+    omm_ws = _make_gromacs_workspace(tmp_path / "omm_ws", engine="openmm", prod_ns=50.0)
+    omm_info = inspect_extendable_workspace(ExtendTarget(workspace=omm_ws, shared_root=omm_ws))
+    omm_out = export_manual_handoff(omm_info, tmp_path / "omm_handoff", target_ns=100.0)
+
+    py_path = omm_out / "extend_manual.py"
+    py_text = py_path.read_text(encoding="utf-8")
+    ast.parse(py_text)
+
+    registered = ["CUDA", "OpenCL", "CPU", "Reference"]
+    failing_platforms: set[str] = {"CUDA"}
+    probed: list[str] = []
+    probe_particles: list[float] = []
+    ops: list[tuple[str, ...]] = []
+
+    class FakePlatformObj:
+        def __init__(self, name: str):
+            self._name = name
+
+        def getName(self) -> str:
+            return self._name
+
+    class FakePlatform:
+        @staticmethod
+        def getNumPlatforms() -> int:
+            return len(registered)
+
+        @staticmethod
+        def getPlatform(idx: int) -> FakePlatformObj:
+            return FakePlatformObj(registered[idx])
+
+        @staticmethod
+        def getPlatformByName(name: str) -> FakePlatformObj:
+            if name not in registered:
+                raise RuntimeError(f"Unknown platform {name}")
+            return FakePlatformObj(name)
+
+    class FakeSystem:
+        def __init__(self):
+            self.forces: list[object] = []
+
+        def addParticle(self, mass: float) -> None:
+            probe_particles.append(mass)
+
+        def getNumForces(self) -> int:
+            return len(self.forces)
+
+        def getForce(self, idx: int) -> object:
+            return self.forces[idx]
+
+        def addForce(self, force: object) -> None:
+            self.forces.append(force)
+
+    class FakeContext:
+        def __init__(self, system, integrator, platform):
+            pname = platform.getName()
+            probed.append(pname)
+            if pname in failing_platforms:
+                raise Exception(f"CUDA_ERROR_NO_DEVICE on {pname}")
+
+    class FakeSimulation:
+        def __init__(self, topology, system, integrator, platform):
+            self.platform = platform
+            self.reporters: list[object] = []
+            self.currentStep = 25_000_000
+
+        def loadCheckpoint(self, path: str) -> None:
+            self.currentStep = 25_000_000
+
+        def loadState(self, path: str) -> None:
+            self.currentStep = 25_000_000
+
+        def step(self, n: int) -> None:
+            self.currentStep += n
+
+        def saveCheckpoint(self, path: str) -> None:
+            p = Path(path)
+            p.write_bytes(b"NEW_CHK")
+            ops.append(("saveCheckpoint", p.name))
+
+        def saveState(self, path: str) -> None:
+            p = Path(path)
+            p.write_text("<State/>", encoding="utf-8")
+            ops.append(("saveState", p.name))
+
+    fake_openmm = types.ModuleType("openmm")
+    fake_openmm.Context = FakeContext
+    fake_openmm.LangevinMiddleIntegrator = lambda *a, **kw: object()
+    fake_openmm.MonteCarloBarostat = type("FakeBarostat", (), {"__init__": lambda self, *a, **kw: None})
+    fake_openmm.OpenMMException = RuntimeError
+    fake_openmm.Platform = FakePlatform
+    fake_openmm.System = FakeSystem
+    fake_openmm.VerletIntegrator = lambda dt: ("verlet", dt)
+    fake_openmm.XmlSerializer = types.SimpleNamespace(deserialize=lambda text: FakeSystem())
+    fake_openmm.unit = types.SimpleNamespace(kelvin=1.0, picosecond=1.0, bar=1.0)
+
+    fake_openmm_app = types.ModuleType("openmm.app")
+    fake_openmm_app.DCDReporter = lambda *a, **kw: object()
+    fake_openmm_app.PDBFile = lambda path: types.SimpleNamespace(topology=object())
+    fake_openmm_app.Simulation = FakeSimulation
+    fake_openmm_app.StateDataReporter = lambda *a, **kw: object()
+
+    monkeypatch.setitem(sys.modules, "openmm", fake_openmm)
+    monkeypatch.setitem(sys.modules, "openmm.app", fake_openmm_app)
+
+    ns: dict[str, object] = {"__name__": "extend_manual", "__file__": str(py_path)}
+    exec(compile(py_text, str(py_path), "exec"), ns)
+    pick_platform = ns["pick_platform"]
+    main_fn = ns["main"]
+
+    # 1. CUDA registered but fails Context -> falls back cleanly to OpenCL.
+    assert pick_platform(None) == "OpenCL"
+    assert probed == ["CUDA", "OpenCL"]
+    assert probe_particles == [1.0, 1.0]
+
+    # 2. Both CUDA and OpenCL fail Context -> falls back cleanly to CPU.
+    probed.clear()
+    failing_platforms.add("OpenCL")
+    assert pick_platform(None) == "CPU"
+    assert probed == ["CUDA", "OpenCL", "CPU"]
+
+    # 3. Explicit --device gpu refuses loudly when no GPU platform can create a Context.
+    probed.clear()
+    with pytest.raises(RuntimeError) as gpu_exc:
+        pick_platform(None, device="gpu")
+    assert "CUDA_ERROR_NO_DEVICE" in str(gpu_exc.value)
+    assert probed == ["CUDA", "OpenCL"]
+
+    # 4. Explicit --platform CUDA refuses loudly when CUDA Context creation fails.
+    probed.clear()
+    with pytest.raises(RuntimeError) as plat_exc:
+        pick_platform("CUDA")
+    assert "CUDA" in str(plat_exc.value) and "CUDA_ERROR_NO_DEVICE" in str(plat_exc.value)
+
+    # 5. Executing main() writes both out_chk and out_xml atomically via .tmp + os.replace.
+    real_replace = os.replace
+
+    def spy_replace(src, dst):
+        ops.append(("replace", Path(src).name, Path(dst).name))
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(os, "replace", spy_replace)
+    monkeypatch.setattr(sys, "argv", ["extend_manual.py", "--by-ns", "0.01"])
+    assert main_fn() == 0
+
+    assert ("saveCheckpoint", "production_ext.chk.tmp") in ops
+    assert ("replace", "production_ext.chk.tmp", "production_ext.chk") in ops
+    assert ops.index(("saveCheckpoint", "production_ext.chk.tmp")) < ops.index(
+        ("replace", "production_ext.chk.tmp", "production_ext.chk")
+    )
+    assert ("saveState", "production_ext.state.xml.tmp") in ops
+    assert ("replace", "production_ext.state.xml.tmp", "production_ext.state.xml") in ops
+    assert (omm_out / "production_ext.chk").is_file()
+    assert not (omm_out / "production_ext.chk.tmp").exists()
+    assert (omm_out / "production_ext.state.xml").is_file()
+    assert not (omm_out / "production_ext.state.xml.tmp").exists()
+
+
+def test_export_manual_handoff_writes_explicit_lf_newlines(tmp_path, monkeypatch):
+    gmx_ws = _make_gromacs_workspace(tmp_path / "gmx_ws", prod_ns=50.0)
+    gmx_info = inspect_extendable_workspace(ExtendTarget(workspace=gmx_ws, shared_root=gmx_ws))
+    omm_ws = _make_gromacs_workspace(tmp_path / "omm_ws", engine="openmm", prod_ns=50.0)
+    omm_info = inspect_extendable_workspace(ExtendTarget(workspace=omm_ws, shared_root=omm_ws))
+
+    gmx_out = tmp_path / "gmx_handoff"
+    omm_out = tmp_path / "omm_handoff"
+    watched_roots = (gmx_out.resolve(), omm_out.resolve())
+
+    recorded_newlines: dict[str, str | None] = {}
+    real_write_text = Path.write_text
+    real_open = Path.open
+
+    def _is_watched(path: Path) -> bool:
+        resolved = path.resolve()
+        return any(root == resolved.parent or root in resolved.parents for root in watched_roots)
+
+    def spy_write_text(self, data, encoding=None, errors=None, newline=None):
+        if _is_watched(self):
+            recorded_newlines[self.name] = newline
+            # Simulate native Windows text-mode CRLF translation whenever newline is omitted.
+            if newline is None:
+                return real_write_text(self, data, encoding=encoding, errors=errors, newline="\r\n")
+        return real_write_text(self, data, encoding=encoding, errors=errors, newline=newline)
+
+    def spy_open(self, mode="r", buffering=-1, encoding=None, errors=None, newline=None):
+        if "w" in mode and "b" not in mode and _is_watched(self):
+            recorded_newlines[self.name] = newline
+            if newline is None:
+                return real_open(self, mode, buffering=buffering, encoding=encoding, errors=errors, newline="\r\n")
+        return real_open(self, mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+
+    monkeypatch.setattr(Path, "write_text", spy_write_text)
+    monkeypatch.setattr(Path, "open", spy_open)
+
+    export_manual_handoff(gmx_info, gmx_out, target_ns=100.0)
+    export_manual_handoff(omm_info, omm_out, target_ns=100.0)
+
+    assert recorded_newlines.get("extend_manual.sh") == "\n"
+    assert recorded_newlines.get("extend_manual.py") == "\n"
+    assert recorded_newlines.get("EXTEND_README.md") == "\n"
+    assert recorded_newlines.get(f"{CONTINUATION_FILENAME}.tmp") == "\n"
+
+    for exported_file in (
+        gmx_out / "extend_manual.sh",
+        gmx_out / "EXTEND_README.md",
+        gmx_out / CONTINUATION_FILENAME,
+        omm_out / "extend_manual.py",
+        omm_out / "EXTEND_README.md",
+        omm_out / CONTINUATION_FILENAME,
+    ):
+        raw = exported_file.read_bytes()
+        assert b"\n" in raw, f"{exported_file.name} unexpectedly empty"
+        assert b"\r\n" not in raw, f"{exported_file.name} contains CRLF line endings"
+        assert b"\r" not in raw, f"{exported_file.name} contains CR bytes"
